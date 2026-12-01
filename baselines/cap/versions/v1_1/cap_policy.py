@@ -1,0 +1,289 @@
+"""Frozen RGB-D Code-as-Policies baseline for four LIBERO manipulation instructions."""
+import base64
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy.ndimage import find_objects, label
+
+from harness.policy_protocol import ImperativePolicyBase
+
+
+QUERIES = {
+    "soup": "alphabet soup can. soup can.",
+    "sauce": "tomato sauce can. can of tomato sauce.",
+    "basket": "woven basket. wicker basket.",
+    "bowl": "black bowl.",
+    "plate": "flat plate. dish.",
+    "ramekin": "small ramekin. small white bowl.",
+    "cabinet": "wooden cabinet with drawers.",
+    "handle": "drawer handle. drawer knob.",
+}
+
+
+def scene_points(obs):
+    depth = np.asarray(obs["depth"]["agentview"]).squeeze()
+    v, u = np.indices(depth.shape)
+    K = np.asarray(obs["camera_intrinsics"]["agentview"])
+    T = np.asarray(obs["camera_extrinsics"]["agentview"])
+    camera = np.stack(((u - K[0, 2]) * depth / K[0, 0],
+                       (v - K[1, 2]) * depth / K[1, 1], depth), axis=-1)
+    world = camera @ T[:3, :3].T + T[:3, 3]
+    near = np.linalg.norm(world[..., :2] - np.asarray(obs["eef_pos"][:2]), axis=-1) < 0.72
+    z = world[..., 2]
+    low = float(obs["eef_pos"][2]) - 0.6
+    candidates = z[near & (z > low) & (z < obs["eef_pos"][2] + 0.025) & (depth > 0)]
+    if candidates.size == 0:
+        raise ValueError("No valid workspace depth samples")
+    counts, edges = np.histogram(candidates, bins=np.arange(low, low + 0.64, 0.005))
+    table_z = float(edges[int(np.argmax(counts))] + 0.0025)
+    return world, table_z
+
+
+def localize(world, table, detection, label):
+    h, w = world.shape[:2]
+    x0, y0, x1, y1 = detection["box"]
+    x0, x1 = np.clip([int(x0), int(np.ceil(x1))], 0, w)
+    y0, y1 = np.clip([int(y0), int(np.ceil(y1))], 0, h)
+    if min(x1-x0, y1-y0) < 3 or (x1-x0)*(y1-y0) > 0.65*w*h:
+        return None
+    cloud = world[y0:y1, x0:x1].reshape(-1, 3)
+    low_height = -0.008 if label == "plate" else 0.006
+    cloud = cloud[(cloud[:, 2] > table + low_height) & (cloud[:, 2] < table + 0.38)]
+    if len(cloud) < 6:
+        return None
+    point = np.median(cloud, axis=0)
+    top = float(np.percentile(cloud[:, 2], 88))
+    # Estimate the grasp height from label pixels, excluding adjacent taller objects.
+    label_pixels = detection.get("label_pixels")
+    if label_pixels is not None:
+        rows, cols = label_pixels
+        label_z = world[rows, cols, 2]
+        label_z = label_z[np.isfinite(label_z) & (label_z > table + 0.006) & (label_z < table + 0.38)]
+        if len(label_z) < 8:
+            return None
+        top = float(np.percentile(label_z, 88))
+    return {"xyz": point.tolist(), "top": top,
+            **{k: v for k, v in detection.items() if k != "label_pixels"}}
+
+
+def alphabet_soup_boxes(image):
+    """Find the blue label above the gold band in the LIBERO alphabet-soup asset."""
+    red, green, blue = np.moveaxis(np.asarray(image, dtype=np.int16), -1, 0)
+    blue_label = (blue - red >= 18) & (blue - green >= 6) & (blue >= 33)
+    gold_band = (red - green >= 9) & (green - blue >= 9) & (red >= 42) & (red <= 130)
+    components, _ = label(blue_label)
+    height, width = blue.shape
+    boxes = []
+    for index, (rows, cols) in enumerate(find_objects(components), 1):
+        x0, x1, y0, y1 = cols.start, cols.stop, rows.start, rows.stop
+        w, h = x1 - x0, y1 - y0
+        if not (5 <= w <= 0.15 * width and 3 <= h <= 0.16 * height):
+            continue
+        label_y, label_x = np.nonzero(components[rows, cols] == index)
+        area = len(label_y)
+        if area < max(24, 0.25 * w * h):
+            continue
+        # The lower band must be contiguous with the blue label, in its central columns.
+        center = slice(x0 + w // 4, x1 - w // 4)
+        below = gold_band[y1:min(height, y1 + max(3, w // 3)), center]
+        if not below.size or below.mean() < 0.22:
+            continue
+        boxes.append({
+            "box": [max(0, x0 - 2), max(0, y0 - w // 3),
+                    min(width, x1 + 2), min(height, y1 + max(3, w // 3))],
+            "score": float(below.mean()),
+            "blue_pixels": int(area),
+            "source": "blue_label_and_gold_band",
+            "label_pixels": (label_y + y0, label_x + x0),
+        })
+    return sorted(boxes, key=lambda box: box["blue_pixels"] * box["score"], reverse=True)
+
+
+def task_kind(instruction):
+    words = instruction.lower()
+    if "drawer" in words or "cabinet" in words:
+        return "drawer", ["cabinet", "handle"]
+    if "tomato" in words or "both" in words:
+        return "two_cans", ["soup", "sauce", "basket"]
+    if "bowl" in words or "ramekin" in words or "plate" in words:
+        return "bowl", ["bowl", "plate", "ramekin"]
+    return "one_can", ["soup", "basket"]
+
+
+def write_review(folder, stage, obs, boxes=None):
+    folder.mkdir(exist_ok=True, parents=True)
+    agent = Image.fromarray(np.asarray(obs["images"]["agentview"], dtype=np.uint8))
+    wrist = Image.fromarray(np.asarray(obs["images"]["wrist"], dtype=np.uint8))
+    if boxes:
+        draw = ImageDraw.Draw(agent)
+        for label, obj in boxes.items():
+            if obj:
+                x0, y0, x1, y1 = obj["box"]
+                draw.rectangle((x0, y0, x1, y1), outline="yellow", width=1)
+                draw.text((x0, max(0, y0-10)), label, fill="yellow")
+    out = Image.new("RGB", (agent.width + wrist.width, max(agent.height, wrist.height)+22))
+    out.paste(agent, (0, 22))
+    out.paste(wrist, (agent.width, 22))
+    ImageDraw.Draw(out).text((5,4), f"{folder.name}  {stage}  step={obs['step']}", fill="white")
+    out.save(folder / f"{int(obs['step']):04d}_{stage}.png")
+
+
+class CapPolicy(ImperativePolicyBase):
+    policy_id = "astra_cap_v1_1"
+    family = "agentic"
+    control_mode = "macro_target_eef"
+
+    def __init__(self):
+        super().__init__()
+        self.review = Path(os.environ["CAP_REVIEW_DIR"])
+        root = Path(os.environ["CAP_HOME"])
+        self.worker = subprocess.Popen(
+            [str(root/"vision/bin/python"), "-u", str(Path(__file__).with_name("detector_worker.py")),
+             str(root/"data/grounding-dino-tiny")],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+        )
+        hello = self.worker.stdout.readline()
+        if not hello or not json.loads(hello).get("ready"):
+            raise RuntimeError("Grounding DINO startup failed; see run log")
+
+    def act(self, obs_dict):
+        action, cost = super().act(obs_dict)
+        if self.last_episode_error:
+            raise RuntimeError(self.last_episode_error)
+        return action, cost
+
+    def detect(self, obs, labels):
+        png = io.BytesIO()
+        Image.fromarray(obs["images"]["agentview"]).save(png, format="PNG")
+        request = {"png":base64.b64encode(png.getvalue()).decode(),
+                   "queries":{label: QUERIES[label] for label in labels}}
+        self.worker.stdin.write(json.dumps(request) + "\n")
+        self.worker.stdin.flush()
+        line = self.worker.stdout.readline()
+        if not line:
+            raise RuntimeError("Grounding DINO stopped during episode")
+        return json.loads(line)
+
+    def run_episode(self, api, task_meta):
+        folder = self.review / task_meta["episode_id"]
+        obs = api.get_obs()
+        write_review(folder, "start", obs)
+        kind, labels = task_kind(obs["instruction"])
+        if kind == "one_can":
+            detections = self.detect(obs, ["basket"])
+            detections["soup"] = alphabet_soup_boxes(obs["images"]["agentview"])
+        else:
+            detections = self.detect(obs, labels)
+        world, table = scene_points(obs)
+        candidates = {}
+        for name in labels:
+            items = [localize(world, table, det, name) for det in detections[name]]
+            candidates[name] = [obj for obj in items if obj is not None]
+        selected = {name:(objs[0] if objs else None) for name,objs in candidates.items()}
+        if kind == "two_cans" and selected["soup"] and selected["sauce"]:
+            # Select two distinct detections when both language queries match the same can.
+            pairs = [(a["score"] * b["score"], a, b)
+                     for a in candidates["soup"] for b in candidates["sauce"]
+                     if np.linalg.norm(np.subtract(a["xyz"][:2], b["xyz"][:2])) > 0.045]
+            if pairs:
+                _, selected["soup"], selected["sauce"] = max(pairs, key=lambda p:p[0])
+            else:
+                selected["sauce"] = None
+        if kind == "bowl" and selected["plate"] and selected["ramekin"] and candidates["bowl"]:
+            mid = (np.array(selected["plate"]["xyz"][:2])+selected["ramekin"]["xyz"][:2])/2
+            selected["bowl"] = min(candidates["bowl"],
+                                   key=lambda b:np.linalg.norm(np.subtract(b["xyz"][:2], mid)))
+        if kind == "drawer" and candidates["handle"] and selected["cabinet"]:
+            bx = selected["cabinet"]["box"]
+            middle = (bx[1]+bx[3])/2
+            selected["handle"] = min(candidates["handle"],
+                                     key=lambda h:abs((h["box"][1]+h["box"][3])/2-middle))
+        (folder/"perception.json").write_text(json.dumps(
+            {"instruction":obs["instruction"],"kind":kind,"table_z":table,
+             "candidates":candidates,"selected":selected}, indent=2))
+        write_review(folder, "detections", obs, selected)
+
+        def move(x, y, z, grip, phase):
+            target = [float(x), float(y), float(z)]
+            next_obs = api.move_to(*target, gripper=grip)
+            write_review(folder, phase, next_obs)
+            with (folder / "actions.jsonl").open("a") as trace:
+                trace.write(json.dumps({
+                    "phase": phase, "step": next_obs["step"],
+                    "target": target, "eef_pos": list(next_obs["eef_pos"]),
+                    "gripper_command": grip, "gripper_qpos": list(next_obs["gripper_qpos"]),
+                }) + "\n")
+            return next_obs
+
+        if kind == "drawer":
+            handle = selected["handle"]
+            if handle:
+                pos = np.array(handle["xyz"])
+            elif selected["cabinet"]:
+                cabinet = selected["cabinet"]
+                x0, y0, x1, y1 = np.rint(cabinet["box"]).astype(int)
+                h, w = world.shape[:2]
+                cloud = world[max(y0,0):min(y1,h),max(x0,0):min(x1,w)].reshape(-1,3)
+                middle_z = table + 0.5*(cabinet["top"]-table)
+                face = cloud[np.abs(cloud[:,2]-middle_z) < 0.012]
+                if len(face) < 5:
+                    return
+                distance = np.linalg.norm(face[:,:2]-obs["eef_pos"][:2], axis=1)
+                pos = np.median(face[distance <= np.quantile(distance, 0.2)],axis=0)
+            else:
+                return
+            direction = np.asarray(obs["eef_pos"][:2]) - pos[:2]
+            direction /= max(0.001, np.linalg.norm(direction))
+            for distance, grip, phase in [(0.065,-1,"approach"),(0.0,-1,"handle"),
+                                          (0.0,1,"grasp"),(0.12,1,"pull"),(0.20,1,"pull_end")]:
+                xy = pos[:2]+distance*direction
+                move(*xy, pos[2], grip, phase)
+            return
+        dest = selected["plate" if kind == "bowl" else "basket"]
+        if not dest:
+            return
+        dx,dy = dest["xyz"][:2]
+        targets = ["bowl"] if kind == "bowl" else ["soup","sauce"] if kind == "two_cans" else ["soup"]
+        for i, name in enumerate(targets):
+            target = selected[name]
+            if not target:
+                return
+            x,y = target["xyz"][:2]
+            height = max(target["top"]-table,0.025)
+            grasp = table + (0.68 if kind == "bowl" else 0.55)*height
+            clear = max(grasp+0.13, dest["top"]+0.13)
+            z_drop = dest["top"]+0.045
+            if kind == "one_can":
+                # The visible blue label is below the rim, so its upper pixels still
+                # give a grasp point around the body after the servo settles.
+                move(x, y, clear, -1, "1_approach")
+                for attempt, offset in enumerate((0.0, 0.012), start=1):
+                    prefix = "1_retry" if attempt == 2 else "1"
+                    z = max(table + 0.016, grasp - offset)
+                    if attempt == 2:
+                        move(x, y, clear, -1, "1_retry_open")
+                    move(x, y, z, -1, f"{prefix}_descend")
+                    move(x, y, z, 1, f"{prefix}_grasp")
+                    lifted = move(x, y, clear, 1, f"{prefix}_lift")
+                    left, right = lifted["gripper_qpos"]
+                    if abs(left - right) >= 0.014:
+                        break
+                else:
+                    write_review(folder, "1_empty_gripper", lifted)
+                    return
+                move(dx, dy, clear, 1, "1_transport")
+                move(dx, dy, z_drop, 1, "1_place_attempt")
+                move(dx, dy, z_drop, -1, "1_release")
+                move(dx, dy, clear, -1, "1_retreat")
+                return
+            moves = [(x,y,clear,-1,"approach"),(x,y,grasp,-1,"descend"),
+                     (x,y,grasp,1,"grasp"),(x,y,clear,1,"lift"),
+                     (dx,dy,clear,1,"transport"),(dx,dy,z_drop,1,"place_attempt"),
+                     (dx,dy,z_drop,-1,"release"),(dx,dy,clear,-1,"retreat")]
+            for a,b,c,g,phase in moves:
+                move(a,b,c,g, f"{i+1}_{phase}")

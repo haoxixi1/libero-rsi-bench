@@ -102,3 +102,5 @@ bash scripts/setup_libero_plus.sh
    ```
 
 完整协议细节见 [docs/BENCHMARK_SPEC.md](docs/BENCHMARK_SPEC.md) 与 [docs/INTEGRATION_GUIDE.md](docs/INTEGRATION_GUIDE.md)。
+
+CaP 实验的策略、复现命令、正式成绩和回放图见 [CaP 实验提交](baselines/cap/README.md)。
