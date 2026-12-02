@@ -15,7 +15,7 @@
 | `obs_dict["images"]["wrist"]` | `uint8 (256, 256, 3)` | 机械臂腕部相机 RGB（已做 180° 旋转对齐） |
 | `obs_dict["depth"]["agentview"]` / `["wrist"]` | `float32 (256, 256, 1)` | 物理米制深度（经 `get_real_depth_map` 转换，仅 `rgbd_projection` 下提供） |
 | `obs_dict["camera_intrinsics"]` / `["camera_extrinsics"]` | `dict[str, list]` | 已按 `[::-1, ::-1]` 旋转图像校准的标称 3×3 内参与 4×4 外参矩阵（仅 `rgbd_projection` 下提供） |
-| `obs_dict["state"]` | `list[float]` 长度 `8` | `[eef_x, eef_y, eef_z, axisangle_rx, ry, rz, gripper_q0, gripper_q1]` |
+| `obs_dict["state"]` | `list[float]` 长度 `8` | `[eef_x, eef_y, eef_z, axisangle_rx, ry, rz, gripper_q0, gripper_q1]` *(按标准最短弧 `qw >= 0` 计算)* |
 | `obs_dict["eef_pos"]` / `["eef_quat"]` | `list[3]` / `list[4]` | 末端世界坐标与四元数（`xyzw`） |
 | `obs_dict["joint_pos"]` / `["joint_vel"]` | `list[7]` / `list[7]` | Franka Panda 7 自由度关节角（`rad`）与关节角速度（`rad/s`，纯本体感觉） |
 | `obs_dict["gripper_qpos"]` | `list[2]` | 夹爪左右指节位置 |
@@ -23,6 +23,8 @@
 | `obs_dict["task_key"]` | `str` | 当前任务标识（不暴露隐藏物理标签或物体真值坐标） |
 | `obs_dict["step"]` / `["remaining_steps"]` | `int` | 当前物理步数与距离 `extended_steps` 的剩余步数 |
 | `obs_dict["keypoints"]` | `dict` *(可选)* | 仅在 `--perception-mode noisy_keypoints` 消融轨提供（含 $\sigma=10\text{ mm}$ 确定性噪声） |
+
+> **给使用 `HuggingFaceVLA/libero` 训练 IL / RL 的重要提醒**：该数据集里的 `observation.state[3:6]`（`axis-angle`）由 `robosuite.mat2quat` 生成，朝下夹爪保持 $q_x > 0$（不在 $q_w < 0$ 时翻号），与标准最短弧 `quat2axisangle`（`obs_dict["state"][3:6]`）在 $q_w < 0$ 时符号相反。若你的策略直接把 `observation.state[3:6]` 作为输入特征，推理时请直接用 `obs_dict["eef_quat"]` 按 $q_x > 0$ 半球还原（可直接复用 [baselines/il_policy.py](../baselines/il_policy.py) 里的 `_extract_robosuite_state()`）。
 
 ### 策略返回的动作、控制模式与成本口径
 在你的 `BasePolicy` 子类中设置类属性 `control_mode`（`PolicyHTTPServer` 会通过 `GET /health` 自动上报给评测器，也可用 `evaluate.py --control-mode` 显式指定）。所有模式统一按底层 **20Hz（50ms）MuJoCo 物理步** 扣减预算：
@@ -107,7 +109,7 @@ MUJOCO_GL=egl python3 harness/evaluate.py \
    MUJOCO_GL=egl python3 harness/evaluate.py --split test_id  --env-backend libero --policy-url http://127.0.0.1:8001 --demo-count 200 --gpu-hours 4.5 --out runs/my_method_id
    MUJOCO_GL=egl python3 harness/evaluate.py --split test_ood --env-backend libero --policy-url http://127.0.0.1:8001 --demo-count 200 --gpu-hours 4.5 --out runs/my_method_ood
    ```
-   *(若用 `--policy-class`，直接把 `--policy-url ...` 换成 `--policy-class ...` 即可。)*
+   *(若用 `--policy-class`，直接把 `--policy-url ...` 换成 `--policy-class ...` 即可；长评测若中途意外中断，可加上 `--resume` 从 `episodes.partial.jsonl` 断点续跑，默认不续跑以防新旧权重混算。)*
 2. 把大家跑出来的 `runs/*_id` / `runs/*_ood` 结果目录收集到同一台机器上，运行聚合脚本生成最终 Markdown 对比表（含 Wilson 95% 区间、McNemar 检验、4 类失败归因）及 3 张矢量图：
    ```bash
    python3 harness/stats_and_report.py --runs runs/*_id  --out runs/final_report_id

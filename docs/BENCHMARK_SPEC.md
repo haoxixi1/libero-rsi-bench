@@ -20,7 +20,7 @@
 除标准域内测试（**ID**）外，最终还会从 `LIBERO-Plus` 抽取 **4 类抗干扰域外测试（OOD，共 112 题）**：
 1. **`objects_layout`**：桌上物体位置偏移或注入额外干扰物；
 2. **`robot_init_state`**：机械臂初始关节位姿偏移；
-3. **`language_instruction`**：语言指令同义改写；
+3. **`language_instruction`**：语言指令同义改写 *(纯视觉非语言模型如 ACT/离散任务 ID 基线在最终跨方法对比表中可将此轴 mask/标为 N/A，重点比较其余 3 轴)*；
 4. **`camera_visual`**：相机视角偏转、光照变化、桌面材质与画面噪声。
 
 ---
@@ -30,7 +30,11 @@
 > **红线**：离线训练或热启动**只能使用上述 4 个任务的专家示范（每任务最多 `50` 条轨迹，合计最多 `200` 条）**。严禁使用其它 LIBERO 任务的轨迹，也严禁直接加载在 LIBERO 上微调过的权重（如 `*-finetuned-libero-*`）；通用预训练视觉/VLM 基座（如 CLIP、YOLO、SAM、通用基础 VLA/VLM）可以使用，并在汇报中写明即可。
 
 ### 统一数据集下载与筛选（LeRobot `no_noops` 去停顿清洗版）
-全组统一使用清洗后的 `HuggingFaceVLA/libero` 数据集（去掉了遥操作停顿帧）：
+全组统一使用清洗后的 `HuggingFaceVLA/libero` 数据集（去掉了遥操作停顿帧）。推荐直接运行仓库内置脚本**按需只下载 4 个任务对应的 146 个分片**（免下整套 377 分片，约 165 条轨迹）：
+```bash
+python3 baselines/prepare_dataset.py --source hf --max-demos-per-task 50 --out-dir datasets/il_4tasks_50
+```
+如需手动拉取全量原始数据集自行筛选，也可运行：
 ```bash
 huggingface-cli download HuggingFaceVLA/libero --repo-type dataset --local-dir ./datasets/libero_lerobot
 ```
@@ -40,10 +44,10 @@ huggingface-cli download HuggingFaceVLA/libero --repo-type dataset --local-dir .
 * `libero_goal` $\rightarrow$ `task_index == 0`
 * `libero_10` $\rightarrow$ `task_index == 5`
 
-> **不同动作空间的训练标签提取提示**：
+> **不同动作空间的训练标签提取与姿态约定提示**：
 > - 用 **`osc_delta_eef`**（7 维相对增量）：直接拟合数据集 `action` 列；
-> - 用 **`abs_eef`**（7 维绝对末端位姿）：用第 $t+1$ 帧 `observation.states.ee_state`（6 维）+ 第 $t$ 帧 `action[6]`（夹爪）；
-> - 用 **`abs_joint_pos`**（8 维绝对关节角）：用第 $t+1$ 帧 `observation.states.joint_state`（7 维）+ 第 $t$ 帧 `action[6]`（夹爪）。
+> - 用 **`abs_eef`**（7 维绝对末端位姿）：用第 $t+1$ 帧 `observation.state[:6]`（6 维末端位姿）+ 第 $t$ 帧 `action[6]`（夹爪）；
+> - **重要提醒（`axis-angle` 半球约定）**：`HuggingFaceVLA/libero` 中的 `observation.state[3:6]` 沿用 `robosuite.mat2quat` 约定（朝下夹爪保持 $q_x > 0$，不在 $q_w < 0$ 时翻号），而通用 `quat2axisangle` 会在 $q_w < 0$ 时翻号导致分布偏移；用该数据集训练本体状态的策略，推理时请从 `obs_dict["eef_quat"]` 按 $q_x > 0$ 还原（参考 [baselines/il_policy.py](../baselines/il_policy.py) 中的 `_extract_robosuite_state()`）。
 
 ---
 

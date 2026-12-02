@@ -1,5 +1,6 @@
 # Run artifacts & logs (keep summaries, episodes, reports, videos & filmstrips; ignore bulky frames/gifs/partials)
 logs/
+runs/sealed_reads.log
 runs/*/keyframes/
 runs/*/episodes.partial.jsonl
 runs/visual_showcase_*/gifs/

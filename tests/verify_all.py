@@ -265,6 +265,48 @@ def test_http_server_and_chunked_rollouts() -> None:
             policy_kwargs='{"family": "il", "chunk_size": 5}',
         )
         assert s_cls["num_episodes"] == 8
+        assert not (tmp_dir / "class_burned" / "episodes.partial.jsonl").exists()
+
+        # Verify --resume safety: default run ignores stale partial file; resume=True reuses it and cleans up
+        resume_dir = tmp_dir / "resume_check"
+        resume_dir.mkdir(parents=True, exist_ok=True)
+        stale_ep = {
+            "episode_id": "burn_000",
+            "task_key": "spatial_t0",
+            "split": "burned",
+            "ood_axis": None,
+            "success_1_0x": True,
+            "success_1_5x": True,
+            "sustained_success_step": 1,
+            "steps_taken": 1,
+            "macro_turns": 0,
+            "failure_cluster": "success",
+            "llm_calls": 0,
+            "tokens": 0,
+        }
+        (resume_dir / "episodes.partial.jsonl").write_text(json.dumps(stale_ep) + "\n", encoding="utf-8")
+        s_fresh = run_evaluation(
+            split="burned",
+            out_dir=resume_dir,
+            env_backend="mock",
+            dummy_policy="zero",
+            limit=2,
+            resume=False,
+        )
+        assert s_fresh["success_1_5x_count"] == 0, "resume=False must not reuse stale episodes.partial.jsonl"
+        assert not (resume_dir / "episodes.partial.jsonl").exists()
+
+        (resume_dir / "episodes.partial.jsonl").write_text(json.dumps(stale_ep) + "\n", encoding="utf-8")
+        s_resumed = run_evaluation(
+            split="burned",
+            out_dir=resume_dir,
+            env_backend="mock",
+            dummy_policy="zero",
+            limit=2,
+            resume=True,
+        )
+        assert s_resumed["success_1_5x_count"] == 1, "resume=True should reuse cached episode from partial file"
+        assert not (resume_dir / "episodes.partial.jsonl").exists()
 
         for name, s in [("zero", s_zero), ("random", s_rand), ("scripted_smoke", s_smoke)]:
             assert s["num_episodes"] == 100

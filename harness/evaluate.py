@@ -202,6 +202,7 @@ def run_evaluation(
     limit: int | None = None,
     save_videos: bool = False,
     save_keyframes: bool = False,
+    resume: bool = False,
 ) -> dict[str, Any]:
     """Evaluate any remote HTTP or in-process BasePolicy on a locked split."""
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -253,7 +254,7 @@ def run_evaluation(
     out_dir.mkdir(parents=True, exist_ok=True)
     partial_path = out_dir / "episodes.partial.jsonl"
     cached_by_id: dict[str, EpisodeResult] = {}
-    if partial_path.is_file():
+    if resume and partial_path.is_file():
         for line in partial_path.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
@@ -263,6 +264,8 @@ def run_evaluation(
                 cached_by_id[res_obj.episode_id] = res_obj
             except Exception:
                 continue
+    elif partial_path.is_file():
+        partial_path.unlink(missing_ok=True)
 
     results: list[EpisodeResult] = []
     videos_dir = (out_dir / "videos") if save_videos else None
@@ -276,6 +279,8 @@ def run_evaluation(
                 results.append(cached_res)
                 ledger.online_episodes += 1
                 ledger.online_env_steps += int(cached_res.steps_taken)
+                ledger.llm_total_calls += int(cached_res.llm_calls)
+                ledger.prompt_tokens += int(cached_res.tokens)
                 continue
             v_path = (videos_dir / f"{ep_id}.mp4") if videos_dir is not None else None
             res = rollout_episode(
@@ -297,6 +302,7 @@ def run_evaluation(
 
     ep_lines = [json.dumps(r.to_dict(), ensure_ascii=False) for r in results]
     (out_dir / "episodes.jsonl").write_text("\n".join(ep_lines) + "\n", encoding="utf-8")
+    partial_path.unlink(missing_ok=True)
 
     n = len(results)
     k1 = sum(1 for r in results if r.success_1_0x)
@@ -378,6 +384,7 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--save-videos", action="store_true", help="Save per-episode dual-view MP4 rollouts under out/videos/")
     parser.add_argument("--save-keyframes", action="store_true", help="Save start/mid/end PNG keyframes under out/keyframes/")
+    parser.add_argument("--resume", action="store_true", help="Resume an interrupted run from out/episodes.partial.jsonl")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
@@ -399,6 +406,7 @@ def main() -> None:
         limit=args.limit,
         save_videos=args.save_videos,
         save_keyframes=args.save_keyframes,
+        resume=args.resume,
     )
     print(json.dumps(summary, indent=2, ensure_ascii=False))
 
