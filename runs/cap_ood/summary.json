@@ -1,0 +1,90 @@
+{
+  "policy_id": "astra_cap_v2_2",
+  "family": "agentic",
+  "control_mode": "macro_target_eef",
+  "split": "sealed_ood",
+  "env_backend": "libero",
+  "perception_mode": "rgbd_projection",
+  "noise_sigma_mm": 10.0,
+  "sealed_sha256": "792b1a0dee9acd25d33a27d4ac9d10a53b8b7faa50dd3772cb1d5be591bdec9a",
+  "num_episodes": 112,
+  "success_1_0x_count": 94,
+  "success_1_5x_count": 94,
+  "sr_1_0x": 0.8392857142857143,
+  "sr_1_5x": 0.8392857142857143,
+  "mean_steps": 212.42857142857142,
+  "mean_macro_turns": 8.651785714285714,
+  "per_task": {
+    "spatial_t0": {
+      "n": 28,
+      "sr_1_0x": 24,
+      "sr_1_5x": 24,
+      "sr_1_0x_rate": 0.8571428571428571,
+      "sr_1_5x_rate": 0.8571428571428571
+    },
+    "object_t0": {
+      "n": 28,
+      "sr_1_0x": 22,
+      "sr_1_5x": 22,
+      "sr_1_0x_rate": 0.7857142857142857,
+      "sr_1_5x_rate": 0.7857142857142857
+    },
+    "goal_t0": {
+      "n": 28,
+      "sr_1_0x": 25,
+      "sr_1_5x": 25,
+      "sr_1_0x_rate": 0.8928571428571429,
+      "sr_1_5x_rate": 0.8928571428571429
+    },
+    "long_t0": {
+      "n": 28,
+      "sr_1_0x": 23,
+      "sr_1_5x": 23,
+      "sr_1_0x_rate": 0.8214285714285714,
+      "sr_1_5x_rate": 0.8214285714285714
+    }
+  },
+  "per_ood_axis": {
+    "camera_visual": {
+      "n": 28,
+      "sr_1_0x": 28,
+      "sr_1_5x": 28,
+      "sr_1_0x_rate": 1.0,
+      "sr_1_5x_rate": 1.0
+    },
+    "language_instruction": {
+      "n": 28,
+      "sr_1_0x": 25,
+      "sr_1_5x": 25,
+      "sr_1_0x_rate": 0.8928571428571429,
+      "sr_1_5x_rate": 0.8928571428571429
+    },
+    "objects_layout": {
+      "n": 28,
+      "sr_1_0x": 17,
+      "sr_1_5x": 17,
+      "sr_1_0x_rate": 0.6071428571428571,
+      "sr_1_5x_rate": 0.6071428571428571
+    },
+    "robot_init_state": {
+      "n": 28,
+      "sr_1_0x": 24,
+      "sr_1_5x": 24,
+      "sr_1_0x_rate": 0.8571428571428571,
+      "sr_1_5x_rate": 0.8571428571428571
+    }
+  },
+  "cost_ledger": {
+    "demo_count": 0,
+    "online_episodes": 112,
+    "online_env_steps": 23792,
+    "gpu_hours": 0.0,
+    "llm_unique_calls": 0,
+    "llm_total_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "eval_wall_sec": 1807.384,
+    "total_tokens": 0
+  }
+}
