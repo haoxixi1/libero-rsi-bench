@@ -1153,6 +1153,9 @@ class LiberoPlusEnvAdapter(BaseEnvAdapter):
             T_wc[:3, 0] *= -1.0
             intrinsics[cam] = K.tolist()
             extrinsics[cam] = T_wc.tolist()
+        # Use the RGB-D observation name as an alias for the same nominal wrist calibration.
+        intrinsics["wrist"] = intrinsics["robot0_eye_in_hand"]
+        extrinsics["wrist"] = extrinsics["robot0_eye_in_hand"]
         return intrinsics, extrinsics
 
     def _ensure_nominal_cameras(self, suite_name: str, clean_base_name: str, ood_axis: str | None) -> None:

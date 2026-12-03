@@ -1,0 +1,112 @@
+{
+  "cap_v0_dev": {
+    "diagnosis": {
+      "n": 2,
+      "standard": 0,
+      "extended": 0
+    },
+    "pilot_confirmation": {
+      "n": 2,
+      "standard": 0,
+      "extended": 0
+    },
+    "new": {
+      "n": 21,
+      "standard": 0,
+      "extended": 0
+    },
+    "all": {
+      "n": 25,
+      "standard": 0,
+      "extended": 0
+    }
+  },
+  "cap_v2_2_dev": {
+    "diagnosis": {
+      "n": 2,
+      "standard": 2,
+      "extended": 2
+    },
+    "pilot_confirmation": {
+      "n": 2,
+      "standard": 2,
+      "extended": 2
+    },
+    "new": {
+      "n": 21,
+      "standard": 21,
+      "extended": 21
+    },
+    "all": {
+      "n": 25,
+      "standard": 25,
+      "extended": 25
+    }
+  },
+  "il_act_20_dev": {
+    "diagnosis": {
+      "n": 2,
+      "standard": 2,
+      "extended": 2
+    },
+    "pilot_confirmation": {
+      "n": 2,
+      "standard": 1,
+      "extended": 2
+    },
+    "new": {
+      "n": 21,
+      "standard": 20,
+      "extended": 20
+    },
+    "all": {
+      "n": 25,
+      "standard": 23,
+      "extended": 24
+    }
+  },
+  "il_act_50_dev": {
+    "diagnosis": {
+      "n": 2,
+      "standard": 2,
+      "extended": 2
+    },
+    "pilot_confirmation": {
+      "n": 2,
+      "standard": 2,
+      "extended": 2
+    },
+    "new": {
+      "n": 21,
+      "standard": 18,
+      "extended": 18
+    },
+    "all": {
+      "n": 25,
+      "standard": 22,
+      "extended": 22
+    }
+  },
+  "rsi_round3": {
+    "diagnosis": {
+      "n": 2,
+      "standard": 2,
+      "extended": 2
+    },
+    "pilot_confirmation": {
+      "n": 2,
+      "standard": 2,
+      "extended": 2
+    },
+    "new": {
+      "n": 21,
+      "standard": 21,
+      "extended": 21
+    },
+    "all": {
+      "n": 25,
+      "standard": 25,
+      "extended": 25
+    }
+  }
+}
