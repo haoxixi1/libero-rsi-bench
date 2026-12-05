@@ -1,0 +1,6 @@
+# Grounding DINO worker environment (Python 3.10).
+torch
+torchvision
+Pillow
+transformers==4.48.3
+huggingface_hub
