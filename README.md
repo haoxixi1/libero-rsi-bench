@@ -45,11 +45,7 @@ libero-rsi-bench/
 │   └── verify_all.py              # 本地零依赖全链路测试套件
 ├── requirements-harness.txt       # 评测环境 Python 依赖
 ├── baselines/                     # 初版 IL（ACT）基线代码
-├── methods/                       # 各组员独立目录（代码与各自 runs/ 结果放一起，见 methods/README.md）
-│   ├── il/                        # 模仿学习后续改进
-│   ├── rl/                        # 强化学习
-│   ├── agentic/                   # Agentic Policy
-│   └── rsi/                       # RSI 自我改进
+├── methods/                       # 各组员提交区：methods/<名字>/<方法>/（代码与 runs/ 放一起，见 methods/README.md）
 └── runs/                          # 初版 IL 结果与最终全组汇总报告
 ```
 
@@ -101,10 +97,10 @@ bash scripts/setup_libero_plus.sh
    MUJOCO_GL=egl python3 harness/evaluate.py --split test_ood --env-backend libero --policy-url http://127.0.0.1:8000 --demo-count 200 --gpu-hours 4.0 --out runs/my_method_ood
    ```
    *(若使用 `--policy-class` 同理，把 `--policy-url ...` 替换掉即可；跑完后会生成包含 `summary.json` 与 `episodes.jsonl` 的结果目录。)*
-2. **汇总出图**：大家把各自代码与 `runs/` 提交到 `methods/<方向>/` 后，一键生成全组对比表与 3 张矢量图：
+2. **汇总出图**：大家把各自代码与 `runs/` 提交到 `methods/<名字>/<方法>/` 后，一键生成全组对比表与 3 张矢量图：
    ```bash
-   python3 harness/stats_and_report.py --runs runs/il_act_50_id  methods/*/runs/*_id  --out runs/final_report_id
-   python3 harness/stats_and_report.py --runs runs/il_act_50_ood methods/*/runs/*_ood --out runs/final_report_ood
+   python3 harness/stats_and_report.py --runs runs/il_act_50_id  methods/*/*/runs/*_id  --out runs/final_report_id
+   python3 harness/stats_and_report.py --runs runs/il_act_50_ood methods/*/*/runs/*_ood --out runs/final_report_ood
    ```
 
 完整协议细节见 [docs/BENCHMARK_SPEC.md](docs/BENCHMARK_SPEC.md) 与 [docs/INTEGRATION_GUIDE.md](docs/INTEGRATION_GUIDE.md)。
