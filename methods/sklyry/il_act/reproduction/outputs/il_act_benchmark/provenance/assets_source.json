@@ -1,0 +1,6 @@
+{
+  "repository": "Sylvest/LIBERO-plus",
+  "download_strategy": "Exact byte-range extraction; ZIP CRC checked per file; archive path prefix normalized",
+  "revision": "dd2bd61b7d9a6fef1abc52d606e983b41886a149",
+  "filename": "assets.zip"
+}

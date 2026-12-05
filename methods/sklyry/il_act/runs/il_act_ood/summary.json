@@ -1,0 +1,93 @@
+{
+  "policy_id": "act_il_four_models",
+  "family": "il",
+  "control_mode": "osc_delta_eef",
+  "split": "sealed_ood",
+  "env_backend": "libero",
+  "perception_mode": "rgbd_projection",
+  "noise_sigma_mm": 10.0,
+  "sealed_sha256": "792b1a0dee9acd25d33a27d4ac9d10a53b8b7faa50dd3772cb1d5be591bdec9a",
+  "num_episodes": 112,
+  "success_1_0x_count": 72,
+  "success_1_5x_count": 74,
+  "sr_1_0x": 0.6428571428571429,
+  "sr_1_5x": 0.6607142857142857,
+  "mean_steps": 291.83035714285717,
+  "mean_macro_turns": 0.0,
+  "per_task": {
+    "spatial_t0": {
+      "n": 28,
+      "sr_1_0x": 20,
+      "sr_1_5x": 21,
+      "sr_1_0x_rate": 0.7142857142857143,
+      "sr_1_5x_rate": 0.75
+    },
+    "object_t0": {
+      "n": 28,
+      "sr_1_0x": 16,
+      "sr_1_5x": 17,
+      "sr_1_0x_rate": 0.5714285714285714,
+      "sr_1_5x_rate": 0.6071428571428571
+    },
+    "goal_t0": {
+      "n": 28,
+      "sr_1_0x": 20,
+      "sr_1_5x": 20,
+      "sr_1_0x_rate": 0.7142857142857143,
+      "sr_1_5x_rate": 0.7142857142857143
+    },
+    "long_t0": {
+      "n": 28,
+      "sr_1_0x": 16,
+      "sr_1_5x": 16,
+      "sr_1_0x_rate": 0.5714285714285714,
+      "sr_1_5x_rate": 0.5714285714285714
+    }
+  },
+  "per_ood_axis": {
+    "objects_layout": {
+      "n": 28,
+      "sr_1_0x": 22,
+      "sr_1_5x": 22,
+      "sr_1_0x_rate": 0.7857142857142857,
+      "sr_1_5x_rate": 0.7857142857142857
+    },
+    "robot_init_state": {
+      "n": 28,
+      "sr_1_0x": 16,
+      "sr_1_5x": 18,
+      "sr_1_0x_rate": 0.5714285714285714,
+      "sr_1_5x_rate": 0.6428571428571429
+    },
+    "language_instruction": {
+      "n": 28,
+      "sr_1_0x": 28,
+      "sr_1_5x": 28,
+      "sr_1_0x_rate": 1.0,
+      "sr_1_5x_rate": 1.0
+    },
+    "camera_visual": {
+      "n": 28,
+      "sr_1_0x": 6,
+      "sr_1_5x": 6,
+      "sr_1_0x_rate": 0.21428571428571427,
+      "sr_1_5x_rate": 0.21428571428571427
+    }
+  },
+  "cost_ledger": {
+    "demo_count": 165,
+    "online_episodes": 112,
+    "online_env_steps": 32685,
+    "gpu_hours": 0.27124019674861,
+    "llm_unique_calls": 0,
+    "llm_total_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "eval_wall_sec": 2680.101,
+    "total_tokens": 0
+  },
+  "model_count": 4,
+  "render_backend": "egl",
+  "eval_wall_sec_semantics": "Sum of task-worker elapsed seconds; workers run concurrently"
+}

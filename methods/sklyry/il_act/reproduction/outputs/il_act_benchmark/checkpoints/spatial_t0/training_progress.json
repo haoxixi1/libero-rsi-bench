@@ -1,0 +1,10 @@
+{
+  "total_steps": 3000,
+  "epochs": 10.676156583629894,
+  "frames": 4487,
+  "demonstrations": 45,
+  "batch_size": 16,
+  "seed": 42,
+  "wall_seconds": 112.32733387699773,
+  "cumulative_training_seconds": 112.32733387699773
+}

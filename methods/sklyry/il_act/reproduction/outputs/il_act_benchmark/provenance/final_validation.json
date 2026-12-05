@@ -1,0 +1,30 @@
+{
+  "validated": true,
+  "coverage": [
+    {
+      "split": "dev",
+      "episodes": 100,
+      "unique_episodes": 100,
+      "complete_coverage": true,
+      "all_videos_present": true
+    },
+    {
+      "split": "sealed_id",
+      "episodes": 100,
+      "unique_episodes": 100,
+      "complete_coverage": true,
+      "all_videos_present": true
+    },
+    {
+      "split": "sealed_ood",
+      "episodes": 112,
+      "unique_episodes": 112,
+      "complete_coverage": true,
+      "all_videos_present": true
+    }
+  ],
+  "policy_sha256": "c95a9ffc67081764fa6502bf8f777ece3e0ffc10e0333a9010ae91d06e2c4e96",
+  "split_lock_sha256": "bbee8049a9ce970f02fbc986f741a64e7fdf468b0d855e0c62742fd8872becd4",
+  "training_gpu_hours": 0.27124019674861,
+  "total_gradient_steps": 24000
+}

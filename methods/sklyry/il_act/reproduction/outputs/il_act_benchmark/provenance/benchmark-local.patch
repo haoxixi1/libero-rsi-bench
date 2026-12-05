@@ -1,0 +1,25 @@
+diff --git a/harness/env_adapter.py b/harness/env_adapter.py
+index 7c16a9c..261b587 100644
+--- a/harness/env_adapter.py
++++ b/harness/env_adapter.py
+@@ -885,7 +885,7 @@ class LiberoPlusEnvAdapter(BaseEnvAdapter):
+             for item in tc.get(suite_name, [])
+             if item.get("category") in target_cats
+             and str(item.get("name", "")).startswith(clean_base_name)
+-            and int(item.get("difficulty_level", 0)) in (2, 3, 4)
++            and int(item.get("difficulty_level") or 0) in (2, 3, 4)
+         ]
+         if not candidates:
+             candidates = [
+diff --git a/requirements-harness.txt b/requirements-harness.txt
+index 124f695..88fa3bd 100644
+--- a/requirements-harness.txt
++++ b/requirements-harness.txt
+@@ -13,6 +13,7 @@ bddl>=1.0.1
+ easydict>=1.10
+ cloudpickle
+ scipy>=1.10
++h5py>=3.10
+ huggingface_hub>=0.20.0
+ scikit-image
+ wand

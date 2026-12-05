@@ -1,0 +1,64 @@
+{
+  "completed_model_dev_evaluations": 128,
+  "runs": [
+    {
+      "run": "soup_initial_3000",
+      "completed_episodes": 4,
+      "standard_successes": 4,
+      "extended_successes": 4,
+      "environment_steps": 560
+    },
+    {
+      "run": "soup_3000_transport_check_partial",
+      "completed_episodes": 6,
+      "standard_successes": 6,
+      "extended_successes": 6,
+      "environment_steps": 831
+    },
+    {
+      "run": "first_3000_spatial_t0",
+      "completed_episodes": 25,
+      "standard_successes": 25,
+      "extended_successes": 25,
+      "environment_steps": 2013
+    },
+    {
+      "run": "first_3000_object_t0",
+      "completed_episodes": 12,
+      "standard_successes": 10,
+      "extended_successes": 10,
+      "environment_steps": 2339
+    },
+    {
+      "run": "first_3000_goal_t0",
+      "completed_episodes": 25,
+      "standard_successes": 25,
+      "extended_successes": 25,
+      "environment_steps": 3119
+    },
+    {
+      "run": "first_3000_long_t0",
+      "completed_episodes": 6,
+      "standard_successes": 3,
+      "extended_successes": 3,
+      "environment_steps": 3083
+    },
+    {
+      "run": "improved_9000_object_t0",
+      "completed_episodes": 25,
+      "standard_successes": 22,
+      "extended_successes": 23,
+      "environment_steps": 4376
+    },
+    {
+      "run": "improved_9000_long_t0",
+      "completed_episodes": 25,
+      "standard_successes": 17,
+      "extended_successes": 17,
+      "environment_steps": 10599
+    }
+  ],
+  "manually_interrupted_dev_workers": 3,
+  "additional_environment_smoke_checks": 5,
+  "online_training_gradient_updates": 0
+}

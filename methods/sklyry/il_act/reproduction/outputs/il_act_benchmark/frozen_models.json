@@ -1,0 +1,88 @@
+{
+  "frozen": true,
+  "tasks": {
+    "spatial_t0": {
+      "checkpoint": "checkpoints/spatial_t0",
+      "demo_count": 45,
+      "gpu_hours": 0.031202037188054924,
+      "total_steps": 3000,
+      "epochs": 10.676156583629894,
+      "sha256": {
+        "config.json": "05e4e349dce625e7d12e45644d47c3f3a7340b3d1a182a0fa72c3e2f016a186e",
+        "model.safetensors": "e8f3f1e8d875e3e03e25c61fc50a24c10c07ee83d62495a5a10c27bd6750cef7",
+        "training_progress.json": "a60b20f72172d2d5acb14aa117b98cc12751c3a2beb6850d7cce3e7ba1cf4408"
+      }
+    },
+    "object_t0": {
+      "checkpoint": "checkpoints/object_t0",
+      "demo_count": 44,
+      "gpu_hours": 0.10731550402666673,
+      "total_steps": 9000,
+      "epochs": 20.930232558139537,
+      "sha256": {
+        "config.json": "107e547a0697a27cd5529ac552932c5cc54fbeedabc4dd950fc028096aa0a37f",
+        "model.safetensors": "6b54f174a336a393590bcad9221a8f8a8ee38f810ddec2b3cf119dd2c3042d11",
+        "training_progress.json": "ca1dc3d5232049bab592108d93e256517245d34314030722deae28b0b5ea6409"
+      }
+    },
+    "goal_t0": {
+      "checkpoint": "checkpoints/goal_t0",
+      "demo_count": 43,
+      "gpu_hours": 0.02919454200777788,
+      "total_steps": 3000,
+      "epochs": 7.957559681697613,
+      "sha256": {
+        "config.json": "05e4e349dce625e7d12e45644d47c3f3a7340b3d1a182a0fa72c3e2f016a186e",
+        "model.safetensors": "e38df6c084e3846686aa296f639e327b199a3c9a2024efb5bdbf273e8ac9a5c9",
+        "training_progress.json": "5f7286659830b57bc56c08ea5015d46e44f893719179394451ae846a66f5eb8e"
+      }
+    },
+    "long_t0": {
+      "checkpoint": "checkpoints/long_t0",
+      "demo_count": 33,
+      "gpu_hours": 0.10352811352611045,
+      "total_steps": 9000,
+      "epochs": 15.025041736227045,
+      "sha256": {
+        "config.json": "107e547a0697a27cd5529ac552932c5cc54fbeedabc4dd950fc028096aa0a37f",
+        "model.safetensors": "a247de6b77887a0868bcddf2852090a5c5238506837c03a656f4720fd7521cc5",
+        "training_progress.json": "fecc6da86b5753a7336755d8bbf5db14a2f8780869264c06018c87e926bffb7d"
+      }
+    }
+  },
+  "frozen_utc": "2026-11-26T11:47:11.030658+00:00",
+  "policy_sha256": "c95a9ffc67081764fa6502bf8f777ece3e0ffc10e0333a9010ae91d06e2c4e96",
+  "benchmark_commit": "b452ab36fb758ddd4f8374e563e69dbdafe6c83c",
+  "libero_plus_commit": "4976dc30028e805ff8094b55501d532c48fec182",
+  "split_lock_sha256": "bbee8049a9ce970f02fbc986f741a64e7fdf468b0d855e0c62742fd8872becd4",
+  "selection_evidence": {
+    "spatial_t0": {
+      "dev_episodes_completed_at_freeze": 25,
+      "success_1_0x": 25,
+      "success_1_5x": 25
+    },
+    "goal_t0": {
+      "dev_episodes_completed_at_freeze": 25,
+      "success_1_0x": 25,
+      "success_1_5x": 25
+    },
+    "object_t0": {
+      "dev_episodes_completed_at_freeze": 25,
+      "success_1_0x": 22,
+      "success_1_5x": 23
+    },
+    "long_t0": {
+      "dev_episodes_completed_at_freeze": 7,
+      "success_1_0x": 5,
+      "success_1_5x": 5
+    }
+  },
+  "training_hyperparameters": {
+    "main_lr": 0.0001,
+    "backbone_lr": 1e-05,
+    "weight_decay": 0.0001,
+    "batch_size": 16,
+    "seed": 42,
+    "total_gradient_steps": 24000
+  }
+}
