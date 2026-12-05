@@ -1,0 +1,266 @@
+The issues: `str()` unavailable, `.lower()`, `.sort()`, `.split()`, and "Attribute" expression. Need to rewrite `_text` without str/lower, and `_match` without split, and `_candidates` using `sorted` builtin, and fix `scored.sort(...)`.
+
+But wait — the policy says strings in identity fields use documented lowercase canonical names. So we assume records already lowercase. So `_text` can just return the value if it's a string, else ''.
+
+Let me write minimal edits as {old,new} pairs, each `old` occurring exactly once in original module.
+
+Edits needed:
+
+1. `_text` function body: replace
+```
+def _text(value):
+    if value is None:
+        return ''
+    return str(value).lower()
+```
+with
+```
+def _text(value):
+    if value is None:
+        return ''
+    if isinstance... 
+```
+Hmm, isinstance may not be available. Use try? No. Simply: return value if it is a string. How to test string without isinstance? `type(value)` — is `type` a builtin available? Not listed in builtins list: abs,all,any,bool,enumerate,float,int,len,list,max,min,next,range,reversed,round,sorted,sum,tuple,zip. No `type`, no `isinstance`, no `str`.
+
+Alternative: we can avoid string checks: just return value, and comparisons work if it's a string. But if value is not a string (e.g. a number), `q in t` would fail. Hmm, but safer approach: keep it simple — return value; guard the caller.
+
+Actually maybe simplest: define `_text` to return the value itself when it is not None, and rely on comparisons. But if value is a float, `float in string` raises TypeError. Risky but probably fine? Better: use a check like `if value is True or value is False: return ''`. Hmm.
+
+Alternative approach avoiding needing to convert: use comparison with empty string via `==`. Actually we can test if a value is a string by `'' + value`? no.
+
+Hmm, could we do: 
+```
+def _text(value):
+    if value is None:
+        return ''
+    if value == ... 
+```
+Hmm. There's a trick: comparing a non-string to '' with `==` returns False without error. So `value == ''` is fine. But that doesn't tell us it's a string.
+
+Actually simplest: strings in identity fields are documented lowercase canonical names, so we don't need lower(). And we can guard by checking `value` is not None and then just use it. For matching, `q in t` requires both to be strings. If a field is non-string, error. Risk.
+
+Alternative: use a helper that returns '' for non-strings by checking a property only strings have... e.g. `value.find('')`? no, attribute calls may be restricted (issues list "unavailable method .lower"). So method calls on strings are disallowed? Only listed .lower, .sort, .split as unavailable. Maybe .find is also unavailable. Avoid.
+
+Maybe use `_is_text` via: `if value != value` ... no.
+
+I think acceptable: 
+```
+def _text(value):
+    if value is None:
+        return ''
+    if value is True or value is False:
+        return ''
+    return value
+```
+And numbers... `q in t` with numbers would fail. But we only call _text on strings in practice (query, matched_query, verified_product, instruction). Those are strings or None. Fine.
+
+Actually, careful: with `if value is True or value is False: return ''` – keep it? That's a bit weird but harmless. Actually I'd drop it for simplicity; but keeping guards for numbers... Hmm, `int` conversions aren't the issue. Let's just do:
+
+```
+def _text(value):
+    if value is None:
+        return ''
+    return value
+```
+
+Hmm, but then _match does `q in t`, if q is a list it fails. Not our case.
+
+Safer extra: check `len(value) >= 0`? len works on strings and lists, not on numbers (raises). Not needed.
+
+I'll do minimal:
+```
+def _text(value):
+    if value is None:
+        return ''
+    return value
+```
+
+2. `_match`: remove `q.split(' ')`. Replace loop with checking each word? We need to preserve intent: for word in q.split(' '): if len(word) >= 5 and word in t: return True.
+
+Without split, alternative: check whole-word substrings? We can approximate: check known keywords. Since query is 'alphabet soup' or 'tomato sauce', we can check `'alphabet' in t` etc. But better generic: use a list of candidate words built from query manually? Or use a helper that checks whether q is a substring... Already done q in t or t in q.
+
+Maybe we can replace the word loop with a bounded approach: for each of a set of tokens derived... Hmm.
+
+Alternative: use `sorted`? no.
+
+Simplest: replace the split-loop with checking both directions and individual words via a manual tokenizer using index slicing. We don't have `.split` but we could iterate over indices and slice using subscripts, building words. That's doable:
+
+```
+def _words(text):
+    out = []
+    cur = ''
+    for i in range(len(text)):
+        ch = text[i]
+        if ch == ' ':
+            if cur != '':
+                out.append(cur)
+                cur = ''
+        else:
+            cur = cur + ch
+    if cur != '':
+        out.append(cur)
+    return out
+```
+
+This uses only subscripts, len, range, += string concat. That works if text is a string.
+
+Then _match:
+```
+def _match(query, text):
+    q = _text(query)
+    t = _text(text)
+    if q == '' or t == '':
+        return False
+    if q in t or t in q:
+        return True
+    for word in _words(q):
+        if len(word) >= 5 and word in t:
+            return True
+    for word in _words(t):
+        if len(word) >= 5 and word in q:
+            return True
+    return False
+```
+Hmm original only iterated q words. Keep same: only q words. Keep identical semantics: 
+```
+    for word in _words(q):
+        if len(word) >= 5 and word in t:
+            return True
+    return False
+```
+
+3. `_candidates`: `scored.sort(key=..., reverse=True)` → `scored = sorted(scored, key=lambda item: item[0], reverse=True)`. Is lambda supported? "Bounded comprehensions and simple sorting keys are supported." Yes keys supported. But the issue list mentioned "unsupported policy expression Attribute" at line 4 — that's `str(value).lower()`. Using lambda with item[0] subscript should be fine. Alternatively use `sorted(scored, reverse=True)` since tuples sort by first element then id — but ids might not be comparable... they're ints presumably. Using reverse=True sorted on tuples would reverse both. Fine either way; keep key.
+
+Hmm, but is `lambda` allowed? The prompt says "simple sorting keys are supported" which suggests lambdas/key functions. To be safe, avoid lambda: since scored is a list of (score, id) tuples, `sorted(scored, reverse=True)` sorts by score desc, ties by id desc. That's deterministic and fine. But ids could be strings? They're ids; comparison fine if same type. Safer to avoid lambda? I'll use a helper function key instead:
+
+Actually simpler: `scored = sorted(scored, key=_score_key, reverse=True)` with
+
+```
+def _score_key(item):
+    return item[0]
+```
+Define function before use. That avoids lambda entirely. Good.
+
+Also in `run`, `if cid not in order` — `in` on list fine.
+
+Also `order.append`. fine.
+
+Also `_budget` uses `int(val)` fine.
+
+Also `skills.detect_3d(query, camera=camera)` fine.
+
+Also `_detections` returns res (list). fine.
+
+Also `task_meta if task_meta is not None else {}` fine.
+
+Now check other attribute issues: `rec.get('verified')`, dict.get OK. `hs.get('state')` OK.
+
+So the edits list: each old must occur exactly once in the original module.
+
+Edit A: old:
+```
+def _text(value):
+    if value is None:
+        return ''
+    return str(value).lower()
+```
+new:
+```
+def _text(value):
+    if value is None:
+        return ''
+    return value
+```
+
+Edit B: the `_match` loop lines. old:
+```
+    for word in q.split(' '):
+        if len(word) >= 5 and word in t:
+            return True
+    return False
+```
+new:
+```
+    for word in _words(q):
+        if len(word) >= 5 and word in t:
+            return True
+    return False
+
+
+def _words(text):
+    out = []
+    cur = ''
+    for i in range(len(text)):
+        ch = text[i]
+        if ch == ' ':
+            if cur != '':
+                out.append(cur)
+                cur = ''
+        else:
+            cur = cur + ch
+    if cur != '':
+        out.append(cur)
+    return out
+```
+Wait — `_words` defined after `_match` but used inside it; that's fine at call time since module-level definition executed before run().
+
+Hmm, but does `text[i]` work if text is a non-string? It's a string here.
+
+Actually careful: `_match` is called with `_text` results. `_words(q)` fine.
+
+Edit C: `scored.sort(key=lambda item: item[0], reverse=True)` → `scored = sorted(scored, key=_score_key, reverse=True)`.
+
+Need `_score_key` defined. Define it before `_candidates`. Insert into an edit. Where? Insert before `def _candidates(skills, query):`. old:
+```
+def _candidates(skills, query):
+```
+new:
+```
+def _score_key(item):
+    return item[0]
+
+
+def _candidates(skills, query):
+```
+That old string occurs once? "def _candidates(skills, query):" — yes once.
+
+Also should we double check `str` elsewhere — no other uses. `.lower` only there. `.split` only there.
+
+Also `sorted` builtin used — allowed.
+
+Now also is there an issue with `'in'` operator `if 'tomato' in instr and 'alphabet' not in instr:` fine.
+
+Also `_text(meta.get('instruction'))` returns value which might be non-string? It's a string.
+
+Now also need to be careful that `value` returned from `_text` for a float would break `in`. Accept.
+
+Let's also double-check the `_verified_id` and `_find_product` — fine.
+
+One more: in `run`, `hs.get('state') != 'empty'` fine.
+
+Also `for kind in ('can', 'rim')` fine.
+
+Return JSON with edits list and python? The instructions: "Return exactly one JSON object with edits, a list of {old,new}". Schema given: {"type": "json_object"}. So output a JSON object containing "edits": [...]. Perhaps also include hypothesis/purpose? The prompt says return one JSON object with edits. I'll include "edits" and maybe "hypothesis" preserved. Keep it minimal: edits plus a note. I'll include "edits" and "notes"? Safer to include just edits and maybe hypothesis. Let's include edits only, plus "hypothesis" short. Actually schema compliance: just need a JSON object. I'll include "edits".
+
+Let me write the JSON carefully with escaped newlines.
+
+Edit A old (exact from source):
+"def _text(value):\n    if value is None:\n        return ''\n    return str(value).lower()"
+
+new: "def _text(value):\n    if value is None:\n        return ''\n    return value"
+
+Edit B old: "    for word in q.split(' '):\n        if len(word) >= 5 and word in t:\n            return True\n    return False"
+
+new: same loop with _words plus the _words function definition.
+
+Careful: does "    return False\n" appear elsewhere? The old string as a whole is unique.
+
+Edit C old: "    scored.sort(key=lambda item: item[0], reverse=True)"
+new: "    scored = sorted(scored, key=_score_key, reverse=True)"
+
+Edit D old: "def _candidates(skills, query):"
+new: "def _score_key(item):\n    return item[0]\n\n\ndef _candidates(skills, query):"
+
+Check that "def _candidates(skills, query):" appears exactly once: yes.
+
+Good.

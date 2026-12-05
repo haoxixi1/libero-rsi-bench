@@ -1,0 +1,56 @@
+--- a/task_long.py
++++ b/task_long.py
+@@ -13,18 +13,18 @@
+         soup_candidates = skills.candidates('alphabet soup')
+         if len(soup_candidates) > 0 and 'id' in soup_candidates[0]:
+             soup_id = soup_candidates[0]['id']
+-    sauce_id = skills.look_closer('tomato sauce')
+-    if sauce_id == None:
+-        sauce_id = skills.locate('tomato sauce')
+-    if sauce_id == None:
+-        sauce_candidates = skills.candidates('tomato sauce')
+-        if len(sauce_candidates) > 0 and 'id' in sauce_candidates[0]:
+-            sauce_id = sauce_candidates[0]['id']
+-    if soup_id == None or sauce_id == None or soup_id == sauce_id:
++    sauce_id = None
++    if soup_id == None:
+         return False
+     picked = skills.pick(soup_id, 'can', approach_m=0.055, lift_m=0.032, grasp_rank=0)
+     if not picked:
+-        picked = skills.pick(soup_id, 'can', approach_m=0.05, lift_m=0.03, grasp_rank=1)
++        soup_id = skills.locate('alphabet soup')
++        if soup_id == None:
++            soup_candidates = skills.candidates('alphabet soup')
++            if len(soup_candidates) > 0 and 'id' in soup_candidates[0]:
++                soup_id = soup_candidates[0]['id']
++        if soup_id != None:
++            picked = skills.pick(soup_id, 'can', approach_m=0.045, lift_m=0.04, grasp_rank=0)
+     if not picked:
+         return False
+     placed = skills.place(soup_id, basket_id, reserve_slot=True, clearance_m=0.032, drop_gap_m=0.016)
+@@ -34,9 +34,24 @@
+         placed = skills.in_container(soup_id, basket_id)
+     if not placed:
+         return False
++    sauce_id = skills.locate('tomato sauce', exclude=(soup_id,))
++    if sauce_id == None:
++        sauce_candidates = skills.candidates('tomato sauce')
++        if len(sauce_candidates) > 0 and 'id' in sauce_candidates[0]:
++            sauce_id = sauce_candidates[0]['id']
++    if sauce_id == None:
++        sauce_id = skills.look_closer('tomato sauce')
++    if sauce_id == None or sauce_id == soup_id:
++        return False
+     picked = skills.pick(sauce_id, 'can', approach_m=0.055, lift_m=0.032, grasp_rank=0)
+     if not picked:
+-        picked = skills.pick(sauce_id, 'can', approach_m=0.05, lift_m=0.03, grasp_rank=1)
++        sauce_id = skills.locate('tomato sauce', exclude=(soup_id,))
++        if sauce_id == None:
++            sauce_candidates = skills.candidates('tomato sauce')
++            if len(sauce_candidates) > 0 and 'id' in sauce_candidates[0]:
++                sauce_id = sauce_candidates[0]['id']
++        if sauce_id != None:
++            picked = skills.pick(sauce_id, 'can', approach_m=0.045, lift_m=0.04, grasp_rank=0)
+     if not picked:
+         return False
+     placed = skills.place(sauce_id, basket_id, avoid=(soup_id,), reserve_slot=False, clearance_m=0.032, drop_gap_m=0.016)

@@ -1,0 +1,185 @@
+We need answer JSON object keyed by task ("long", "goal"), reporting measured results on four disclosed training examples, whether prediction supported, distinguish observations from explanations. No private gates. Physical release not native full success.
+
+We need carefully parse the feedback. Both proposals not adopted. Visible training results: 0 new standard wins, 0 cases lost a native metric. But after data shows some changes in long T2/T3 macros and calls. Need report per task what actually improved/regressed on four examples and whether prediction supported.
+
+Need key by task. Probably structure per task with overall, cases T1-T4 each observations and prediction_support, and notes. Need include that not adopted, 0 new standard wins, 0 native metric lost; private checks withheld.
+
+Need distinguish observations vs explanations. So use explicit observation fields and explanation/assessment fields. We can say "adopted": false. "official_success": not applicable? The evaluation runs separately; only simulator awards official success. The feedback says "Not adopted. Visible training results: 0 new standard wins, 0 cases lost a native metric." So official success not awarded. But after metrics include standard true for T1/T3 goal and long T1. Need be precise: Those are training example native metrics? "standard" in before/after. We can report.
+
+Let's analyze each task.
+
+Task long:
+Prediction summary: expected T2/T3 change from two 0-macro observation_gap picks to one real pick at visible can with phases and macros, then place/release, second pick after withdraw; last step >200 and macros <=25. T4 if pick fails mid-contact alternate visible can attempted instead of idling. T1 nothing changes.
+
+Observed after:
+T1 before = after exactly. standard true extended true steps311 macros22 last_call311 pick_calls2 release_commands2 positive_place_returns1 active calls same including last place environment_ended_before_tool_return. Confirmed same. So T1 unchanged; prediction for T1 supported (nothing changes).
+
+T2 before: standard false extended false steps750 macros6 last_call153 pick_calls2 release0 positive_place0 active: look_closer2 ok, look_closer4 unreadable_product, pick0 observation_gap, pick0 observation_gap. Confirmed alphabet soup at32.
+T2 after: standard false extended false steps750 macros12 last_call355 pick_calls3 release0 positive_place0 last_residual contact_continue step355 residual pos err48.49 rot .0055 jaw76.02. active: look_closer2 ok, look_closer4 unreadable_product, pick3 residual, pick3 residual, pick0 observation_gap. So macros increased 6->12, last step 153->355, pick_calls 2->3, but no release, no place, no positive place, no standard. The pick calls now consume 3 macros and end residual, not ok phases. Two residual picks plus one observation_gap. Prediction partly: it predicted pick at fresh visible can showing pregrasp/contact/close_on_target/test_lift and consumes macros followed by place release and second pick; actual: pick consumes 3 macros but returns residual in contact_continue, not ok; two residual picks and a final observation_gap; no place/release; last step >200 yes, macros <=25 yes but 12. So prediction not supported for T2 (only macros/step moved, no successful pick/place/release). Also expected alternate visible can if pick fails; it did attempt more picks but no successful alternate; three pick attempts: residual, residual, observation_gap. Not "instead of idling" it didn't idle, but no positive.
+
+T3 before: standard false steps750 macros4 last_call79 pick_calls2 release0 positive0 active look_closer2 ok, look_closer2 unreadable_product, pick0 gap, pick0 gap. Confirmed soup33.
+T3 after: macros10 last_call274 pick_calls4 release0 positive0 last_residual contact_continue step274 residual pos60.24 rot.006 jaw80.88. active: look_closer2 ok, look_closer2 unreadable_product, pick3 residual, pick0 observation_gap, pick0 observation_gap, pick3 residual. So macros 4->10, last step79->274, pick_calls 2->4. Still no release/place/standard. Picks residual, gaps. Prediction not supported: expected one pick at visible can with phases and place release then second; actual more pick attempts and macro consumption but all residual/gap, no place/release/success. It did move past 200 and macros <=25 but core not supported.
+
+T4 before=after exactly: standard false steps750 macros16 last_call295 pick_calls2 release1 positive_place1 last_residual contact_continue step295 residual pos20.5 jaw82.12 active look_closer4 unreadable_product, pick4 ok, place5 ok, pick3 residual. No change. Prediction for T4 expected if pick fails mid-contact alternate attempted instead of idling. But actual T4 unchanged: one placed, second pick residual, no alternate, idles at 16/25. Actually before already had this. Since after identical, no alternate attempted. Prediction not supported for T4. But note T4 was already at 16 macros and one placement; no regression, no improvement.
+
+Overall long: not adopted; 0 new standard wins; 0 cases lost native metric. Observations: T1 unchanged, T2/T3 metrics changed but no success/release/place; T4 unchanged. Only macro/step counts increased in T2/T3, pick_calls increased, but pick returns residual or observation_gap, no positive outcomes. Prediction partially matched step/macro movement and non-idling but failed on successful pick/place/release and success. Need maybe "prediction_supported": false overall, with T1_unchanged true.
+
+Task goal:
+Prediction: after first open_drawer false, no idle; macros past 4 and extra receipts pull_linear or move_delta+second open_drawer with different approach; if measured handle correct fingers close and pull native success. If not, new residual differ measurably from previous gap/contact point shifted.
+
+Observed:
+T1 before=after: standard true extended true steps78 macros5 last_call78 drawer_close true drawer_pull_segments1 active open_drawer5 environment_ended_before_tool_return. Unchanged. Prediction? It didn't mention T1 maybe first call success. Not contradicted; unchanged/supported for not affecting success.
+
+T2 before: standard false steps450 macros4 last_call160 drawer_close false pull_segments0 last_residual drawer_clear_failed_contact_continue step160 residual pos41.44 rot0.107 jaw78.96 active open_drawer4 residual, open_drawer0 unconfirmed, open_drawer0 unconfirmed. After: standard false steps450 macros4 last_call160 same residual? After active_calls only [["open_drawer",4,"residual"]] (only one call, not three). Wait before had 3 active_calls; after only one. Interesting. macros same 4 last step160 same residual same. So after no extra calls; only first call recorded, no recovery. Actually before had two unconfirmed zero-macro calls, after has none? That's a change: fewer calls but same metrics/residual. Important: in goal T2 after active_calls only open_drawer 4 residual. So the proposed recovery did not execute; instead the two unconfirmed calls disappeared. No extra macro, no pull_linear/move_delta, no second open_drawer. Prediction not supported: no extra receipts, no macro climb past 4, no new residual. Also no regression? Native metric? standard false both; macros same; no standard loss. But active calls reduced; maybe no native metric lost. It did not improve.
+
+T4 before: standard false steps450 macros4 last_call160 drawer false pull0 last_residual drawer_clear_failed_contact_continue step160 residual pos36.78 rot0.0955 jaw78.96 active open_drawer4 residual, open_drawer0 unconfirmed, open_drawer0 unconfirmed. After: standard false steps450 macros4 last_call160 same residual last, active only open_drawer4 residual. Same pattern. No recovery, no extra receipts, no macro climb, no new residual. Prediction not supported.
+
+T3 before=after: standard true extended true steps194 macros10 last_call194 drawer_close true pull_segments1 last_residual drawer_contact_continue step114 residual pos25.2 rot.0088 jaw79.26 active open_drawer10 environment_ended_before_tool_return. Unchanged. Success preserved; no regression. Prediction about failing starts doesn't apply; first call success.
+
+Overall goal: not adopted; 0 new standard wins, 0 cases lost native metric. Observations: T1/T3 successes unchanged; T2/T4 still fail with same first-call residual, macros 4, last step160, no extra tool receipts; the two prior zero-macro unconfirmed retries are absent (active_calls reduced to one open_drawer residual), but no recovery or new residual. Prediction not supported: no macro climb, no pull_linear/move_delta/second open_drawer, residual unchanged. Distinguish observations from explanations: e.g. explanation that recovery branch likely did not execute because macros/step gating or code not run? But feedback says not adopted, programs frozen. We can avoid overexplaining since not adopted. Yet report actual.
+
+Need mention "A physical release is not native full success." In long, release_commands are 0 after except T4 release 1 before/after; positive place return 1. That's physical release? It's a place release command, not native full success. In long T1 release_commands2 positive_place1. Need maybe note native success remains standard false for T2/T3/T4 despite any release commands? T4 had release1 but standard false; so physical release not full success. In goal T1/T3 drawer close reached true standard true. T2/T4 no.
+
+Need answer one JSON object keyed by task. Could include structure:
+
+{
+  "long": {
+    "adoption": {"observed": "Not adopted...", "visible_training_result": {"new_standard_wins":0,"native_metrics_lost":0}, "private_checks":"withheld"},
+    "overall": {
+       "observed": {...},
+       "prediction_assessment": {"supported": false, "partially_matched": [...], "not_matched": [...]},
+       "explanation": "..." optional
+    },
+    "cases": {
+       "T1": {"observed_before":..., "observed_after":..., "delta":..., "prediction_supported": "yes/unchanged", "notes":...},
+       ...
+    }
+  },
+  "goal": {...}
+}
+
+Need ensure no unsupported claims. Use "observed" for numbers. Use "prediction_supported": "yes"/"no"/"partial"/"not applicable". For long T1 yes (unchanged). T2 no (partial metrics). T3 no. T4 no. Overall no.
+
+But the task asks "Report for each task what was actually improved or regressed on the four disclosed training examples and whether your prediction was supported." So per task (long, goal), and four examples. We can use cases. Include improved/regressed per case.
+
+Need include "standard" before/after? Yes.
+
+Let's decide exact wording.
+
+Long T2 improved: macros 6->12, last_call 153->355, pick_calls 2->3; active calls now include two pick residuals instead of two 0-macro observation_gap. Regressed: no standard; still extended false; release_commands 0->0; positive_place_returns 0->0; no place. Last residual changed from move/correcting at step105 (before last_residual) to contact_continue residual at step355. Is that "regressed"? Not necessarily native. But one could say no native regression, but the new pick attempts terminate in residual; not an improvement in success. Need state "No native metric regressed (standard false->false; 0 releases/place)." The prediction had expected pick phases with pregrasp/contact/close_on_target/test_lift; actual active call status "residual" and phase contact_continue; not observed. It did not observe place/release.
+
+Long T3 improved: macros 4->10, last_call79->274, pick_calls2->4; more attempted picks. Regressed none native; still standard false. But still no releases/places. Last residual appeared contact_continue residual. The after has two pick residuals plus two observation_gap. Prediction expected one successful pick then place release then second; no.
+
+Long T4 unchanged exactly. No improvement/regression. Prediction had conditional alternate on mid-contact failure; observed no alternate. It remains one placement, one release, second pick residual, macros16.
+
+Goal T2: observed after active calls only one open_drawer residual; before had 3 calls. macros 4 same, step160 same, residual same exact numbers (position error 41.44, rotation .107, jaw 78.96, phase drawer_clear_failed_contact_continue). Standard false both. No release/pull segments. "Improved" maybe fewer redundant calls? But not a native metric. Do we call this improvement? Probably not; no native improvement, no regression. But the removal of two unconfirmed calls is an observed change. It didn't create recovery. Prediction expected extra receipts, not fewer. Not supported.
+
+Goal T4: same pattern; active calls one residual vs three before. metrics same. Not supported.
+
+Goal T1/T3 unchanged successes. T1/T3 prediction? Since prediction primarily about failing starts; T1/T3 success preserved. For "prediction supported" maybe "not applicable / not contradicted" for T1/T3; if they included "T1/T3 is the first open_drawer call itself, so that call must stay", observed unchanged success supports that part. But overall no.
+
+Need mention "0 cases lost a native metric" in both. So "regressed" answer: no native metric lost. But T2/T3 long after had more pick attempts; not a regression under native. We can say "No native regression; however no success."
+
+Need "A physical release is not native full success." Specifically long T4 release_commands 1, positive_place_returns 1 but standard false. Also T1 release2 positive_place1 standard true. In long T2/T3 zero release. In goal no release commands relevant. Include note maybe in long overall: "T4's release_commands=1/positive_place_returns=1 is a physical release/place return, not native full success (standard=false)." T1 standard true but native success. T2/T3 release0. The phrase "A physical release is not native full success" likely wants not to treat release as success. In long T4 before/after release1 positive_place1 but standard false. So note.
+
+Need include "Observations vs explanations" maybe an "explanation" field. The user says distinguish observations from explanations. So for each case, have "observed" and "assessment/explanation". In explanation, clearly label. Avoid asserting cause as fact. E.g. "Explanation (not measured): the recovery branch did not execute; the visible evidence is only that no extra tool receipt appears and macros remain 4." Good.
+
+Need output only JSON object, no markdown. Need ensure valid JSON. Could be fairly detailed but not too huge. Desired oververbosity 5. We can produce compact but complete.
+
+Let's craft JSON.
+
+Potential schema:
+
+{
+ "long": {
+   "adoption": "not_adopted",
+   "visible_training_summary": {
+     "observed": {"new_standard_wins":0,"cases_losing_native_metric":0,"private_checks":"withheld"}
+   },
+   "overall_prediction": {
+     "supported": false,
+     "observed": "...",
+     "explanation": "..."
+   },
+   "cases": {
+     "T1": {...},
+...
+   }
+ },
+ "goal": {...}
+}
+
+For each case:
+"observed_before": {... only key fields ...}
+"observed_after": {...}
+"change": "..."
+"improved": "none" etc
+"regressed": "none native..."
+"prediction_supported": "yes"...
+"assessment": "..."
+
+Need not include all fields? But "measured results" include relevant numbers. Include standard, extended, steps, macros, last_call_step, pick_calls, release_commands, positive_place_returns, drawer_close, drawer_pull, active_calls, last_residual. But too verbose if all. We can include key deltas and active_calls. For T1 long exact same maybe include compact.
+
+For long T1:
+observed_before_after: same: standard true, extended true, steps 311, macros 22, last_call 311, pick_calls 2, release_commands 2, positive_place_returns 1, active calls exactly [look_closer4 ok, pick4 ok, place5 ok, pick4 ok, place5 environment_ended_before_tool_return], confirmed same. Change none. Prediction supported "yes (for T1 unchanged)". Native success? standard true before and after. But careful: "standard":true means standard success? In data yes. We can say "native standard metric true before and after; not changed by proposal." Physical release 2.
+
+Long T2 before/after include statuses. We can say "observed_after active_calls ..." exact. "last_residual" contact_continue. Prediction expected phases, place, release; not observed.
+
+Long T3 similar.
+
+Long T4 unchanged with exact active calls.
+
+Goal T1:
+same as before/after: standard true extended true steps78 macros5 last_call78 drawer_close true drawer_pull_segments1 active open_drawer5 environment_ended_before_tool_return. Prediction supported "not contradicted; success preserved" but overall no.
+
+Goal T2:
+before active_calls three; after one. Need note "last_residual identical position_error_mm 41.44, rotation_error_rad 0.107, jaw_opening_mm 78.96, phase drawer_clear_failed_contact_continue, step160." standard false macros4 steps450 last_call160 drawer_close false pull0. Change: removed two zero-macro unconfirmed open_drawer calls; no extra tool receipts; no pull_linear/move_delta. Prediction supported false.
+
+Goal T3:
+same success; standard true, macros10, drawer_close true pull1 active open_drawer10 environment_ended_before_tool_return. Unchanged. Prediction not applicable/not contradicted.
+
+Goal T4:
+same as T2; before/after residual 36.78 rot0.0955 jaw78.96 step160; active before three after one. No recovery. Prediction false.
+
+Need maybe mention "T2 after active_calls only open_drawer 4 residual" not "two instant unconfirmed returns" - so the "idle" behavior changed in the count of failed calls? It still ended at step160, macros4, no recovery. In before, two unconfirmed calls at step160 maybe no motion; after absent. So prediction "will no longer idle: macros_used climbs past 4 and extra tool receipts appear" false. It did not idle via two calls? But still no motion; after simply one call. We can phrase "not supported: no extra tool receipt and macros remain 4."
+
+Need mention "prediction_supported" for goal T1/T3 maybe "yes_only_for_preserving_success; not a test of failing-start prediction". Avoid "yes" maybe "not_applicable".
+
+Need include explanations not as observations. For long overall explanation: "The proposal was not adopted. The recorded changes are training-example measurements only; no official/private official success is supplied. The observed residual pick statuses are consistent with pick attempts reaching contact but not completing, but the cause is not measured here." But "not adopted" and yet after differs? Hmm feedback says "Not adopted." But after data differs for long T2/T3. How can after differ if not adopted? The receipt says "Not adopted. Visible training results..." maybe "not adopted" refers selection? Wait the after metrics differ. It may be that the proposal was not adopted by gate, but training examples still ran proposals? The prompt says "Read back final measured results of your proposals... programs frozen... Not adopted. Visible training results: 0 new standard wins..." It's feedback after programs frozen. So it did run, but not adopted. So "not adopted" means not selected for deployment/private? We can just report.
+
+Need not say "proposal not executed" because after data shows execution. For goal after differs by fewer active calls. Could be the proposal ran but branches didn't. So explanation not "not run."
+
+Need "official success" not supplied. We can say "No official success is awarded in this receipt; standard/extended are training-example metrics." But data has standard true for T1/T3. That's native standard metric. Fine.
+
+Let's maybe include "official_success": "not supplied; only simulator awards official success" in overall. But the requested object keyed by task. Good.
+
+Need ensure no private gate. "private_checks": "withheld".
+
+Let's compose final JSON with moderate detail.
+
+Check all numbers:
+
+Long T2 after:
+steps 750, macros 12, last_call 355, pick_calls 3, release 0, pos_place 0, last_residual phase contact_continue step355 status residual target [-0.0467,-0.2151,0.4685] actual [-0.0118,-0.2196,0.5018] pos_err48.49 rot0.0055 jaw76.02. active calls list. Confirmed soup32. No standard.
+
+Long T3 after:
+steps750 macros10 last274 pick4 release0 pos0 last_residual contact_continue step274 residual target [0.0355,-0.1703,0.4684] actual [0.0583,-0.2088,0.5087] pos60.24 rot0.006 jaw80.88. active calls as above. Confirmed soup33.
+
+Long T4 after same as before:
+steps750 macros16 last295 pick2 release1 pos1 residual contact_continue step295 target[-0.164,0.0681,0.4686] actual[-0.1745,0.0539,0.479] pos20.5 rot0.0149 jaw82.12. active calls look_closer4 unreadable_product, pick4 ok, place5 ok, pick3 residual.
+
+Goal T2 before/after:
+steps450 macros4 last160 drawer_close false pull0. Residual pos41.44 rot0.107 jaw78.96. After active_calls one. Standard false extended false. Confirmed none. Before active 3. Good.
+
+Goal T4:
+steps450 macros4 last160 residual pos36.78 rot0.0955 jaw78.96. After active one. Good.
+
+Goal T1:
+steps78 macros5 last78 drawer_close true pull1 active open_drawer5 environment_ended_before_tool_return. Standard true extended true. Same.
+
+Goal T3:
+steps194 macros10 last194 drawer_close true pull1 last_residual drawer_contact_continue step114 pos25.2 rot0.0088 jaw79.26 active open_drawer10 environment_ended_before_tool_return. Same standard true extended true.
+
+Need "prediction_supported" values maybe strings with details. Valid JSON.
+
+Let's write.

@@ -1,0 +1,19 @@
+--- a/task_spatial.py
++++ b/task_spatial.py
+@@ -33,14 +33,14 @@
+             picked = skills.pick(bowl, 'rim', lift_m=0.05, grasp_rank=1)
+             saved = skills.last_status()
+     if picked == True:
+-        placed = skills.place(bowl, plate, clearance_m=0.04, drop_gap_m=0.012)
++        placed = skills.place(bowl, plate, clearance_m=0.04, drop_gap_m=0.024)
+         saved = skills.last_status()
+         rem = 0
+         if 'macros_remaining' in saved:
+             if saved['macros_remaining'] != None:
+                 rem = saved['macros_remaining']
+         if placed == False and rem > 4:
+-            placed = skills.place(bowl, plate, clearance_m=0.06, drop_gap_m=0.018)
++            placed = skills.place(bowl, plate, clearance_m=0.06, drop_gap_m=0.024)
+             saved = skills.last_status()
+         if placed == True:
+             ok = skills.in_container(bowl, plate)

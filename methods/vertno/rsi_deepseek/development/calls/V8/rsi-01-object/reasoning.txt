@@ -1,0 +1,1036 @@
+Let me analyze the two examples. Both are identical structure: locate basket -> a3, locate 'alphabet soup' fails -> detect_3d gives candidates a1 can (score 0.95), a2 can (0.93), a4 carton (0.90), a5 carton (0.65), a6 carton (0.37). Parent picks a1 via _product? Wait, _product calls _ground which calls locate (fails), then detect_3d picks best score -> a1. Then pick(tid,'can') succeeds, then place succeeds. But official_standard false, official_extended false, official_success_step null.
+
+So the placement completes without official success. Why? Likely the object picked was not actually alphabet soup — identity unverified. The task says "put the alphabet soup in the basket". The parent grasped a can based on detection score but never verified identity. The pick returned true and lift observed a loaded gap (opening ~0.062 m, consistent with the can diameter ~0.062? Actually observed_closed 0.0622 m and lifted 0.0622, and reach lift true — so something was grasped). But the official success is false — maybe the can was a different product (tomato soup / other can), or maybe the placement failed (dropped outside basket).
+
+Look at mechanical_commands: place descend to z=0.182, release at 0.182, withdraw to 0.272. Container rim height? Basket container_xy [0.0175, 0.2483]. Clearance 0.09 → drop at 0.182, that's 0.09 above... Place returned true. But official success false.
+
+Key evidence: readable_product_evidence is empty — no verified product. So the gripper picked an unverified can. The task requires the alphabet soup specifically. So the improvement: verify identity with read_package before picking, and if that fails, use look_closer, and check verified_product on detect_3d candidates.
+
+Also, importantly: the wrist image shows a carton with an image of... In example-1 wrist, there's a blue carton at center-left and a red/orange carton ("tomato" maybe) at right. In agentview, objects: a blue can on top of a "Milk" brown can/bottle (left), a green bottle (soap?), a small orange/red carton, a small blue box, a dark can (front center, "alphabet soup"? labeled dark green with picture), and the basket.
+
+Hmm. The agentview shows: left a stack: blue can on brown "Milk" carton; a green bottle; a small orange carton behind; a small blue box (looks like a small carton); a dark red/green can in front center. The basket right.
+
+Which is alphabet soup? Alphabet soup cans typically have a red/white label. The can in front (dark red with green label) — likely tomato soup (Campbell's tomato is red/white). Alphabet soup is also red. Hmm.
+
+Since official success is false in both examples, and no product verified, the diagnosis: placement perhaps missed the basket or the object identity is wrong.
+
+Wait — maybe the real issue: the drop height. Container "basket" is a woven basket with rim; rim height maybe ~0.12? Let's think: the parent computed clearance 0.09 above container rim. Release at z = 0.182. Object held ~0.11 below hand? Actually grip offset: object center approx eef_xyz z 0.1498 minus object half height. The can center at z ≈ 0.043, hand at 0.0458 contact... hmm, at contact step 29 goal z 0.0458 and the object center was z 0.0430. Grasp point at ~0.043. The lift went to 0.16. The object bottom unknown.
+
+If release z = 0.182 and object extends down ~0.085 (from grasp point at object mid?) Hmm.
+
+Actually another likely failure: the object was released above the basket but the basket walls... or the object bounced out. Or the drop gap is too large so the object lands on the rim/outside.
+
+Alternatively, the real problem: it picked the wrong object (a1 was a "can" scoring 0.958, but detect_3d label "can" doesn't verify identity). The visible arrangement: a1 could be... The pick was at xy (0.1513, 0.0268) — front center-ish. In the agentview image, the front-center dark can is around x small? Coordinates are world; agentview camera... basket at (0.017, 0.248). The pick at (0.151, 0.027) — far from basket, other side of table. That corresponds to... hmm.
+
+Both examples pick the same location and same object with the same score. So the scenario is fixed.
+
+Now what can I improve? The key deficiencies:
+1. No identity verification: readable_product_evidence empty. Task requires the alphabet soup. Should use read_package(query='alphabet soup') or look_closer to verify, or check verified_product on candidates.
+2. Verify placement by re-observing (detect_3d of the can in the basket) — but official success judged by env.
+
+But wait: the parent program did call locate('alphabet soup') → None (no unique grounded selection), then _ground returned best-scoring candidate. In improved program, we should call read_package(query='alphabet soup') to verify, which moves the wrist. If it returns a verified id, use that.
+
+But the two examples show official success false — maybe because a1 wasn't alphabet soup. The read_package would tell us. We don't have read_package results in feedback (parent didn't call it). So hypothesis: the detected can a1 was not the alphabet soup; verification is required.
+
+However, there's a risk: read_package moves the wrist and costs macros. Budget: single object task allows 15 macros. Parent used 9. read_package "can move the wrist" — macros_used reported. That's fine, we have 6 spare.
+
+Plan for improved program:
+1. Ground basket via locate('basket'), fallback detect_3d labels containing 'basket'.
+2. Verify product: try locate('alphabet soup'); if None, try read_package(query='alphabet soup') which returns verified id; also try look_closer('alphabet soup') and read_package(side='left'/'right'). Check candidates from detect_3d with verified_product field matching.
+3. If we have a verified id, pick that id with kind 'can' (or 'rim' fallback).
+4. If no verified id, fall back to best can candidate and pick.
+5. Place into basket with clearance.
+
+Also improve: verify grasp actually holds object: use skills.hand_state() after pick; pick returns True only if measured opening after lift changed.
+
+Also after place, verify by detect_3d of the product near the basket? Optional.
+
+Another consideration: maybe the failure was the place — the object wasn't in the basket (maybe the drop gap 0.09 above rim was fine but the object might have fallen outside because the hand offset uses measured grasp offset; the release point xy = basket center exactly, so should be fine).
+
+Look at the wrist images: they show the wrist camera looking down; there's the basket on the left edge in example-1 (black weave structure at left), and "tomato" carton at right. Hmm, but that's the wrist view at step 0, arm near initial pose.
+
+Given readable_product_evidence is empty in both, the most plausible diagnosis is unverified identity → wrong object → official failure.
+
+But caution: the evaluation grader says official success is judged by simulator; my program must maximize probability. Options: verify product identity via read_package('alphabet soup'), which returns verified id (moves wrist and costs a macro or several). If verified id differs from a1, pick that instead.
+
+Potential macro cost: read_package may use several macros (moving wrist). Budget 15. Parent used 9 (pick 4, place 5). With verification ~3-4 macros, total ~13. Tight but okay. Also could reduce cost: skip the detect_3d call? locate and detect_3d are passive (free). Yes, passive reads are free.
+
+To be safer with budget, maybe do read_package first (it's a verified identity seeker), and only fall back to score-based detection.
+
+Also, maybe better: find all candidates, and for each can candidate, read_package(cand_id=...) to check verification? That could be expensive. read_package(query='alphabet soup') with side='auto' presumably scans.
+
+Another consideration: the can a1 could be "tomato soup" and a2 could be "alphabet soup". Both are cans. The scores 0.958 and 0.935 — nearly tied. Risky to pick by score. Verification is the fix.
+
+Additionally, after picking, if read_package says otherwise... no.
+
+Let me also add: after picking, check hand_state to confirm 'held'. If not held, retry pick with 'rim' kind.
+
+Also add placement verification: after placing, detect_3d near basket? The container center is known; could check detect_3d('can') center within basket region. Cheap and passive. If the object isn't in the basket region, retry placement (but grasp is released, can't re-grasp easily). Hmm, retrying place after release isn't possible. Better: before release, we can't verify.
+
+Alternative risk: place drop gap. The basket is a woven basket; rim height maybe ~0.11? clearance 0.09 above rim → release at rim+0.09. The object falls ~0.09 — should land inside. Fine.
+
+Let me also think about whether the pick targeted the right physical object. Pick location xy ≈ (0.151, 0.027) with source 'upright_body'. In agentview, the front-center dark can: the agentview camera looks from above-front. World coordinates: basket at x≈0.017, y≈0.248. Which is further in +x? Hard to tell. The pick xy is at x 0.151, y 0.027 — this is likely the front-center dark can (the one closest to camera bottom / the red-green can). In the wrist image, the "tomato" carton is at center-right bottom — that's likely near the arm.
+
+Hmm, in the wrist view, items: left edge basket, top a dark can and a green bottle, center a blue carton, bottom-right a red "Tomato"-labeled carton. The blue carton in the wrist center might be... The blue box in agentview is a small blue thing (looks like a small box). Hmm.
+
+Anyway, verification is the key.
+
+Now, another thought: perhaps the whole scenario is that a1 IS alphabet soup but the place failed because the basket detection was wrong (a3). Basket located via locate('basket') → a3, container_xy [0.0175, 0.248]. In agentview, the basket is at right side. The carry went to that xy. Looks plausible.
+
+Hmm, but wait: is the basket's container_xy the center? place used it. The carry_up to z 0.272, across to basket xy, descend to 0.182, release. That looks correct.
+
+So the most probable failure is identity. Also possible: the object fell outside the basket because basket rim width? No.
+
+Another possibility: the environment's official success requires the specific product AND the placement may be checked; and since the pick lifted a can from... whatever.
+
+I'll write the improved program with identity verification.
+
+Let me consider read_package semantics: read_package(cand_id=None, query=None, side='auto') → verified package reading from registered RGB-D and OCR/VLM; can move wrist. Returns dict verified, id, matched_query, ocr_text, macros_used.
+
+So: r = skills.read_package(query='alphabet soup'); if r and r.get('verified') and r.get('id'): tid = r['id']. Also compare with detect candidates.
+
+Maybe more robust: first get candidates via detect_3d('alphabet soup') (free), take the top can candidates; then for each, call read_package(cand_id=cid) to verify identity — but that's multiple wrist motions. Alternatively read_package(query=...) directly.
+
+Plan:
+```
+def run(api, skills, task_meta):
+    basket = ground('basket')
+    if basket is None: return 'no-basket'
+    tid = verified_product(skills, 'alphabet soup')
+    if tid is None: tid = fallback best can candidate
+    ...
+```
+
+verified_product:
+1. oid = skills.locate('alphabet soup') — returns grounded id only with observed identity evidence. If not None → good (verified).
+2. r = skills.read_package(query='alphabet soup', side='left'); check verified/id.
+3. r = read_package(query='alphabet soup') default 'auto'. Actually side default 'auto' does auto scanning. Let's call read_package(query=...) first (auto), then side='left'/'right' fallback.
+4. look_closer('alphabet soup').
+5. candidates from detect_3d where verified_product matches.
+
+Order matters for cost. locate is passive and cheap → do first. Then read_package(query=..., side='auto'). Then look_closer. Then read_package(side='left'), read_package(side='right').
+
+Actually look_closer("actively seek package identity; returns a verified id or None") — good.
+
+Order: locate → look_closer → read_package(auto) → read_package(left) → read_package(right)? Hmm. look_closer may be cheaper? Unknown. Each read_package may use macros. Budget 6 spare macros. If verification uses too much, we may run out for pick/place (pick 4, place 5 = 9). 15 total → 6 for verification. Each read_package likely 1-2 macros. Keep bounded: try at most 2-3 verification attempts.
+
+Cautious approach:
+- attempt 1: locate('alphabet soup') (free).
+- attempt 2: read_package(query='alphabet soup') (auto).
+- if fails: attempt 3: look_closer('alphabet soup').
+- if fails: attempt 4: pick the best can candidate by score (fallback), but prefer candidates whose verified_product includes 'alphabet'.
+
+Hmm but if read_package returns a verified id for a different product? It returns verified true only if matched query? It returns verified and matched_query — so check matched_query contains 'alphabet' or verified true.
+
+Now, also important: the pick target must be the right can. If read_package returns id for the correct can (e.g., a2), we pick a2.
+
+Another safeguard: after picking, check hand_state().get('state')=='held' and track_id matches. If not held, recover/retry.
+
+Also, verification of placement: after place, we can use detect_3d('can') or hand_state to confirm empty. Also pass avoid=() appropriately.
+
+Let me also consider pre-grasp: for a can, kind 'can' works (it did). Keep.
+
+Also for robustness: if pick(tid,'can') fails, try 'rim'.
+
+Macro accounting: keep total under ~14.
+
+Edge: If the verified id is the can a1 anyway, then the failure must be elsewhere (placement). To hedge, improve the placement too: use clearance 0.09 first; but if place returns False, retry with 0.14. Place already costs 5. A retry would exceed budget. Alternatively, verify the drop location before release with detect_3d of the basket while hovering? The tool says "No repeat sight of the basket floor is required while the hand blocks the view" — that's a hint that re-observing the basket isn't necessary. So placement likely fine.
+
+Another hedge: maybe the failure is that the object dropped into the basket but bounced out because the drop gap is large. Could use smaller drop_gap_m? place has drop_gap_m=.04 default; clearance_m=.09. Actually what is clearance_m? "clearance" above the container rim presumably for transit; drop_gap_m is the release gap. Hmm: "place(track_id,container_id,avoid=(),reserve_slot=False,clearance_m=.09,drop_gap_m=.04)". Absolute release hand height = container rim + clearance? From mechanical: release at z=0.182 = container? Let's check basket rim height: The basket at container_xy; rim z unknown. If rim ~0.092, release 0.182 = rim+0.09. So clearance_m is the hand height above the rim at release. Object hangs below the hand by ~ (grasp offset). For a can grasped at its body mid (grasp z ≈ 0.043 when can center at 0.043? hmm the can's half-height ~0.04), the object bottom is maybe 0.05 below the hand → 0.04 above the rim → drops 0.04 into the basket. Fine.
+
+OK, so identity is the diagnosis. Also note readable_product_evidence empty means no read_package calls, reinforcing the diagnosis.
+
+Hypothesis: The parent grasped an unverified can chosen by detector score; the episode ends with no verified product evidence and official success false. So the chosen can is not the alphabet soup (or at least unverified). Verifying identity via read_package/look_closer before picking will select the correct can and yield official success.
+
+Hmm, but is there a real concern the verification will then change the pick target? Yes, and that's the point.
+
+Wait, another angle: maybe official success is false because the can was placed but the task requires the object to end inside; both examples identical behavior. There might be something subtle: place with reserve_slot? No.
+
+Let's look at the wrist images once more: In example-1 wrist, the basket is on the left. The arm wrist camera faces down. There is a blue carton in the middle. The blue carton with an image... a "blue" package could be alphabet soup? Actually alphabet soup cans (Campbell's) are red and white with letters. The can in the agentview front-center looks dark red with a green/white label — could be tomato soup? Hmm, could also be "alphabet soup".
+
+The red carton in the wrist bottom-right says something like "TOMATO..." — that's tomato sauce carton.
+
+The blue can on the milk carton in agentview — blue could be... hmm.
+
+Honestly, the identity of a1 vs a2 is unknown; verification is the right fix.
+
+One more consideration: maybe the correct product is the blue can (a2) stacked on the "Milk" carton — which might be harder to grasp since it's stacked on top of something? The pick would approach from above; the blue can sits atop the milk carton, grasp at its body — the neighbor below could collide. Hmm, that's a risk. But handle it: if pick fails after a couple of attempts, fall back to the other can candidate.
+
+Budget: pick attempts cost 4 each. Only 15 total with 9 needed for grab+place. So at most one extra pick attempt. Keep it: main pick try 'can'; if fail, try 'rim'; if fail, try other candidate once with 'can'.
+
+Actually pick failure also doesn't necessarily cost a lot? pick costs movement macros (4 per example). Tight. Keep a simple fallback.
+
+Let me now write code.
+
+```python
+def _cands(skills, query, camera='agentview'):
+    out = skills.detect_3d(query, camera=camera)
+    if not out:
+        return []
+    return out
+
+
+def _ground(skills, name):
+    oid = skills.locate(name)
+    if oid is not None:
+        return oid
+    cands = _cands(skills, name)
+    best = None
+    for c in cands:
+        sc = float(c.get('score', 0.0))
+        if best is None or sc > best[0]:
+            best = (sc, c.get('id'))
+    if best is not None:
+        return best[1]
+    return None
+
+
+def _matches(query, text):
+    if text is None:
+        return False
+    t = str(text).lower()
+    q = str(query).lower()
+    if q in t:
+        return True
+    return ('alphabet' in t and 'alphabet' in q)
+
+
+def _verified(skills, query, tries=2):
+    oid = skills.locate(query)
+    if oid is not None:
+        return oid
+    # check detected candidates that carry product verification
+    for c in _cands(skills, query):
+        vp = c.get('verified_product')
+        if vp is not None and _matches(query, vp):
+            return c.get('id')
+    r = skills.read_package(query=query)
+    if r is not None and r.get('verified') and r.get('id') is not None:
+        if r.get('matched_query') is None or _matches(query, r.get('matched_query')):
+            return r.get('id')
+    oid = skills.look_closer(query)
+    if oid is not None:
+        return oid
+    for side in ('left', 'right'):
+        r = skills.read_package(query=query, side=side)
+        if r is not None and r.get('verified') and r.get('id') is not None:
+            if r.get('matched_query') is None or _matches(query, r.get('matched_query')):
+                return r.get('id')
+    return None
+```
+
+Hmm, side='left'/'right' calls may cost a lot of macros. Budget check: I should keep track of macros_remaining. Use skills.robot_state() to get macros_remaining and stop attempts when low. robot_state is passive/free.
+
+Let me add budget guard: before each verification attempt, check robot_state().get('macros_remaining', 0) >= 10 maybe (need 9 for pick+place). Actually in the examples pick+place = 9 macros. So require macros_remaining >= 10 to attempt a paid verification? That leaves little. If after read_package we have < 10, stop verifying and use best candidate.
+
+Let me structure:
+
+```python
+def _budget(skills):
+    st = skills.robot_state()
+    if st is None:
+        return 0
+    return int(st.get('macros_remaining', 0))
+```
+
+Verification loop:
+- locate (free)
+- if budget >= 11: read_package(query)
+- if budget >= 11: look_closer
+- if budget >= 11: read_package(side='left')
+- ...
+
+Hmm, requirement of 11 might be too strict; maybe pick needs 4 and place needs 5. With clearance retry not possible. Let's require macros_remaining >= 10 before spending on the first verification and >= 10 for subsequent ones (each read_package maybe 1-2 macros).
+
+Actually safer: require >= 11 for the first, and after each attempt recompute.
+
+Alternatively, an alternative cheaper identity check: propose_grasps? no.
+
+Now the main flow:
+
+```python
+def run(api, skills, task_meta):
+    basket = _ground(skills, 'basket')
+    if basket is None:
+        return 'no-basket'
+    query = 'alphabet soup'
+    tid = _verified(skills, query)
+    used_fallback = False
+    if tid is None:
+        tid = _best_can(skills, query)
+        used_fallback = True
+    if tid is None:
+        return 'no-product'
+    picked = False
+    for kind in ('can', 'rim'):
+        if skills.pick(tid, kind):
+            picked = True
+            break
+        if _budget(skills) < 6:
+            break
+    if not picked:
+        return 'pick-failed'
+    hs = skills.hand_state()
+    ... maybe check held
+    for cl in (0.09, 0.15):
+        if skills.place(tid, basket, clearance_m=cl):
+            return 'ok'
+        ...
+    return 'place-failed'
+```
+
+Wait, the parent had a retry place with 0.14 which would blow budget. Keep single place with 0.09 unless it returns False.
+
+Also, after picking the verified object, if the pick fails and we have spare budget, try the second-best can candidate? If tid was the verified one and pick fails, that's bad. Add: if pick fails on verified id and budget remains >= 10, try next candidate with 'can'.
+
+Actually let's keep it moderate.
+
+Also consider: after the placement, maybe verify with detect_3d that the product is now within/above basket? If not in basket, we can't fix it. Skip.
+
+Grasp check improvement: After pick returns True, check hand_state()['state'] — if 'held' and track matches, good. If 'uncertain', still proceed (place works if a high-level grasp exists). If 'empty', attempt a second pick on a different candidate.
+
+Another thing: the parent's pick used kind 'can'. The tool says kind rim or can. Fine.
+
+Let me also reconsider whether the correct object might be the can a2. Since verification returns an id, we're fine.
+
+One more risk: read_package may return a verified id that is a carton of "tomato sauce"? Only if query matched. We check matched_query.
+
+What if read_package returns verified=True but matched_query is None (e.g., reading failed and returns something default)? Guard: require r.get('verified') is True (boolean). If verified is a string/None, treat as failure. Also if matched_query present but doesn't match, reject.
+
+Let me write _matches handling 'alphabet soup' vs 'alphabet soup can' etc.
+
+Now also think about the basket grounding: locate('basket') returned a3 in both. Keep with fallback.
+
+Let me now also think about ordering: maybe check the detected candidates' verified_product first (free). Fine.
+
+Write final code.
+
+```python
+def _norm(s):
+    if s is None:
+        return ''
+    t = str(s).lower()
+    out = []
+    for ch in t:
+        if ch.isalnum() or ch == ' ':
+            out.append(ch)
+        else:
+            out.append(' ')
+    return ' '.join(''.join(out).split())
+
+
+def _match(query, text):
+    q = _norm(query)
+    t = _norm(text)
+    if q == '' or t == '':
+        return False
+    if q in t:
+        return True
+    keys = []
+    for w in q.split(' '):
+        if len(w) >= 3 and w not in ('soup',):
+            keys.append(w)
+    ...
+```
+
+Hmm, 'soup' is a discriminator ("alphabet soup" vs "tomato soup"). Let's require 'alphabet' in t. Simpler: token overlap where a distinctive token ('alphabet') must appear, else full query substring.
+
+Let's define:
+
+```python
+def _match(query, text):
+    q = _norm(query)
+    t = _norm(text)
+    if q == '' or t == '':
+        return False
+    if q in t or t in q:
+        return True
+    for w in q.split(' '):
+        if len(w) >= 5 and w in t:
+            return True
+    return False
+```
+
+'alphabet' is len 8 → matches "alphabet soup", "Alphabet Soup", "campbell's alphabet soup". 'tomato' would not match 'alphabet'. Good. But careful: 'soup' not ≥5. Good. However if the reading is "SOUP" only, no match — fine, that's ambiguous anyway.
+
+But note 'tomato' also matches query 'tomato sauce' when called with that query.
+
+Now writing run with budget guard and candidate ordering.
+
+```python
+def _can_candidates(skills, query):
+    cands = skills.detect_3d(query)
+    if cands is None:
+        return []
+    scored = []
+    for c in cands:
+        label = _norm(c.get('label'))
+        sc = float(c.get('score', 0.0))
+        vp = c.get('verified_product')
+        if vp is not None:
+            if _match(query, vp):
+                sc += 10.0
+            else:
+                sc -= 10.0
+        if 'can' in label:
+            scored.append((sc, c.get('id')))
+    if not scored:
+        for c in cands:
+            scored.append((float(c.get('score', 0.0)), c.get('id')))
+    scored.sort(key=lambda p: p[0], reverse=True)
+    return [p[1] for p in scored]
+```
+
+Wait — sorted with key lambda is allowed ("simple sorting keys"). OK.
+
+Note that detect_3d(query='alphabet soup') gave candidates that are cans and cartons. Filtering labels containing 'can' gives a1, a2 in order of score.
+
+Main:
+
+```python
+def run(api, skills, task_meta):
+    basket = _ground(skills, 'basket')
+    if basket is None:
+        return 'no-basket'
+    query = 'alphabet soup'
+    tid = None
+    # free checks
+    oid = skills.locate(query)
+    if oid is not None:
+        tid = oid
+    if tid is None:
+        for c in skills.detect_3d(query) or []:
+            vp = c.get('verified_product')
+            if vp is not None and _match(query, vp):
+                tid = c.get('id')
+                break
+    if tid is None and _budget(skills) >= 11:
+        r = skills.read_package(query=query)
+        tid = _verified_id(r, query)
+    if tid is None and _budget(skills) >= 11:
+        oid = skills.look_closer(query)
+        if oid is not None:
+            tid = oid
+    if tid is None and _budget(skills) >= 11:
+        r = skills.read_package(query=query, side='left')
+        tid = _verified_id(r, query)
+    if tid is None and _budget(skills) >= 11:
+        r = skills.read_package(query=query, side='right')
+        tid = _verified_id(r, query)
+    ...
+```
+
+Hmm, but that's up to 4 paid verification rounds possibly consuming 4-8 macros leaving <9. The budget guard uses 11 before each, so if after a round macros drop below 11, we stop. Suppose each read_package costs 2: 15→13→11→9; at 11 we still do another? Guard >= 11 means at remaining 11 we proceed, dropping to 9, then stop. 9 macros left for pick+place exactly. OK.
+
+But wait, does pick+place really need 9? Example shows macro_before 0 → pick macro_after 4 (4 macros), place before 4 → after 9 (5 macros). So 9. And place might return false needing retry — no budget. Hmm. Risky. Consider requiring >= 12 to run verification? Then with 15, one read_package (2) → 13, another → 11, stop. Pick+place 9 → 2 spare.
+
+Alternatively, make the fallback smarter: if verification fails and we use the best can, the chance of correctness is maybe 50% regardless. I think verifying is important.
+
+Balance: allow at most two paid verification rounds (read_package auto + look_closer), then if still unverified, use best can.
+
+Let's set guard: require macros_remaining >= 11.
+
+Actually, hold on. Let me reconsider: maybe read_package is cheap (1 macro) or even free-ish? Unknown: "macros_used" is reported per call. Let's just guard.
+
+I'll structure with a helper that returns tid and uses guards.
+
+Also for placement fallback: if place returns False, try again with clearance 0.14 only if budget >= 5.
+
+Now the pick fallback logic:
+
+```python
+    picks = [tid]
+    for cid in _can_candidates(skills, query):
+        if cid != tid and cid is not None:
+            picks.append(cid)
+    picked = None
+    for cid in picks[:2 if enough budget else 1]:
+        for kind in ('can', 'rim'):
+            if skills.pick(cid, kind):
+                picked = cid
+                break
+        if picked is not None:
+            break
+        if _budget(skills) < 9:
+            break
+```
+
+Hmm, wait: if the verified tid pick fails once (cost 4), remaining 11 → we can try another pick (11-4=7 <9, so we break). Essentially the budget guard prevents a second pick anyway unless verification was skipped. That's fine.
+
+Actually careful: the budget check must come at the right place: after a failed pick, we need ≥9 remaining to attempt another pick (4) and place (5). Good.
+
+Simplify: 
+
+```python
+    order = []
+    if tid is not None:
+        order.append(tid)
+    for cid in _can_candidates(skills, query):
+        if cid is not None and cid not in order:
+            order.append(cid)
+    if not order:
+        return 'no-product'
+    picked = None
+    for cid in order:
+        for kind in ('can', 'rim'):
+            if skills.pick(cid, kind):
+                picked = cid
+                break
+        if picked is not None:
+            break
+        if _budget(skills) < 9:
+            break
+    if picked is None:
+        return 'pick-failed'
+```
+
+Note: 'cid not in order' — list membership is supported? Builtins include list; 'in' on a list should be fine (comprehensions allowed; membership test is standard). Should be OK.
+
+Then place:
+
+```python
+    if skills.place(picked, basket, clearance_m=0.09):
+        return 'ok'
+    if _budget(skills) >= 5:
+        if skills.place(picked, basket, clearance_m=0.15):
+            return 'ok'
+    return 'place-failed'
+```
+
+Hmm — but after a failed place, is the object still grasped? Place failure might be because the object was released? Unclear. Keep the retry guard.
+
+Additionally maybe verify hand_state before placing:
+
+```python
+    hs = skills.hand_state()
+    if hs is not None and hs.get('state') == 'empty':
+        # re-grasp attempt
+```
+
+If pick returned True but hand_state says empty, we should retry pick. Let's include: after each successful pick, check hand_state; if state=='empty', treat as failure and continue the loop with the next option... but budget. Keep simple: if state == 'empty', treat as not picked and continue (with budget guard).
+
+Careful: "ok means ... a usable contact signal but not proof of object identity" — the observed_closed 0.062 and lifted 0.062 indicate a loaded gap, so grasp likely held an object.
+
+Now let me also think about the possibility that the placement is the actual failure, and my change breaks nothing. Fine.
+
+One more possible improvement: after placing, confirm with detect_3d that the picked object's center is now inside/near the basket? Passive and free. Not needed for success determination but might help a retry. Skip.
+
+Let me reconsider the hypothesis about what went wrong more concretely to write a good hypothesis string.
+
+Evidence: In both episodes, the same sequence: locate basket ok; locate 'alphabet soup' → None (no unique grounded selection); detect_3d gives two cans (a1 0.958, a2 0.935) plus cartons; parent picked a1 by score; grasp loaded (observed_closed ≈ 0.062 m, reached_lift true); place returned true; yet official_standard/extended false and official_success_step null, and readable_product_evidence empty (no identity verification). Two possibilities: (a) wrong can, or (b) placement outside. Given that detect scores are near-tied and no verification, the most plausible is wrong object identity. Hypothesis: verifying with read_package/look_closer (which yields product evidence) and picking the verified can will flip official success.
+
+Now, code quality. Also note: `skills.detect_3d(query)` returns list; using `or []` fine.
+
+Also the '_budget' uses robot_state which returns dict; macros_remaining field. Good.
+
+Edge case: If `read_package` returns verified id equal to a carton (e.g., 'alphabet soup' carton?) — no, alphabet soup is a can.
+
+Also candidate filtering: if the verified id is a can not in the detect list, fine.
+
+Potential subtlety: skills.pick(tid, 'can') where tid was returned by read_package — is tid a valid track id for pick? Presumably yes (an id from detect_3d/tracking).
+
+Let me finalize the code.
+
+```python
+def _norm(value):
+    if value is None:
+        return ''
+    text = str(value).lower()
+    chars = []
+    for ch in text:
+        if ch.isalnum():
+            chars.append(ch)
+        else:
+            chars.append(' ')
+    return ' '.join(''.join(chars).split())
+
+
+def _match(query, text):
+    q = _norm(query)
+    t = _norm(text)
+    if q == '' or t == '':
+        return False
+    if q in t or t in q:
+        return True
+    for word in q.split(' '):
+        if len(word) >= 5 and word in t:
+            return True
+    return False
+
+
+def _budget(skills):
+    st = skills.robot_state()
+    if st is None:
+        return 0
+    try:
+        return int(st.get('macros_remaining', 0))
+    except Exception:
+        return 0
+```
+
+Hmm, try/except: "Ordinary named functions, if/for, tuple unpacking, subscripts, dict.get, and arithmetic" — no mention of try/except. Avoid exceptions; use plain int() (int(None) would raise, but macros_remaining should be present). Use:
+
+```python
+def _budget(skills):
+    st = skills.robot_state()
+    if not st:
+        return 0
+    val = st.get('macros_remaining')
+    if val is None:
+        return 0
+    return int(val)
+```
+
+ch.isalnum() — is that allowed? String methods... The allowed builtins list doesn't include methods, but dict.get is allowed. String methods might be risky. Use a simpler normalization: lower(), replace? replace is a method too. Hmm.
+
+Safer: just use lowercase and 'in' substring checks on the raw text:
+
+```python
+def _match(query, text):
+    if text is None or query is None:
+        return False
+    t = str(text).lower()
+    q = str(query).lower()
+    if q in t:
+        return True
+    for word in q.split(' '):
+        if len(word) >= 5 and word in t:
+            return True
+    return False
+```
+
+str.split, str.lower, str in — str(...) is a builtin call, lower/split are methods. The allowed list mentions dict.get explicitly, so some methods are okay. I'll use minimal methods: lower() and split() and in. Should be fine — the parent program used dict.get and float().
+
+Actually maybe even avoid .lower? I think lower is fine.
+
+Now the main body.
+
+Also, the verified check helper:
+
+```python
+def _verified_id(rec, query):
+    if rec is None:
+        return None
+    if rec.get('verified') is not True:
+        return None
+    oid = rec.get('id')
+    if oid is None:
+        return None
+    mq = rec.get('matched_query')
+    if mq is not None and not _match(query, mq):
+        return None
+    return oid
+```
+
+Note `rec.get('verified') is not True` — if verified is returned as True boolean ok.
+
+Hmm, what if read_package returns verified=True but matched_query 'alphabet soup'? good.
+
+Also maybe read_package returns a dict with verified True but no matched_query — accept.
+
+Candidate scan for verified_product on detect candidates:
+
+```python
+def _detected(skills, query):
+    res = skills.detect_3d(query)
+    if res is None:
+        return []
+    return res
+```
+
+Main:
+
+```python
+def run(api, skills, task_meta):
+    basket = _ground(skills, 'basket')
+    if basket is None:
+        return 'no-basket'
+    query = task_meta product? 
+```
+
+Wait — should I hardcode the product name 'alphabet soup'? Task text says "put the alphabet soup in the basket" — task_meta contains instruction. Hardcoding a product name is allowed? The parent did. Generality: the program is for this task. I could parse instruction from task_meta.get('instruction') to extract product, but simpler to use the constant. The instruction says retain generality; no case IDs or frozen geometry. A product name from the instruction is fine, but better to derive it from task_meta if available.
+
+Let's do: instr = task_meta.get('instruction') if task_meta else None; query = extract product: if instr and 'alphabet' in instr.lower(): 'alphabet soup' else default 'alphabet soup'. Meh. I'll just use 'alphabet soup' constant with a fallback to instruction parsing: check for known products in the instruction. Keep simple: use 'alphabet soup'.
+
+Actually a cleaner approach: query = _task_product(task_meta) that checks instruction for 'alphabet soup' or 'tomato sauce'. But both examples are alphabet soup. Keep 'alphabet soup' with a light instruction check.
+
+I'll write:
+
+```python
+    query = 'alphabet soup'
+    meta = task_meta if task_meta is not None else {}
+    instr = meta.get('instruction')
+    if instr is not None:
+        low = str(instr).lower()
+        if 'alphabet' in low:
+            query = 'alphabet soup'
+        elif 'tomato' in low:
+            query = 'tomato sauce'
+```
+
+Fine.
+
+Continue:
+
+```python
+    tid = skills.locate(query)   # free, verified grounding
+    if tid is None:
+        for c in _detected(skills, query):
+            vp = c.get('verified_product')
+            if vp is not None and _match(query, vp):
+                tid = c.get('id')
+                break
+    if tid is None and _budget(skills) >= 11:
+        tid = _verified_id(skills.read_package(query=query), query)
+    if tid is None and _budget(skills) >= 11:
+        oid = skills.look_closer(query)
+        if oid is not None:
+            tid = oid
+    if tid is None and _budget(skills) >= 11:
+        tid = _verified_id(skills.read_package(query=query, side='left'), query)
+    if tid is None and _budget(skills) >= 11:
+        tid = _verified_id(skills.read_package(query=query, side='right'), query)
+```
+
+Hmm, 4 paid rounds is too many potentially. Since budget guard 11 stops after spend drops below 11, at most... starting 15: round1 → maybe 13, round2 → maybe 11-? etc. Could spend up to 6 and leave 9. That's exactly pick+place. Risky but acceptable. Actually to be safer, require >= 12 for the later rounds? Let's require >= 12 for rounds 2+. Then after round 1 (15→13) round 2 allowed if 13>=12 → 13→11, then stop (11 < 12). Leaves 11 for pick+place (9) with 2 spare. Good.
+
+Let me set: rounds 1-2 guard >= 12; final fallback rounds... just use 12 for all. Starting 15: round1 allowed (15>=12) → 13; round2 allowed (13>=12) → 11; round3 blocked (11<12); leaves 11 ≥ 9. 
+
+But careful: if read_package costs 3 macros: 15→12, round2 allowed (12>=12) → 9, then pick+place 9 → total 15 exactly. Edge. Use >= 12 and after each check recompute; if it lands at 9 we'd have exactly 9. Hmm, then pick at 9→5, place 5→0. Fine.
+
+Let's go with >= 12.
+
+Then candidate order and pick loop as above.
+
+Finally place.
+
+Also add: after pick success, confirm hand_state; if state == 'empty' continue.
+
+Let me write hand check:
+
+```python
+    picked = None
+    for cid in order:
+        for kind in ('can', 'rim'):
+            if skills.pick(cid, kind):
+                hs = skills.hand_state()
+                if hs is not None and hs.get('state') == 'empty':
+                    continue
+                picked = cid
+                break
+        if picked is not None:
+            break
+        if _budget(skills) < 9:
+            break
+```
+
+Hmm the `continue` inside inner for goes to next kind, which would re-pick the same empty... Actually if pick returned True but hand empty, trying 'rim' on the same object again costs 4 more. Maybe better: break out of kinds and move to next candidate. Let me restructure:
+
+```python
+    picked = None
+    for cid in order:
+        ok = False
+        for kind in ('can', 'rim'):
+            if skills.pick(cid, kind):
+                hs = skills.hand_state()
+                if hs is None or hs.get('state') != 'empty':
+                    ok = True
+                break
+        if ok:
+            picked = cid
+            break
+        if _budget(skills) < 9:
+            break
+```
+
+Good.
+
+Then place:
+
+```python
+    if skills.place(picked, basket, clearance_m=0.09):
+        return 'ok'
+    if _budget(skills) >= 5:
+        if skills.place(picked, basket, clearance_m=0.15):
+            return 'ok'
+    return 'place-failed'
+```
+
+Hmm, second place after a failed first: the object might already be released. But harmless.
+
+Actually, maybe better: place with clearance 0.09 first (as parent). If it fails, the grasp may be lost.
+
+Alright.
+
+Also _ground for basket: prefer locate; else detect_3d(query='basket') best score.
+
+Let me also double check `_detected` returns list of dicts; accessing c.get works.
+
+Potential issue: negative scores adjusted with +/-10 for verified mismatch: I use c.get('verified_product') to reorder in `_can_candidates`. But if verified_product is present and mismatched, we should exclude it entirely rather than pick it. Let's exclude confidently-verified mismatch candidates:
+
+```python
+def _can_candidates(skills, query):
+    res = skills.detect_3d(query)
+    if res is None:
+        return []
+    scored = []
+    others = []
+    for c in res:
+        cid = c.get('id')
+        if cid is None:
+            continue
+        sc = float(c.get('score', 0.0))
+        label = str(c.get('label', '')).lower()
+        vp = c.get('verified_product')
+        if vp is not None:
+            if _match(query, vp):
+                sc += 10.0
+            else:
+                sc -= 10.0
+        entry = (sc, cid, label)
+        if 'can' in label:
+            scored.append(entry)
+        else:
+            others.append(entry)
+    pool = scored if scored else others
+    pool.sort(key=lambda e: e[0], reverse=True)
+    return [e[1] for e in pool]
+```
+
+Wait, if 'can' label exists we ignore cartons. That's fine because alphabet soup is a can. But if the item is actually a carton in some other episode... For generality, maybe include all but sorted with a can-bias? Hmm. The parent intended cans. Given task "alphabet soup" is a can, and the detector labeled both cans and cartons, filtering to 'can' is reasonable but risky if the detector mislabels. Let me include all candidates but bias: cans get +0.5? Then ordering: a1 (0.958), a2 (0.935) still top.
+
+Simpler: sort all by score with verified boost; no label filter. Then fallback order includes a1, a2 which are cans. Good, and if there were a mislabel it'd still be considered. I'll drop the 'can' filter but keep the verified boost/penalty.
+
+Actually, if 'alphabet soup' is a carton in some other episode... the label filter would hurt. Drop filter.
+
+Final order: sorted by adjusted score descending.
+
+Now writing the final module.
+
+Also, `float(c.get('score', 0.0))` may fail if score is None. Use:
+
+```python
+        raw = c.get('score')
+        sc = float(raw) if raw is not None else 0.0
+```
+
+float(...) allowed.
+
+Let me write the complete code now.
+
+```python
+def _text(value):
+    if value is None:
+        return ''
+    return str(value).lower()
+
+
+def _match(query, text):
+    q = _text(query)
+    t = _text(text)
+    if q == '' or t == '':
+        return False
+    if q in t or t in q:
+        return True
+    for word in q.split(' '):
+        if len(word) >= 5 and word in t:
+            return True
+    return False
+
+
+def _budget(skills):
+    st = skills.robot_state()
+    if st is None:
+        return 0
+    val = st.get('macros_remaining')
+    if val is None:
+        return 0
+    return int(val)
+
+
+def _detections(skills, query, camera='agentview'):
+    res = skills.detect_3d(query, camera=camera)
+    if res is None:
+        return []
+    return res
+
+
+def _ground(skills, name):
+    oid = skills.locate(name)
+    if oid is not None:
+        return oid
+    best = None
+    for c in _detections(skills, name):
+        cid = c.get('id')
+        if cid is None:
+            continue
+        raw = c.get('score')
+        sc = float(raw) if raw is not None else 0.0
+        if best is None or sc > best[0]:
+            best = (sc, cid)
+    if best is not None:
+        return best[1]
+    return None
+
+
+def _verified_id(rec, query):
+    if rec is None:
+        return None
+    if rec.get('verified') is not True:
+        return None
+    oid = rec.get('id')
+    if oid is None:
+        return None
+    mq = rec.get('matched_query')
+    if mq is not None and not _match(query, mq):
+        return None
+    return oid
+
+
+def _candidates(skills, query):
+    scored = []
+    for c in _detections(skills, query):
+        cid = c.get('id')
+        if cid is None:
+            continue
+        raw = c.get('score')
+        sc = float(raw) if raw is not None else 0.0
+        vp = c.get('verified_product')
+        if vp is not None:
+            if _match(query, vp):
+                sc = sc + 10.0
+            else:
+                sc = sc - 10.0
+        scored.append((sc, cid))
+    scored.sort(key=lambda item: item[0], reverse=True)
+    return [item[1] for item in scored]
+```
+
+Hmm, sc = sc - 10 makes a mis-verified candidate lower, but it can still be selected if it's the only one. Better to keep but low priority. Fine.
+
+Then:
+
+```python
+def _find_product(skills, query):
+    oid = skills.locate(query)
+    if oid is not None:
+        return oid
+    for c in _detections(skills, query):
+        vp = c.get('verified_product')
+        if vp is not None and _match(query, vp):
+            cid = c.get('id')
+            if cid is not None:
+                return cid
+    if _budget(skills) >= 12:
+        tid = _verified_id(skills.read_package(query=query), query)
+        if tid is not None:
+            return tid
+    if _budget(skills) >= 12:
+        tid = skills.look_closer(query)
+        if tid is not None:
+            return tid
+    if _budget(skills) >= 12:
+        tid = _verified_id(skills.read_package(query=query, side='left'), query)
+        if tid is not None:
+            return tid
+    return None
+```
+
+Wait — is look_closer guaranteed to return a verified id? "Actively seek package identity; returns a verified id or None." Yes.
+
+But there's a subtle problem: look_closer may return an id but the object might be a different product? It says verified id. Trust it.
+
+Hmm — order: maybe try read_package first (auto) which is designed for query. Fine.
+
+One concern: does read_package(query=...) actually move the wrist to scan and possibly change the scene/arm pose affecting later pick? pick recomputes from depth; should be fine.
+
+Another concern: after read_package moves the wrist, the pregrasp uses measured pose. Fine.
+
+Now, also think: what if read_package returns verified for the correct product but with an id equal to a2, which is stacked on the milk carton — grasp from above on a can on top of another object; the can is a small item on top of a box. The pick approaches overhead descending to the can's top region... could collide with the milk carton? The can sits on top of the milk carton; the fingers grasp the can body from the sides. Approach from above with the gripper opening 0.062... The can diameter ~0.06, gripper opening ~0.08? Should be okay.
+
+Actually wait — reconsider: is the blue can on top of the milk carton? In the agentview, there is a blue cylinder on top of a brown "Milk" carton at the left. Hmm, that could be a can of something sitting on the milk carton.
+
+Hmm, but actually — think again about which object the parent picked (xy 0.151, 0.027 with source 'upright_body'). And in the images, the wrist camera at step 0 shows a blue carton center — that might be the box near the arm.
+
+OK enough. Write the code.
+
+Also should I add a final check that we did place? Return 'ok'.
+
+One more improvement to consider: if verification succeeded and pick on verified id fails, we may retry with the same id 'rim'. Already covered.
+
+Also: maybe grasp the can using propose_grasps? Overkill.
+
+Final code:
+
+```python
+def run(api, skills, task_meta):
+    basket = _ground(skills, 'basket')
+    if basket is None:
+        return 'no-basket'
+    query = 'alphabet soup'
+    meta = task_meta if task_meta is not None else {}
+    instr = _text(meta.get('instruction'))
+    if 'tomato' in instr and 'alphabet' not in instr:
+        query = 'tomato sauce'
+    tid = _find_product(skills, query)
+    order = []
+    if tid is not None:
+        order.append(tid)
+    for cid in _candidates(skills, query):
+        if cid not in order:
+            order.append(cid)
+    if not order:
+        return 'no-product'
+    picked = None
+    for cid in order:
+        got = False
+        for kind in ('can', 'rim'):
+            if skills.pick(cid, kind):
+                hs = skills.hand_state()
+                if hs is None or hs.get('state') != 'empty':
+                    got = True
+                break
+        if got:
+            picked = cid
+            break
+        if _budget(skills) < 9:
+            break
+    if picked is None:
+        return 'pick-failed'
+    if skills.place(picked, basket, clearance_m=0.09):
+        return 'ok'
+    if _budget(skills) >= 6:
+        if skills.place(picked, basket, clearance_m=0.16):
+            return 'ok'
+    return 'place-failed'
+```
+
+Wait: `hs.get('state') != 'empty'` — if hs returns None (shouldn't), treat as held. OK.
+
+Hmm, also if hand_state says 'uncertain', proceed (place requires high-level grasp; it was high-level pick so ok).
+
+One more: 'if cid not in order' — membership in a list of strings. Fine.
+
+Also note the detect_3d candidates include the container? We called detect_3d with query 'alphabet soup', so only product-ish candidates. Good.
+
+Edge: `_candidates` returns candidates even if tid was verified — order includes them as backup. Good.
+
+Budget check note: 15 macros; verification consumes up to ~4; pick 4; place 5 → 13. OK.
+
+Let me double check `_match('alphabet soup', 'alphabet soup can')` → q in t? 'alphabet soup' in 'alphabet soup can' → True. Good. `_match('alphabet soup', 'tomato soup')` → q in t false; t in q false; words: 'alphabet'(8) in 'tomato soup'? no. 'soup' len 4 <5. → False. Good. `_match('alphabet soup', 'ALPHABET SOUP')` → lower → true.
+
+Also `_match(query, vp)` where vp is 'alphabet soup' fine.
+
+Now, hypothesis text.
+
+Let me write the JSON output.
+
+double-check the "source" field should be the complete Python module. Include imports? "No imports" — math already available. Provide module with functions and run.
+
+I'll finalize.
+
+One last consideration — should I worry the verification's read_package may itself count as an official success trigger or mess with the "product evidence"? It's fine.
+
+Also should the program possibly use `skills.propose_grasps`? no.
+
+Write output.

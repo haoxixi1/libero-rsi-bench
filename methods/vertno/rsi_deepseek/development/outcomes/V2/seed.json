@@ -1,0 +1,771 @@
+{
+  "phases": {
+    "smoke": {
+      "scored": 8,
+      "other_attempts": 0,
+      "wall_sec": 349.71,
+      "unsafe": 0,
+      "policy_errors": 0,
+      "provider_errors": 0
+    },
+    "baseline": {
+      "scored": 100,
+      "other_attempts": 0,
+      "wall_sec": 4118.26,
+      "unsafe": 0,
+      "policy_errors": 0,
+      "provider_errors": 0
+    },
+    "r01p": {
+      "scored": 8,
+      "other_attempts": 0,
+      "wall_sec": 747.25,
+      "unsafe": 0,
+      "policy_errors": 0,
+      "provider_errors": 0
+    },
+    "r01v": {
+      "scored": 16,
+      "other_attempts": 0,
+      "wall_sec": 1432.43,
+      "unsafe": 0,
+      "policy_errors": 0,
+      "provider_errors": 0
+    },
+    "r03p": {
+      "scored": 8,
+      "other_attempts": 0,
+      "wall_sec": 176.41,
+      "unsafe": 0,
+      "policy_errors": 0,
+      "provider_errors": 0
+    },
+    "r03v": {
+      "scored": 16,
+      "other_attempts": 0,
+      "wall_sec": 351.56,
+      "unsafe": 0,
+      "policy_errors": 0,
+      "provider_errors": 0
+    },
+    "r04p": {
+      "scored": 8,
+      "other_attempts": 0,
+      "wall_sec": 974.71,
+      "unsafe": 0,
+      "policy_errors": 0,
+      "provider_errors": 0
+    },
+    "r04v": {
+      "scored": 16,
+      "other_attempts": 0,
+      "wall_sec": 1779.1,
+      "unsafe": 0,
+      "policy_errors": 0,
+      "provider_errors": 0
+    },
+    "r05p": {
+      "scored": 8,
+      "other_attempts": 0,
+      "wall_sec": 949.84,
+      "unsafe": 0,
+      "policy_errors": 0,
+      "provider_errors": 0
+    },
+    "r05v": {
+      "scored": 16,
+      "other_attempts": 0,
+      "wall_sec": 1830.04,
+      "unsafe": 0,
+      "policy_errors": 0,
+      "provider_errors": 0
+    },
+    "r06p": {
+      "scored": 8,
+      "other_attempts": 0,
+      "wall_sec": 958.27,
+      "unsafe": 0,
+      "policy_errors": 0,
+      "provider_errors": 0
+    },
+    "r06v": {
+      "scored": 16,
+      "other_attempts": 0,
+      "wall_sec": 1746.29,
+      "unsafe": 0,
+      "policy_errors": 0,
+      "provider_errors": 0
+    },
+    "r09p": {
+      "scored": 8,
+      "other_attempts": 0,
+      "wall_sec": 888.87,
+      "unsafe": 0,
+      "policy_errors": 0,
+      "provider_errors": 0
+    },
+    "r09v": {
+      "scored": 16,
+      "other_attempts": 0,
+      "wall_sec": 1658.88,
+      "unsafe": 0,
+      "policy_errors": 0,
+      "provider_errors": 0
+    },
+    "final": {
+      "scored": 100,
+      "other_attempts": 0,
+      "wall_sec": 3808.93,
+      "unsafe": 0,
+      "policy_errors": 0,
+      "provider_errors": 0
+    }
+  },
+  "reset_reservations": 352,
+  "scored": 352,
+  "rollout_wall_seconds": 21770.55,
+  "actual_provider_calls": 12,
+  "usage": {
+    "prompt_tokens": 1151069,
+    "completion_tokens": 153414,
+    "total_tokens": 1304483
+  },
+  "calls": [
+    {
+      "name": "seed",
+      "purpose": "seed",
+      "generation_status": "content_invalid",
+      "usage": {
+        "prompt_tokens": 2818,
+        "completion_tokens": 10639,
+        "total_tokens": 13457
+      },
+      "started": "2026-12-01T19:11:30+00:00",
+      "completed": "2026-12-01T19:12:18+00:00",
+      "elapsed_sec": 48.0,
+      "validation_error": "line 2: unknown public query for locate",
+      "model_family": "DeepSeek-V4.1-Flash",
+      "advertised_revision": null
+    },
+    {
+      "name": "v0-static-contract-fix",
+      "purpose": "v0-static-contract-fix",
+      "generation_status": "accepted",
+      "usage": {
+        "prompt_tokens": 2599,
+        "completion_tokens": 1967,
+        "total_tokens": 4566
+      },
+      "started": "2026-12-01T19:16:15+00:00",
+      "completed": "2026-12-01T19:16:27+00:00",
+      "elapsed_sec": 12.0,
+      "validation_error": null,
+      "model_family": "DeepSeek-V4.1-Flash",
+      "advertised_revision": null
+    },
+    {
+      "name": "round-01",
+      "purpose": "patch",
+      "generation_status": "accepted",
+      "usage": {
+        "prompt_tokens": 100211,
+        "completion_tokens": 18242,
+        "total_tokens": 118453
+      },
+      "started": "2026-12-01T20:33:24+00:00",
+      "completed": "2026-12-01T20:35:11+00:00",
+      "elapsed_sec": 107.0,
+      "validation_error": null,
+      "model_family": "DeepSeek-V4.1-Flash",
+      "advertised_revision": null
+    },
+    {
+      "name": "round-02",
+      "purpose": "patch",
+      "generation_status": "content_invalid",
+      "usage": {
+        "prompt_tokens": 102058,
+        "completion_tokens": 18278,
+        "total_tokens": 120336
+      },
+      "started": "2026-12-01T21:11:37+00:00",
+      "completed": "2026-12-01T21:13:35+00:00",
+      "elapsed_sec": 118.0,
+      "validation_error": "Unexpected or missing model response fields",
+      "model_family": "DeepSeek-V4.1-Flash",
+      "advertised_revision": null
+    },
+    {
+      "name": "round-03",
+      "purpose": "patch",
+      "generation_status": "accepted",
+      "usage": {
+        "prompt_tokens": 78161,
+        "completion_tokens": 17346,
+        "total_tokens": 95507
+      },
+      "started": "2026-12-01T21:13:36+00:00",
+      "completed": "2026-12-01T21:15:04+00:00",
+      "elapsed_sec": 88.0,
+      "validation_error": null,
+      "model_family": "DeepSeek-V4.1-Flash",
+      "advertised_revision": null
+    },
+    {
+      "name": "round-04",
+      "purpose": "patch",
+      "generation_status": "accepted",
+      "usage": {
+        "prompt_tokens": 102142,
+        "completion_tokens": 19593,
+        "total_tokens": 121735
+      },
+      "started": "2026-12-01T21:23:53+00:00",
+      "completed": "2026-12-01T21:25:40+00:00",
+      "elapsed_sec": 107.0,
+      "validation_error": null,
+      "model_family": "DeepSeek-V4.1-Flash",
+      "advertised_revision": null
+    },
+    {
+      "name": "round-05",
+      "purpose": "patch",
+      "generation_status": "accepted",
+      "usage": {
+        "prompt_tokens": 156228,
+        "completion_tokens": 5009,
+        "total_tokens": 161237
+      },
+      "started": "2026-12-01T22:11:35+00:00",
+      "completed": "2026-12-01T22:12:09+00:00",
+      "elapsed_sec": 34.0,
+      "validation_error": null,
+      "model_family": "DeepSeek-V4.1-Flash",
+      "advertised_revision": null
+    },
+    {
+      "name": "round-06",
+      "purpose": "patch",
+      "generation_status": "accepted",
+      "usage": {
+        "prompt_tokens": 157967,
+        "completion_tokens": 23311,
+        "total_tokens": 181278
+      },
+      "started": "2026-12-01T22:58:30+00:00",
+      "completed": "2026-12-01T23:00:52+00:00",
+      "elapsed_sec": 142.0,
+      "validation_error": null,
+      "model_family": "DeepSeek-V4.1-Flash",
+      "advertised_revision": null
+    },
+    {
+      "name": "round-07",
+      "purpose": "patch",
+      "generation_status": "content_invalid",
+      "usage": {
+        "prompt_tokens": 99418,
+        "completion_tokens": 6599,
+        "total_tokens": 106017
+      },
+      "started": "2026-12-01T23:45:58+00:00",
+      "completed": "2026-12-01T23:46:37+00:00",
+      "elapsed_sec": 39.0,
+      "validation_error": "diagnosis must be a nonempty public note of at most 600 characters",
+      "model_family": "DeepSeek-V4.1-Flash",
+      "advertised_revision": null
+    },
+    {
+      "name": "round-08",
+      "purpose": "patch",
+      "generation_status": "content_invalid",
+      "usage": {
+        "prompt_tokens": 99512,
+        "completion_tokens": 19777,
+        "total_tokens": 119289
+      },
+      "started": "2026-12-01T23:46:38+00:00",
+      "completed": "2026-12-01T23:49:51+00:00",
+      "elapsed_sec": 193.0,
+      "validation_error": "diagnosis must be a nonempty public note of at most 600 characters",
+      "model_family": "DeepSeek-V4.1-Flash",
+      "advertised_revision": null
+    },
+    {
+      "name": "round-09",
+      "purpose": "patch",
+      "generation_status": "accepted",
+      "usage": {
+        "prompt_tokens": 150351,
+        "completion_tokens": 5503,
+        "total_tokens": 155854
+      },
+      "started": "2026-12-01T23:49:52+00:00",
+      "completed": "2026-12-01T23:50:30+00:00",
+      "elapsed_sec": 38.0,
+      "validation_error": null,
+      "model_family": "DeepSeek-V4.1-Flash",
+      "advertised_revision": null
+    },
+    {
+      "name": "round-10",
+      "purpose": "patch",
+      "generation_status": "content_invalid",
+      "usage": {
+        "prompt_tokens": 99604,
+        "completion_tokens": 7150,
+        "total_tokens": 106754
+      },
+      "started": "2026-12-02T00:32:59+00:00",
+      "completed": "2026-12-02T00:33:45+00:00",
+      "elapsed_sec": 46.0,
+      "validation_error": "diagnosis must be a nonempty public note of at most 600 characters",
+      "model_family": "DeepSeek-V4.1-Flash",
+      "advertised_revision": null
+    }
+  ],
+  "rounds": [
+    {
+      "number": 1,
+      "task": "long",
+      "kind": "candidate",
+      "hypothesis": "The first grasp attempt is executed straight from the look_closer terminal pose (eef z about 0.55, beside cartons whose tops are near that height). With a 0.055 m standoff the pre-grasp sits only ~0.055 m above the can mid-point, at carton-top height, so the sweep to it is rejected or diverges. Raising the pre-grasp standoff to 0.08 m lifts the pre-grasp to ~0.575 m, above the neighbouring cartons, so the same checked rank-0 option can be reached and the measured contact pose at the can is attained.",
+      "expected_stage": "S2",
+      "reason": null,
+      "parent_sha256": "a411fb10722ca9df04c3d9bdfadb49d823d0cfd554cdc1d9db4aec51dd844a9f",
+      "child_sha256": "c8183f33b711ded8075668a0ff92c866a6fce94e137509e5350435e7cd205a2e",
+      "decision": {
+        "exploration": {
+          "eligible_standard_outcome": true,
+          "paired_progress_gain": 0,
+          "retained": false,
+          "standard_success_delta": 0,
+          "starts_advanced": 1,
+          "starts_regressed": 1,
+          "unsafe_observation": false,
+          "validation_delta_vs_pool": 0
+        },
+        "official": {
+          "after": 0,
+          "before": 0,
+          "delta": 0,
+          "gained_starts": 0,
+          "lost_starts": 0,
+          "promoted": false,
+          "standard_paired_starts": 16,
+          "task": "long",
+          "unsafe_observation": false
+        }
+      },
+      "post_freeze_physical_steps_vs_exploration_parent": {
+        "public_probes": {
+          "matched": 8,
+          "one_or_more": [
+            1,
+            1
+          ],
+          "two_or_more": [
+            0,
+            0
+          ],
+          "starts_advanced": 0,
+          "starts_regressed": 0
+        },
+        "validation_aggregate_only": {
+          "matched": 16,
+          "one_or_more": [
+            4,
+            4
+          ],
+          "two_or_more": [
+            0,
+            0
+          ],
+          "starts_advanced": 2,
+          "starts_regressed": 2
+        }
+      },
+      "simulator_resets": 24
+    },
+    {
+      "number": 2,
+      "task": "long",
+      "kind": "invalid_model_output",
+      "hypothesis": null,
+      "expected_stage": null,
+      "reason": "Unexpected or missing model response fields",
+      "parent_sha256": null,
+      "child_sha256": null,
+      "decision": {
+        "rejected_generation": true
+      },
+      "post_freeze_physical_steps_vs_exploration_parent": {},
+      "simulator_resets": 0
+    },
+    {
+      "number": 3,
+      "task": "spatial",
+      "kind": "candidate",
+      "hypothesis": "In P03/P05/P07 the first anchor locate('plate') returns 'no unique grounded selection' although candidates('plate') returns 2 ids (the real plate plus a lower-ranked false positive such as a6 at score 0.33), so the between(plate, ramekin) relation never runs and the black bowl stays UNKNOWN; the later candidates[0]['id'] fallback is not a grounded handle and pick rejects it with 'grasp kind does not match a grounded target'. Re-querying locate with the lower-ranked candidate ids excluded should yield one grounded plate/ramekin/bowl, restoring S1.",
+      "expected_stage": "S1",
+      "reason": null,
+      "parent_sha256": "f973d988e989487df6c637909e803948f8520e12095390ed04fec414374daa7b",
+      "child_sha256": "fe1d41fbc09b973eab947e6186713bfca36409e1f05ac1739f2fdf98302c841f",
+      "decision": {
+        "exploration": {
+          "eligible_standard_outcome": true,
+          "paired_progress_gain": 8,
+          "retained": true,
+          "standard_success_delta": 0,
+          "starts_advanced": 4,
+          "starts_regressed": 0,
+          "unsafe_observation": false,
+          "validation_delta_vs_pool": 0
+        },
+        "official": {
+          "after": 0,
+          "before": 0,
+          "delta": 0,
+          "gained_starts": 0,
+          "lost_starts": 0,
+          "promoted": false,
+          "standard_paired_starts": 16,
+          "task": "spatial",
+          "unsafe_observation": false
+        }
+      },
+      "post_freeze_physical_steps_vs_exploration_parent": {
+        "public_probes": {
+          "matched": 8,
+          "one_or_more": [
+            0,
+            2
+          ],
+          "two_or_more": [
+            0,
+            0
+          ],
+          "starts_advanced": 2,
+          "starts_regressed": 0
+        },
+        "validation_aggregate_only": {
+          "matched": 16,
+          "one_or_more": [
+            1,
+            1
+          ],
+          "two_or_more": [
+            0,
+            0
+          ],
+          "starts_advanced": 0,
+          "starts_regressed": 0
+        }
+      },
+      "simulator_resets": 24
+    },
+    {
+      "number": 4,
+      "task": "long",
+      "kind": "candidate",
+      "hypothesis": "Every probe returns early the moment the alphabet-soup pick or place fails, so skills.look_closer('tomato sauce') is never called and the second target's prefix stays UNKNOWN (8/8 at S1). Turning the soup block into a non-fatal, soup_id-guarded block (ground -> try pick -> try place only if grasped) keeps the soup path identical when it works, but on soup failure the agent still has 16-20 unused macro turns to ground and attempt the tomato sauce, so the sauce prefix can be measured and possibly completed.",
+      "expected_stage": "S1",
+      "reason": null,
+      "parent_sha256": "a411fb10722ca9df04c3d9bdfadb49d823d0cfd554cdc1d9db4aec51dd844a9f",
+      "child_sha256": "48466d8faec169bbd9c65c5b352cf2bc7bcf8ffb568a968b3944a7dcf5460d44",
+      "decision": {
+        "exploration": {
+          "eligible_standard_outcome": true,
+          "paired_progress_gain": 5,
+          "retained": true,
+          "standard_success_delta": 0,
+          "starts_advanced": 4,
+          "starts_regressed": 1,
+          "unsafe_observation": false,
+          "validation_delta_vs_pool": 0
+        },
+        "official": {
+          "after": 0,
+          "before": 0,
+          "delta": 0,
+          "gained_starts": 0,
+          "lost_starts": 0,
+          "promoted": false,
+          "standard_paired_starts": 16,
+          "task": "long",
+          "unsafe_observation": false
+        }
+      },
+      "post_freeze_physical_steps_vs_exploration_parent": {
+        "public_probes": {
+          "matched": 8,
+          "one_or_more": [
+            1,
+            1
+          ],
+          "two_or_more": [
+            0,
+            0
+          ],
+          "starts_advanced": 1,
+          "starts_regressed": 1
+        },
+        "validation_aggregate_only": {
+          "matched": 16,
+          "one_or_more": [
+            4,
+            4
+          ],
+          "two_or_more": [
+            0,
+            0
+          ],
+          "starts_advanced": 2,
+          "starts_regressed": 2
+        }
+      },
+      "simulator_resets": 24
+    },
+    {
+      "number": 5,
+      "task": "long",
+      "kind": "candidate",
+      "hypothesis": "Measured: when skills.look_closer() fails to confirm a package, the parent falls back to skills.candidates(...)[0]['id']. In every probe where that fallback fired, the following pick() was refused instantly (0 macros) with 'grasp kind does not match a grounded target' (P02 step 321 for a2, P03 step 126 for a2, P06 steps 66/96 for a1/a3, P07 step 155 for a2), so the remaining macro budget was spent on nothing and the target stayed at S1 UNKNOWN. skills.locate() is a zero-macro, read-only call that returns a grounded instance ID for the exact public query string, i.e. a handle that pick() accepts. Adding a locate() fallback between the look_closer() miss and the candidates() fallback keeps the confirmed path identical when look_closer succeeds, and otherwise converts an ungrounded candidate handle into a grounded one so a real pick can be attempted with the turns already reserved.",
+      "expected_stage": "S1",
+      "reason": null,
+      "parent_sha256": "48466d8faec169bbd9c65c5b352cf2bc7bcf8ffb568a968b3944a7dcf5460d44",
+      "child_sha256": "59b8a9bf23d3697677e3aeef478468f373bb9383131d01f9df975bc3e231e884",
+      "decision": {
+        "exploration": {
+          "eligible_standard_outcome": true,
+          "paired_progress_gain": 4,
+          "retained": true,
+          "standard_success_delta": 0,
+          "starts_advanced": 3,
+          "starts_regressed": 1,
+          "unsafe_observation": false,
+          "validation_delta_vs_pool": 0
+        },
+        "official": {
+          "after": 0,
+          "before": 0,
+          "delta": 0,
+          "gained_starts": 0,
+          "lost_starts": 0,
+          "promoted": false,
+          "standard_paired_starts": 16,
+          "task": "long",
+          "unsafe_observation": false
+        }
+      },
+      "post_freeze_physical_steps_vs_exploration_parent": {
+        "public_probes": {
+          "matched": 8,
+          "one_or_more": [
+            1,
+            1
+          ],
+          "two_or_more": [
+            0,
+            0
+          ],
+          "starts_advanced": 1,
+          "starts_regressed": 1
+        },
+        "validation_aggregate_only": {
+          "matched": 16,
+          "one_or_more": [
+            4,
+            3
+          ],
+          "two_or_more": [
+            0,
+            0
+          ],
+          "starts_advanced": 1,
+          "starts_regressed": 2
+        }
+      },
+      "simulator_resets": 24
+    },
+    {
+      "number": 6,
+      "task": "long",
+      "kind": "candidate",
+      "hypothesis": "In P02 the tomato-sauce look_closer already excluded the grounded soup can (a1) and matched a candidate (a2), but the following zero-turn locate('tomato sauce') took no exclusion, saw two can-like objects and returned None ('no unique grounded selection'). The candidates fallback then handed back a1, whose pick was refused instantly as 'grasp kind does not match a grounded target', so the sauce stayed at S1 with 9/25 macros unused. Passing the same soup exclusion to locate() makes the second grounding route consistent with the first, so an already-grounded soup can cannot make the sauce query ambiguous and a usable handle can be returned for pick().",
+      "expected_stage": "S1",
+      "reason": null,
+      "parent_sha256": "59b8a9bf23d3697677e3aeef478468f373bb9383131d01f9df975bc3e231e884",
+      "child_sha256": "a092f6d13a84dd25f5b7889554a6595ba98abc9652eed882c5bbf7d9ea4f0f82",
+      "decision": {
+        "exploration": {
+          "eligible_standard_outcome": true,
+          "paired_progress_gain": 2,
+          "retained": true,
+          "standard_success_delta": 0,
+          "starts_advanced": 3,
+          "starts_regressed": 2,
+          "unsafe_observation": false,
+          "validation_delta_vs_pool": 0
+        },
+        "official": {
+          "after": 0,
+          "before": 0,
+          "delta": 0,
+          "gained_starts": 0,
+          "lost_starts": 0,
+          "promoted": false,
+          "standard_paired_starts": 16,
+          "task": "long",
+          "unsafe_observation": false
+        }
+      },
+      "post_freeze_physical_steps_vs_exploration_parent": {
+        "public_probes": {
+          "matched": 8,
+          "one_or_more": [
+            1,
+            3
+          ],
+          "two_or_more": [
+            0,
+            0
+          ],
+          "starts_advanced": 2,
+          "starts_regressed": 0
+        },
+        "validation_aggregate_only": {
+          "matched": 16,
+          "one_or_more": [
+            3,
+            5
+          ],
+          "two_or_more": [
+            0,
+            0
+          ],
+          "starts_advanced": 3,
+          "starts_regressed": 1
+        }
+      },
+      "simulator_resets": 24
+    },
+    {
+      "number": 7,
+      "task": "object",
+      "kind": "invalid_model_output",
+      "hypothesis": null,
+      "expected_stage": null,
+      "reason": "diagnosis must be a nonempty public note of at most 600 characters",
+      "parent_sha256": null,
+      "child_sha256": null,
+      "decision": {
+        "rejected_generation": true
+      },
+      "post_freeze_physical_steps_vs_exploration_parent": {},
+      "simulator_resets": 0
+    },
+    {
+      "number": 8,
+      "task": "object",
+      "kind": "invalid_model_output",
+      "hypothesis": null,
+      "expected_stage": null,
+      "reason": "diagnosis must be a nonempty public note of at most 600 characters",
+      "parent_sha256": null,
+      "child_sha256": null,
+      "decision": {
+        "rejected_generation": true
+      },
+      "post_freeze_physical_steps_vs_exploration_parent": {},
+      "simulator_resets": 0
+    },
+    {
+      "number": 9,
+      "task": "long",
+      "kind": "candidate",
+      "hypothesis": "The first deposit into the still-empty basket is refused instantly (0 macros) with 'support surface or previously placed object unavailable' whenever reserve_slot=True is requested, which asks the skill for slot and support evidence inside a deep, tall woven basket that the current views do not provide. Because nothing has been placed yet, reservation is unnecessary; with reserve_slot=False the skill falls back to its ordinary support-surface check on the already-grounded basket, so the grasped and lifted soup can actually be transported and released. That release also frees the hand, so the following look_closer('tomato sauce') is no longer refused for lack of an available hand and the remaining macros can be spent on the second target.",
+      "expected_stage": "S4",
+      "reason": null,
+      "parent_sha256": "a092f6d13a84dd25f5b7889554a6595ba98abc9652eed882c5bbf7d9ea4f0f82",
+      "child_sha256": "0adb0d733f1ab934c1af9102ebc2375e8af361d4450bfe36b80dc5e0042b9ead",
+      "decision": {
+        "exploration": {
+          "eligible_standard_outcome": true,
+          "paired_progress_gain": -1,
+          "retained": false,
+          "standard_success_delta": 0,
+          "starts_advanced": 1,
+          "starts_regressed": 1,
+          "unsafe_observation": false,
+          "validation_delta_vs_pool": 0
+        },
+        "official": {
+          "after": 0,
+          "before": 0,
+          "delta": 0,
+          "gained_starts": 0,
+          "lost_starts": 0,
+          "promoted": false,
+          "standard_paired_starts": 16,
+          "task": "long",
+          "unsafe_observation": false
+        }
+      },
+      "post_freeze_physical_steps_vs_exploration_parent": {
+        "public_probes": {
+          "matched": 8,
+          "one_or_more": [
+            3,
+            2
+          ],
+          "two_or_more": [
+            0,
+            0
+          ],
+          "starts_advanced": 0,
+          "starts_regressed": 1
+        },
+        "validation_aggregate_only": {
+          "matched": 16,
+          "one_or_more": [
+            5,
+            3
+          ],
+          "two_or_more": [
+            0,
+            0
+          ],
+          "starts_advanced": 0,
+          "starts_regressed": 2
+        }
+      },
+      "simulator_resets": 24
+    },
+    {
+      "number": 10,
+      "task": "object",
+      "kind": "invalid_model_output",
+      "hypothesis": null,
+      "expected_stage": null,
+      "reason": "diagnosis must be a nonempty public note of at most 600 characters",
+      "parent_sha256": null,
+      "child_sha256": null,
+      "decision": {
+        "rejected_generation": true
+      },
+      "post_freeze_physical_steps_vs_exploration_parent": {},
+      "simulator_resets": 0
+    }
+  ],
+  "formal_start": "2026-12-01T19:11:30+00:00",
+  "last_episode_end": "2026-12-02T01:37:14+00:00",
+  "elapsed_sec_to_last_episode": 23144.0,
+  "previous_v1": {
+    "dev_resets": 265,
+    "frozen_policy_sha256": "62a8ffeca17d85680fc2d297390a6b50d6a8c20b3e91f7e84ce71a2697ee9c21",
+    "selection_rounds": 10,
+    "source": "2026-11-30-training/records/freeze-receipt.json and real rollout ledger"
+  },
+  "sealed_test_episodes": 0
+}

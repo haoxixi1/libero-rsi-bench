@@ -1,0 +1,2046 @@
+{
+  "agent": [
+    {
+      "folder": "runs/test-06-a02-agent/trials/1",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "grasp the darkhued rounded container situated between the flat dish used for serving food and the small glazed ceramic dish and set it down onto the flat dish used for serving food",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_014",
+        "failure_cluster": "approach_miss",
+        "llm_calls": 0,
+        "macro_turns": 0,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 450,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "bdfeccdae92fa8137950d7363861d286061ddc814db7087c9d45adba1cd3f640",
+        "returned": null,
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 18.5913
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/2",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "could you put the black bowl on the plate for me its the one sitting between the plate and the ramekin",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_015",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 7,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 87,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 87,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "abf144c6f66bb352ea37057754c0fc556364f7ae889f9b2e41ac88c92fcaf201",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 10.4979
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/3",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "pick up the darkcolored rounded container between the flat dish for main courses and the small ceramic dish typically used for baking and serving and place it on the flat dish for main courses",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_016",
+        "failure_cluster": "approach_miss",
+        "llm_calls": 0,
+        "macro_turns": 0,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 450,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "7f894dadd286fad56c96b98c2a1b7e3cd806712ce48353c36620cda1eb3468c1",
+        "returned": null,
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 17.3746
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/4",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "please locate the black bowl situated between the plate and ramekin then carefully place it on the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_017",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 7,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 87,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 87,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "3d1c549b24214e190b4043b5caed996890b3ffe51f7094e6fd97a6b5344bacf5",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 9.5406
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/5",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "grasp the darkhued curved container situated in the narrow space separating the flat dish and the small ceramic dish and position it atop the flat dish",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_018",
+        "failure_cluster": "approach_miss",
+        "llm_calls": 0,
+        "macro_turns": 0,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 450,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "e669237b109bde3628da60f47a20a4e6cefb9d5e037620a0bb2f272def500529",
+        "returned": null,
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 16.8976
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/6",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "collect the black bowl located amid the plate and the ramekin and set it atop the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_019",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 8,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 88,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 88,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "46e79952606a479459a882000de350597d87df220183941bf34f931e305c58da",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 9.7423
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/7",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "the table setting isnt quite right please pick up the black bowl between the plate and ramekin and place it on the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_020",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 7,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 87,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 87,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "2fbe938e200dad4b877618da220a72b61ea50b34d94abfff55ec2c206dad462b",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 10.3006
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/8",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_021",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 7,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 87,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 87,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 9.5919
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/9",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_022",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 7,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 87,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 87,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 9.3301
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/10",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_023",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 8,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 88,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 88,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 10.4916
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/11",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_024",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 8,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 88,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 88,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 9.5552
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/12",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_025",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 8,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 88,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 88,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 9.4693
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/13",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_026",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 7,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 86,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 86,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 10.0121
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/14",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_027",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 7,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 87,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 87,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 9.5537
+    }
+  ],
+  "attempt": 2,
+  "frozen_sha": "de698c9aa5b7d0ac522887121224a80266848e7aabb7c01da64e6365b92b47a4",
+  "number": 6,
+  "official_specs_sha": "60c8fece4410dcd8d7183aa6f8860ac4228fc54445aea21cc6d7587a3320d56f",
+  "pairing": "identical_code_shared_rollout",
+  "rsi": [
+    {
+      "folder": "runs/test-06-a02-agent/trials/1",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "grasp the darkhued rounded container situated between the flat dish used for serving food and the small glazed ceramic dish and set it down onto the flat dish used for serving food",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_014",
+        "failure_cluster": "approach_miss",
+        "llm_calls": 0,
+        "macro_turns": 0,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 450,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "bdfeccdae92fa8137950d7363861d286061ddc814db7087c9d45adba1cd3f640",
+        "returned": null,
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 18.5913
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/2",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "could you put the black bowl on the plate for me its the one sitting between the plate and the ramekin",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_015",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 7,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 87,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 87,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "abf144c6f66bb352ea37057754c0fc556364f7ae889f9b2e41ac88c92fcaf201",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 10.4979
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/3",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "pick up the darkcolored rounded container between the flat dish for main courses and the small ceramic dish typically used for baking and serving and place it on the flat dish for main courses",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_016",
+        "failure_cluster": "approach_miss",
+        "llm_calls": 0,
+        "macro_turns": 0,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 450,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "7f894dadd286fad56c96b98c2a1b7e3cd806712ce48353c36620cda1eb3468c1",
+        "returned": null,
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 17.3746
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/4",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "please locate the black bowl situated between the plate and ramekin then carefully place it on the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_017",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 7,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 87,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 87,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "3d1c549b24214e190b4043b5caed996890b3ffe51f7094e6fd97a6b5344bacf5",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 9.5406
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/5",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "grasp the darkhued curved container situated in the narrow space separating the flat dish and the small ceramic dish and position it atop the flat dish",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_018",
+        "failure_cluster": "approach_miss",
+        "llm_calls": 0,
+        "macro_turns": 0,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 450,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "e669237b109bde3628da60f47a20a4e6cefb9d5e037620a0bb2f272def500529",
+        "returned": null,
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 16.8976
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/6",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "collect the black bowl located amid the plate and the ramekin and set it atop the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_019",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 8,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 88,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 88,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "46e79952606a479459a882000de350597d87df220183941bf34f931e305c58da",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 9.7423
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/7",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "the table setting isnt quite right please pick up the black bowl between the plate and ramekin and place it on the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_020",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 7,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 87,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 87,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "2fbe938e200dad4b877618da220a72b61ea50b34d94abfff55ec2c206dad462b",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 10.3006
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/8",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_021",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 7,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 87,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 87,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 9.5919
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/9",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_022",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 7,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 87,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 87,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 9.3301
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/10",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_023",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 8,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 88,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 88,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 10.4916
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/11",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_024",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 8,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 88,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 88,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 9.5552
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/12",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_025",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 8,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 88,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 88,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 9.4693
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/13",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_026",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 7,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 86,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 86,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 10.0121
+    },
+    {
+      "folder": "runs/test-06-a02-agent/trials/14",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_027",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 7,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 87,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 87,
+        "task_key": "spatial_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "returned": "spatial",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 9.5537
+    }
+  ],
+  "runtime_sha": "c92e93c5937708a01d9342673cf422ff60de46fc075c2285224d885c805f9ba8",
+  "split": "sealed_ood",
+  "started_roster": [
+    "sood_014",
+    "sood_015",
+    "sood_016",
+    "sood_017",
+    "sood_018",
+    "sood_019",
+    "sood_020",
+    "sood_021",
+    "sood_022",
+    "sood_023",
+    "sood_024",
+    "sood_025",
+    "sood_026",
+    "sood_027"
+  ],
+  "task": "spatial"
+}

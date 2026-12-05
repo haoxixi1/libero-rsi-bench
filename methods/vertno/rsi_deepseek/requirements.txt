@@ -1,0 +1,3 @@
+# Both methods share the exact same simulator client and sensor services.
+-r ../agentic_deepseek/requirements.txt
+

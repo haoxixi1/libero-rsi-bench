@@ -1,0 +1,27 @@
+--- a/task_long.py
++++ b/task_long.py
+@@ -2,6 +2,7 @@
+     basket = skills.locate('basket')
+     if basket is None:
+         return False
++    skills.observe_container(basket)
+     soup = skills.look_closer('alphabet soup')
+     if soup is None:
+         soup = skills.locate('alphabet soup')
+@@ -11,10 +12,16 @@
+     soup_done = False
+     sauce_done = False
+     if soup is not None:
++        soup_now = skills.locate('alphabet soup')
++        if soup_now is not None:
++            soup = soup_now
+         if skills.pick(soup, 'can'):
+             soup_done = skills.place(soup, basket)
+     hs = skills.hand_state()
+     if sauce is not None and 'state' in hs and hs['state'] == 'empty':
++        sauce_now = skills.locate('tomato sauce')
++        if sauce_now is not None:
++            sauce = sauce_now
+         if skills.pick(sauce, 'can'):
+             if soup_done:
+                 sauce_done = skills.place(sauce, basket, avoid=(soup,))

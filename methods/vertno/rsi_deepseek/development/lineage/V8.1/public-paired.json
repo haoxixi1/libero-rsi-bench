@@ -1,0 +1,258 @@
+{
+  "cases": {
+    "dev_001": {
+      "agent": {
+        "extended": true,
+        "macros": 8,
+        "official_success_step": 89,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 89
+      },
+      "rsi": {
+        "extended": true,
+        "macros": 8,
+        "official_success_step": 89,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 89
+      },
+      "task": "spatial"
+    },
+    "dev_011": {
+      "agent": {
+        "extended": true,
+        "macros": 8,
+        "official_success_step": 90,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 90
+      },
+      "rsi": {
+        "extended": true,
+        "macros": 8,
+        "official_success_step": 90,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 90
+      },
+      "task": "spatial"
+    },
+    "dev_014": {
+      "agent": {
+        "extended": true,
+        "macros": 7,
+        "official_success_step": 90,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 90
+      },
+      "rsi": {
+        "extended": true,
+        "macros": 7,
+        "official_success_step": 90,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 90
+      },
+      "task": "spatial"
+    },
+    "dev_028": {
+      "agent": {
+        "extended": true,
+        "macros": 11,
+        "official_success_step": 161,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 161
+      },
+      "rsi": {
+        "extended": true,
+        "macros": 11,
+        "official_success_step": 161,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 161
+      },
+      "task": "object"
+    },
+    "dev_029": {
+      "agent": {
+        "extended": true,
+        "macros": 11,
+        "official_success_step": 160,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 160
+      },
+      "rsi": {
+        "extended": true,
+        "macros": 11,
+        "official_success_step": 160,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 160
+      },
+      "task": "object"
+    },
+    "dev_039": {
+      "agent": {
+        "extended": true,
+        "macros": 11,
+        "official_success_step": 161,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 161
+      },
+      "rsi": {
+        "extended": true,
+        "macros": 11,
+        "official_success_step": 161,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 161
+      },
+      "task": "object"
+    },
+    "dev_051": {
+      "agent": {
+        "extended": true,
+        "macros": 5,
+        "official_success_step": 81,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 81
+      },
+      "rsi": {
+        "extended": true,
+        "macros": 5,
+        "official_success_step": 81,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 81
+      },
+      "task": "goal"
+    },
+    "dev_058": {
+      "agent": {
+        "extended": true,
+        "macros": 10,
+        "official_success_step": 187,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 187
+      },
+      "rsi": {
+        "extended": true,
+        "macros": 10,
+        "official_success_step": 187,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 187
+      },
+      "task": "goal"
+    },
+    "dev_064": {
+      "agent": {
+        "extended": true,
+        "macros": 10,
+        "official_success_step": 190,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 190
+      },
+      "rsi": {
+        "extended": true,
+        "macros": 10,
+        "official_success_step": 190,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 190
+      },
+      "task": "goal"
+    },
+    "dev_076": {
+      "agent": {
+        "extended": true,
+        "macros": 25,
+        "official_success_step": 382,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 382
+      },
+      "rsi": {
+        "extended": true,
+        "macros": 25,
+        "official_success_step": 382,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 382
+      },
+      "task": "long"
+    },
+    "dev_079": {
+      "agent": {
+        "extended": true,
+        "macros": 22,
+        "official_success_step": 324,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 324
+      },
+      "rsi": {
+        "extended": true,
+        "macros": 22,
+        "official_success_step": 324,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 324
+      },
+      "task": "long"
+    },
+    "dev_086": {
+      "agent": {
+        "extended": true,
+        "macros": 22,
+        "official_success_step": 308,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 308
+      },
+      "rsi": {
+        "extended": true,
+        "macros": 22,
+        "official_success_step": 308,
+        "policy_error": null,
+        "provider_errors": [],
+        "standard": true,
+        "steps": 308
+      },
+      "task": "long"
+    }
+  },
+  "changed": [],
+  "rounds": []
+}

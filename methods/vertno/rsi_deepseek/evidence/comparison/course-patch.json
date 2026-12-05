@@ -1,0 +1,8 @@
+{
+  "original_sha256": "6085c0694da011bb8a72c562ab6e79cff7001ea5bfafb9722bedbbee018c33ee",
+  "patched_sha256": "c92e93c5937708a01d9342673cf422ff60de46fc075c2285224d885c805f9ba8",
+  "patch_sha256": "4cb35d011bb05964d168b66b8117564a0cac7167b6dc18c3e9c50362e9274499",
+  "original_commit": "b452ab36fb758ddd4f8374e563e69dbdafe6c83c",
+  "synthetic_resolutions": 60,
+  "empty_set_test": true
+}

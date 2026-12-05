@@ -1,0 +1,23 @@
+--- a/task_goal.py
++++ b/task_goal.py
+@@ -1,5 +1,5 @@
+ def run(api, skills, task_meta):
+-    r = skills.open_drawer()
++    r = skills.open_drawer(approach_m=0.06, trial_m=0.022, travel_m=0.19, pull_steps=6)
+     saved = skills.last_status()
+     used = 0
+     has_used = False
+@@ -11,7 +11,11 @@
+     if 'result' in saved:
+         if saved['result'] == True:
+             ok = True
+-    if not ok and has_used and used < 8:
+-        r2 = skills.open_drawer(approach_m=0.06, trial_m=0.022, travel_m=0.19, pull_steps=6)
++    blocked = False
++    if 'status' in saved:
++        if saved['status'] == 'unsafe_to_release':
++            blocked = True
++    if not ok and not blocked and has_used and used < 14:
++        r2 = skills.open_drawer(approach_m=0.045, trial_m=0.012, travel_m=0.2, pull_steps=3)
+         saved = skills.last_status()
+     return saved

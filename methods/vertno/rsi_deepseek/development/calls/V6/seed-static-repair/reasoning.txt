@@ -1,0 +1,244 @@
+We need produce JSON with keys. Previous error "Unexpected or missing model response fields" maybe because optional only had diagnosis and no shared_helper? Schema says optional diagnosis, shared_helper. Perhaps optional.shared_helper required? It says optional. Maybe issue was keys in required modules? It had modules dict fine. Hmm "Unexpected or missing model response fields" - perhaps because max_source_bytes value mismatch? No.
+
+Maybe the problem is that previous reply used "rep = skills.container_report(...)" with unused var fine. Maybe the error was structural: optional must include both diagnosis and shared_helper? Let's include shared_helper (complete Python source) to be safe. Also ensure modules only four.
+
+We should refine code per constraints. No .get, no imports. Use direct calls, allowed. Need check key access via in. The previous code accesses saved["macros_remaining"] after checking "macros_remaining" in saved. Fine.
+
+Need produce valid JSON with escaped newlines. Let's craft robust zero-demo policies. Important: skill names/types. pick kind "can" or "rim". place requires track_id, container_id. container_report may be expensive? Passive. look_closer may move wrist and cost turns; but okay. However look_closer for alphabet soup may move arm and spend turns; use locate first then look_closer fallback. Since candidates not needed.
+
+Need avoid code accessing api. No forbidden. Check use of tuple in avoid=(soup,) maybe allowed lists/tuples/dicts. Yes.
+
+Need "shared_helper" complete source def run(api, skills, task_meta); use public skills. Could implement generic by task_meta instruction? But task_meta keys include instruction. We can use literal task_meta["instruction"]. But simplest shared_helper returns False? It says if used. Better make a helpful generic helper that inspects instruction and does object pick-place maybe. But modules don't call helper currently. They don't need. Optional shared_helper can be a simple function that returns False? It must use public skills? Only if used. To avoid errors, include valid run function with minimal code, maybe no-op returns None? But "complete Python source". Let's write a generic helper that locates alphabet soup and places in basket, guarded by task_meta instruction string. But it can be unused. Keep valid.
+
+Need check allowed syntax: string methods? no. Comparisons allowed. "in" for dict keys okay. Literal task_meta keys allowed. We can use task_meta["instruction"]. But if absent? task_meta always has keys. Use if "put both" in task_meta["instruction"] etc. That's comparison string containment, allowed? Comparisons include in? likely. But optional helper unused, still validated. To be safe, simple helper that returns False using only permitted builtins and direct calls. It could call skills.locate("basket"). But return value defined. Let's write:
+
+def run(api, skills, task_meta):
+    basket = skills.locate("basket")
+    if basket is None:
+        return False
+    return False
+
+But that's silly. Better do something with no motion: saved = skills.last_status(); check. But shared_helper unused, not important. Yet "Each module must attempt instructed physical task using public interface." Shared helper optional. We can include helper for object-ish task:
+
+def run(api, skills, task_meta):
+    soup = skills.locate("alphabet soup")
+    if soup is None:
+        soup = skills.look_closer("alphabet soup")
+    basket = skills.locate("basket")
+    if soup is None or basket is None:
+        return False
+    ok = skills.pick(soup, "can", approach_m=0.055, lift_m=0.040, grasp_rank=0)
+    if not ok and skills.holding(soup):
+        ok = True
+    if not ok:
+        return False
+    return skills.place(soup, basket, clearance_m=0.032, drop_gap_m=0.016)
+
+Good.
+
+Now refine modules to maximize progress.
+
+Goal: open middle drawer. Need use open_drawer. Maybe locate handle first for S1. locate "middle drawer handle" permitted? candidate queries include "middle drawer handle". Use handle = skills.locate("middle drawer handle"); if None handle = skills.locate("drawer handle"). Then open_drawer with parameters. open_drawer signature doesn't take handle, so locate is just grounding. Need maybe call open_drawer twice within macro. Budget max 15 macros. open_drawer approach/trial/travel/pull_steps. Need choose. Standard cutoff 300 steps, extended 450. Macro turns 15. open_drawer likely uses several macros. Use first with approach=0.052 trial=0.016 travel=0.180 pull_steps=5. If False, check last_status macros_remaining and retry with slightly different. Previous code used left > 6. Good. But handling saved keys: if "macros_remaining" in saved and saved["macros_remaining"] is not None. Avoid int(None). We'll write:
+
+saved = skills.last_status()
+left = 99
+if "macros_remaining" in saved:
+    if saved["macros_remaining"] is not None:
+        left = int(saved["macros_remaining"])
+
+Need maybe call observe? Not needed. Could use handle grounding only. To avoid ambiguous locate causing failure? locate returns None if ambiguous; we don't gate open_drawer on handle. Good.
+
+Long: put both soup and tomato sauce in basket. Need locate both; maybe use look_closer only if locate None. But look_closer moves wrist and may spend turns; maybe okay. For package identity, locate may be enough. We can use candidates? candidate_queries allowed. locate "alphabet soup". If None, look_closer could move hand but maybe expensive. We'll do fallback.
+
+Need pick soup, place; pick sauce, place. But if first place fails while holding, need recover? place may leave held. We can check holding. If first place fails and holding(soup), try place again with different clearance. Then proceed. Need ensure sauce. If pick fails, maybe try grasp_rank 1. But budget max 25. Long standard 520. We can write robust.
+
+Order: locate soup, sauce, basket. If soup/sauce/basket missing return False. Maybe container_report(basket, soup) passive. Then pick soup. If not ok and holding(soup): ok True. If not ok try pick again rank 1? Since pick may recover internally. Use second attempt with approach 0.060 lift 0.044 rank 1 if ok false and not holding. But if not holding, safe. Then place soup. Check placed; if not placed and holding(soup), retry place. Then sauce. After placing sauce, verify in_container(soup,basket) and in_container(sauce,basket). But in_container read only may be false if not observed, but success maybe. Return True if both. Could also return placed flags.
+
+Avoid passing avoid=(soup,) if soup ID maybe None? It is ID. For sauce place avoid soup. Good.
+
+Object: similar, single soup. Include fallback pick rank 1. Place retry if holding. Verify in_container.
+
+Spatial: pick black bowl between plate and ramekin place on plate. Need rank_between("black bowl","plate","ramekin"). This registers target_id, first_id? Need know semantics: rank_between(target_query, first_query, second_query) registers target_id, first_id and second_id. The target is bowl, first plate, second ramekin. We want bowl and plate. Previous code sets bowl=ranked["target_id"], plate=ranked["first_id"]. Good. If not accepted, fallback locate both. Then container_report(plate,bowl). Pick bowl "rim" with lift>=0.015; use lift 0.040. If fails, recover_grasp then pick rank 1. Place on plate. Bowl rim verification requires 15 mm hand and measured object rise plus contact/support. Good. Use place clearance 0.030 drop 0.012. If fails and holding, retry place. Also verify in_container(bowl, plate). Return.
+
+Need ensure code uses only permitted syntax. For loops optional; we can avoid. No while. No .get. No f-strings. No try. Fine.
+
+Potential issue: "rep = skills.container_report(...)" variable unused okay. But function call uses variable bowl which is ID. Good.
+
+Need JSON valid. Use \n inside strings. Need no unescaped quotes in source. Use double quotes for JSON, source uses single quotes mostly. For string comparisons maybe use double? Inside JSON string, double quotes must be escaped. Easier use single quotes in Python. But JSON string double-quoted; single quotes fine. For task_meta key use task_meta['instruction'] in helper. Fine. In JSON source, newline escapes \n. Need ensure no raw newlines inside JSON string. We'll produce compact-ish with \n escapes.
+
+Need perhaps include "max_source_bytes":24576 exactly at top. required modules. optional diagnosis and shared_helper. Let's write.
+
+Let's construct each source carefully.
+
+Goal source:
+
+def run(api, skills, task_meta):
+    handle = skills.locate('middle drawer handle')
+    if handle is None:
+        handle = skills.locate('drawer handle')
+    cabinet = skills.locate('cabinet')
+    ok = skills.open_drawer(approach_m=0.052, trial_m=0.016, travel_m=0.180, pull_steps=5)
+    saved = skills.last_status()
+    left = 99
+    if 'macros_remaining' in saved:
+        if saved['macros_remaining'] is not None:
+            left = int(saved['macros_remaining'])
+    if ok:
+        return True
+    if left > 6:
+        ok = skills.open_drawer(approach_m=0.060, trial_m=0.022, travel_m=0.196, pull_steps=6)
+    if ok:
+        return True
+    saved = skills.last_status()
+    left = 0
+    if 'macros_remaining' in saved:
+        if saved['macros_remaining'] is not None:
+            left = int(saved['macros_remaining'])
+    if left > 4:
+        ok = skills.open_drawer(approach_m=0.048, trial_m=0.014, travel_m=0.170, pull_steps=4)
+    return ok
+
+Check numeric ranges: open_drawer approach 0.035-0.075; trial 0.012-0.025; travel 0.09-0.2; pull 3-6. All okay. Using cabinet unused but okay. Could be lint no issue. Maybe no variable cabinet needed. But grounding S1 maybe locate middle handle and cabinet. Fine.
+
+Long source:
+
+def run(api, skills, task_meta):
+    soup = skills.locate('alphabet soup')
+    if soup is None:
+        soup = skills.look_closer('alphabet soup')
+    sauce = skills.locate('tomato sauce')
+    if sauce is None:
+        sauce = skills.look_closer('tomato sauce')
+    basket = skills.locate('basket')
+    if soup is None or sauce is None or basket is None:
+        return False
+    rep = skills.container_report(basket, soup)
+    ok1 = skills.pick(soup, 'can', approach_m=0.055, lift_m=0.040, grasp_rank=0)
+    if not ok1:
+        if skills.holding(soup):
+            ok1 = True
+    if not ok1:
+        ok1 = skills.pick(soup, 'can', approach_m=0.062, lift_m=0.046, grasp_rank=1)
+        if not ok1 and skills.holding(soup):
+            ok1 = True
+    if ok1:
+        placed1 = skills.place(soup, basket, reserve_slot=True, clearance_m=0.032, drop_gap_m=0.016)
+        if not placed1 and skills.holding(soup):
+            placed1 = skills.place(soup, basket, reserve_slot=True, clearance_m=0.052, drop_gap_m=0.020)
+    ok2 = skills.pick(sauce, 'can', approach_m=0.055, lift_m=0.040, grasp_rank=0)
+    if not ok2:
+        if skills.holding(sauce):
+            ok2 = True
+    if not ok2:
+        ok2 = skills.pick(sauce, 'can', approach_m=0.062, lift_m=0.046, grasp_rank=1)
+        if not ok2 and skills.holding(sauce):
+            ok2 = True
+    if ok2:
+        placed2 = skills.place(sauce, basket, avoid=(soup,), reserve_slot=False, clearance_m=0.032, drop_gap_m=0.016)
+        if not placed2 and skills.holding(sauce):
+            placed2 = skills.place(sauce, basket, avoid=(soup,), reserve_slot=False, clearance_m=0.052, drop_gap_m=0.020)
+    ok_soup = skills.in_container(soup, basket)
+    ok_sauce = skills.in_container(sauce, basket)
+    if ok_soup and ok_sauce:
+        return True
+    if 'placed1' in locals()? Not allowed? locals forbidden? builtins list doesn't include locals. Avoid. Return False.
+
+But note placed1/placed2 may be unbound if ok1 false. We don't reference. Return ok_sauce only maybe. We can return ok_soup and ok_sauce. If in_container false but placement true maybe official success already. Returning False doesn't matter? Evaluation uses simulator. But policy return maybe not. Better return True if placed2? But placed2 may unbound. Need initialize placed1=False placed2=False at top. Allowed assignment. Then return bool.
+
+Long:
+placed1 = False
+placed2 = False
+...
+if ok_soup and ok_sauce: return True
+return placed1 and placed2
+
+But if placement true and in_container not observed, returning placed1 and placed2 true is fine. However if first place failed but in_container true? Return false if placed false. But official unaffected. Let's just return ok_soup and ok_sauce; in_container may be false due unobserved. Hmm. To avoid unbound, initialize.
+
+Object source similar:
+def run(...):
+    soup = locate...
+    basket...
+    rep...
+    placed = False
+    ok = pick...
+    fallbacks...
+    if ok:
+        placed = place...
+        if not placed and holding(soup): retry
+    if skills.in_container(soup,basket): return True
+    return placed
+
+Spatial:
+def run(...):
+    ranked = skills.rank_between('black bowl','plate','ramekin')
+    bowl = None
+    plate = None
+    if 'status' in ranked:
+        if ranked['status'] == 'accepted':
+            if 'target_id' in ranked:
+                bowl = ranked['target_id']
+            if 'first_id' in ranked:
+                plate = ranked['first_id']
+    if bowl is None:
+        bowl = skills.locate('black bowl')
+    if plate is None:
+        plate = skills.locate('plate')
+    if bowl is None or plate is None:
+        return False
+    rep = skills.container_report(plate, bowl)
+    placed = False
+    ok = skills.pick(bowl, 'rim', approach_m=0.055, lift_m=0.040, grasp_rank=0)
+    if not ok and skills.holding(bowl):
+        ok = True
+    if not ok:
+        skills.recover_grasp(bowl)
+        ok = skills.pick(bowl, 'rim', approach_m=0.062, lift_m=0.046, grasp_rank=1)
+        if not ok and skills.holding(bowl):
+            ok = True
+    if ok:
+        placed = skills.place(bowl, plate, clearance_m=0.030, drop_gap_m=0.012)
+        if not placed and skills.holding(bowl):
+            placed = skills.place(bowl, plate, clearance_m=0.048, drop_gap_m=0.020)
+    if skills.in_container(bowl, plate):
+        return True
+    return placed
+
+Potential issue: recover_grasp returns False and may keep jaws guarded; then pick may fail. Fine.
+
+Need ensure no call to skills.recover_grasp with track_id None? It is picked after bowl not None. Good.
+
+Optional diagnosis text. Need mention static correction? "Corrected response schema by including shared_helper and only required module keys." But diagnosis should be about policy. Could include. Maybe the error was missing shared_helper; include.
+
+Let's ensure JSON object has exactly keys: max_source_bytes, optional, required. optional with diagnosis, shared_helper. required.modules goal,long,object,spatial.
+
+Now, maybe the invalid previous response was due "optional" lacking shared_helper. We'll include. Also maybe "max_source_bytes" must be 24576. Yes.
+
+Need ensure no trailing commas. We'll write JSON with strings.
+
+Let's compose final JSON. Need escape newlines as \n. Ensure no actual newline in string? In final answer, we can include as JSON with \n escapes. That's valid. I'll write one line or pretty JSON but strings contain escaped newlines. Fine.
+
+Check shared_helper source for allowed syntax: uses task_meta? It can ignore. It has "ok" etc. Fine. But optional shared_helper may be validated with same signature. It must not call unsupported. Good.
+
+One subtlety: In shared_helper, using `if not ok and skills.holding(soup):` with "and" allowed. Good.
+
+Potential issue: "candidate_queries" list includes "alphabet soup" etc. We use locate('alphabet soup') permitted. "tomato sauce" permitted. "black bowl", "plate", "ramekin" permitted. "basket" permitted. "cabinet" permitted. "drawer handle" and "middle drawer handle" permitted. Good.
+
+Potential issue: open_drawer doesn't take handle. Locate handle unused. It's okay. Could the locate of "middle drawer handle" be ambiguous and return None. Fine.
+
+Potential issue: In goal, if first open_drawer succeeds, return True. If fails, retry. We call last_status after first. If first open_drawer spends all macros, left low. Good.
+
+Potential issue: In long, using `rep = skills.container_report(basket, soup)` might replace receipt. But passive. We don't rely on receipt. Fine.
+
+Potential issue: For object, `rep` unused but okay. All variables local.
+
+Potential issue: `avoid=(soup,)` tuple literal allowed. Yes.
+
+Potential issue: "At most 3 nonnested for loops" none.
+
+Potential issue: "A top-level numeric literal counter may +=/-=..." none.
+
+Potential issue: "Only direct skills.method calls" We assign skills.locate to variable. That's direct call. Good. No aliases.
+
+Potential issue: In goal, `handle = skills.locate(...)` then `handle = ...` okay. `cabinet = ...` okay. No use. Fine.
+
+Let's final.

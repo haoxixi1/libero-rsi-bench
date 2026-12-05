@@ -1,0 +1,44 @@
+--- a/task_long.py
++++ b/task_long.py
+@@ -11,17 +11,17 @@
+         soup_cands = skills.candidates('alphabet soup')
+         if len(soup_cands) > 0 and 'id' in soup_cands[0]:
+             soup_id = soup_cands[0]['id']
+-    if soup_id == None:
+-        return False
+-    picked_soup = skills.pick(soup_id, 'can', approach_m=0.055, lift_m=0.035, grasp_rank=0)
+-    if picked_soup == False:
+-        picked_soup = skills.pick(soup_id, 'can', approach_m=0.07, lift_m=0.03, grasp_rank=1)
+-    if picked_soup == False:
+-        return False
+-    placed_soup = skills.place(soup_id, basket_id, avoid=(), reserve_slot=True, clearance_m=0.05, drop_gap_m=0.016)
+-    if placed_soup == False:
+-        return False
+-    sauce_id = skills.look_closer('tomato sauce', exclude=(soup_id,))
++    placed_soup = False
++    if soup_id != None:
++        picked_soup = skills.pick(soup_id, 'can', approach_m=0.055, lift_m=0.035, grasp_rank=0)
++        if picked_soup == False:
++            picked_soup = skills.pick(soup_id, 'can', approach_m=0.07, lift_m=0.03, grasp_rank=1)
++        if picked_soup == True:
++            placed_soup = skills.place(soup_id, basket_id, avoid=(), reserve_slot=True, clearance_m=0.05, drop_gap_m=0.016)
++    soup_exclude = ()
++    if soup_id != None:
++        soup_exclude = (soup_id,)
++    sauce_id = skills.look_closer('tomato sauce', exclude=soup_exclude)
+     if sauce_id == None:
+         sauce_cands = skills.candidates('tomato sauce')
+         if len(sauce_cands) > 0 and 'id' in sauce_cands[0]:
+@@ -33,7 +33,10 @@
+         picked_sauce = skills.pick(sauce_id, 'can', approach_m=0.07, lift_m=0.03, grasp_rank=1)
+     if picked_sauce == False:
+         return False
+-    placed_sauce = skills.place(sauce_id, basket_id, avoid=(soup_id,), reserve_slot=False, clearance_m=0.05, drop_gap_m=0.016)
++    placed_sauce = skills.place(sauce_id, basket_id, avoid=soup_exclude, reserve_slot=False, clearance_m=0.05, drop_gap_m=0.016)
+     if placed_sauce == False:
+         return False
+-    return skills.in_container(soup_id, basket_id) and skills.in_container(sauce_id, basket_id)
++    sauce_ok = placed_sauce and skills.in_container(sauce_id, basket_id)
++    if placed_soup == True:
++        return skills.in_container(soup_id, basket_id) and sauce_ok
++    return sauce_ok

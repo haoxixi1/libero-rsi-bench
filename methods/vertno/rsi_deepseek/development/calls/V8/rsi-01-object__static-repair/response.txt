@@ -1,0 +1,20 @@
+{
+  "edits": [
+    {
+      "old": "def _text(value):\n    if value is None:\n        return ''\n    return str(value).lower()",
+      "new": "def _text(value):\n    if value is None:\n        return ''\n    return value"
+    },
+    {
+      "old": "    for word in q.split(' '):\n        if len(word) >= 5 and word in t:\n            return True\n    return False",
+      "new": "    for word in _words(q):\n        if len(word) >= 5 and word in t:\n            return True\n    return False\n\n\ndef _words(text):\n    out = []\n    cur = ''\n    for i in range(len(text)):\n        ch = text[i]\n        if ch == ' ':\n            if cur != '':\n                out.append(cur)\n                cur = ''\n        else:\n            cur = cur + ch\n    if cur != '':\n        out.append(cur)\n    return out"
+    },
+    {
+      "old": "def _candidates(skills, query):",
+      "new": "def _score_key(item):\n    return item[0]\n\n\ndef _candidates(skills, query):"
+    },
+    {
+      "old": "    scored.sort(key=lambda item: item[0], reverse=True)",
+      "new": "    scored = sorted(scored, key=_score_key, reverse=True)"
+    }
+  ]
+}

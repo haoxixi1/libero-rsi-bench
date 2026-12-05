@@ -1,0 +1,660 @@
+We need produce JSON object with four keys spatial, object, goal, long, each value complete executable Python source string defining run(api, skills, task_meta). Need write robust policies using skills manual.
+
+We need think carefully about skills semantics. We return only JSON. Need code strings.
+
+Let's design each.
+
+Key skills:
+- detect_3d(query, camera='agentview') returns list candidates dicts.
+- locate(query, between=(), exclude=()) grounded id.
+- look_closer(query, exclude=()) verified id.
+- read_package.
+- rank_between.
+- propose_grasps.
+- pick(track_id,kind,approach_m=.085,lift_m=.115,grasp_rank=None) boolean
+- place(track_id,container_id,avoid=(),reserve_slot=False,...) boolean
+- open_drawer(...) boolean
+- move_to etc.
+
+Need use measured poses no hardcoded coords.
+
+Task spatial: "pick up the black bowl between the plate and the ramekin and place it on the plate". Need locate bowl between plate and ramekin. rank_between(target_query='black bowl', first_query='plate', second_query='ramekin')? It returns accepted target_id first_id second_id. Then find plate id. Use rank_between if accepted. Could also detect queries. Need pick bowl and place on plate. pick with kind rim probably (bowl). place(track_id, container_id). Need ensure container_id plate. rank_between gives first_id/second_id but which is plate? first_query plate -> first_id. Use target_id bowl. Could use locate('black bowl'), detect. But between relation key. rank_between likely best.
+
+Policy spatial:
+```
+def run(api, skills, task_meta):
+    bowl = None; plate = None
+    try:
+        r = skills.rank_between('black bowl','plate','ramekin')
+        if isinstance(r,dict) and r.get('status')=='accepted':
+            bowl = r.get('target_id'); plate = r.get('first_id')
+    except: pass
+    if bowl is None:
+        bowl = skills.locate('black bowl') or skills.locate('bowl')
+    if plate is None:
+        plate = skills.locate('plate')
+    if bowl is None: return False
+    if not skills.pick(bowl, 'rim'): 
+        # retry maybe alternative rank/grasp
+        b2 = skills.locate('black bowl')
+        if b2 is not None: bowl=b2
+        if not skills.pick(bowl,'rim',grasp_rank=0): return False
+    if plate is None:
+        plate = skills.locate('plate')
+    if plate is None:
+        # use detect
+        cands = skills.detect_3d('plate')
+        ...
+    ok = skills.place(bowl, plate)
+    return ok
+```
+Need careful: container_id plate. If plate None maybe detect first. Also bowl may be detected. Avoid hardcoding.
+
+Task object: "pick up alphabet soup and place it in the basket". Need identify product. locate('alphabet soup') requires observed identity evidence? It says product names require observed identity evidence; 'can' alone doesn't identify a product. So need read_package or look_closer. read_package(cand_id=None,query='alphabet soup') can verify. Need find candidates and verify. Approach:
+- candidates = detect_3d('alphabet soup') maybe returns product category candidates unverified; or detect_3d('can')
+- For a small number candidates (bounded by budget), call read_package(cand['id'], query='alphabet soup') or read_package(query='alphabet soup') maybe it finds. But read_package can move wrist and costs macros? says can move wrist, returns macros_used. Need budget 15 object; okay.
+- Also locate('alphabet soup') might return verified id? Could try.
+- look_closer('alphabet soup') returns verified id.
+- Then pick(track_id, kind='can') maybe soup can. place to basket.
+Need container basket id via locate('basket') or detect.
+
+Task long: "put both alphabet soup and tomato sauce in basket". Need verify two products, pick and place both, max 25. Need pick soup, place in basket; pick tomato sauce, place basket with avoid? place accepts avoid already deposited ids. Also maybe reserve_slot for first? If soup placed first then tomato sauce with avoid=(soup). We need container basket. Need read package for both.
+
+Task goal: "open the middle drawer of the cabinet". Use skills.open_drawer(). It identifies middle bar and cabinet normal. Returns bool. Simple. But maybe need detect cabinet query? open_drawer no args. Just call. Possibly retry. Could use detect_3d('cabinet')? open_drawer says identifies a middle bar and cabinet normal from depth. Just call once maybe retry 2-3 times. Budget 15.
+
+Need produce executable Python strings with no imports. Use skill calls. Need robust with try/except? Python subset supports if/for, no while. Try/except? Not listed but maybe allowed? "Named functions, if/for, tuple unpacking including _, subscripts, dict.get..." It doesn't mention try/except; probably avoid try/except. Use safe helper functions.
+
+Need know whether returned dict access via .get is okay. They say read records through fields rather than attributes. Use get.
+
+Need think about locate returns id or None, maybe str/int. detect_3d list. Need helper to get candidate ids. We can define nested helper functions. Need no imports. Use list comprehensions bounded. The code is a string.
+
+Important: "Use their measured return values." For moves, use skill return values. We need not hardcode positions.
+
+Need consider pick returns Boolean. After pick fail, can attempt alternatives. propose_grasps optionally. But pick with grasp_rank tries next geometric option after failure unless rank supplied. So can call pick multiple times with same track? It says after failure, a new pick tries next geometric option unless rank supplied. Good.
+
+Place: "Requires a high-level grasp." pick sets semantic ownership. If pick_at used, place won't work. Use pick.
+
+Spatial: Need black bowl between plate and ramekin. rank_between returns accepted target_id, first_id, second_id. But maybe target_id is bowl. Need determine which is plate. Since first_query 'plate', first_id plate. Good.
+
+Could also use rank_between for target if accepted; set plate=first_id. If not, use locate.
+
+When placing bowl on plate, place(bowl, plate). Does place require container id from grounded object. yes.
+
+Potential issue bowl picked kind rim. propose_grasps kind rim. pick(track_id,kind='rim').
+
+Need create code per key.
+
+Let's write helper functions inside each run. Since no imports, math available globally maybe. Use functions.
+
+Need ensure code uses only supported. Avoid f-strings? Not listed. Use .format? Not listed. Just no strings formatting needed.
+
+Try to avoid `while`. Use for loops range small.
+
+Need maybe check `r.get('status') == 'accepted'`. rank_between returns dict. Good.
+
+Need get candidates: `cands = skills.detect_3d('alphabet soup')`; if None, `[]`. Each c may be dict. id = c.get('id'). For product verification, read_package(cand_id=..., query='alphabet soup'). Return dict verified true. Or read_package(query='alphabet soup') without id. Use loop.
+
+Need bound loops to macro budget. For object: max 15, use up to 3 read_package attempts. But read_package may move wrist and uses macros; each read could be 1-2. Need okay. Could first call look_closer('alphabet soup') returns verified id, likely efficient. Then fallback read_package candidates. Use look_closer maybe.
+
+Which is more appropriate? "look_closer(query,exclude=()) Actively seek package identity; returns a verified id or None." That seems direct. "read_package(cand_id=None,query=None...)" Queries product. We can call read_package(query='alphabet soup') directly maybe it locates and verifies. But it may return id even without cand. Let's design:
+
+```
+def find_product(query, max_reads=4):
+    vid = skills.locate(query)
+    if vid is not None:
+        # locate product names requires observed identity evidence; if returns, good.
+        return vid
+    vid = skills.look_closer(query)
+    if vid is not None:
+        return vid
+    cands = skills.detect_3d(query)
+    if not cands:
+        cands = skills.detect_3d('can')
+    for c in cands[:max_reads]:
+        cid=c.get('id')
+        if cid is None: continue
+        r=skills.read_package(cand_id=cid, query=query)
+        if r.get('verified') and r.get('id') is not None:
+            return r.get('id')
+    return None
+```
+But `locate(query)` for product may return id if identity evidence cached? It says product names require observed identity evidence; 'can' alone doesn't identify. If no evidence, None. Fine.
+Maybe `look_closer` before detect? It may actively seek and verify. Use it.
+
+Need also find basket:
+```
+def find_container(name):
+    cid = skills.locate(name)
+    if cid is not None: return cid
+    cands = skills.detect_3d(name)
+    for c in cands: return c.get('id')
+    return None
+```
+Could use detect_3d('basket').
+
+But place uses container_id and earlier observed container center/rim. If locate returns id, likely from detect. Good.
+
+If container id None after pick, can search again. Important: at start, need know basket before picking? Place only needs after pick. But to plan maybe check. We can find basket at start; if None, still try pick? Better find both before pick. If no basket, maybe detect with 'basket'.
+
+Long: Need two products and basket. Budget 25. Sequence: find soup, find sauce, find basket. Then pick soup, place basket (maybe reserve_slot=True? `reserve_slot` reserves room for another item. Since two items, for first place use reserve_slot=True perhaps. Then pick sauce, place with avoid=(soup,) and maybe reserve_slot=False). But place avoid accepts already deposited ids. If soup id used as avoid. Good.
+Potential issue after placing soup, container center/rim measured earlier. place says uses earlier observed container center and rim; no repeat sight required. Good.
+
+Order maybe pick soup place, then sauce. If one fails, maybe retry. Need budget. Could try to pick each with up to 2 calls. Place maybe 2 calls. Long 25 enough. Object 15.
+
+Need think about pick's `kind` parameter: "kind rim or can". Alphabet soup can -> kind='can'. Tomato sauce -> can. Bowl -> rim. Basket container.
+
+Need identify product ids: read_package returns id. If `look_closer` returns id maybe. Good.
+
+Could use `propose_grasps` for grasp ranks? Not necessary. pick handles.
+
+Need code strings with proper indentation and escaping in JSON. We can output JSON with strings containing \n. Need ensure valid JSON. We'll create Python code text.
+
+Let's write each module.
+
+Common helper patterns. Since each is independent, duplicate.
+
+Need consider if skill returns non-dict? Use isinstance checks. Python supports isinstance. Use.
+
+Spatial code:
+
+```
+def run(api, skills, task_meta):
+    bowl = None
+    plate = None
+    r = skills.rank_between('black bowl', 'plate', 'ramekin')
+    if isinstance(r, dict) and r.get('status') == 'accepted':
+        bowl = r.get('target_id')
+        plate = r.get('first_id')
+    if bowl is None:
+        bowl = skills.locate('black bowl')
+    if bowl is None:
+        bowl = skills.locate('bowl')
+    if plate is None:
+        plate = skills.locate('plate')
+    if plate is None:
+        cands = skills.detect_3d('plate')
+        if cands:
+            for c in cands:
+                if c.get('id') is not None:
+                    plate = c.get('id')
+                    break
+    if bowl is None:
+        cands = skills.detect_3d('black bowl')
+        if cands:
+            for c in cands:
+                if c.get('id') is not None:
+                    bowl = c.get('id')
+                    break
+    if bowl is None or plate is None:
+        return False
+    ok = skills.pick(bowl, 'rim')
+    if not ok:
+        ok = skills.pick(bowl, 'rim')
+    if not ok:
+        return False
+    if plate is None:
+        plate = skills.locate('plate')
+    if plate is None:
+        return False
+    ok = skills.place(bowl, plate)
+    if not ok:
+        ok = skills.place(bowl, plate)
+    return ok
+```
+
+But after first pick failure, second pick same bowl tries next geometric option. Good. If first pick succeeds but place fails, second place may still work if grasp retained? Place failing might have opened? unclear. But okay.
+
+Could if bowl id changed? no.
+
+Maybe rank_between target query "black bowl" first "plate" second "ramekin"; if accepted first_id is plate. Good. Could also use first_id or second_id? fine.
+
+Object code:
+
+Need helper `_find_product`. Define nested function:
+```
+def run(api, skills, task_meta):
+    def find_product(query):
+        vid = skills.locate(query)
+        if vid is not None:
+            return vid
+        vid = skills.look_closer(query)
+        if vid is not None:
+            return vid
+        cands = skills.detect_3d(query)
+        if not cands:
+            cands = skills.detect_3d('can')
+        if cands:
+            for c in cands[:4]:
+                cid = c.get('id')
+                if cid is None:
+                    continue
+                r = skills.read_package(cand_id=cid, query=query)
+                if isinstance(r, dict) and r.get('verified') and r.get('id') is not None:
+                    return r.get('id')
+        # final attempt direct read
+        r = skills.read_package(query=query)
+        if isinstance(r, dict) and r.get('verified') and r.get('id') is not None:
+            return r.get('id')
+        return None
+    def find_container(query):
+        cid = skills.locate(query)
+        if cid is not None:
+            return cid
+        cands = skills.detect_3d(query)
+        if cands:
+            for c in cands:
+                if c.get('id') is not None:
+                    return c.get('id')
+        return None
+    soup = find_product('alphabet soup')
+    basket = find_container('basket')
+    if soup is None or basket is None:
+        return False
+    ok = skills.pick(soup, 'can')
+    if not ok:
+        ok = skills.pick(soup, 'can')
+    if not ok:
+        return False
+    if basket is None:
+        basket = find_container('basket')
+    if basket is None:
+        return False
+    ok = skills.place(soup, basket)
+    if not ok:
+        ok = skills.place(soup, basket)
+    return ok
+```
+Potential issue `find_product` uses `cands[:4]` slicing supported? Subscripts yes likely. Bounded comprehensions. Could use for i in range(min(4,len(cands))): c=cands[i]. Safe. Use that.
+
+But `skills.locate(query)` for product might return a candidate id not verified? Manual says product names require observed identity evidence, so likely None if not. okay.
+
+`look_closer` actively seek; it may move wrist and consume macros. Object budget 15; okay.
+
+Long code: similar but two products. Need not exceed 25. find_product for soup and sauce could each call look_closer+read. Maybe 2-6 macros. Pick/place each ~3-5. Fine.
+
+Long code:
+```
+def run(api, skills, task_meta):
+    def find_product(query):
+        vid = skills.locate(query)
+        if vid is not None: return vid
+        vid = skills.look_closer(query)
+        if vid is not None: return vid
+        cands = skills.detect_3d(query)
+        if not cands: cands = skills.detect_3d('can')
+        if cands:
+            n = len(cands)
+            if n > 5: n = 5
+            for i in range(n):
+                c = cands[i]
+                cid = c.get('id')
+                if cid is None: continue
+                r = skills.read_package(cand_id=cid, query=query)
+                if isinstance(r, dict) and r.get('verified') and r.get('id') is not None:
+                    return r.get('id')
+        r = skills.read_package(query=query)
+        if isinstance(r, dict) and r.get('verified') and r.get('id') is not None:
+            return r.get('id')
+        return None
+    def find_container(query):
+        cid = skills.locate(query)
+        if cid is not None: return cid
+        cands = skills.detect_3d(query)
+        if cands:
+            for i in range(len(cands)):
+                c = cands[i]
+                if c.get('id') is not None: return c.get('id')
+        return None
+    soup = find_product('alphabet soup')
+    sauce = find_product('tomato sauce')
+    basket = find_container('basket')
+    if soup is None or sauce is None or basket is None:
+        return False
+    # soup first
+    ok = skills.pick(soup, 'can')
+    if not ok:
+        ok = skills.pick(soup, 'can')
+    if not ok:
+        # try sauce first if soup fails
+        soup_failed = True
+    ...
+```
+Need avoid complicated. Could define a helper `pick_and_place(item, container, avoid, reserve)`. But pick and place booleans.
+
+We need ensure both. If soup fails, maybe still try sauce? But instruction both, likely failure. Better attempt soup up to 2, if fail return False? But maybe wrong product ID; could refind. Need robust.
+
+Design:
+```
+    placed_soup = False
+    ok = skills.pick(soup, 'can')
+    if not ok:
+        # maybe re-find soup and retry once
+        soup2 = find_product('alphabet soup')
+        if soup2 is not None:
+            soup = soup2
+            ok = skills.pick(soup, 'can')
+    if ok:
+        if skills.place(soup, basket, reserve_slot=True):
+            placed_soup = True
+    if not placed_soup:
+        # try to place again? If pick ok but place failed, retry place
+        if ok:
+            placed_soup = skills.place(soup, basket, reserve_slot=True)
+    # If not placed_soup, still maybe sauce? But both requirement fails. Return False? Could try.
+```
+But if first place fails due no slot? reserve. Hmm.
+
+Maybe simpler and likely accepted: pick soup, place reserve, pick sauce, place avoid. Use retries.
+
+Need think about `avoid` expects already deposited ids. If soup placed, pass avoid=(soup,). If soup place failed but soup still held? Then can't pick sauce. If place failed after opening, grasp may be lost. Hard. But official success likely if actions succeed.
+
+Potential issue `place(... reserve_slot=True)` for first may reserve room. For second maybe no reserve. Good.
+
+Long code could:
+```
+    ok = skills.pick(soup, 'can')
+    if not ok:
+        ok = skills.pick(soup, 'can')
+    if not ok:
+        return False
+    placed = skills.place(soup, basket, reserve_slot=True)
+    if not placed:
+        placed = skills.place(soup, basket)
+    if not placed:
+        return False
+    ok = skills.pick(sauce, 'can')
+    if not ok:
+        ok = skills.pick(sauce, 'can')
+    if not ok:
+        return False
+    placed2 = skills.place(sauce, basket, avoid=(soup,))
+    if not placed2:
+        placed2 = skills.place(sauce, basket, avoid=(soup,))
+    return placed2
+```
+This is clear. But if soup is not placed, return false. Good.
+
+Need ensure `avoid=(soup,)` tuple. Yes.
+
+But maybe after placing soup, the `basket` id remains same. Good.
+
+Goal code:
+```
+def run(api, skills, task_meta):
+    ok = skills.open_drawer()
+    if not ok:
+        ok = skills.open_drawer()
+    if not ok:
+        ok = skills.open_drawer()
+    return ok
+```
+Maybe detect cabinet to ensure? open_drawer identifies middle bar. Simple.
+
+Need ensure code strings are truly executable source. No markdown. JSON.
+
+Need include exactly four keys. Values source strings. Need escape newlines and quotes. We can output JSON object. The final answer should be JSON only.
+
+Let's refine policies to be safe with API semantics.
+
+Consider "The same fixed public skills serve every policy. Use their measured return values." We should maybe use `hand_state` after pick to verify? It says pick checks measured finger opening after lift, contact signal not proof identity. We can rely. For place, high-level grasp requires. Could check `skills.hand_state().get('state') == 'held'`? Maybe. But not necessary. However robust: after pick, if not ok but hand_state says uncertain? recover_grasp? Not needed.
+
+Maybe for pick retry we should use `pick(track_id, kind, grasp_rank=...)`? Without rank, a new pick tries next option. So repeated pick same track is good. But if pick failed and object moved, maybe track id stale? Could re-locate. For object, after failed pick, re-find product maybe. But budget. Could do one retry with same id then re-find. We'll keep.
+
+Need avoid calling `find_product` many times if it uses look_closer and read. For long, two calls okay. But if first call fails due no candidates, direct read. Fine.
+
+Potential issue `skills.read_package(cand_id=cid, query=query)` may return dict with `verified` true but id not included? Manual says returns dict verified,id,matched_query... so id yes.
+
+Need possibly use `read_package` with `side='auto'` default. Good.
+
+Need `skills.detect_3d('can')` if product query no candidates. For alphabet soup, detect_3d('alphabet soup') may find product category candidates. If not, 'can' broad. For tomato sauce, also can. Good.
+
+Spatial: Maybe `rank_between` requires target query 'bowl' not 'black bowl'? query can be "black bowl". Use both fallback. Could try `rank_between('bowl','plate','ramekin')` if first fails? Maybe. We can attempt two rank_between calls. But each passive free. Implement:
+```
+r = skills.rank_between('black bowl','plate','ramekin')
+if not accepted:
+    r = skills.rank_between('bowl','plate','ramekin')
+```
+Then set. Good.
+
+Need find plate robust: if rank accepted first_id is plate; if not locate('plate'), detect. Good.
+
+When pick bowl, kind='rim'. If pick fails, maybe propose_grasps and pick rank? But pick without rank tries next. Fine.
+
+Could also use `skills.locate('black bowl')` maybe returns id. Good.
+
+Need consider container plate id could be same as bowl? no.
+
+Now the JSON. Need encode newline as \n. We can construct manually. Need no actual newlines inside strings? JSON can contain escaped \n. We'll output compact-ish. Must ensure valid JSON: all quotes inside code escaped? In JSON string, any double quote inside code must be escaped. Our code uses single quotes for strings, so no double quotes except maybe none. Good. We can use single quotes in Python code. JSON string delimited by double quotes, so single quotes fine. Newlines escaped as \n. Indentation can use spaces after \n. Need be careful with backslashes? None.
+
+Let's draft exact code.
+
+Spatial code text:
+
+```
+def run(api, skills, task_meta):
+    bowl = None
+    plate = None
+    r = skills.rank_between('black bowl', 'plate', 'ramekin')
+    if not (isinstance(r, dict) and r.get('status') == 'accepted'):
+        r = skills.rank_between('bowl', 'plate', 'ramekin')
+    if isinstance(r, dict) and r.get('status') == 'accepted':
+        bowl = r.get('target_id')
+        plate = r.get('first_id')
+    if bowl is None:
+        bowl = skills.locate('black bowl')
+    if bowl is None:
+        bowl = skills.locate('bowl')
+    if plate is None:
+        plate = skills.locate('plate')
+    if plate is None:
+        cands = skills.detect_3d('plate')
+        if cands:
+            n = len(cands)
+            for i in range(n):
+                cid = cands[i].get('id')
+                if cid is not None:
+                    plate = cid
+                    break
+    if bowl is None:
+        cands = skills.detect_3d('black bowl')
+        if not cands:
+            cands = skills.detect_3d('bowl')
+        if cands:
+            n = len(cands)
+            for i in range(n):
+                cid = cands[i].get('id')
+                if cid is not None:
+                    bowl = cid
+                    break
+    if bowl is None or plate is None:
+        return False
+    ok = skills.pick(bowl, 'rim')
+    if not ok:
+        ok = skills.pick(bowl, 'rim')
+    if not ok:
+        return False
+    ok = skills.place(bowl, plate)
+    if not ok:
+        ok = skills.place(bowl, plate)
+    return ok
+```
+
+Potential issue `r` may be undefined if first call raises? Skills likely no raise. Fine.
+
+Object code text:
+
+```
+def run(api, skills, task_meta):
+    def find_product(query):
+        vid = skills.locate(query)
+        if vid is not None:
+            return vid
+        vid = skills.look_closer(query)
+        if vid is not None:
+            return vid
+        cands = skills.detect_3d(query)
+        if not cands:
+            cands = skills.detect_3d('can')
+        if cands:
+            n = len(cands)
+            if n > 4:
+                n = 4
+            for i in range(n):
+                cid = cands[i].get('id')
+                if cid is None:
+                    continue
+                rec = skills.read_package(cand_id=cid, query=query)
+                if isinstance(rec, dict) and rec.get('verified') and rec.get('id') is not None:
+                    return rec.get('id')
+        rec = skills.read_package(query=query)
+        if isinstance(rec, dict) and rec.get('verified') and rec.get('id') is not None:
+            return rec.get('id')
+        return None
+    def find_container(query):
+        cid = skills.locate(query)
+        if cid is not None:
+            return cid
+        cands = skills.detect_3d(query)
+        if cands:
+            n = len(cands)
+            for i in range(n):
+                cid = cands[i].get('id')
+                if cid is not None:
+                    return cid
+        return None
+    soup = find_product('alphabet soup')
+    basket = find_container('basket')
+    if soup is None or basket is None:
+        return False
+    ok = skills.pick(soup, 'can')
+    if not ok:
+        ok = skills.pick(soup, 'can')
+    if not ok:
+        return False
+    ok = skills.place(soup, basket)
+    if not ok:
+        ok = skills.place(soup, basket)
+    return ok
+```
+
+Potential issue if `find_product` uses look_closer and returns id, but is it verified? look_closer returns verified id. Good.
+
+Maybe `read_package(query=query)` without cand_id could be costly and maybe ambiguous. Fine.
+
+Long code text:
+
+```
+def run(api, skills, task_meta):
+    def find_product(query):
+        vid = skills.locate(query)
+        if vid is not None:
+            return vid
+        vid = skills.look_closer(query)
+        if vid is not None:
+            return vid
+        cands = skills.detect_3d(query)
+        if not cands:
+            cands = skills.detect_3d('can')
+        if cands:
+            n = len(cands)
+            if n > 5:
+                n = 5
+            for i in range(n):
+                cid = cands[i].get('id')
+                if cid is None:
+                    continue
+                rec = skills.read_package(cand_id=cid, query=query)
+                if isinstance(rec, dict) and rec.get('verified') and rec.get('id') is not None:
+                    return rec.get('id')
+        rec = skills.read_package(query=query)
+        if isinstance(rec, dict) and rec.get('verified') and rec.get('id') is not None:
+            return rec.get('id')
+        return None
+    def find_container(query):
+        cid = skills.locate(query)
+        if cid is not None:
+            return cid
+        cands = skills.detect_3d(query)
+        if cands:
+            n = len(cands)
+            for i in range(n):
+                cid = cands[i].get('id')
+                if cid is not None:
+                    return cid
+        return None
+    soup = find_product('alphabet soup')
+    sauce = find_product('tomato sauce')
+    basket = find_container('basket')
+    if soup is None or sauce is None or basket is None:
+        return False
+    ok = skills.pick(soup, 'can')
+    if not ok:
+        ok = skills.pick(soup, 'can')
+    if not ok:
+        return False
+    placed = skills.place(soup, basket, reserve_slot=True)
+    if not placed:
+        placed = skills.place(soup, basket)
+    if not placed:
+        return False
+    ok = skills.pick(sauce, 'can')
+    if not ok:
+        ok = skills.pick(sauce, 'can')
+    if not ok:
+        return False
+    placed = skills.place(sauce, basket, avoid=(soup,))
+    if not placed:
+        placed = skills.place(sauce, basket, avoid=(soup,))
+    return placed
+```
+
+Potential issue: If `find_product('tomato sauce')` before soup pick uses look_closer and read_package, maybe moves wrist; okay. But budget 25. Could finding both before manipulation cause wrist camera moves; fine.
+
+But maybe better to find soup, pick/place, then find sauce to avoid wrist moving near? Not critical. But object identities. Actually read_package can move wrist; doing it before pick could be good. Budget: find soup (look_closer maybe 2 macros), find sauce (2), find basket (0-1), pick/place soup (~6), pick/place sauce (~6). Total ~17. Fine.
+
+Goal code:
+```
+def run(api, skills, task_meta):
+    ok = skills.open_drawer()
+    if not ok:
+        ok = skills.open_drawer()
+    if not ok:
+        ok = skills.open_drawer()
+    return ok
+```
+
+Need maybe use `skills.detect_3d('cabinet')` first? open_drawer identifies middle bar and cabinet normal. No need.
+
+Now final JSON with exactly four keys. Need output valid JSON. Let's ensure escaping of newline. We'll produce:
+
+{"spatial":"def run(api, skills, task_meta):\n    ...", "object":"...", "goal":"...", "long":"..."}
+
+No markdown. Need all code strings. Let's carefully encode. Check no literal tab? fine.
+
+Potential concern: The policy may need to use `task_meta`? Not necessary. Fine.
+
+Potential concern: In `find_product`, `skills.locate(query)` for product might return a string id but not verified; manual says product names require observed identity evidence, but if it returns id it likely has evidence. Good.
+
+Potential concern: `read_package` default side auto can move wrist; if called on candidate id after `look_closer` maybe redundant. Fine.
+
+Potential concern: `place` `avoid` accepts already deposited ids. We pass tuple. Good.
+
+Potential concern: For spatial, if rank_between returns accepted with `first_id` not plate? It says target_id, first_id, second_id corresponding to queries. first_query plate -> first_id. Good. If rank_between not accepted, locate. Good.
+
+Potential concern: For spatial, black bowl between plate and ramekin; `rank_between('black bowl','plate','ramekin')` may require target query "black bowl" but maybe returns status accepted only if target between. Good.
+
+Potential issue: `r = skills.rank_between(...)` then second call overwrites even if first call returns accepted? Code:
+```
+r = skills.rank_between('black bowl',...)
+if not (isinstance(r,dict) and r.get('status')=='accepted'):
+    r = skills.rank_between('bowl',...)
+```
+Okay.
+
+Need maybe if bowl id from rank but plate id is first_id; if first_id is None but second_id maybe plate? If queries reversed? no.
+
+Need maybe if plate is None after rank but bowl not none, locate plate. We do.
+
+Now final. Ensure JSON valid: code strings contain single quotes only. Use escaped newline \n. Need escape backslash? no. Use `\n` actual backslash+n. In final answer, we type `\n` sequences. JSON parser will interpret. Good.
+
+Let's produce final JSON exactly.

@@ -1,0 +1,11 @@
+{
+  "native_dev_trace_pair": true,
+  "planted_faults_detected": [
+    "camera",
+    "step budget",
+    "service",
+    "evidence path"
+  ],
+  "sealed_reads": 0,
+  "shared_rollout_counted_once": true
+}

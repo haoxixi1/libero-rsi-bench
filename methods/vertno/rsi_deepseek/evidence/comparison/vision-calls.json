@@ -1,0 +1,28 @@
+{
+  "physical_episodes_checked": 265,
+  "zero_action_episodes_with_zero_model_calls": [
+    "sood_014",
+    "sood_016",
+    "sood_018",
+    "sood_072",
+    "sood_073",
+    "sood_074",
+    "sood_099",
+    "sood_104",
+    "sood_099",
+    "sood_104"
+  ],
+  "episode_vision_events_by_provider": {
+    "llama.cpp": 4318
+  },
+  "tokens_from_vision_events": {
+    "prompt_tokens": 1462742,
+    "completion_tokens": 102136
+  },
+  "official_llm_total_calls": 4318,
+  "official_prompt_tokens": 1462742,
+  "official_completion_tokens": 102136,
+  "cloud_policy_writer_calls_in_final_test": 0,
+  "archived_report_sha256": "5d008541ab2f7e371795edc3a3403f35f93c9f6fefd3db1d89f9ae34b404d06f",
+  "loose_corrected_report_sha256": "457ea52c7ecea2ca9f2a91333fdd52c97d9395e4b84d279e5c68833d753d18c2"
+}

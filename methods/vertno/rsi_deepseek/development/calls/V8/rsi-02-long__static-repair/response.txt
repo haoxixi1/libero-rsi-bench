@@ -1,0 +1,1 @@
+{"edits":[{"old":"    n = name.lower()","new":"    n = name"},{"old":"    good.sort(reverse=True)","new":"    good = sorted(good, reverse=True)"}]}

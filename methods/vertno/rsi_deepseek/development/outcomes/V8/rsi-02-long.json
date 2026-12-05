@@ -1,0 +1,18 @@
+{
+  "by_start": {},
+  "candidate_evidence": {},
+  "error": "line 42: unsupported policy expression Name",
+  "executed_episodes": 0,
+  "first_sha256": "e557fd65a5bed89b2ee5aad0749d360461feb105dd7a1b33ea4d786d02ad21a0",
+  "healthy": false,
+  "hypothesis": "In example-2, the parent failed because product grounding fell back to the highest-scoring 3D candidate without checking its package kind, selecting a carton (a4) instead of the remaining tomato-sauce can. Filtering candidates by expected product kind and verifying identity before grasping should select the can (a2), allow a successful pick and placement, and produce official success with both target products in the basket.",
+  "label": "rsi-02-long",
+  "not_shown_to_model": [],
+  "promoted": false,
+  "public_feedback": [],
+  "robot_calls_preserved": true,
+  "round": 2,
+  "second_sha256": "bda043fb8c844c1b7f8c8bfcb4c01e2d433f54b2438b2ef1a603315b63c19cd6",
+  "status": "static_rejected",
+  "task": "long"
+}

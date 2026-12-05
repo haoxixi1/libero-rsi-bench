@@ -1,0 +1,47 @@
+{
+  "depth": {
+    "agentview": [
+      256,
+      256,
+      1
+    ],
+    "wrist": [
+      256,
+      256,
+      1
+    ]
+  },
+  "extrinsics": {
+    "agentview": [
+      4,
+      4
+    ],
+    "robot0_eye_in_hand": [
+      4,
+      4
+    ]
+  },
+  "images": {
+    "agentview": [
+      256,
+      256,
+      3
+    ],
+    "wrist": [
+      256,
+      256,
+      3
+    ]
+  },
+  "instruction": "could you put the black bowl on the plate for me its the one sitting between the plate and the ramekin",
+  "intrinsics": {
+    "agentview": [
+      3,
+      3
+    ],
+    "robot0_eye_in_hand": [
+      3,
+      3
+    ]
+  }
+}

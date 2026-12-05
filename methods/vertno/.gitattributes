@@ -1,0 +1,11 @@
+# Audit files include exact-byte hashes; preserve their recorded bytes on every checkout.
+*.csv -text
+*.json -text
+*.jsonl -text
+*.txt -text
+*.py -text
+*.diff -text
+*.patch -text
+*.png binary
+*.md text eol=lf
+

@@ -1,0 +1,47 @@
+{
+  "depth": {
+    "agentview": [
+      256,
+      256,
+      1
+    ],
+    "wrist": [
+      256,
+      256,
+      1
+    ]
+  },
+  "extrinsics": {
+    "agentview": [
+      4,
+      4
+    ],
+    "robot0_eye_in_hand": [
+      4,
+      4
+    ]
+  },
+  "images": {
+    "agentview": [
+      256,
+      256,
+      3
+    ],
+    "wrist": [
+      256,
+      256,
+      3
+    ]
+  },
+  "instruction": "pick up the darkcolored rounded container between the flat dish for main courses and the small ceramic dish typically used for baking and serving and place it on the flat dish for main courses",
+  "intrinsics": {
+    "agentview": [
+      3,
+      3
+    ],
+    "robot0_eye_in_hand": [
+      3,
+      3
+    ]
+  }
+}

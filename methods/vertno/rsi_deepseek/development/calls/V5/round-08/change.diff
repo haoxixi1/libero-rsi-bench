@@ -1,0 +1,36 @@
+--- a/task_long.py
++++ b/task_long.py
+@@ -8,9 +8,16 @@
+     if first is None:
+         return False
+     ok = skills.pick(first, "can", approach_m=0.055, lift_m=0.032, grasp_rank=0)
++    status = skills.last_status()
++    if not ok and status is not None and "status" in status and status["status"] == "observation_gap":
++        ok = skills.pick(first, "can", approach_m=0.075, lift_m=0.04, grasp_rank=1)
+     if not ok:
+         return False
+-    ok = skills.place(first, basket, reserve_slot=True, clearance_m=0.032, drop_gap_m=0.016)
++    skills.observe_container(basket, side="near")
++    ok = skills.place(first, basket, reserve_slot=True, clearance_m=0.04, drop_gap_m=0.02)
++    if not ok and skills.holding(first):
++        skills.observe_container(basket, side="far")
++        ok = skills.place(first, basket, reserve_slot=True, clearance_m=0.05, drop_gap_m=0.024)
+     if not ok:
+         return False
+     second = skills.look_closer("tomato sauce")
+@@ -19,7 +26,14 @@
+     if second is None:
+         return False
+     ok = skills.pick(second, "can", approach_m=0.055, lift_m=0.032, grasp_rank=0)
++    status = skills.last_status()
++    if not ok and status is not None and "status" in status and status["status"] == "observation_gap":
++        ok = skills.pick(second, "can", approach_m=0.075, lift_m=0.04, grasp_rank=1)
+     if not ok:
+         return False
+-    ok = skills.place(second, basket, avoid=(first,), clearance_m=0.032, drop_gap_m=0.016)
++    skills.observe_container(basket, side="near")
++    ok = skills.place(second, basket, avoid=(first,), reserve_slot=True, clearance_m=0.04, drop_gap_m=0.02)
++    if not ok and skills.holding(second):
++        skills.observe_container(basket, side="far")
++        ok = skills.place(second, basket, avoid=(first,), reserve_slot=True, clearance_m=0.05, drop_gap_m=0.024)
+     return ok

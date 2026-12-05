@@ -1,0 +1,11 @@
+--- a/task_long.py
++++ b/task_long.py
+@@ -25,7 +25,7 @@
+         soup_exclude = (soup_id,)
+     sauce_id = skills.look_closer('tomato sauce', exclude=soup_exclude)
+     if sauce_id == None:
+-        sauce_id = skills.locate('tomato sauce')
++        sauce_id = skills.locate('tomato sauce', exclude=soup_exclude)
+     if sauce_id == None:
+         sauce_cands = skills.candidates('tomato sauce')
+         if len(sauce_cands) > 0 and 'id' in sauce_cands[0]:

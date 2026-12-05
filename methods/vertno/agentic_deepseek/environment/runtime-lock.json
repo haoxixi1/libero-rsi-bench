@@ -1,0 +1,433 @@
+{
+  "assets": {
+    "sim/assets.zip": {
+      "algorithm": "sha256",
+      "checksum": "96764a4bfbdaea98d4411598caeab235458318fe0f549611b93d1a323027b3cf",
+      "revision": "dd2bd61b7d9a6fef1abc52d606e983b41886a149"
+    }
+  },
+  "dependencies": {
+    "gpu": "NVIDIA GeForce RTX 4090, 570.124.04, 24564 MiB",
+    "sim_client": {
+      "Pillow": "12.3.0",
+      "msgpack-numpy": "0.4.8",
+      "mujoco": "2.3.7",
+      "numpy": "1.26.4",
+      "pyzmq": "27.3.0",
+      "robosuite": "1.4.1",
+      "scipy": "1.14.1",
+      "torch": "2.5.1+cpu"
+    },
+    "sim_python": "3.10.12",
+    "v1_lock_sha256": "6055fa683b31886a3f9b5b0406662de7df9c94e35fe68c39d4ff450014b19849",
+    "vision": {
+      "accelerate": "1.16.0",
+      "clip": "1.0",
+      "hydra-core": "1.3.2",
+      "numpy": "2.3.2",
+      "onnxruntime": "1.23.2",
+      "opencv-contrib-python": "4.10.0.84",
+      "opencv-python": "4.10.0.84",
+      "paddleocr": "3.7.0",
+      "paddlex": "3.7.2",
+      "pillow": "11.3.0",
+      "python": "3.12.3",
+      "scipy": "1.16.3",
+      "torch": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "transformers": "4.57.1",
+      "triton": "3.4.0",
+      "ultralytics": "8.4.224"
+    }
+  },
+  "determinism": {
+    "bitwise_repeatability_tested": false,
+    "sim": "original locked dev seed and init_state per episode"
+  },
+  "grasp": {
+    "files": {
+      "graspgen_franka_panda.yml": "3b666d28ffb91001ddb6ba24a2e0c11458478a986b808b493cf6fa9a987c2abd",
+      "graspgen_franka_panda_dis.pth": "e47d703c63b54c2d11fbc1effd43898f251b4147250888541e3b16e9c0d19e1c",
+      "graspgen_franka_panda_gen.pth": "0597583b89b322d42ceb4e596967d6ed68d1b56cba4039895909ccd5bdc66eff"
+    },
+    "metadata": {
+      "cache_identity": "f017b4e55ba15c0f89313cc2bb076689214cad745437bad5fa6e1c2da48ff998",
+      "content_cache": true,
+      "gripper_config": "/root/autodl-tmp/work/codex/Course-Teacher/agent-rsi-v2/models/adithyamurali/GraspGenModels/checkpoints/graspgen_franka_panda.yml",
+      "gripper_name": "franka_panda",
+      "model_name": "diffusion-discriminator",
+      "seed_protocol": "v3-sha256-request-v1"
+    },
+    "port": 5567,
+    "signatures": {
+      "graspgen_franka_panda.yml": [
+        2304,
+        2163268194,
+        4868,
+        1796113862873236893,
+        1796115905116838180
+      ],
+      "graspgen_franka_panda_dis.pth": [
+        2304,
+        2163268195,
+        165853892,
+        1796116670651720055,
+        1796117735104341083
+      ],
+      "graspgen_franka_panda_gen.pth": [
+        2304,
+        2163268196,
+        907408223,
+        1796117181502145595,
+        1796117737820169650
+      ]
+    }
+  },
+  "provider_fingerprint": "sha256:1557336c4425626c3fe4e430c7f60b748b16b7a6eafb52c8ade3c651d4aad4d1",
+  "schema": "air5023-sam31-runtime-v1",
+  "simulator": {
+    "bench_src_sha256": "4b0b7d82ae5d2a23c580d75327cd03ca719121a0ae4c2be31a6dd6c766c29786",
+    "control_mode": "macro_target_eef",
+    "libero_plus_src_sha256": "65e359faff152b8105b0d903cd27f5c7098ccc12a7b377a3db5bbe3add9e7734",
+    "perception_mode": "rgbd_projection",
+    "renderer": "EGL"
+  },
+  "vision": {
+    "artifacts": {
+      "ocr/opencv/cv2.abi3.so": {
+        "bytes": 78819177,
+        "sha256": "460fa53b0fcf667a433a262ea45e42226bea7e87d58ed424fd8d3c62c60130dd"
+      },
+      "ocr_det/inference.json": {
+        "bytes": 312150,
+        "sha256": "0f1a7ec35da36173529c7a60238b7f7919e3831929c3f700ad90ad4896adecd5"
+      },
+      "ocr_det/inference.onnx": {
+        "bytes": 62032837,
+        "sha256": "eb13b44b25bb36f89528b68720af8a61d9cf381176107f465db1757b65d086e1"
+      },
+      "ocr_det/inference.yml": {
+        "bytes": 886,
+        "sha256": "7298d5ead546584af2504d03355f881ac7a7bc0eb1e282d3e159277c1d0af871"
+      },
+      "ocr_rec/inference.json": {
+        "bytes": 221814,
+        "sha256": "0b2e25e990bd072f1bf77d59d67d508bce6c4bd44af6624e0fb27d6da2cd00e8"
+      },
+      "ocr_rec/inference.onnx": {
+        "bytes": 76554979,
+        "sha256": "9c09abf0957f7968c7586464b7397b84ad2387a0497a351af40e9acc71b673ba"
+      },
+      "ocr_rec/inference.yml": {
+        "bytes": 150580,
+        "sha256": "991b700facf5b50a7de193468207d5f4255b538dde0d312ae3b7c7a9b6873129"
+      },
+      "provider/grasp_geometry.py": {
+        "bytes": 22103,
+        "sha256": "7112681b50e080df9c691c443c9985ab41a7412cb122364a9ceadf1ef03d3224"
+      },
+      "provider/identity.py": {
+        "bytes": 21160,
+        "sha256": "c4a086ec6e344db1c8de84a4802c5da6a31f685b135e445668f77e24c5950400"
+      },
+      "provider/identity_worker.py": {
+        "bytes": 2462,
+        "sha256": "e2191048ca8aa7c7d6fdddcdc94da2f43ea42da38436b4587ecac22a7a869b24"
+      },
+      "provider/ocr.py": {
+        "bytes": 1861,
+        "sha256": "7b5a5802b5096b6b4c16991fcd95915ef273d2a19b03d2d40f9049ce8feea50e"
+      },
+      "provider/vision.py": {
+        "bytes": 19289,
+        "sha256": "2285b295a3e050775a5366e80a945c8dff415d07bba2c3bf4f73faf085f77bb1"
+      },
+      "provider/vision_fingerprint.py": {
+        "bytes": 9672,
+        "sha256": "6191d8da471ed634ac7378708e5e5b12acf443bb63d300f4731f454c354b9bc0"
+      },
+      "provider/vision_geometry.py": {
+        "bytes": 9612,
+        "sha256": "e17fd41a73f5ce623ad089b03a9f93336071e1dfc2ea76e3571d2be2abd39943"
+      },
+      "provider/vision_models.py": {
+        "bytes": 15596,
+        "sha256": "c06b45f168bb10954f631b1b27a3fbfb02ca0dccfbaaf54f97699bb9499ef110"
+      },
+      "provider/vision_server.py": {
+        "bytes": 9695,
+        "sha256": "7a90ed88104fbbed7c696ab842fcd0ae276fa5ea1b5deede251363430adc9e31"
+      },
+      "reader/gguf": {
+        "bytes": 17659407264,
+        "sha256": "2a5f3565f39cf885103da591182c1266da64745737b42b452fd3e675369f1211"
+      },
+      "reader/linked/libggml-base.so": {
+        "bytes": 910816,
+        "sha256": "507931c34d2ac42ef8f2191d11e28d86e96b5f217edfba3a53666562230fa832"
+      },
+      "reader/linked/libggml-base.so.0": {
+        "bytes": 910816,
+        "sha256": "507931c34d2ac42ef8f2191d11e28d86e96b5f217edfba3a53666562230fa832"
+      },
+      "reader/linked/libggml-base.so.0.20.0": {
+        "bytes": 910816,
+        "sha256": "507931c34d2ac42ef8f2191d11e28d86e96b5f217edfba3a53666562230fa832"
+      },
+      "reader/linked/libggml-cpu.so": {
+        "bytes": 1140744,
+        "sha256": "71e208452d30ff4f1866796612ebf3fdf90051fb71ca4523376c830c16eb4676"
+      },
+      "reader/linked/libggml-cpu.so.0": {
+        "bytes": 1140744,
+        "sha256": "71e208452d30ff4f1866796612ebf3fdf90051fb71ca4523376c830c16eb4676"
+      },
+      "reader/linked/libggml-cpu.so.0.20.0": {
+        "bytes": 1140744,
+        "sha256": "71e208452d30ff4f1866796612ebf3fdf90051fb71ca4523376c830c16eb4676"
+      },
+      "reader/linked/libggml-cuda.so": {
+        "bytes": 39692728,
+        "sha256": "757c8b4c5f1d393f3297f5c0fec345a58e7b5239db877385c5a385d069bfd68b"
+      },
+      "reader/linked/libggml-cuda.so.0": {
+        "bytes": 39692728,
+        "sha256": "757c8b4c5f1d393f3297f5c0fec345a58e7b5239db877385c5a385d069bfd68b"
+      },
+      "reader/linked/libggml-cuda.so.0.20.0": {
+        "bytes": 39692728,
+        "sha256": "757c8b4c5f1d393f3297f5c0fec345a58e7b5239db877385c5a385d069bfd68b"
+      },
+      "reader/linked/libggml.so": {
+        "bytes": 55184,
+        "sha256": "75f81c760c4543d4bfe8042c0a533981b6af18e70d7f9cd7f10a86cfcc33b578"
+      },
+      "reader/linked/libggml.so.0": {
+        "bytes": 55184,
+        "sha256": "75f81c760c4543d4bfe8042c0a533981b6af18e70d7f9cd7f10a86cfcc33b578"
+      },
+      "reader/linked/libggml.so.0.20.0": {
+        "bytes": 55184,
+        "sha256": "75f81c760c4543d4bfe8042c0a533981b6af18e70d7f9cd7f10a86cfcc33b578"
+      },
+      "reader/linked/libllama-common.so": {
+        "bytes": 6142624,
+        "sha256": "1886da18d80284ed6eef08f106ac2e1619b7c39d5b82a1722248ea76327335fe"
+      },
+      "reader/linked/libllama-common.so.0": {
+        "bytes": 6142624,
+        "sha256": "1886da18d80284ed6eef08f106ac2e1619b7c39d5b82a1722248ea76327335fe"
+      },
+      "reader/linked/libllama-common.so.0.1.0": {
+        "bytes": 6142624,
+        "sha256": "1886da18d80284ed6eef08f106ac2e1619b7c39d5b82a1722248ea76327335fe"
+      },
+      "reader/linked/libllama-server-impl.so": {
+        "bytes": 4300720,
+        "sha256": "2e6178e1e2b3aeedd05a73580e7b1277f0e24c0e88d6ca846c4d43d1f710c99a"
+      },
+      "reader/linked/libllama.so": {
+        "bytes": 4273664,
+        "sha256": "30591da14dc98b7b1ad31810aecc77a800853c1c215f6199f760736371d9db7a"
+      },
+      "reader/linked/libllama.so.0": {
+        "bytes": 4273664,
+        "sha256": "30591da14dc98b7b1ad31810aecc77a800853c1c215f6199f760736371d9db7a"
+      },
+      "reader/linked/libllama.so.0.1.0": {
+        "bytes": 4273664,
+        "sha256": "30591da14dc98b7b1ad31810aecc77a800853c1c215f6199f760736371d9db7a"
+      },
+      "reader/linked/libmtmd.so": {
+        "bytes": 1801680,
+        "sha256": "36299914be928321ffabe3cb71261d4b7e6308d9a8d409d1283bc638bc3b3210"
+      },
+      "reader/linked/libmtmd.so.0": {
+        "bytes": 1801680,
+        "sha256": "36299914be928321ffabe3cb71261d4b7e6308d9a8d409d1283bc638bc3b3210"
+      },
+      "reader/linked/libmtmd.so.0.1.0": {
+        "bytes": 1801680,
+        "sha256": "36299914be928321ffabe3cb71261d4b7e6308d9a8d409d1283bc638bc3b3210"
+      },
+      "reader/llama-server": {
+        "bytes": 17896,
+        "sha256": "34ae6da6914d01cb82639d72eb716a82d1227422c86a0dc0f3fee85ae2fc267c"
+      },
+      "reader/mmproj": {
+        "bytes": 927607488,
+        "sha256": "cbb841a9ee0636b2ec172f5bb8df2ea8dfeb01e90fe7c6126581d662a0b4e43e"
+      },
+      "sam31/checkpoint": {
+        "bytes": 3502755717,
+        "sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6"
+      },
+      "sam31/clip/__init__.py": {
+        "bytes": 91,
+        "sha256": "d2cca6208f9414c645149c9372c7475f38cbb3e68d712b5e0a4fcd7ca8712575"
+      },
+      "sam31/clip/bpe_simple_vocab_16e6.txt.gz": {
+        "bytes": 1356917,
+        "sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a"
+      },
+      "sam31/clip/clip.py": {
+        "bytes": 9682,
+        "sha256": "0bdc735dd0beb1525f5c10aca6a7b4ce42db2c5d97ee20dd37c84bdeeaade98c"
+      },
+      "sam31/clip/model.py": {
+        "bytes": 21375,
+        "sha256": "3cf2b52cbb546afac2fceee38a905ebff54a8bee996378f993475ca37b9ff538"
+      },
+      "sam31/clip/simple_tokenizer.py": {
+        "bytes": 7035,
+        "sha256": "e6fb15f44623f0087bc9d0bc695b383c61966c7dda4d5cc09e5e9880c1406bab"
+      },
+      "sam31/runtime/engine/predictor.py": {
+        "bytes": 34399,
+        "sha256": "785cf80479eb966c8ebbd6b3e6f958102d61318023fc1cad3506fbba819a9439"
+      },
+      "sam31/runtime/models/sam/__init__.py": {
+        "bytes": 592,
+        "sha256": "8687f3f5c186871116a595d7f322e9e64fcb4149962ff4a177d91fccae14eb3d"
+      },
+      "sam31/runtime/models/sam/amg.py": {
+        "bytes": 11775,
+        "sha256": "369fa88d129c506a4e55bccd8d322d1266b250a47bbb2668d5879928ecab7f2c"
+      },
+      "sam31/runtime/models/sam/build.py": {
+        "bytes": 12961,
+        "sha256": "34fc3f2e36cc2ae2689c73c611dc44f7243f0f95f9415ba9771b4f83d3d31a39"
+      },
+      "sam31/runtime/models/sam/build_sam3.py": {
+        "bytes": 13116,
+        "sha256": "ad4f92c6c438949bfe122823a45a9c9c80bdc5c724dceed207d1802436a45efb"
+      },
+      "sam31/runtime/models/sam/model.py": {
+        "bytes": 7582,
+        "sha256": "2c631e8f53036f5e159da5598206fc82ae36c5b4b719f4c69a0f84c4553875c9"
+      },
+      "sam31/runtime/models/sam/modules/__init__.py": {
+        "bytes": 70,
+        "sha256": "966e8c72415808f4dba88a17ef0d2cfdd6b176335e05e296e835e9a6fd7e4143"
+      },
+      "sam31/runtime/models/sam/modules/blocks.py": {
+        "bytes": 43984,
+        "sha256": "20cb7e1eb0acc8754f3014d11abcc9d444412a00ec7eca2d6b98cfd3ff7e8d58"
+      },
+      "sam31/runtime/models/sam/modules/decoders.py": {
+        "bytes": 25168,
+        "sha256": "ac216db851c4c583dc97908a8552789875339aabf4f2089500edb38eb09767cd"
+      },
+      "sam31/runtime/models/sam/modules/encoders.py": {
+        "bytes": 36766,
+        "sha256": "4a018fdc98b6bc557d67c69fbce1ac04453647d19551c6272cc09cef890ff658"
+      },
+      "sam31/runtime/models/sam/modules/memory_attention.py": {
+        "bytes": 13849,
+        "sha256": "4832614744f9f80516897e2347d0950f6018203b9cd79b9f486a1257c81257ba"
+      },
+      "sam31/runtime/models/sam/modules/sam.py": {
+        "bytes": 63259,
+        "sha256": "f7916a797ca07dc0e1783fe620eed1442c3f21b6c1c5fd3b67243c2a0c8b6ec5"
+      },
+      "sam31/runtime/models/sam/modules/tiny_encoder.py": {
+        "bytes": 42444,
+        "sha256": "3ebe373867dccbd8c57c1b1f82ccd94b6a108f9082543a067810c72eb35c815d"
+      },
+      "sam31/runtime/models/sam/modules/transformer.py": {
+        "bytes": 14930,
+        "sha256": "19bbc124cbc14f7504284fe2cebdfd5daf9d9557f6d55d1c9ed343a0d2f2d009"
+      },
+      "sam31/runtime/models/sam/modules/utils.py": {
+        "bytes": 21334,
+        "sha256": "9410212e7f957b6da894895e9c08571dfd0931c11d0fa41b782f7e67591fa6a5"
+      },
+      "sam31/runtime/models/sam/predict.py": {
+        "bytes": 208079,
+        "sha256": "666fec5cc7f269263f51197902ba5019955ae0e8cd80ae8d34d17bb5713ea869"
+      },
+      "sam31/runtime/models/sam/sam3/__init__.py": {
+        "bytes": 144,
+        "sha256": "68ce3e2a29a76202057be7b972d2d3f1eea4f4f6a0beebca15a1da6a00d933b1"
+      },
+      "sam31/runtime/models/sam/sam3/decoder.py": {
+        "bytes": 22747,
+        "sha256": "6f7aad9d37bf0a387cc9cbfe3a6f522d19aa6836fc068a2ff921e92e86f31c61"
+      },
+      "sam31/runtime/models/sam/sam3/encoder.py": {
+        "bytes": 23729,
+        "sha256": "db57f93f87ecafe3d0b27c4ba266162c8de557d4031f3c0c9eb4a556286d67f9"
+      },
+      "sam31/runtime/models/sam/sam3/geometry_encoders.py": {
+        "bytes": 15146,
+        "sha256": "379ada9b31903f6a63173766ae789e62b9bce007bc63ebe8aab7e28cbcdcd0bc"
+      },
+      "sam31/runtime/models/sam/sam3/maskformer_segmentation.py": {
+        "bytes": 10773,
+        "sha256": "221699215e906dc4b80ad54b753544b60fe2fde47f7e1e4ad502bf6d9fe99ae1"
+      },
+      "sam31/runtime/models/sam/sam3/model_misc.py": {
+        "bytes": 7953,
+        "sha256": "b4a52a27443b5b9a4c9ffc0d9250f4ec134a41875fafe3acaf1fc5f2682bf90d"
+      },
+      "sam31/runtime/models/sam/sam3/necks.py": {
+        "bytes": 5310,
+        "sha256": "e323747c4bb2a7bc025ec30961cd1796078eda7e99c1bb0fb538abcbe2ce7cb3"
+      },
+      "sam31/runtime/models/sam/sam3/sam3_image.py": {
+        "bytes": 15323,
+        "sha256": "0a82e3088aa554bf4435e28c71d2f597064f8a8b716fa311847916b39a962427"
+      },
+      "sam31/runtime/models/sam/sam3/text_encoder_ve.py": {
+        "bytes": 12891,
+        "sha256": "0caa8a4ea3acbb6a6b74953aa5a2aff7eb2eadc5b579762b290e9cedc4169345"
+      },
+      "sam31/runtime/models/sam/sam3/vitdet.py": {
+        "bytes": 22373,
+        "sha256": "0f7aa64433a7f713804ca6c47e023288e71f6464e04422ef9ba43db692e136a3"
+      },
+      "sam31/runtime/models/sam/sam3/vl_combiner.py": {
+        "bytes": 7248,
+        "sha256": "ac528f20deb81d2ce72d07d2bf5cdc5b3f37ecfc1e46ca4b8497af0bdd5a4ead"
+      }
+    },
+    "schema": "air5023-vision-lock-v1",
+    "settings": {
+      "box_threshold": 0.25,
+      "device": "cuda:0",
+      "gpu_layers": 99,
+      "input_shape_hw": [
+        256,
+        256
+      ],
+      "ocr_threads": 2,
+      "reader": "managed-llama-server",
+      "reader_environment": null,
+      "resident_fp8": false,
+      "retina_masks": true,
+      "runtime": {
+        "accelerate": "1.16.0",
+        "clip": "1.0",
+        "hydra-core": "1.3.2",
+        "numpy": "2.3.2",
+        "onnxruntime": "1.23.2",
+        "opencv-contrib-python": "4.10.0.84",
+        "opencv-python": "4.10.0.84",
+        "paddleocr": "3.7.0",
+        "paddlex": "3.7.2",
+        "pillow": "11.3.0",
+        "python": "3.12.3",
+        "scipy": "1.16.3",
+        "torch": "2.8.0+cu128",
+        "torchvision": "0.23.0+cu128",
+        "transformers": "4.57.1",
+        "triton": "3.4.0",
+        "ultralytics": "8.4.224"
+      },
+      "sam31_parking": "auto",
+      "segmentation": "sam3.1-still",
+      "text_threshold": 0.22
+    }
+  },
+  "vision_port": 18772
+}

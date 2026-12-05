@@ -1,0 +1,32 @@
+--- a/task_long.py
++++ b/task_long.py
+@@ -12,12 +12,29 @@
+     sauce_done = False
+     if soup is not None:
+         if skills.pick(soup, 'can'):
++            skills.observe_container(basket)
+             soup_done = skills.place(soup, basket)
++            if not soup_done:
++                soup_done = skills.in_container(soup, basket)
++                hs_soup = skills.hand_state()
++                if not soup_done and 'state' in hs_soup and hs_soup['state'] == 'held':
++                    skills.observe_container(basket)
++                    soup_done = skills.place(soup, basket, resume=True)
+     hs = skills.hand_state()
+     if sauce is not None and 'state' in hs and hs['state'] == 'empty':
+         if skills.pick(sauce, 'can'):
++            skills.observe_container(basket)
+             if soup_done:
+                 sauce_done = skills.place(sauce, basket, avoid=(soup,))
+             else:
+                 sauce_done = skills.place(sauce, basket)
++            if not sauce_done:
++                sauce_done = skills.in_container(sauce, basket)
++                hs_sauce = skills.hand_state()
++                if not sauce_done and 'state' in hs_sauce and hs_sauce['state'] == 'held':
++                    skills.observe_container(basket)
++                    if soup_done:
++                        sauce_done = skills.place(sauce, basket, avoid=(soup,), resume=True)
++                    else:
++                        sauce_done = skills.place(sauce, basket, resume=True)
+     return soup_done and sauce_done

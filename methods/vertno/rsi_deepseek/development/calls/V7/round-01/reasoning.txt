@@ -1,0 +1,295 @@
+Let me analyze the public cases.
+
+P01: rank_between accepted (bowl a2, plate a4). pick(a2,'rim') true at step 44 (4 macros used, hand rise 20.2mm, object rise 15.5mm — confirmed lift). Then place(a2, a4) started at step 44, reached container_geometry and reserve_slot at step 77, but environment ended before tool return — that's the standard cutoff (220 steps? no, step 77...). Actually "ended_by_simulator": true with event native_terminal. Hmm, P01 is marked standard: true, extended: true, and place_hand_xy_mm [125.5] — so it counted as success? The parent policy already succeeded in P01 (placement underway at 77). Actually it arrived at landing site check; presumably succeeds.
+
+P05: rank_between accepted bowl a1, first_id a4(plate), second a2. pick(a1,'rim') → false with "unsafe_to_release", "no confirmed hanging height after the short lift", grip_recovery unsafe_to_open false. Then recover_grasp(a1) returned false too (unsafe_to_release). So P05/P06 fail with the same pattern: the pick fails at lift test, and recover_grasp refuses, leaving uncertain closed hand.
+
+So the fix: use grasp_options to select a better grasp (rank/approach), or after failed pick, instead of recover_grasp (which returns unsafe), try recover_payload? Actually recover_payload is "active guarded recovery of a pending grip; only for that exact object and measured support or verified empty grip. Does not release a verified held object."
+
+Hmm. Note the pick evidence: "no confirmed hanging height after the short lift" — the object rose 14.3mm but hand rose 20.3mm; the lift test failed due to observation gap. Perhaps increasing lift_m to a larger value helps? pick lift_m range [0.025, 0.055]; default 0.032. In P05 object rise 14.3mm vs hand 20.3mm — a slippage. Actually in P01 object rose 15.5 with hand 20.2 and was accepted. So the difference is measurement noise; maybe a bigger lift_m gives more clearance and confirms.
+
+Better change: use grasp_options to get a checked grasp with better rank, and specify approach_m larger? Also could use kind='rim' with choice from grasp_options.
+
+Let me design a minimal edit set (max 4 edits). Parent source:
+
+```
+def run(api, skills, task_meta):
+    res = skills.rank_between('black bowl', 'plate', 'ramekin')
+    bowl = None
+    plate = None
+    if res is not None and 'status' in res and res['status'] == 'accepted':
+        bowl = res['target_id']
+        plate = res['first_id']
+    if bowl is None:
+        plate = skills.locate('plate')
+        ramekin = skills.locate('ramekin')
+        if plate is not None and ramekin is not None:
+            bowl = skills.locate('black bowl', between=(plate, ramekin))
+    if bowl is None:
+        bowl = skills.locate('black bowl')
+    if plate is None:
+        plate = skills.locate('plate')
+    if bowl is None or plate is None:
+        return False
+    if not skills.pick(bowl, 'rim'):
+        if not skills.recover_grasp(bowl):
+            return False
+        if not skills.pick(bowl, 'rim'):
+            return False
+    return skills.place(bowl, plate)
+```
+
+Note bug: `if bowl is None:` then `plate = skills.locate('plate')` overwrites plate even when bowl not None? Actually it's `if bowl is None:` block which reassigns plate = locate('plate') — that overwrites the ranked first_id with a locate result. That's inside bowl-is-None branch, so only when rank failed. Fine-ish, but it discards the ranked plate. Minor.
+
+Main fix: improve the pick. Options:
+1. Read grasp_options(bowl,'rim') and pick with the best choice, plus a larger lift_m.
+2. On failure, instead of recover_grasp, do recover_payload? recover_payload "only for that exact object and measured support or verified empty grip" — may also fail.
+
+Actually, if pick fails leaving uncertain closed hand, we can't pick again. The key is to make the first pick succeed. In P05, contact_verified true, wrist_between true, but "no confirmed hanging height after the short lift" — meaning the wrist camera view lacked a reference to confirm object height. The pick failed at verification, not physics. Increasing lift_m to 0.05 gives more rise to measure.
+
+Also approach: use grasp_options with kind 'rim' to get checked grasps with rank; the top rank may be safer.
+
+Let's plan edits:
+
+Edit 1: replace the pick block:
+
+```
+    opts = skills.grasp_options(bowl, 'rim')
+    choice = None
+    for option in opts:
+        choice = option['choice']
+        break
+    if not skills.pick(bowl, 'rim', lift_m=0.05, choice=choice):
+        ...
+```
+
+Hmm, but choice must match current frame with same track/kind/approach. grasp_options default approach_m=.055, pick default .055 — match. If opts empty, choice None → pick uses rank 0 default search.
+
+But careful: if choice is None and we pass choice=None, that's fine (optional).
+
+Wait — "for option in skills.grasp_options(...)": allowed bounded option loop with direct skill call. Good.
+
+Edit 2: after failed pick, use recover_payload instead of recover_grasp? Actually maybe better: if pick fails, check hand_state; if held/uncertain, call recover_payload(bowl) then... Hmm, risky. Alternative approach: keep recover_grasp but return False after (since evidence shows it fails). Better to attempt recover_payload which might clear.
+
+Hmm, but simplest prediction: with larger lift and checked choice, pick succeeds on first attempt at S3 and then place → S5.
+
+Let me also consider using 'can' kind? No, black bowl is not a can.
+
+Another consideration: What about place? In P01 place ended by simulator at step 77 mid-way; place was progressing (reached landing_sites). Macros: place used 3 macros by step 77 of 220. It reaches reserve_slot then continues. Standard cutoff 220 steps but P01 event ended at step 77 with native_terminal — meaning native success? Yes, "native_terminal" event at step 77 with place_hand_xy_mm [125.5] suggests success. Actually standard success interrupted the place call ("Native success can interrupt a running skill before a receipt or S5 verification"). So P01 already succeeds natively — place works. So keep place unchanged.
+
+Hmm wait, but if we change the pick lift_m, we must ensure place still works. Yes.
+
+Also maybe passing choice to place could help, but leave place default.
+
+So the main risk: does lift_m=0.05 within [0.025,0.055] — yes.
+
+Also should we consider that in P05, the "observation_gap" arises because the wrist view is between plate and bowl... Actually wrist_between true. The gap: "no confirmed hanging height after the short lift". Larger lift → the object rises higher, maybe leaving camera? Hmm, with lift 0.05 the object rises 50mm — the wrist camera moves with hand, so object stays in view; but the plate reference might move out of frame. Hmm.
+
+Alternatively the issue could be grasp quality: object slipped (14.3 vs 20.3 mm hand rise suggests object lagged 6mm — measured slip). Maybe a better checked grasp choice reduces slip. In P01 it worked (15.5 vs 20.2, lag 4.7).
+
+I'll do both: checked choice from grasp_options and lift_m=0.05. Maybe also add a second attempt with different rank? Limited by edits.
+
+Let's think about recover: In P05, recover_grasp returned false "unsafe_to_release" — meaning the jaws may carry an unsupported object; cannot open. So hand stays closed and policy returns False. Using recover_payload(bowl) instead: "Active guarded recovery of a pending grip; only for that exact object and measured support or verified empty grip." Might verify empty grip and release. Worth trying as fallback: if pick fails, call recover_payload, then return False at least (no more budget?). Budget: 11 macros remaining, 220-45=175 steps.
+
+Actually a plan: attempt pick with best choice + bigger lift; if fails, recover_payload, then retry pick with different rank (rank 1) maybe. But each pick costs macros (4). 15 macros total.
+
+Let's craft edits carefully with unique exact spans.
+
+Edit A: 
+old:
+```
+    if not skills.pick(bowl, 'rim'):
+        if not skills.recover_grasp(bowl):
+            return False
+        if not skills.pick(bowl, 'rim'):
+            return False
+    return skills.place(bowl, plate)
+```
+new:
+```
+    choice = None
+    for option in skills.grasp_options(bowl, 'rim'):
+        choice = option['choice']
+        break
+    if not skills.pick(bowl, 'rim', lift_m=0.05, choice=choice):
+        if not skills.recover_payload(bowl):
+            return False
+        if not skills.pick(bowl, 'rim', lift_m=0.05, rank=0):
+            return False
+    return skills.place(bowl, plate)
+```
+
+Hmm, "if not skills.recover_payload(bowl): return False" then retry. But careful: after recover_payload success, hand is empty. Then pick again with rank 0 (no choice since frame changed). That's reasonable.
+
+But wait — a specificity issue: passing choice read at current frame; between grasp_options read and pick, no motion occurs, so frame matches. Good.
+
+Is `option['choice']` valid? Yes per language spec: "for option in skills.place_options(obj, dest): then option['choice']".
+
+Is loop "max 12 iterations" — grasp_options returns up to 3. Good.
+
+Alternatively, an even more robust: pick with a larger approach? The failure was verification of hanging height, likely the object is small/close to gripper occlusion. Hmm.
+
+Actually let me reconsider: maybe the real cause is object slip because rim grasp width; "object_rise_mm": 14.3 while hand rose 20.3 → object partially slipped 6mm. And "contact_verified": true. In P06: hand 20.2, object 13.5 → slip 6.7. In P01: 15.5 vs 20.2 → slip 4.7. So slip in all cases; P05/P06 slightly more slip and the check band failed. Requiring more force? We can't control force directly. A different grasp rank (deeper rim) may reduce slip.
+
+grasp_options returns up to 3 "actually checked grasps" with rank. Using the top choice should be best. Also could use approach_m — options check with approach 0.055.
+
+I think adding choice is reasonable.
+
+Another idea: perform the lift test with the carry_segment? No — pick includes lift test.
+
+Alternative approach for the fallback: after failed pick, since hand uncertain, "recover_payload" is the designated tool for pending grip. Good.
+
+Also consider adding expected_stage S3 and hypothesis: P05 pick will return true at step ~45 with grip confirmed and rise ≥25mm, and place proceeds.
+
+Let me also think: should I add a second edit to place with clearance/drop_gap? P01 place worked. Keep.
+
+But there's another concern: in P05, grasp_options might return empty list; then choice=None → same as parent, and bigger lift_m=0.05 might fix the height confirmation. Both changes are independent evidence-based.
+
+Hmm, one more thought: maybe the lift check fails because with 0.032 lift, object rise ~14mm which is below a threshold (maybe requires ≥ some fraction of commanded lift, e.g. 90% of 32? no, 14 < 32 anyway in P01 too and P01 accepted). P01: 15.5 accepted; P05: 14.3 rejected — threshold ~15mm probably at 0.5*32=16? Hmm 14.3<16 rejected, 15.5 accepted... threshold maybe 15mm. Anyway, lift_m=0.05 → commanded 50mm; if it slips proportionally, rise ~22mm > threshold. Good, ratio-wise.
+
+Risk: lift_m too high might cause collision with cabinet/overhead? 0.05 is within allowed range [0.025,0.055], so fine.
+
+Hmm, but is hand rise tied to lift_m? In P01 hand rose 20.2 with lift 32 — not equal, whatever.
+
+Let me also double-check the syntax constraints: local assignment `choice = None`, for loop over direct skill call with break. OK. `skills.pick(bowl, 'rim', lift_m=0.05, choice=choice)` — keyword args allowed? Parent used keyword args ('rim' positional). The manual shows keywords used in examples. Should be fine.
+
+Careful: "choice must match this frame with same track, kind and approach, or use rank 0..2". When choice is None passed explicitly — pick signature has choice=None default; passing choice=None should be treated as omitted. Probably fine, but safer to avoid passing choice when None? That would require an if. Options:
+
+```
+    choice = None
+    for option in skills.grasp_options(bowl, 'rim'):
+        choice = option['choice']
+        break
+    if choice is None:
+        lifted = skills.pick(bowl, 'rim', lift_m=0.05)
+    else:
+        lifted = skills.pick(bowl, 'rim', lift_m=0.05, choice=choice)
+    if not lifted:
+        ...
+```
+That's more lines but safer. Lines count fine (48 changed lines max).
+
+Hmm, but also note that grasp_options is passive 0 macros — but does calling it "require that same held payload"? No, that's place_options. grasp_options(track_id, kind) is passive read; fine with empty hand.
+
+Now, potential problem: pick's approach_m default 0.055 matches grasp_options default. Good.
+
+Now write the edits precisely with exact spans from parent source.
+
+Parent source text (need exact):
+
+```
+def run(api, skills, task_meta):
+    res = skills.rank_between('black bowl', 'plate', 'ramekin')
+```
+
+Edit 1 old span (unique):
+```
+    if not skills.pick(bowl, 'rim'):
+        if not skills.recover_grasp(bowl):
+            return False
+        if not skills.pick(bowl, 'rim'):
+            return False
+    return skills.place(bowl, plate)
+```
+
+new:
+```
+    choice = None
+    for option in skills.grasp_options(bowl, 'rim'):
+        choice = option['choice']
+        break
+    lifted = False
+    if choice is None:
+        lifted = skills.pick(bowl, 'rim', lift_m=0.05)
+    else:
+        lifted = skills.pick(bowl, 'rim', lift_m=0.05, choice=choice)
+    if not lifted:
+        if not skills.recover_payload(bowl):
+            return False
+        if not skills.pick(bowl, 'rim', lift_m=0.05, grasp_rank=1):
+            return False
+    return skills.place(bowl, plate)
+```
+
+Hmm, grasp_rank keyword: signature is pick(track_id, kind, approach_m=.055, lift_m=.032, grasp_rank=0, choice=None). Keyword name 'grasp_rank' ok.
+
+Wait, second attempt with grasp_rank=1: should re-read grasp_options after motion (hand moved). Pick with rank also does its own check at execution. Rank 1 might be worse. Maybe use rank 0 again but allow the tool's own search. Hmm. Recovery of an empty grip... Use rank 0:
+
+Actually after recover_payload, the frame has changed; using grasp_rank=0 is fine (default search). I'll use grasp_rank=0 explicitly? Simpler: `skills.pick(bowl, 'rim', lift_m=0.05)`.
+
+Is there a chance recover_payload fails (it needs measured support)? If the object is still in the jaws unsupported, it returns False → policy returns False, same as parent. Not worse.
+
+But risk: recover_payload could... "Does not release a verified held object." If pick actually held the object but failed verification, recover_payload might return False and stop. Hmm — in P05 case, pick returned false with unsafe_to_release; recover_payload is designed for exactly that. But if recover_payload releases the object back into the bowl region... it's the bowl being carried; releasing could drop the bowl. Whatever, we then still return False if second pick fails.
+
+Alternatively, could a better approach be: keep recovering grasp (parent behavior) — but it failed. So recover_payload.
+
+Now, should the pick attempt also be preceded by an inspect/look? Not needed.
+
+Second edit idea? Maybe add fallback: if bowl is None from rank, the code overwrites plate with locate — that's in the bowl-None branch, fine. Also when bowl is None, `plate = skills.locate('plate')` then `if plate is not None and ramekin ...` — but plate reassigned before using as 'between' reference? Order: plate = locate('plate'); ramekin = locate('ramekin'); then locate('black bowl', between=(plate, ramekin)). OK.
+
+I think one edit suffices; maybe add a second edit for place to pass clearance? Not needed — P01 already succeeds.
+
+But hmm: the grading rewards S5 success across starts. P01's place already reaches native success at step 77. With our lift change, P01's pick should still succeed (0.05 lift, choice maybe present). Fine.
+
+Also consider budget: pick 4 macros, retry 4 more = 8-9, place ~ up to 6. Within 15.
+
+Let's count changed task lines: ~18 lines. Fine.
+
+expected_stage: "S5"? The prediction should be falsifiable: "on P05/P06, pick returns true with grip confirmed and object rise ≥ 20 mm, and place completes with in_container true". Expected stage S5 is optimistic; maybe S3 is safer as the primary change is pick success. The response wants expected_stage one of S1..S5. I'd say S3 (the changed constraint is the pick lift verification). But the policy then continues to place... I'll say S3 with hypothesis about pick true and place proceeding. Hmm, "expected_stage" presumably what stage we expect to newly reach. S3.
+
+Now the hypothesis must be a specific public prediction. E.g., "On P05 and P06 the first pick at step ≤45 returns true with object_rise_mm ≥ 20 and same_id, because the larger commanded lift clears the hanging-height check; place then begins."
+
+reflection optional. Include falsifier.
+
+Also diagnosis text optional.
+
+Let me double check the exact parent text for whitespace. Provided parent_source:
+
+```
+def run(api, skills, task_meta):
+    res = skills.rank_between('black bowl', 'plate', 'ramekin')
+    bowl = None
+    plate = None
+    if res is not None and 'status' in res and res['status'] == 'accepted':
+        bowl = res['target_id']
+        plate = res['first_id']
+    if bowl is None:
+        plate = skills.locate('plate')
+        ramekin = skills.locate('ramekin')
+        if plate is not None and ramekin is not None:
+            bowl = skills.locate('black bowl', between=(plate, ramekin))
+    if bowl is None:
+        bowl = skills.locate('black bowl')
+    if plate is None:
+        plate = skills.locate('plate')
+    if bowl is None or plate is not None:
+```
+No — actual tail:
+```
+    if bowl is None or plate is None:
+        return False
+    if not skills.pick(bowl, 'rim'):
+        if not skills.recover_grasp(bowl):
+            return False
+        if not skills.pick(bowl, 'rim'):
+            return False
+    return skills.place(bowl, plate)
+```
+
+Also I want to preserve: prevent place from being attempted if lift not verified. Handled.
+
+One more consideration: `for option in skills.grasp_options(bowl, 'rim'):` — the loop must be "direct method calls only" in loop header — yes.
+
+Also if grasp_options returns options whose 'choice' correspond to approach 0.055 and rank maybe not 0; pick with that choice checks. Good.
+
+Let's also consider whether including a second edit to make the retry re-read options. Not necessary.
+
+Write JSON.
+
+Also need "parent_sha256": copy supplied: 8cbcb16b77408f416eff5a6062d94b549f13cd9a5281b1f21a0c0637acea79f4.
+
+"task": "spatial".
+
+Format the edits with exact old strings including newlines and indentation.
+
+I'll write the JSON.

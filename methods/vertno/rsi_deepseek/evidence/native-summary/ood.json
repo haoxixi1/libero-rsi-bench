@@ -1,0 +1,98 @@
+{
+  "control_mode": "macro_target_eef",
+  "cost_ledger": {
+    "completion_tokens": 22387,
+    "demo_count": 0,
+    "eval_wall_sec": 4555.4376,
+    "gpu_hours": 1.2653993333333335,
+    "llm_total_calls": 950,
+    "llm_unique_calls": 950,
+    "online_env_steps": 26928,
+    "online_episodes": 112,
+    "peak_whole_card_mib": 22268,
+    "prompt_tokens": 321610,
+    "reasoning_tokens": 0,
+    "total_tokens": 343997
+  },
+  "env_backend": "libero",
+  "failure_clusters": {
+    "approach_miss": 11,
+    "grasp_slip": 2,
+    "place_or_articulate_fail": 3,
+    "success": 93,
+    "timeout_incomplete": 3
+  },
+  "family": "agentic",
+  "mean_macro_turns": 10.580357142857142,
+  "mean_steps": 240.42857142857142,
+  "noise_sigma_mm": 10.0,
+  "num_episodes": 112,
+  "per_ood_axis": {
+    "camera_visual": {
+      "n": 28,
+      "sr_1_0x": 27,
+      "sr_1_0x_rate": 0.9642857142857143,
+      "sr_1_5x": 27,
+      "sr_1_5x_rate": 0.9642857142857143
+    },
+    "language_instruction": {
+      "n": 28,
+      "sr_1_0x": 20,
+      "sr_1_0x_rate": 0.7142857142857143,
+      "sr_1_5x": 20,
+      "sr_1_5x_rate": 0.7142857142857143
+    },
+    "objects_layout": {
+      "n": 28,
+      "sr_1_0x": 20,
+      "sr_1_0x_rate": 0.7142857142857143,
+      "sr_1_5x": 20,
+      "sr_1_5x_rate": 0.7142857142857143
+    },
+    "robot_init_state": {
+      "n": 28,
+      "sr_1_0x": 26,
+      "sr_1_0x_rate": 0.9285714285714286,
+      "sr_1_5x": 26,
+      "sr_1_5x_rate": 0.9285714285714286
+    }
+  },
+  "per_task": {
+    "goal_t0": {
+      "n": 28,
+      "sr_1_0x": 22,
+      "sr_1_0x_rate": 0.7857142857142857,
+      "sr_1_5x": 22,
+      "sr_1_5x_rate": 0.7857142857142857
+    },
+    "long_t0": {
+      "n": 28,
+      "sr_1_0x": 20,
+      "sr_1_0x_rate": 0.7142857142857143,
+      "sr_1_5x": 20,
+      "sr_1_5x_rate": 0.7142857142857143
+    },
+    "object_t0": {
+      "n": 28,
+      "sr_1_0x": 27,
+      "sr_1_0x_rate": 0.9642857142857143,
+      "sr_1_5x": 27,
+      "sr_1_5x_rate": 0.9642857142857143
+    },
+    "spatial_t0": {
+      "n": 28,
+      "sr_1_0x": 24,
+      "sr_1_0x_rate": 0.8571428571428571,
+      "sr_1_5x": 24,
+      "sr_1_5x_rate": 0.8571428571428571
+    }
+  },
+  "perception_mode": "rgbd_projection",
+  "policy_id": "rsi",
+  "sealed_sha256": "792b1a0dee9acd25d33a27d4ac9d10a53b8b7faa50dd3772cb1d5be591bdec9a",
+  "split": "sealed_ood",
+  "sr_1_0x": 0.8303571428571429,
+  "sr_1_5x": 0.8303571428571429,
+  "success_1_0x_count": 93,
+  "success_1_5x_count": 93
+}

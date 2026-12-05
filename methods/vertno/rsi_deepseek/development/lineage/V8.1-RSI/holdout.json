@@ -1,0 +1,216 @@
+{
+  "goal": {
+    "dev_055": {
+      "agent": {
+        "extended": true,
+        "last_call_step": 87,
+        "macros": 5,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 87
+      },
+      "identical_reuse": true,
+      "rsi": {
+        "extended": true,
+        "last_call_step": 87,
+        "macros": 5,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 87
+      }
+    },
+    "dev_057": {
+      "agent": {
+        "extended": true,
+        "last_call_step": 80,
+        "macros": 5,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 80
+      },
+      "identical_reuse": true,
+      "rsi": {
+        "extended": true,
+        "last_call_step": 80,
+        "macros": 5,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 80
+      }
+    },
+    "dev_059": {
+      "agent": {
+        "extended": true,
+        "last_call_step": 229,
+        "macros": 11,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 229
+      },
+      "identical_reuse": true,
+      "rsi": {
+        "extended": true,
+        "last_call_step": 229,
+        "macros": 11,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 229
+      }
+    },
+    "dev_066": {
+      "agent": {
+        "extended": false,
+        "last_call_step": 138,
+        "macros": 5,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      },
+      "identical_reuse": true,
+      "rsi": {
+        "extended": false,
+        "last_call_step": 138,
+        "macros": 5,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      }
+    },
+    "dev_070": {
+      "agent": {
+        "extended": false,
+        "last_call_step": 160,
+        "macros": 4,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      },
+      "identical_reuse": true,
+      "rsi": {
+        "extended": false,
+        "last_call_step": 160,
+        "macros": 4,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      }
+    }
+  },
+  "long": {
+    "dev_082": {
+      "agent": {
+        "extended": false,
+        "last_call_step": 289,
+        "macros": 13,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 750
+      },
+      "identical_reuse": false,
+      "rsi": {
+        "extended": true,
+        "last_call_step": 381,
+        "macros": 23,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 381
+      }
+    },
+    "dev_088": {
+      "agent": {
+        "extended": false,
+        "last_call_step": 117,
+        "macros": 5,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 750
+      },
+      "identical_reuse": false,
+      "rsi": {
+        "extended": true,
+        "last_call_step": 324,
+        "macros": 22,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 324
+      }
+    },
+    "dev_090": {
+      "agent": {
+        "extended": true,
+        "last_call_step": 382,
+        "macros": 25,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 382
+      },
+      "identical_reuse": false,
+      "rsi": {
+        "extended": true,
+        "last_call_step": 326,
+        "macros": 22,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 326
+      }
+    },
+    "dev_091": {
+      "agent": {
+        "extended": false,
+        "last_call_step": 214,
+        "macros": 11,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 750
+      },
+      "identical_reuse": false,
+      "rsi": {
+        "extended": true,
+        "last_call_step": 314,
+        "macros": 22,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 314
+      }
+    },
+    "dev_094": {
+      "agent": {
+        "extended": false,
+        "last_call_step": 456,
+        "macros": 21,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 750
+      },
+      "identical_reuse": false,
+      "rsi": {
+        "extended": false,
+        "last_call_step": 319,
+        "macros": 16,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 750
+      }
+    }
+  }
+}

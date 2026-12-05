@@ -1,0 +1,21 @@
+--- a/task_object.py
++++ b/task_object.py
+@@ -11,12 +11,16 @@
+     picked = skills.pick(soup, 'can', approach_m=0.06, lift_m=0.045, grasp_rank=0)
+     if not picked:
+         return False
+-    placed = skills.place(soup, basket, reserve_slot=True, clearance_m=0.05, drop_gap_m=0.014)
++    placed = skills.place(soup, basket, reserve_slot=False, clearance_m=0.03, drop_gap_m=0.011)
+     if placed:
+         return True
+     if skills.holding(soup):
+         skills.observe_container(basket, side='near')
+-        placed = skills.place(soup, basket, reserve_slot=True, clearance_m=0.05, drop_gap_m=0.014)
++        placed = skills.place(soup, basket, reserve_slot=False, clearance_m=0.03, drop_gap_m=0.011)
++        if placed:
++            return True
++        skills.observe_container(basket, side='center')
++        placed = skills.place(soup, basket, reserve_slot=False, clearance_m=0.03, drop_gap_m=0.011)
+         if placed:
+             return True
+     return False

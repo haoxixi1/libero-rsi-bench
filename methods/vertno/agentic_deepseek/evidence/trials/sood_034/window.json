@@ -1,0 +1,1 @@
+{"selection": "rejected_without_motion", "before_step": 235, "after_step": 275, "event_step": 275, "event_kind": "skill_receipt", "operation": "pick", "status": "observation_gap", "macro_turn_in_picture": 10, "call_used_zero_macros": true, "pictured_motion_preceded_rejection": true}

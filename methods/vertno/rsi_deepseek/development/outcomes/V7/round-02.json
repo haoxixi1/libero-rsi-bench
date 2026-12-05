@@ -1,0 +1,169 @@
+{
+  "holdout": {
+    "after": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lost_matched_physical_steps": 0,
+    "lost_native": false,
+    "noninferior": true,
+    "strict_gain": false
+  },
+  "metrics_order": [
+    "native_standard",
+    "native_extended",
+    "S5",
+    "S4",
+    "S3"
+  ],
+  "promoted": false,
+  "public": {
+    "after": [
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "before": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    "lost_matched_physical_steps": 0,
+    "lost_native": true,
+    "noninferior": false,
+    "strict_gain": true
+  },
+  "public_cases": {
+    "dev_001": {
+      "arrived_survey_steps": [],
+      "extended": false,
+      "max_handle_mm": null,
+      "object_test_lifts": {
+        "black bowl": [
+          {
+            "contact_verified": true,
+            "hand_rise_mm": 39.8,
+            "object_rise_mm": 32.7,
+            "same_id": true,
+            "step": 47,
+            "wrist_between": true
+          }
+        ]
+      },
+      "place_hand_xy_mm": [
+        0.8,
+        0.0
+      ],
+      "policy_error": null,
+      "prefix": {
+        "black bowl": 3
+      },
+      "standard": false
+    },
+    "dev_011": {
+      "arrived_survey_steps": [],
+      "extended": false,
+      "max_handle_mm": null,
+      "object_test_lifts": {
+        "black bowl": [
+          {
+            "contact_verified": true,
+            "hand_rise_mm": 39.9,
+            "object_rise_mm": 29.4,
+            "same_id": true,
+            "step": 48,
+            "wrist_between": true
+          }
+        ]
+      },
+      "place_hand_xy_mm": [
+        0.0,
+        0.0
+      ],
+      "policy_error": null,
+      "prefix": {
+        "black bowl": 3
+      },
+      "standard": false
+    },
+    "dev_014": {
+      "arrived_survey_steps": [],
+      "extended": false,
+      "max_handle_mm": null,
+      "object_test_lifts": {
+        "black bowl": [
+          {
+            "contact_verified": true,
+            "hand_rise_mm": 39.9,
+            "object_rise_mm": 24.5,
+            "same_id": true,
+            "step": 48,
+            "wrist_between": false
+          }
+        ]
+      },
+      "place_hand_xy_mm": [],
+      "policy_error": null,
+      "prefix": {
+        "black bowl": 2
+      },
+      "standard": false
+    }
+  },
+  "public_learning": {
+    "hypothesis": "On P05 the first pick now returns true by step 45 with verified contact and an object lift above the ~15 mm hanging band, and the following place no longer stops at the carry_up obstacle because transit clearance is raised; P05 therefore reaches S5 while P01's already completed pick/place remains S5.",
+    "patch": "--- a/task_spatial.py\n+++ b/task_spatial.py\n@@ -16,9 +16,18 @@\n         plate = skills.locate('plate')\n     if bowl is None or plate is None:\n         return False\n-    if not skills.pick(bowl, 'rim'):\n+    if not skills.pick(bowl, 'rim', lift_m=0.05):\n         if not skills.recover_grasp(bowl):\n             return False\n-        if not skills.pick(bowl, 'rim'):\n+        if not skills.pick(bowl, 'rim', lift_m=0.05):\n             return False\n-    return skills.place(bowl, plate)\n+    if skills.place(bowl, plate, clearance_m=0.08):\n+        return True\n+    if skills.holding(bowl):\n+        for option in skills.place_options(bowl, plate, clearance_m=0.08):\n+            if skills.place(bowl, plate, clearance_m=0.08, choice=option['choice']):\n+                return True\n+            status = skills.last_status()\n+            if status is not None and 'command_issued' in status and status['command_issued']:\n+                break\n+    return False\n",
+    "public_matched_changes": [
+      {
+        "declines": [
+          {
+            "measure": "standard",
+            "new": 0,
+            "old": 1
+          },
+          {
+            "measure": "extended",
+            "new": 0,
+            "old": 1
+          }
+        ],
+        "gains": [],
+        "slot": "P01"
+      },
+      {
+        "declines": [],
+        "gains": [
+          {
+            "measure": "black bowl stage",
+            "new": 3,
+            "old": 2
+          }
+        ],
+        "slot": "P05"
+      },
+      {
+        "declines": [],
+        "gains": [],
+        "slot": "P06"
+      }
+    ]
+  },
+  "round": 2,
+  "source_sha256": "e4ed748b03f88edf694224a6b3f2a6ec7f09b367ab637b752c34960add9cc709",
+  "task": "spatial",
+  "wire_sha256": "95e227a06eb07548e9fb14e1d216244d88c4a65bcb69e53f7072dd1a3bfc789a"
+}

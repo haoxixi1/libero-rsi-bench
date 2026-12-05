@@ -1,0 +1,17 @@
+{
+  "task": "spatial",
+  "parent_sha256": "8cbcb16b77408f416eff5a6062d94b549f13cd9a5281b1f21a0c0637acea79f4",
+  "expected_stage": "S3",
+  "hypothesis": "On the public starts where the default short lift left the bowl at 13.5-14.3 mm, just below the ~15 mm hanging-height confirmation band, commanding lift_m=0.038 will raise the measured object rise into the confirmed band without the ~33 mm object rise that broke P01's carry observation; P01's existing pick/place completion is preserved, and P05/P06 should at least reach confirmed grip-and-lift S3, with default placement attempted as before.",
+  "diagnosis": "The parent's default lift_m=0.032 produced measured object rises of 15.5 mm on P01, 14.3 mm on P05 and 13.5 mm on P06. P01 completed pick and was placing when the simulator ended; P05/P06 failed the pick with 'no confirmed hanging height after the short lift'. The earlier full lift_m=0.05 fixed P05's pick but produced a ~33 mm object rise on P01 and lost payload/container observation after the horizontal carry. A moderate lift is the measured midpoint: enough to exceed the ~15 mm confirmation band, low enough to keep P01's carry observable.",
+  "edits": [
+    {
+      "old": "    if not skills.pick(bowl, 'rim'):\n        if not skills.recover_grasp(bowl):\n            return False\n        if not skills.pick(bowl, 'rim'):\n            return False\n    return skills.place(bowl, plate)",
+      "new": "    if not skills.pick(bowl, 'rim', lift_m=0.038):\n        if not skills.recover_payload(bowl):\n            return False\n        if not skills.pick(bowl, 'rim', lift_m=0.038, grasp_rank=1):\n            return False\n    if skills.place(bowl, plate):\n        return True\n    if skills.holding(bowl):\n        for option in skills.place_options(bowl, plate):\n            if skills.place(bowl, plate, choice=option['choice']):\n                return True\n            status = skills.last_status()\n            if status is not None and 'command_issued' in status and status['command_issued']:\n                break\n    return False"
+    }
+  ],
+  "reflection": {
+    "alternative": "Keep the default lift and instead choose a different grasp option from grasp_options for every start.",
+    "falsifier": "lift_m=0.038 still returns no confirmed hanging height on P05/P06, or P01 no longer reaches its completed place observation."
+  }
+}

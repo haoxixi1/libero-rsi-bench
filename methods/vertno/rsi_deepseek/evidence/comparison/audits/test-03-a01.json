@@ -1,0 +1,16 @@
+{
+  "attempt": 1,
+  "checked_utc": "2026-12-03T12:58:28.851557+00:00",
+  "faults": [],
+  "paired_rows": 50,
+  "physical_runs": 25,
+  "round": 3,
+  "snapshot_sha": "05a7315f63c2b82cfcd08913a0776e7df82caae90e0ba87eaaa098564f11d131",
+  "zero_macro_review": [
+    {
+      "episode": "sid_050",
+      "reason": "policy called public perception/actions and abstained",
+      "side": "agent"
+    }
+  ]
+}

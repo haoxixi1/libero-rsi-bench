@@ -1,0 +1,13 @@
+{
+  "task": "long",
+  "parent_sha256": "59b8a9bf23d3697677e3aeef478468f373bb9383131d01f9df975bc3e231e884",
+  "hypothesis": "In P02 the tomato-sauce look_closer already excluded the grounded soup can (a1) and matched a candidate (a2), but the following zero-turn locate('tomato sauce') took no exclusion, saw two can-like objects and returned None ('no unique grounded selection'). The candidates fallback then handed back a1, whose pick was refused instantly as 'grasp kind does not match a grounded target', so the sauce stayed at S1 with 9/25 macros unused. Passing the same soup exclusion to locate() makes the second grounding route consistent with the first, so an already-grounded soup can cannot make the sauce query ambiguous and a usable handle can be returned for pick().",
+  "expected_stage": "S1",
+  "edits": [
+    {
+      "old": "sauce_id = skills.locate('tomato sauce')",
+      "new": "sauce_id = skills.locate('tomato sauce', exclude=soup_exclude)"
+    }
+  ],
+  "diagnosis": "Measured: P02 look_closer('tomato sauce', exclude=(a1,)) matched track a2 but was unreadable; the next locate('tomato sauce') returned None ('no unique grounded selection'), the candidates fallback produced a1 (the soup can) and both of its picks were refused at 0 macros ('grasp kind does not match a grounded target'); only 9 of 25 macros used. P06 shows the same cascade after an unreadable sauce read. Inferred: the un-excluded locate is ambiguous with a second can in view, so the sauce is never grounded even though the soup handle is already known."
+}

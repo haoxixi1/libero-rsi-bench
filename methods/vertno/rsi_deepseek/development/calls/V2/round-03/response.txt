@@ -1,0 +1,17 @@
+{
+  "task": "spatial",
+  "parent_sha256": "f973d988e989487df6c637909e803948f8520e12095390ed04fec414374daa7b",
+  "hypothesis": "In P03/P05/P07 the first anchor locate('plate') returns 'no unique grounded selection' although candidates('plate') returns 2 ids (the real plate plus a lower-ranked false positive such as a6 at score 0.33), so the between(plate, ramekin) relation never runs and the black bowl stays UNKNOWN; the later candidates[0]['id'] fallback is not a grounded handle and pick rejects it with 'grasp kind does not match a grounded target'. Re-querying locate with the lower-ranked candidate ids excluded should yield one grounded plate/ramekin/bowl, restoring S1.",
+  "expected_stage": "S1",
+  "edits": [
+    {
+      "old": "    plate_id = skills.locate('plate')\n    ramekin_id = skills.locate('ramekin')",
+      "new": "    plate_id = skills.locate('plate')\n    if plate_id == None:\n        plate_cands = skills.candidates('plate')\n        if len(plate_cands) > 1 and 'id' in plate_cands[1]:\n            plate_id = skills.locate('plate', exclude=(plate_cands[1]['id'],))\n        if plate_id == None and len(plate_cands) > 2 and 'id' in plate_cands[2]:\n            plate_id = skills.locate('plate', exclude=(plate_cands[1]['id'], plate_cands[2]['id']))\n    ramekin_id = skills.locate('ramekin')\n    if ramekin_id == None:\n        ramekin_cands = skills.candidates('ramekin')\n        if len(ramekin_cands) > 1 and 'id' in ramekin_cands[1]:\n            ramekin_id = skills.locate('ramekin', exclude=(ramekin_cands[1]['id'],))"
+    },
+    {
+      "old": "    if bowl_id == None:\n        bowl_cands = skills.candidates('black bowl')\n        if len(bowl_cands) > 0 and 'id' in bowl_cands[0]:\n            bowl_id = bowl_cands[0]['id']",
+      "new": "    if bowl_id == None:\n        bowl_cands = skills.candidates('black bowl')\n        if len(bowl_cands) > 1 and 'id' in bowl_cands[1]:\n            bowl_id = skills.locate('black bowl', exclude=(bowl_cands[1]['id'],))\n        if bowl_id == None and len(bowl_cands) > 2 and 'id' in bowl_cands[2]:\n            bowl_id = skills.locate('black bowl', exclude=(bowl_cands[1]['id'], bowl_cands[2]['id']))\n        if bowl_id == None and len(bowl_cands) > 0 and 'id' in bowl_cands[0]:\n            bowl_id = bowl_cands[0]['id']"
+    }
+  ],
+  "diagnosis": "Measured: 5 of 8 probes lose S1 with reason 'no unique grounded selection' on 'plate' or 'black bowl', while candidates() still returns 2-4 ids (e.g. P05: plate count 2, bowl count 3). In those probes the parent falls back to candidates[0]['id'], and pick then reports 'grasp kind does not match a grounded target' at zero macros, so no motion is ever attempted. Where both anchors did ground (P01/P02/P06), between(plate, ramekin) grounded the bowl and reached S2. Inferred: the ambiguity is a lower-ranked duplicate/false-positive detection, which exclusion can remove."
+}

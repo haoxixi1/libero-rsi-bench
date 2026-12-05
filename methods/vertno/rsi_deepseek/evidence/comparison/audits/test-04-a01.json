@@ -1,0 +1,10 @@
+{
+  "attempt": 1,
+  "checked_utc": "2026-12-03T14:43:44.208503+00:00",
+  "faults": [],
+  "paired_rows": 50,
+  "physical_runs": 50,
+  "round": 4,
+  "snapshot_sha": "e44f598bbeb1f74d2fb9f093b17ce9412bfd905a9117d1e11b1f17f0adff16b2",
+  "zero_macro_review": []
+}

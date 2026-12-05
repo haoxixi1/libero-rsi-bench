@@ -1,0 +1,40 @@
+--- a/task_object.py
++++ b/task_object.py
+@@ -1,12 +1,30 @@
+ def run(api, skills, task_meta):
+-    basket = skills.locate("basket")
+-    target = skills.look_closer("alphabet soup")
++    basket = skills.locate('basket')
++    target = skills.look_closer('alphabet soup')
+     if target is None:
+-        target = skills.locate("alphabet soup")
++        target = skills.locate('alphabet soup')
+     if target is None or basket is None:
+         return False
+-    ok = skills.pick(target, "can", approach_m=0.055, lift_m=0.032, grasp_rank=0)
+-    if not ok:
++    skills.observe_container(basket, side='center')
++    report = skills.container_report(basket, target)
++    if 'next_survey_side' in report and report['next_survey_side'] is not None:
++        skills.observe_container(basket, side=report['next_survey_side'])
++    picked = False
++    for rank in (0, 1, 2):
++        ok = skills.pick(target, 'can', approach_m=0.072, lift_m=0.040, grasp_rank=rank)
++        if ok:
++            picked = True
++            break
++        if skills.holding(target):
++            picked = True
++            break
++        cleared = skills.recover_grasp(target)
++        if not cleared:
++            return False
++    if not picked:
+         return False
+-    ok = skills.place(target, basket, clearance_m=0.032, drop_gap_m=0.016)
+-    return ok
++    placed = skills.place(target, basket, reserve_slot=True, clearance_m=0.045, drop_gap_m=0.016)
++    if not placed and skills.holding(target):
++        skills.observe_container(basket, side='near')
++        placed = skills.place(target, basket, reserve_slot=True, clearance_m=0.045, drop_gap_m=0.016)
++    return placed

@@ -1,0 +1,149 @@
+--- parent.py
++++ candidate.py
+@@ -1,7 +1,140 @@
++def middle_handle_id(skills):
++    dets = skills.detect_3d('middle drawer handle')
++    if not dets:
++        return None
++    for d in dets:
++        if d.get('middle_handle'):
++            return d.get('id')
++    cz = None
++    cab = skills.detect_3d('cabinet')
++    if cab:
++        best = None
++        bs = -1.0
++        for c in cab:
++            s = c.get('score', 0.0)
++            if isinstance(s, (int, float)) and s > bs:
++                bs = s
++                best = c
++        if best is not None:
++            lo = best.get('min_xyz')
++            hi = best.get('max_xyz')
++            if lo is not None and hi is not None:
++                cz = 0.5 * (lo[2] + hi[2])
++    if cz is not None:
++        pick = None
++        bd = None
++        for d in dets:
++            p = d.get('center_xyz')
++            if p is None:
++                continue
++            dz = abs(p[2] - cz)
++            if bd is None or dz < bd:
++                bd = dz
++                pick = d.get('id')
++        if pick is not None:
++            return pick
++    for d in dets:
++        if d.get('center_xyz') is not None:
++            return d.get('id')
++    return dets[0].get('id')
++
++
++def best_handle_pose(skills, hid):
++    if hid is None:
++        return None
++    props = skills.propose_grasps(hid, kind='handle')
++    if not props:
++        return None
++    for p in props:
++        if p.get('choice') == 'center':
++            return p
++    for p in props:
++        if p.get('grasp_xyz') is not None and p.get('outward_xy') is not None:
++            return p
++    return None
++
++
++def unit_xy(out):
++    if out is None:
++        return None
++    x = out[0]
++    y = out[1]
++    n = math.sqrt(x * x + y * y)
++    if n < 1e-6:
++        return None
++    return (x / n, y / n)
++
++
++def drawer_info(skills):
++    rec = skills.last_status()
++    if isinstance(rec, dict):
++        d = rec.get('drawer')
++        if isinstance(d, dict):
++            return d
++    return {}
++
++
++def fitted_opening(dr):
++    op = dr.get('opening_m')
++    if isinstance(op, (int, float)) and op > 0.03 and op < 0.25:
++        return float(op)
++    return None
++
++
++def macros_left(skills):
++    st = skills.robot_state()
++    m = st.get('macros_remaining', 0)
++    if isinstance(m, (int, float)):
++        return int(m)
++    return 0
++
++
+ def run(api, skills, task_meta):
+-    ok = skills.open_drawer()
+-    if not ok:
+-        ok = skills.open_drawer()
+-    if not ok:
+-        ok = skills.open_drawer()
+-    return ok
++    hid = middle_handle_id(skills)
++    pose = best_handle_pose(skills, hid)
++    g = None
++    u = None
++    rot = None
++    if pose is not None:
++        g = pose.get('grasp_xyz')
++        u = unit_xy(pose.get('outward_xy'))
++        rot = pose.get('rot_aa')
++    ok = skills.open_drawer(pull_steps=1)
++    if ok:
++        return True
++    st = skills.robot_state()
++    adv = 0.0
++    op = fitted_opening(drawer_info(skills))
++    if op is not None:
++        adv = op
++    elif g is not None and u is not None:
++        eef = st.get('eef_xyz')
++        if eef is not None:
++            d = (eef[0] - g[0]) * u[0] + (eef[1] - g[1]) * u[1]
++            if d > 0.02 and d < 0.2:
++                adv = d - 0.006
++    if adv < 0.0:
++        adv = 0.0
++    if macros_left(skills) >= 8:
++        skills.open_gripper()
++        if u is not None and macros_left(skills) >= 7:
++            skills.move_delta([u[0] * 0.06, u[1] * 0.06, 0.0])
++        if macros_left(skills) >= 4:
++            ok = skills.open_drawer(pull_steps=1)
++            if ok:
++                return True
++            op2 = fitted_opening(drawer_info(skills))
++            if op2 is not None and op2 > adv:
++                adv = op2
++    if g is None or u is None or macros_left(skills) < 4:
++        return False
++    om = skills.robot_state().get('opening_m')
++    if isinstance(om, (int, float)) and om < 0.01 and macros_left(skills) >= 5:
++        skills.open_gripper()
++    if macros_left(skills) < 4:
++        return False
++    tgt = [g[0] + u[0] * adv, g[1] + u[1] * adv, g[2]]
++    res = skills.pull_linear(tgt, [u[0], u[1]], approach_dist=0.07, pull_dist=0.08, steps=1, rot_aa=rot)
++    if not isinstance(res, dict):
++        return False
++    return bool(res.get('ok'))

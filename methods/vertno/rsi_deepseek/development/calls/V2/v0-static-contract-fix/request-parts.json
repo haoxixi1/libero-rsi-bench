@@ -1,0 +1,24 @@
+{
+  "max_tokens": 32768,
+  "messages": [
+    {
+      "content": "Repair a static Python interface error. Return one JSON object with exactly the field source containing the complete corrected Python module. Make the smallest interface correction needed. Preserve the existing physical calls, their arguments, ordering and unconditional execution. You receive no simulation data.",
+      "role": "system"
+    },
+    {
+      "content": {
+        "text_file": "input.txt"
+      },
+      "role": "user"
+    }
+  ],
+  "model": "deepseek-flash",
+  "reasoning_effort": "high",
+  "response_format": {
+    "type": "json_object"
+  },
+  "stream": false,
+  "thinking": {
+    "type": "enabled"
+  }
+}

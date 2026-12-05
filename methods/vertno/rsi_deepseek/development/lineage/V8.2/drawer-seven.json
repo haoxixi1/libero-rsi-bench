@@ -1,0 +1,630 @@
+{
+  "dev_051": {
+    "native": {
+      "episode_id": "dev_051",
+      "failure_cluster": "success",
+      "llm_calls": 0,
+      "macro_turns": 5,
+      "ood_axis": null,
+      "split": "dev",
+      "steps_taken": 78,
+      "success_1_0x": true,
+      "success_1_5x": true,
+      "sustained_success_step": 78,
+      "task_key": "goal_t0",
+      "tokens": 0
+    },
+    "options": [
+      [
+        "center",
+        0
+      ]
+    ],
+    "policy_error": null,
+    "receipts": [],
+    "segments": [
+      {
+        "call_id": 1,
+        "continued": true,
+        "cross_track_m": 0.005875047309053422,
+        "endpoint_reached": true,
+        "gap_m": 0.017392832745367973,
+        "kind": "drawer_loaded_segment",
+        "measured_hand_progress_m": 0.08132482588642535,
+        "query": "",
+        "segment": 1,
+        "step": 71,
+        "track_id": null
+      }
+    ],
+    "service_errors": []
+  },
+  "dev_052": {
+    "native": {
+      "episode_id": "dev_052",
+      "failure_cluster": "grasp_slip",
+      "llm_calls": 0,
+      "macro_turns": 8,
+      "ood_axis": null,
+      "split": "dev",
+      "steps_taken": 450,
+      "success_1_0x": false,
+      "success_1_5x": false,
+      "sustained_success_step": null,
+      "task_key": "goal_t0",
+      "tokens": 0
+    },
+    "options": [
+      [
+        "center",
+        0
+      ]
+    ],
+    "policy_error": null,
+    "receipts": [
+      {
+        "angle_rad": 0.004989407641569393,
+        "eef_aa": [
+          1.5727215686864624,
+          0.0018500668544833227,
+          0.003713098762876798
+        ],
+        "eef_quat": [
+          0.7077865994894177,
+          0.0008326028928671014,
+          0.0016710405702262399,
+          0.7064238415986837
+        ],
+        "eef_xyz": [
+          0.0455735604826444,
+          0.021635342490315623,
+          1.022918144096019
+        ],
+        "goal_xyz": [
+          0.04825783748803807,
+          0.03256892758495514,
+          1.023384055569138
+        ],
+        "handle_displacement_m": null,
+        "issued": true,
+        "macros_remaining": 9,
+        "macros_used": 6,
+        "ok": false,
+        "opening_m": 0.0021878298110594102,
+        "phase": "drawer_pull",
+        "reason": "fingers closed during pull",
+        "residual_m": 0.011267905731066105,
+        "segment": 2,
+        "step": 102
+      },
+      {
+        "eef_aa": [
+          1.5722430761618753,
+          0.002094998127293516,
+          0.0031396122985856826
+        ],
+        "eef_quat": [
+          0.7076176608554052,
+          0.0009428934347421869,
+          0.0014130417518781468,
+          0.7065934901416111
+        ],
+        "eef_xyz": [
+          0.045350996966245685,
+          0.07670695312739659,
+          1.0523585459140272
+        ],
+        "handle_displacement_m": null,
+        "issued": false,
+        "macros_remaining": 8,
+        "macros_used": 7,
+        "ok": false,
+        "opening_m": 0.07160068504899575,
+        "phase": "observe",
+        "reason": "no registered drawer front",
+        "step": 112
+      },
+      {
+        "eef_aa": [
+          1.5773216224555715,
+          0.010745711022683149,
+          0.012932762949382087
+        ],
+        "eef_quat": [
+          0.7094013285353689,
+          0.004832889860269002,
+          0.005816517752189165,
+          0.7047641920309875
+        ],
+        "eef_xyz": [
+          0.04194045206013563,
+          0.1320302056236234,
+          1.085048761816371
+        ],
+        "handle_displacement_m": null,
+        "issued": false,
+        "macros_remaining": 7,
+        "macros_used": 8,
+        "ok": false,
+        "opening_m": 0.0781200907011011,
+        "phase": "observe",
+        "reason": "no registered drawer front",
+        "step": 124
+      }
+    ],
+    "segments": [
+      {
+        "call_id": 1,
+        "continued": true,
+        "cross_track_m": 0.006910438448122562,
+        "endpoint_reached": true,
+        "gap_m": 0.01739685042812974,
+        "kind": "drawer_loaded_segment",
+        "measured_hand_progress_m": 0.08386097210544519,
+        "query": "",
+        "segment": 1,
+        "step": 85,
+        "track_id": null
+      },
+      {
+        "call_id": 1,
+        "continued": false,
+        "cross_track_m": 0.005760787212288591,
+        "endpoint_reached": true,
+        "gap_m": 0.0021878298110594102,
+        "kind": "drawer_loaded_segment",
+        "measured_hand_progress_m": 0.08675415295910623,
+        "query": "",
+        "segment": 2,
+        "step": 102,
+        "track_id": null
+      }
+    ],
+    "service_errors": []
+  },
+  "dev_054": {
+    "native": {
+      "episode_id": "dev_054",
+      "failure_cluster": "success",
+      "llm_calls": 0,
+      "macro_turns": 5,
+      "ood_axis": null,
+      "split": "dev",
+      "steps_taken": 88,
+      "success_1_0x": true,
+      "success_1_5x": true,
+      "sustained_success_step": 88,
+      "task_key": "goal_t0",
+      "tokens": 0
+    },
+    "options": [
+      [
+        "center",
+        0
+      ]
+    ],
+    "policy_error": null,
+    "receipts": [],
+    "segments": [
+      {
+        "call_id": 1,
+        "continued": true,
+        "cross_track_m": 0.008980179508444274,
+        "endpoint_reached": true,
+        "gap_m": 0.01738501971791427,
+        "kind": "drawer_loaded_segment",
+        "measured_hand_progress_m": 0.07752030957832218,
+        "query": "",
+        "segment": 1,
+        "step": 80,
+        "track_id": null
+      }
+    ],
+    "service_errors": []
+  },
+  "dev_061": {
+    "native": {
+      "episode_id": "dev_061",
+      "failure_cluster": "success",
+      "llm_calls": 0,
+      "macro_turns": 5,
+      "ood_axis": null,
+      "split": "dev",
+      "steps_taken": 79,
+      "success_1_0x": true,
+      "success_1_5x": true,
+      "sustained_success_step": 79,
+      "task_key": "goal_t0",
+      "tokens": 0
+    },
+    "options": [
+      [
+        "center",
+        0
+      ]
+    ],
+    "policy_error": null,
+    "receipts": [],
+    "segments": [
+      {
+        "call_id": 1,
+        "continued": true,
+        "cross_track_m": 0.006283838373872923,
+        "endpoint_reached": true,
+        "gap_m": 0.017379219224272626,
+        "kind": "drawer_loaded_segment",
+        "measured_hand_progress_m": 0.08145295926025685,
+        "query": "",
+        "segment": 1,
+        "step": 72,
+        "track_id": null
+      }
+    ],
+    "service_errors": []
+  },
+  "dev_066": {
+    "native": {
+      "episode_id": "dev_066",
+      "failure_cluster": "grasp_slip",
+      "llm_calls": 0,
+      "macro_turns": 7,
+      "ood_axis": null,
+      "split": "dev",
+      "steps_taken": 450,
+      "success_1_0x": false,
+      "success_1_5x": false,
+      "sustained_success_step": null,
+      "task_key": "goal_t0",
+      "tokens": 0
+    },
+    "options": [
+      [
+        "center",
+        0
+      ]
+    ],
+    "policy_error": null,
+    "receipts": [
+      {
+        "angle_rad": 0.002236709856364469,
+        "eef_aa": [
+          1.5709157744953546,
+          -4.024394796962131e-05,
+          0.0016620057183030527
+        ],
+        "eef_quat": [
+          0.7071489260691793,
+          -1.8115843668731202e-05,
+          0.000748153133287105,
+          0.7070642377449956
+        ],
+        "eef_xyz": [
+          0.03748168182343708,
+          0.023520045024627886,
+          1.0228600906623833
+        ],
+        "goal_xyz": [
+          0.0391653879052905,
+          0.033633925255562996,
+          1.0233491783191266
+        ],
+        "handle_displacement_m": null,
+        "issued": true,
+        "macros_remaining": 10,
+        "macros_used": 5,
+        "ok": false,
+        "opening_m": 0.002086082161637427,
+        "phase": "drawer_pull",
+        "reason": "fingers closed during pull",
+        "residual_m": 0.01026472825903097,
+        "segment": 2,
+        "step": 82
+      },
+      {
+        "eef_aa": [
+          1.5696467322820784,
+          -0.0007227490052696783,
+          -4.843670559197192e-05
+        ],
+        "eef_quat": [
+          0.7067002052352389,
+          -0.000325402436008676,
+          -2.1807601085499506e-05,
+          0.7075130483306682
+        ],
+        "eef_xyz": [
+          0.037577566693808,
+          0.07894430613185308,
+          1.0521190511935834
+        ],
+        "handle_displacement_m": null,
+        "issued": false,
+        "macros_remaining": 9,
+        "macros_used": 6,
+        "ok": false,
+        "opening_m": 0.07160029383266689,
+        "phase": "observe",
+        "reason": "no registered drawer front",
+        "step": 92
+      },
+      {
+        "eef_aa": [
+          1.5744167523046713,
+          0.0067382979310537374,
+          0.008299279473061158
+        ],
+        "eef_quat": [
+          0.7083821143579438,
+          0.0030317828672658254,
+          0.0037341200366222127,
+          0.7058127547005416
+        ],
+        "eef_xyz": [
+          0.03460267573080082,
+          0.13308913513623277,
+          1.0839441620430756
+        ],
+        "handle_displacement_m": null,
+        "issued": false,
+        "macros_remaining": 8,
+        "macros_used": 7,
+        "ok": false,
+        "opening_m": 0.07808138030309666,
+        "phase": "observe",
+        "reason": "no registered drawer front",
+        "step": 103
+      }
+    ],
+    "segments": [
+      {
+        "call_id": 1,
+        "continued": true,
+        "cross_track_m": 0.00494486022285093,
+        "endpoint_reached": true,
+        "gap_m": 0.01736750312034926,
+        "kind": "drawer_loaded_segment",
+        "measured_hand_progress_m": 0.0786244403631163,
+        "query": "",
+        "segment": 1,
+        "step": 67,
+        "track_id": null
+      },
+      {
+        "call_id": 1,
+        "continued": false,
+        "cross_track_m": 0.004143928367068662,
+        "endpoint_reached": true,
+        "gap_m": 0.002086082161637427,
+        "kind": "drawer_loaded_segment",
+        "measured_hand_progress_m": 0.090927551572608,
+        "query": "",
+        "segment": 2,
+        "step": 82,
+        "track_id": null
+      }
+    ],
+    "service_errors": []
+  },
+  "dev_071": {
+    "native": {
+      "episode_id": "dev_071",
+      "failure_cluster": "success",
+      "llm_calls": 0,
+      "macro_turns": 9,
+      "ood_axis": null,
+      "split": "dev",
+      "steps_taken": 174,
+      "success_1_0x": true,
+      "success_1_5x": true,
+      "sustained_success_step": 174,
+      "task_key": "goal_t0",
+      "tokens": 0
+    },
+    "options": [
+      [
+        "center",
+        0
+      ],
+      [
+        "bar_75",
+        111
+      ]
+    ],
+    "policy_error": null,
+    "receipts": [
+      {
+        "angle_rad": 0.007222654990944095,
+        "eef_aa": [
+          1.5701666485226722,
+          0.006523610740698263,
+          -0.004128787058671381
+        ],
+        "eef_quat": [
+          0.7068822890507408,
+          0.0029369015687599484,
+          -0.0018587622210564096,
+          0.7073226626077848
+        ],
+        "eef_xyz": [
+          0.05304051711820274,
+          -0.12889028265440716,
+          1.0276996558992746
+        ],
+        "goal_xyz": [
+          0.043181832576805856,
+          -0.14828599860658725,
+          1.0233542429552764
+        ],
+        "handle_displacement_m": null,
+        "issued": true,
+        "macros_remaining": 12,
+        "macros_used": 3,
+        "ok": false,
+        "opening_m": 0.07919853093094231,
+        "phase": "drawer_contact",
+        "reason": "servo endpoint not reached",
+        "residual_m": 0.022187160066991403,
+        "step": 111
+      }
+    ],
+    "segments": [
+      {
+        "call_id": 2,
+        "continued": true,
+        "cross_track_m": 0.0027197987095679936,
+        "endpoint_reached": true,
+        "gap_m": 0.01943118846985415,
+        "kind": "drawer_loaded_segment",
+        "measured_hand_progress_m": 0.07717043455945538,
+        "query": "",
+        "segment": 1,
+        "step": 166,
+        "track_id": null
+      }
+    ],
+    "service_errors": []
+  },
+  "dev_074": {
+    "native": {
+      "episode_id": "dev_074",
+      "failure_cluster": "grasp_slip",
+      "llm_calls": 0,
+      "macro_turns": 7,
+      "ood_axis": null,
+      "split": "dev",
+      "steps_taken": 450,
+      "success_1_0x": false,
+      "success_1_5x": false,
+      "sustained_success_step": null,
+      "task_key": "goal_t0",
+      "tokens": 0
+    },
+    "options": [
+      [
+        "center",
+        0
+      ]
+    ],
+    "policy_error": null,
+    "receipts": [
+      {
+        "angle_rad": 0.0021027786337047562,
+        "eef_aa": [
+          1.5708828685816085,
+          -3.156706307211383e-06,
+          0.0015328713669010945
+        ],
+        "eef_quat": [
+          0.707137305409187,
+          -1.4210001501036018e-06,
+          0.0006900263218912461,
+          0.7070759189509215
+        ],
+        "eef_xyz": [
+          0.05069597901409491,
+          0.027018755093108568,
+          1.0220172610773843
+        ],
+        "goal_xyz": [
+          0.052094240867463074,
+          0.03874493080721808,
+          1.023375153388215
+        ],
+        "handle_displacement_m": null,
+        "issued": true,
+        "macros_remaining": 10,
+        "macros_used": 5,
+        "ok": false,
+        "opening_m": 0.002429231093220489,
+        "phase": "drawer_pull",
+        "reason": "fingers closed during pull",
+        "residual_m": 0.011887060385838429,
+        "segment": 2,
+        "step": 91
+      },
+      {
+        "eef_aa": [
+          1.5721764405671572,
+          0.0025523522239402634,
+          0.003842590813779369
+        ],
+        "eef_quat": [
+          0.7075939018288853,
+          0.001148744391773232,
+          0.001729445726888712,
+          0.706616274577917
+        ],
+        "eef_xyz": [
+          0.049591262953771344,
+          0.0831206076491855,
+          1.0529003794734806
+        ],
+        "handle_displacement_m": null,
+        "issued": false,
+        "macros_remaining": 9,
+        "macros_used": 6,
+        "ok": false,
+        "opening_m": 0.07441829176910812,
+        "phase": "observe",
+        "reason": "no registered drawer front",
+        "step": 102
+      },
+      {
+        "eef_aa": [
+          1.5790810228166892,
+          0.01524289375078666,
+          0.01808202159451787
+        ],
+        "eef_quat": [
+          0.7100125106625746,
+          0.006853761843362534,
+          0.008130337433400277,
+          0.704108768774002
+        ],
+        "eef_xyz": [
+          0.04489724996197831,
+          0.13729402992346118,
+          1.0858806765459297
+        ],
+        "handle_displacement_m": null,
+        "issued": false,
+        "macros_remaining": 8,
+        "macros_used": 7,
+        "ok": false,
+        "opening_m": 0.07815046255654191,
+        "phase": "observe",
+        "reason": "no registered drawer front",
+        "step": 114
+      }
+    ],
+    "segments": [
+      {
+        "call_id": 1,
+        "continued": true,
+        "cross_track_m": 0.005744163295722774,
+        "endpoint_reached": true,
+        "gap_m": 0.01738894378118875,
+        "kind": "drawer_loaded_segment",
+        "measured_hand_progress_m": 0.08097541498556891,
+        "query": "",
+        "segment": 1,
+        "step": 74,
+        "track_id": null
+      },
+      {
+        "call_id": 1,
+        "continued": false,
+        "cross_track_m": 0.0036203842099416187,
+        "endpoint_reached": true,
+        "gap_m": 0.002429231093220489,
+        "kind": "drawer_loaded_segment",
+        "measured_hand_progress_m": 0.08739648680305626,
+        "query": "",
+        "segment": 2,
+        "step": 91,
+        "track_id": null
+      }
+    ],
+    "service_errors": []
+  }
+}

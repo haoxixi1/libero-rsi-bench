@@ -1,0 +1,130 @@
+{
+  "holdout": {
+    "after": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "lost_matched_physical_steps": 0,
+    "lost_native": false,
+    "noninferior": true,
+    "strict_gain": false
+  },
+  "metrics_order": [
+    "native_standard",
+    "native_extended",
+    "S5",
+    "S4",
+    "S3"
+  ],
+  "promoted": false,
+  "public": {
+    "after": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "lost_matched_physical_steps": 0,
+    "lost_native": false,
+    "noninferior": true,
+    "strict_gain": false
+  },
+  "public_cases": {
+    "dev_076": {
+      "arrived_survey_steps": [],
+      "extended": false,
+      "max_handle_mm": null,
+      "object_test_lifts": {},
+      "place_hand_xy_mm": [],
+      "policy_error": null,
+      "prefix": {
+        "alphabet soup": 2,
+        "tomato sauce": 2
+      },
+      "standard": false
+    },
+    "dev_079": {
+      "arrived_survey_steps": [],
+      "extended": false,
+      "max_handle_mm": null,
+      "object_test_lifts": {},
+      "place_hand_xy_mm": [],
+      "policy_error": null,
+      "prefix": {
+        "alphabet soup": 2,
+        "tomato sauce": 1
+      },
+      "standard": false
+    },
+    "dev_086": {
+      "arrived_survey_steps": [],
+      "extended": false,
+      "max_handle_mm": null,
+      "object_test_lifts": {
+        "alphabet soup": [
+          {
+            "contact_verified": true,
+            "hand_rise_mm": 20.3,
+            "object_rise_mm": 19.5,
+            "same_id": true,
+            "step": 127,
+            "wrist_between": true
+          }
+        ]
+      },
+      "place_hand_xy_mm": [
+        0.0,
+        0.0
+      ],
+      "policy_error": null,
+      "prefix": {
+        "alphabet soup": 3,
+        "tomato sauce": 1
+      },
+      "standard": false
+    }
+  },
+  "public_learning": {
+    "hypothesis": "On P05, observing the basket immediately after the confirmed alphabet soup pick, rather than before the pick or not at all, will give the next place call fresh support/geometry and allow the soup to be released and registered in the basket (S5); a held-payload resume retry can complete a first place that fails after transit.",
+    "patch": "--- a/task_long.py\n+++ b/task_long.py\n@@ -12,12 +12,29 @@\n     sauce_done = False\n     if soup is not None:\n         if skills.pick(soup, 'can'):\n+            skills.observe_container(basket)\n             soup_done = skills.place(soup, basket)\n+            if not soup_done:\n+                soup_done = skills.in_container(soup, basket)\n+                hs_soup = skills.hand_state()\n+                if not soup_done and 'state' in hs_soup and hs_soup['state'] == 'held':\n+                    skills.observe_container(basket)\n+                    soup_done = skills.place(soup, basket, resume=True)\n     hs = skills.hand_state()\n     if sauce is not None and 'state' in hs and hs['state'] == 'empty':\n         if skills.pick(sauce, 'can'):\n+            skills.observe_container(basket)\n             if soup_done:\n                 sauce_done = skills.place(sauce, basket, avoid=(soup,))\n             else:\n                 sauce_done = skills.place(sauce, basket)\n+            if not sauce_done:\n+                sauce_done = skills.in_container(sauce, basket)\n+                hs_sauce = skills.hand_state()\n+                if not sauce_done and 'state' in hs_sauce and hs_sauce['state'] == 'held':\n+                    skills.observe_container(basket)\n+                    if soup_done:\n+                        sauce_done = skills.place(sauce, basket, avoid=(soup,), resume=True)\n+                    else:\n+                        sauce_done = skills.place(sauce, basket, resume=True)\n     return soup_done and sauce_done\n",
+    "public_matched_changes": [
+      {
+        "declines": [],
+        "gains": [],
+        "slot": "P05"
+      },
+      {
+        "declines": [],
+        "gains": [],
+        "slot": "P03"
+      },
+      {
+        "declines": [],
+        "gains": [],
+        "slot": "P01"
+      }
+    ]
+  },
+  "round": 4,
+  "source_sha256": "81354161e575627ef8922e343b73516aa72b152e4f6efc06bbdc5af580584f07",
+  "task": "long",
+  "wire_sha256": "d85c0a808237b80973dd3bdd760c4e3616a9216846b04a22a706418027330282"
+}

@@ -1,0 +1,402 @@
+# Improve one simulated robot policy, revision 2
+Put both the alphabet soup and the tomato sauce in the basket.
+Write one generally applicable replacement using only the documented public tools. Only the task program can change. No episode IDs, fixed world targets, hidden state, demonstrations, or changes to scoring. Both candidate and fixed policy share the same robot.
+## Training examples (anonymous, same four starts across revisions)
+case | standard/extended wins | simulator steps | macros used/allowed | last tool step | observed evidence
+T1 | 1/1 | 311 | 22/25 | 311 | labels alphabet soup,tomato sauce; picks 2; release commands 2
+T2 | 0/0 | 750 | 6/25 | 153 | labels alphabet soup; picks 2; release commands 0
+T3 | 0/0 | 750 | 4/25 | 79 | labels alphabet soup; picks 2; release commands 0
+T4 | 0/0 | 750 | 16/25 | 295 | labels none confirmed; picks 2; release commands 1
+## Interpret the observations
+Native standard success is decisive. A trial may idle to the extended horizon after code returned; last tool step and used macros reveal that. Receipt status describes tool transport or physical motion; verification, contact, release and official task success are distinct. Positions are world metres, servo residuals millimetres, orientations axis-angle radians. An empty argument object uses documented defaults. A native success may end a skill before it returns.
+## Current executable program
+```python
+def best_can(skills, exclude, want):
+    cands = skills.detect_3d('can')
+    best = None
+    best_score = 0.0
+    if not cands:
+        return None
+    for c in cands:
+        cid = c.get('id')
+        if cid is None:
+            continue
+        if cid in exclude:
+            continue
+        if c.get('label') != 'can':
+            continue
+        vp = c.get('verified_product')
+        if vp is not None and want not in str(vp).lower():
+            continue
+        score = float(c.get('score') or 0.0)
+        if best is None or score > best_score:
+            best = cid
+            best_score = score
+    return best
+
+
+def run(api, skills, task_meta):
+    soup = skills.locate('alphabet soup')
+    for side in ('auto', 'left', 'right'):
+        if soup is not None:
+            break
+        st = skills.robot_state()
+        rem = st.get('macros_remaining')
+        if rem is None:
+            rem = 25
+        if int(rem) < 22:
+            break
+        got = skills.look_closer('alphabet soup', side=side)
+        if got:
+            soup = got
+
+    sauce = skills.locate('tomato sauce')
+    ex = ()
+    if soup is not None:
+        ex = (soup,)
+    for side in ('auto', 'left', 'right'):
+        if sauce is not None:
+            break
+        st = skills.robot_state()
+        rem = st.get('macros_remaining')
+        if rem is None:
+            rem = 25
+        if int(rem) < 22:
+            break
+        got = skills.look_closer('tomato sauce', side=side, exclude=ex)
+        if got:
+            sauce = got
+
+    basket = skills.locate('basket')
+    if basket is None:
+        cands = skills.detect_3d('basket')
+        if cands:
+            for c in cands:
+                cid = c.get('id')
+                if cid is not None:
+                    basket = cid
+                    break
+    if basket is None:
+        return False
+
+    if soup is None:
+        if sauce is not None:
+            soup = best_can(skills, (sauce,), 'alphabet')
+        else:
+            soup = best_can(skills, (), 'alphabet')
+
+    if sauce is None:
+        if soup is not None:
+            sauce = best_can(skills, (soup,), 'tomato')
+        else:
+            sauce = best_can(skills, (), 'tomato')
+
+    targets = []
+    if soup is not None:
+        targets.append(soup)
+    if sauce is not None and sauce != soup:
+        targets.append(sauce)
+    if not targets:
+        return False
+
+    placed = []
+    for tid in targets:
+        ok = skills.pick(tid, 'can')
+        if not ok:
+            st = skills.robot_state()
+            rem = st.get('macros_remaining')
+            if rem is None:
+                rem = 0
+            if int(rem) > 9:
+                ok = skills.pick(tid, 'can')
+        if not ok:
+            return False
+        if len(targets) > 1 and len(placed) == 0:
+            p = skills.place(tid, basket, reserve_slot=True)
+        else:
+            p = skills.place(tid, basket, avoid=tuple(placed))
+        if not p:
+            p = skills.place(tid, basket)
+        if not p:
+            return False
+        placed.append(tid)
+    return len(placed) == len(targets)
+
+```
+## Public evidence near the decisive calls
+### T2 (failure)
+Paired fixed/wrist photographs at actual step 153, call 6, recorded event {"call_id":6,"kind":"skill_receipt","operation":"look_closer","query":"tomato sauce","status":"unreadable_product"}.
+First fixed-camera candidate list (object class only): {"step":0,"observed":[{"id":"a1","label":"can","score":0.9576,"bbox":[170,122,195,159]},{"id":"a2","label":"can","score":0.9565,"bbox":[96,127,122,165]},{"id":"a3","label":"carton","score":0.9376,"bbox":[221,135,256,189]},{"id":"a4","label":"carton","score":0.9368,"bbox":[158,141,185,197]},{"id":"a5","label":"basket","score":0.9162,"bbox":[0,115,60,197]},{"id":"a6","label":"carton","score":0.8008,"bbox":[99,171,116,198]},{"id":"a7","label":"carton","score":0.6794,"bbox":[201,181,228,211]}]}
+Verified identity evidence: [{"query":"alphabet soup","id":"a1","step":32,"words":["ALPHABET SOUP"]}]
+Registered wrist OCR/visible text attempts: [{"call":3,"step":12,"requested":"alphabet soup","candidate":"a2","wrist_id":"w1","product":null,"visible_words":"","ocr":["1"],"reason":"insufficient_readable_evidence"},{"call":3,"step":32,"requested":"alphabet soup","candidate":"a1","wrist_id":"w1","product":"alphabet soup","visible_words":"ALPHABET SOUP","ocr":["NPHAB","ou"],"reason":"distinctive_visible_words"},{"call":6,"step":65,"requested":"tomato sauce","candidate":"a2","wrist_id":"w1","product":null,"visible_words":"","ocr":["1"],"reason":"insufficient_readable_evidence"},{"call":6,"step":153,"requested":"tomato sauce","candidate":"a2","wrist_id":"w1","product":null,"visible_words":"","ocr":[""],"reason":"insufficient_readable_evidence"}]
+- call 1 step 0→0, macros 0→0: locate({"query":"alphabet soup"}) => observation_gap; no unique grounded selection
+- call 2 step 0→0, macros 0→0: robot_state({}) => ok; returned {"macros_remaining":25}
+- call 3 step 0→32, macros 0→2: look_closer({"query":"alphabet soup","side":"auto"}) => ok; returned "a1"; physical phase/step/status [["move",12,"arrived"],["move",32,"arrived"]]
+- call 4 step 32→32, macros 2→2: locate({"query":"tomato sauce"}) => observation_gap; no unique grounded selection
+- call 5 step 32→32, macros 2→2: robot_state({}) => ok; returned {"macros_remaining":23}
+- call 6 step 32→153, macros 2→6: look_closer({"query":"tomato sauce","exclude":["a1"],"side":"auto"}) => unreadable_product; The wrist and fixed camera matched the package, but the observed printing did not establish its identity; physical phase/step/status [["move",65,"arrived"],["move",105,"correcting"],["move",115,"arrived"],["move",153,"arrived"]]
+  · {"phase":"move","step":105,"target_world_m":[-0.0669,-0.1903,0.5743],"actual_world_m":[-0.0475,-0.1884,0.5916],"position_error_mm":26.1,"rotation_error_rad":0.0273,"jaw_opening_mm":null}
+- call 7 step 153→153, macros 6→6: robot_state({}) => ok; returned {"macros_remaining":19}
+- call 8 step 153→153, macros 6→6: locate({"query":"basket"}) => ok; returned "a5"
+- call 9 step 153→153, macros 6→6: detect_3d({"query":"can"}) => ok; observed [{"id":"a4","label":"carton","score":0.9343,"verified_product":null,"center_xyz":[0.0594,-0.0991,0.5082]},{"id":"a3","label":"carton","score":0.9286,"verified_product":null,"center_xyz":[0.0274,-0.262,0.5077]},{"id":"a2","label":"can","score":0.8844,"verified_product":null,"center_xyz":[-0.0586,0.0475,0.4777]},{"id":"a10","label":"can","score":0.7777,"verified_product":null,"center_xyz":[-0.0467,-0.2151,0.4777]},{"id":"a6","label":"carton","score":0.7709,"verified_product":null,"center_xyz":[0.0413,0.0477,0.449]},{"id":"a7","label":"carton","score":0.6564,"verified_product":null,"center_xyz":[0.0791,-0.1998,0.4493]},{"id":"a11","label":"can","score":0.5076,"verified_product":null,"center_xyz":[-0.1685,-0.2213,0.4636]},{"id":"a12","label":"can","score":0.2768,"verified_product":null,"center_xyz":[0.0594,0.0319,0.6141]}]
+- call 10 step 153→153, macros 6→6: pick({"track_id":"a1","kind":"can"}) => observation_gap; returned false; no measurable grasp geometry
+- call 11 step 153→153, macros 6→6: robot_state({}) => ok; returned {"macros_remaining":19}
+- call 12 step 153→153, macros 6→6: pick({"track_id":"a1","kind":"can"}) => observation_gap; returned false; no measurable grasp geometry
+### T3 (failure)
+Paired fixed/wrist photographs at actual step 79, call 6, recorded event {"call_id":6,"kind":"skill_receipt","operation":"look_closer","query":"tomato sauce","status":"unreadable_product"}.
+First fixed-camera candidate list (object class only): {"step":0,"observed":[{"id":"a1","label":"can","score":0.947,"bbox":[106,127,131,164]},{"id":"a2","label":"carton","score":0.9412,"bbox":[209,131,241,185]},{"id":"a3","label":"carton","score":0.9281,"bbox":[162,140,189,194]},{"id":"a4","label":"can","score":0.894,"bbox":[166,124,192,149]},{"id":"a5","label":"carton","score":0.8933,"bbox":[200,213,230,250]},{"id":"a6","label":"basket","score":0.8838,"bbox":[0,112,64,193]},{"id":"a7","label":"carton","score":0.8422,"bbox":[108,179,126,207]}]}
+Verified identity evidence: [{"query":"alphabet soup","id":"a4","step":33,"words":["ALPHABET SOUP"]}]
+Registered wrist OCR/visible text attempts: [{"call":3,"step":13,"requested":"alphabet soup","candidate":"a1","wrist_id":"w1","product":null,"visible_words":"","ocr":["A"],"reason":"insufficient_readable_evidence"},{"call":3,"step":33,"requested":"alphabet soup","candidate":"a4","wrist_id":"w1","product":"alphabet soup","visible_words":"ALPHABET SOUP","ocr":["UPHAE","ou"],"reason":"distinctive_visible_words"},{"call":6,"step":65,"requested":"tomato sauce","candidate":"a1","wrist_id":"w1","product":null,"visible_words":"","ocr":["N"],"reason":"insufficient_readable_evidence"},{"call":6,"step":79,"requested":"tomato sauce","candidate":"a1","wrist_id":"w1","product":null,"visible_words":"","ocr":["广"],"reason":"insufficient_readable_evidence"}]
+- call 1 step 0→0, macros 0→0: locate({"query":"alphabet soup"}) => observation_gap; no unique grounded selection
+- call 2 step 0→0, macros 0→0: robot_state({}) => ok; returned {"macros_remaining":25}
+- call 3 step 0→33, macros 0→2: look_closer({"query":"alphabet soup","side":"auto"}) => ok; returned "a4"; physical phase/step/status [["move",13,"arrived"],["move",33,"arrived"]]
+- call 4 step 33→33, macros 2→2: locate({"query":"tomato sauce"}) => observation_gap; no unique grounded selection
+- call 5 step 33→33, macros 2→2: robot_state({}) => ok; returned {"macros_remaining":23}
+- call 6 step 33→79, macros 2→4: look_closer({"query":"tomato sauce","exclude":["a4"],"side":"auto"}) => unreadable_product; The wrist and fixed camera matched the package, but the observed printing did not establish its identity; physical phase/step/status [["move",65,"arrived"],["move",79,"arrived"]]
+- call 7 step 79→79, macros 4→4: robot_state({}) => ok; returned {"macros_remaining":21}
+- call 8 step 79→79, macros 4→4: locate({"query":"basket"}) => ok; returned "a6"
+- call 9 step 79→79, macros 4→4: detect_3d({"query":"can"}) => ok; observed [{"id":"a1","label":"can","score":0.9354,"verified_product":null,"center_xyz":[-0.0783,0.0231,0.4795]},{"id":"a2","label":"carton","score":0.9255,"verified_product":null,"center_xyz":[0.0147,-0.2322,0.5094]},{"id":"a3","label":"carton","score":0.9179,"verified_product":null,"center_xyz":[0.0524,-0.1097,0.5082]},{"id":"a5","label":"carton","score":0.845,"verified_product":null,"center_xyz":[0.182,-0.1763,0.4494]},{"id":"a7","label":"carton","score":0.8299,"verified_product":null,"center_xyz":[0.0685,0.0238,0.4488]},{"id":"a8","label":"can","score":0.6459,"verified_product":null,"center_xyz":[-0.206,-0.2766,0.4672]},{"id":"a9","label":"can","score":0.5996,"verified_product":null,"center_xyz":[-0.0136,-0.1668,0.5051]}]
+- call 10 step 79→79, macros 4→4: pick({"track_id":"a4","kind":"can"}) => observation_gap; returned false; no measurable grasp geometry
+- call 11 step 79→79, macros 4→4: robot_state({}) => ok; returned {"macros_remaining":21}
+- call 12 step 79→79, macros 4→4: pick({"track_id":"a4","kind":"can"}) => observation_gap; returned false; no measurable grasp geometry
+### T1 (success control)
+Paired fixed/wrist photographs at actual step 311, call 9, recorded event {"call_id":9,"kind":"v7_terminal_close","operation":"place","status":"environment_ended_before_tool_return"}.
+First fixed-camera candidate list (object class only): {"step":0,"observed":[{"id":"a1","label":"can","score":0.9546,"bbox":[169,122,195,159]},{"id":"a2","label":"can","score":0.9502,"bbox":[103,120,128,157]},{"id":"a3","label":"carton","score":0.9449,"bbox":[153,147,180,203]},{"id":"a4","label":"carton","score":0.9387,"bbox":[207,129,240,183]},{"id":"a5","label":"basket","score":0.9238,"bbox":[0,116,59,198]},{"id":"a6","label":"carton","score":0.8967,"bbox":[93,179,112,206]},{"id":"a7","label":"carton","score":0.8406,"bbox":[205,190,232,221]}]}
+Verified identity evidence: [{"query":"alphabet soup","id":"a1","step":68,"words":["ALPHABET SOUP"]},{"query":"tomato sauce","id":"a2","step":68,"words":["TOMATO SAUCE"]}]
+Registered wrist OCR/visible text attempts: [{"call":3,"step":30,"requested":"alphabet soup","candidate":"a1","wrist_id":"w1","product":null,"visible_words":"ALPHA SOU","ocr":["ALPHA","SOU"],"reason":"insufficient_readable_evidence"},{"call":3,"step":50,"requested":"alphabet soup","candidate":"a2","wrist_id":"w1","product":"tomato sauce","visible_words":"TOMATO SAUCE","ocr":["OMATO","AUCE"],"reason":"distinctive_visible_words"},{"call":3,"step":68,"requested":"alphabet soup","candidate":"a1","wrist_id":"w1","product":"alphabet soup","visible_words":"ALPHABET SOUP","ocr":["LPHABE","OUP"],"reason":"distinctive_visible_words"}]
+- call 1 step 0→0, macros 0→0: locate({"query":"alphabet soup"}) => observation_gap; no unique grounded selection
+- call 2 step 0→0, macros 0→0: robot_state({}) => ok; returned {"macros_remaining":25}
+- call 3 step 0→68, macros 0→4: look_closer({"query":"alphabet soup","side":"auto"}) => ok; returned "a1"; physical phase/step/status [["move",14,"arrived"],["move",30,"arrived"],["move",50,"arrived"],["move",68,"arrived"]]
+- call 4 step 68→68, macros 4→4: locate({"query":"tomato sauce"}) => ok; returned "a2"
+- call 5 step 68→68, macros 4→4: locate({"query":"basket"}) => ok; returned "a5"
+- call 6 step 68→114, macros 4→8: pick({"track_id":"a1","kind":"can"}) => ok; returned true; physical phase/step/status [["pregrasp",81,"arrived"],["contact",92,"arrived"],["close_on_target",100,"arrived"],["test_lift",114,"arrived"]]
+- call 7 step 114→195, macros 8→13: place({"track_id":"a1","container_id":"a5","reserve_slot":true}) => ok; returned true; physical phase/step/status [["carry_up",129,"arrived"],["carry_across",163,"arrived"],["place_descend",175,"arrived"],["release",183,"arrived"],["withdraw",195,"arrived"]]
+- call 8 step 195→251, macros 13→17: pick({"track_id":"a2","kind":"can"}) => ok; returned true; physical phase/step/status [["pregrasp",218,"arrived"],["contact",229,"arrived"],["close_on_target",237,"arrived"],["test_lift",251,"arrived"]]
+- call 9 step 251→311, macros 17→22: place({"track_id":"a2","container_id":"a5","avoid":["a1"]}) => environment_ended_before_tool_return; physical phase/step/status [["carry_up",266,"arrived"],["carry_across",286,"arrived"],["place_descend",299,"arrived"],["release",307,"arrived"]]
+## Previous change on this task, round 1
+Working parent selection: Adopted. Visible training results: 0 new standard wins, 0 cases lost a native metric. The selection rule also protects private checks; their contents are withheld.
+Original hypothesis and prediction: {"diagnosis":"The first unsupported assumption is that the second product can be identified with passive candidate reads. In T2, calls 6-10 (read_package with cand_id a4/a3/a2/a10/a6) all returned verified=false with inspection 'unsupported concept or view' - the documented per-candidate path rejects named products before moving, so it can never confirm 'tomato sauce'. Call 11 (read_package with only query='tomato sauce') is not a new observation: it just re-ran look_closer in AUTO mode, spending 4 more macros (moves 193,196,217,247) and reading other labels (ORANGE JUICE on a3, SWEET POTATO on a10) without the sauce. The program then returned False with macros_used=10 of 25, zero picks and zero releases. T3 is the same pattern (macros 5, one extra auto re-sweep at step 102). T1 succeeds because the wrist sweep had already registered 'TOMATO SAUCE' on a2 at step 68, so locate('tomato sauce') was a free memory hit. So the policy has no identification path when the AUTO sweep fails and wastes its remaining budget on duplicate AUTO sweeps, while T1 shows 18 macros (4+5+4+5) are needed for the two pick/place sequences.","hypothesis":"Replace the useless per-candidate read_package loop and the duplicate read_package(query=...) fallback with (a) budget-capped look_closer attempts using distinct sides ('auto','left','right') with exclude=(already identified id,), attempted only while at least 22 of 25 macros remain so the 18-macro two-pick/two-place reserve is never consumed by search, and (b) when identity still cannot be established, a geometric fallback: take the highest-score unverified 'can' candidate (excluding the other target and any candidate verified as a different product) with pick/place. The fallback cannot make a losing trial worse, but it can convert a trial where the sauce can's label faces away from the wrist camera into a real grasp and release.","prediction":"In T2/T3 the receipt stream will show at most one 'auto' sweep plus at least one look_closer call with side='left' or 'right' (new viewpoint) instead of the repeated read_package(query=...) auto sweep, and it will end with two successful pick receipts (test_lift phases) and two release/withdraw phases while macros_used stays <=25 (currently 0 picks, 0 releases, macros 10 and 5). In T2 step 247 the same wrist frame will be followed by a grasp at a detected can center rather than by another bundle of rejected candidate reads. In T1/T4-style starts where both labels are read, behavior is unchanged: still exactly 2 picks and 2 releases with no extra side sweeps."}
+The diff below was actually run unless explicitly marked static rejection. Compare what changed on each disclosed training case before proposing anything further.
+```diff
+--- parent.py
++++ candidate.py
+@@ -1,78 +1,110 @@
++def best_can(skills, exclude, want):
++    cands = skills.detect_3d('can')
++    best = None
++    best_score = 0.0
++    if not cands:
++        return None
++    for c in cands:
++        cid = c.get('id')
++        if cid is None:
++            continue
++        if cid in exclude:
++            continue
++        if c.get('label') != 'can':
++            continue
++        vp = c.get('verified_product')
++        if vp is not None and want not in str(vp).lower():
++            continue
++        score = float(c.get('score') or 0.0)
++        if best is None or score > best_score:
++            best = cid
++            best_score = score
++    return best
++
++
+ def run(api, skills, task_meta):
+     soup = skills.locate('alphabet soup')
+-    if soup is None:
+-        soup = skills.look_closer('alphabet soup')
+-    if soup is None:
+-        cands = skills.detect_3d('alphabet soup')
+-        if not cands:
+-            cands = skills.detect_3d('can')
+-        if cands:
+-            n = len(cands)
+-            if n > 5:
+-                n = 5
+-            for i in range(n):
+-                cid = cands[i].get('id')
+-                if cid is None:
+-                    continue
+-                rec = skills.read_package(cand_id=cid, query='alphabet soup')
+-                if isinstance(rec, dict) and rec.get('verified') and rec.get('id') is not None:
+-                    soup = rec.get('id')
+-                    break
+-    if soup is None:
+-        rec = skills.read_package(query='alphabet soup')
+-        if isinstance(rec, dict) and rec.get('verified') and rec.get('id') is not None:
+-            soup = rec.get('id')
++    for side in ('auto', 'left', 'right'):
++        if soup is not None:
++            break
++        st = skills.robot_state()
++        rem = st.get('macros_remaining')
++        if rem is None:
++            rem = 25
++        if int(rem) < 22:
++            break
++        got = skills.look_closer('alphabet soup', side=side)
++        if got:
++            soup = got
++
+     sauce = skills.locate('tomato sauce')
+-    if sauce is None:
+-        sauce = skills.look_closer('tomato sauce')
+-    if sauce is None:
+-        cands = skills.detect_3d('tomato sauce')
+-        if not cands:
+-            cands = skills.detect_3d('can')
+-        if cands:
+-            n = len(cands)
+-            if n > 5:
+-                n = 5
+-            for i in range(n):
+-                cid = cands[i].get('id')
+-                if cid is None:
+-                    continue
+-                rec = skills.read_package(cand_id=cid, query='tomato sauce')
+-                if isinstance(rec, dict) and rec.get('verified') and rec.get('id') is not None:
+-                    sauce = rec.get('id')
+-                    break
+-    if sauce is None:
+-        rec = skills.read_package(query='tomato sauce')
+-        if isinstance(rec, dict) and rec.get('verified') and rec.get('id') is not None:
+-            sauce = rec.get('id')
++    ex = ()
++    if soup is not None:
++        ex = (soup,)
++    for side in ('auto', 'left', 'right'):
++        if sauce is not None:
++            break
++        st = skills.robot_state()
++        rem = st.get('macros_remaining')
++        if rem is None:
++            rem = 25
++        if int(rem) < 22:
++            break
++        got = skills.look_closer('tomato sauce', side=side, exclude=ex)
++        if got:
++            sauce = got
++
+     basket = skills.locate('basket')
+     if basket is None:
+         cands = skills.detect_3d('basket')
+         if cands:
+-            n = len(cands)
+-            for i in range(n):
+-                cid = cands[i].get('id')
++            for c in cands:
++                cid = c.get('id')
+                 if cid is not None:
+                     basket = cid
+                     break
+-    if soup is None or sauce is None or basket is None:
++    if basket is None:
+         return False
+-    ok = skills.pick(soup, 'can')
+-    if not ok:
+-        ok = skills.pick(soup, 'can')
+-    if not ok:
++
++    if soup is None:
++        if sauce is not None:
++            soup = best_can(skills, (sauce,), 'alphabet')
++        else:
++            soup = best_can(skills, (), 'alphabet')
++
++    if sauce is None:
++        if soup is not None:
++            sauce = best_can(skills, (soup,), 'tomato')
++        else:
++            sauce = best_can(skills, (), 'tomato')
++
++    targets = []
++    if soup is not None:
++        targets.append(soup)
++    if sauce is not None and sauce != soup:
++        targets.append(sauce)
++    if not targets:
+         return False
+-    placed = skills.place(soup, basket, reserve_slot=True)
+-    if not placed:
+-        placed = skills.place(soup, basket)
+-    if not placed:
+-        return False
+-    ok = skills.pick(sauce, 'can')
+-    if not ok:
+-        ok = skills.pick(sauce, 'can')
+-    if not ok:
+-        return False
+-    placed = skills.place(sauce, basket, avoid=(soup,))
+-    if not placed:
+-        placed = skills.place(sauce, basket, avoid=(soup,))
+-    return placed
++
++    placed = []
++    for tid in targets:
++        ok = skills.pick(tid, 'can')
++        if not ok:
++            st = skills.robot_state()
++            rem = st.get('macros_remaining')
++            if rem is None:
++                rem = 0
++            if int(rem) > 9:
++                ok = skills.pick(tid, 'can')
++        if not ok:
++            return False
++        if len(targets) > 1 and len(placed) == 0:
++            p = skills.place(tid, basket, reserve_slot=True)
++        else:
++            p = skills.place(tid, basket, avoid=tuple(placed))
++        if not p:
++            p = skills.place(tid, basket)
++        if not p:
++            return False
++        placed.append(tid)
++    return len(placed) == len(targets)
+
+```
+T1 before: {"standard":true,"extended":true,"steps":311,"macros":22,"last_call_step":311,"pick_calls":2,"release_commands":2,"positive_place_returns":1,"drawer_close_reached":false,"drawer_pull_segments_reached":0,"reading_counts":{},"last_residual":null,"active_calls":[["look_closer",4,"ok"],["pick",4,"ok"],["place",5,"ok"],["pick",4,"ok"],["place",5,"environment_ended_before_tool_return"]],"policy_error":null,"service_errors":[],"confirmed":[["alphabet soup",68],["tomato sauce",68]],"newly_observed_words":[["alphabet soup","ALPHA SOU",30],["alphabet soup","TOMATO SAUCE",50],["alphabet soup","ALPHABET SOUP",68]]}
+T1 after: {"standard":true,"extended":true,"steps":311,"macros":22,"last_call_step":311,"pick_calls":2,"release_commands":2,"positive_place_returns":1,"drawer_close_reached":false,"drawer_pull_segments_reached":0,"reading_counts":{},"last_residual":null,"active_calls":[["look_closer",4,"ok"],["pick",4,"ok"],["place",5,"ok"],["pick",4,"ok"],["place",5,"environment_ended_before_tool_return"]],"policy_error":null,"service_errors":[],"confirmed":[["alphabet soup",68],["tomato sauce",68]],"newly_observed_words":[["alphabet soup","ALPHA SOU",30],["alphabet soup","TOMATO SAUCE",50],["alphabet soup","ALPHABET SOUP",68]]}
+T2 before: {"standard":false,"extended":false,"steps":750,"macros":10,"last_call_step":247,"pick_calls":0,"release_commands":0,"positive_place_returns":0,"drawer_close_reached":false,"drawer_pull_segments_reached":0,"reading_counts":{"unverified":6},"last_residual":{"phase":"move","step":193,"status":"correcting","target_world_m":[-0.0507,-0.214,0.5595],"actual_world_m":[-0.0613,-0.1974,0.5484],"position_error_mm":22.56,"rotation_error_rad":0.0233,"jaw_opening_mm":null,"reason":"measured progress; rechecking the scene before repeating"},"active_calls":[["look_closer",2,"ok"],["look_closer",4,"unreadable_product"],["read_package",4,"ok"]],"policy_error":null,"service_errors":[],"confirmed":[["alphabet soup",32]],"newly_observed_words":[["alphabet soup","ALPHABET SOUP",32],["tomato sauce","ORANGE JUICE",196],["tomato sauce","SWEET POTATO",217]]}
+T2 after: {"standard":false,"extended":false,"steps":750,"macros":6,"last_call_step":153,"pick_calls":2,"release_commands":0,"positive_place_returns":0,"drawer_close_reached":false,"drawer_pull_segments_reached":0,"reading_counts":{},"last_residual":{"phase":"move","step":105,"status":"correcting","target_world_m":[-0.0669,-0.1903,0.5743],"actual_world_m":[-0.0475,-0.1884,0.5916],"position_error_mm":26.1,"rotation_error_rad":0.0273,"jaw_opening_mm":null,"reason":"measured progress; rechecking the scene before repeating"},"active_calls":[["look_closer",2,"ok"],["look_closer",4,"unreadable_product"],["pick",0,"observation_gap"],["pick",0,"observation_gap"]],"policy_error":null,"service_errors":[],"confirmed":[["alphabet soup",32]],"newly_observed_words":[["alphabet soup","ALPHABET SOUP",32]]}
+T3 before: {"standard":false,"extended":false,"steps":750,"macros":5,"last_call_step":102,"pick_calls":0,"release_commands":0,"positive_place_returns":0,"drawer_close_reached":false,"drawer_pull_segments_reached":0,"reading_counts":{"unverified":6},"last_residual":null,"active_calls":[["look_closer",2,"ok"],["look_closer",2,"unreadable_product"],["read_package",1,"ok"]],"policy_error":null,"service_errors":[],"confirmed":[["alphabet soup",33]],"newly_observed_words":[["alphabet soup","ALPHABET SOUP",33]]}
+T3 after: {"standard":false,"extended":false,"steps":750,"macros":4,"last_call_step":79,"pick_calls":2,"release_commands":0,"positive_place_returns":0,"drawer_close_reached":false,"drawer_pull_segments_reached":0,"reading_counts":{},"last_residual":null,"active_calls":[["look_closer",2,"ok"],["look_closer",2,"unreadable_product"],["pick",0,"observation_gap"],["pick",0,"observation_gap"]],"policy_error":null,"service_errors":[],"confirmed":[["alphabet soup",33]],"newly_observed_words":[["alphabet soup","ALPHABET SOUP",33]]}
+T4 before: {"standard":false,"extended":false,"steps":750,"macros":15,"last_call_step":364,"pick_calls":0,"release_commands":0,"positive_place_returns":0,"drawer_close_reached":false,"drawer_pull_segments_reached":0,"reading_counts":{"unverified":12},"last_residual":{"phase":"move","step":270,"status":"failed","target_world_m":[-0.1762,-0.018,0.5254],"actual_world_m":[-0.1723,-0.0103,0.5345],"position_error_mm":12.58,"rotation_error_rad":0.0139,"jaw_opening_mm":null,"reason":"bounded corrections used with residual outside tolerance"},"active_calls":[["look_closer",4,"unreadable_product"],["read_package",4,"ok"],["look_closer",4,"unreadable_product"],["read_package",3,"ok"]],"policy_error":null,"service_errors":[],"confirmed":[],"newly_observed_words":[["alphabet soup","ALPHA SOU",29],["alphabet soup","HA SOUP",66],["alphabet soup","ALPHA SOU",78],["alphabet soup","ALPHA SOU",189],["tomato sauce","ALPHA SOU",190],["tomato sauce","ALPHA SOU",298],["tomato sauce","ORANGE JUICE",328]]}
+T4 after: {"standard":false,"extended":false,"steps":750,"macros":16,"last_call_step":295,"pick_calls":2,"release_commands":1,"positive_place_returns":1,"drawer_close_reached":false,"drawer_pull_segments_reached":0,"reading_counts":{},"last_residual":{"phase":"contact_continue","step":295,"status":"residual","target_world_m":[-0.164,0.0681,0.4686],"actual_world_m":[-0.1745,0.0539,0.479],"position_error_mm":20.5,"rotation_error_rad":0.0149,"jaw_opening_mm":82.12,"reason":"course servo endpoint measured"},"active_calls":[["look_closer",4,"unreadable_product"],["pick",4,"ok"],["place",5,"ok"],["pick",3,"residual"]],"policy_error":null,"service_errors":[],"confirmed":[],"newly_observed_words":[["alphabet soup","ALPHA SOU",29],["alphabet soup","HA SOUP",66]]}
+## Real tool manual
+### convention
+All positions and displacements use world coordinates in metres (+z up); rot_aa is an absolute 3D axis-angle vector in radians. All perception comes from the robot's calibrated RGB-D cameras and finger/arm encoders. Object IDs are local to one episode. A visible object's center is an estimate from points, not privileged simulator state.
+### program
+Each module defines def run(api, skills, task_meta). Call skills only. Public input task_meta contains instruction, max_macro_turns, standard_steps and extended_steps. Booleans report tool outcomes; the official environment can stop a successful episode mid-action.
+### budget
+Motion and jaws each cost one macro regardless of motor steps. Single-object and drawer tasks allow 15; two-object tasks 25. High-level actions charge every movement, including continuing at a reached-nearby waypoint after the servo's step cap. Passive reads are free. Wrist inspections can move the arm. Use a measured pose and named objects; do not hardcode task/world coordinates, episode IDs or seeds.
+### observations
+- detect_3d(query,camera='agentview') — Passive. List of visible candidates with id,label,score,center_xyz,min_xyz,max_xyz,size_xyz,top_z,surface_z,rim_points_xyz,source_step. Fixed camera also caches static container geometry. camera may be wrist. Product category candidates can be unverified: check verified_product. Drawer/cabinet candidates can include front_normal_xy and middle_handle. On fitted fixed-view handle/cabinet detections middle_handle is a boolean. The marked handle row's center_xyz is the 3-D point, front_normal_xy the outward 2-D direction. Missing fit means these fields can be absent.
+- locate(query,between=(),exclude=()) — Passive. A grounded id or None. Product names require observed identity evidence; 'can' alone doesn't identify a product.
+- rank_between(target_query,first_query,second_query) — Passive joint geometric grounding. If status=='accepted', target_id,first_id,second_id are corresponding grounded IDs.
+- read_package(cand_id=None,query=None,side='auto') — Returns verified,id,matched_query,ocr_text,macros_used. With a specified cand_id and named product the frozen implementation can confirm an already identified product, but its per-candidate inspection rejects named products before moving; left/right cannot force the camera along this path. Without a cand_id it falls back to look_closer(query) in AUTO mode. status=ok on any read means the function returned, not that a label was read; use verified. Text may be null even for a known identity.
+- propose_grasps(obj_or_xyz,kind='auto') — Passive. Provide an ID or a unique 3-D center. Returns zero to six alternatives with grasp_xyz, pre_xyz, rot_aa, approach_dir, min_opening_m and source. kind may be rim, can or handle. The alternatives include depth geometry and available GraspGen approaches; different named sources are not guarantees. For the measured middle handle, kind='handle' can return grasp_xyz, rot_aa and outward_xy. It returns [] if the part or unique cabinet fit is missing. pull_linear expects desired hand contact position and outward direction; it will approach, close and pull on its own.
+- robot_state() — Passive. eef_xyz,eef_quat (xyzw),eef_aa,opening_m,step,macros_used,macros_remaining.
+- hand_state() — Adds state empty/held/uncertain and track_id for high-level grasps. Raw-coordinate grasps do not automatically register semantic ownership.
+- last_status() — Passive most recent tool receipt, including entry arguments, start/end step, macros used and motion_residuals. Each residual gives subphase, measured and target position (world metres), position_error_mm, rotation_error_rad and jaw_opening_mm. If the environment ends mid-call, its terminal receipt preserves arguments and the native outcome.
+- look_closer(query,exclude=(),side='auto') — Actual active wrist OCR for named products. side is auto, left or right; explicit sides alter the first viewing direction (+45 or -45 degrees) and any further available viewpoints. exclude is a sequence of prior object IDs. Empty hand required. A remembered identity may return without motion. Unreachable/ambiguous observations return None. A new side does not guarantee a reading. Check remaining macros and robot state.
+### motion
+- move_to(xyz,rot_aa=None,yaw=None,orientation='top_down') — One macro to xyz holding the current jaw command. orientation may be top_down or keep; front takes a world yaw. Explicit rot_aa overrides both. Returns dict ok,issued,actual eef_xyz,eef_aa,opening_m,step,macros_remaining and, on motion, residual_m,angle_rad. ok means within 12 mm and 0.08 radians. Targets must be within the observed tabletop workspace.
+- move_delta(dxyz,drpy=None) — One macro world displacement from the measured hand, keep rotation or apply relative world Euler xyz rotation.
+- open_gripper() / close_gripper() — One macro each, returns measured opening_before_m/opening_after_m and pose.
+### composed
+- pick(track_id,kind,approach_m=.085,lift_m=.115,grasp_rank=None) — Boolean. Depth-derived grip: kind rim or can. Reach an overhead pregrasp, descend, close then lift. Checks measured finger opening after lift, a usable contact signal but not proof of object identity. Records apparent ownership for place. After failure, a new pick tries the next geometric option unless a rank is supplied. recover_grasp(track_id) reopens an unverified hand.
+- place(track_id,container_id,avoid=(),reserve_slot=False,clearance_m=.09,drop_gap_m=.04) — Boolean. Requires a high-level grasp. Uses earlier observed container center and rim; moves overhead with the measured grasp offset, descends, opens, then withdraws. Avoid accepts already deposited ids. reserve_slot reserves room for another item. No repeat sight of the basket floor is required while the hand blocks the view. Its release opens the hand and clears carried ownership. Another object can then be observed or picked if budget remains. A tool's successful release does not certify official basket placement.
+- open_drawer(approach_m=.075,trial_m=.016,travel_m=.18,pull_steps=2) — Boolean. Identifies a middle bar and cabinet normal from depth. Approaches, closes, pulls in the measured direction using pull_steps segments (1..5), then opens and withdraws. A missed approach/contact can retract and try another measured bar patch. trial_m is a legacy compatibility argument, not a distinct pull.
+- pick_at(grasp_xyz,approach_dz=.085,lift_dz=.115,rot_aa=None,yaw=None,min_opening_m=.003) — Raw grasp. Returns dict ok, reached_lift, observed_closed_m, observed_lifted_m, reason. For raw grasps use place_at or direct movements; inspect actual opening and object motion where visible.
+- place_at(target_xyz,transit_z=None,drop_dz=.04,retreat_dz=.095,rot_aa=None,yaw=None) — Raw action for an explicitly chosen hand location. Absolute release hand height is target_xyz[2]+drop_dz. Applies no implicit horizontal object offset. Optional rise, transfer, descent, open, withdraw.
+- pull_linear(handle_xyz,pull_dir_xy,approach_dist=.075,pull_dist=.18,steps=2,rot_aa=None) — Raw horizontal pull; handle_xyz is a desired hand contact pose and pull_dir_xy points outward.
+### python
+Named functions, if/for, tuple unpacking including _, subscripts, dict.get, local list append/sort/reassignment, and arithmetic. String methods lower, upper, strip, split, startswith, endswith; math is available (sin,cos,atan2,sqrt,hypot,radians,degrees,pi). Builtins: abs,all,any,bool,dict,enumerate,float,int,isinstance,len,list,max,min,next,range,reversed,round,sorted,str,sum,tuple,zip. Bounded comprehensions and simple pure sorting keys are supported. No imports, external IO, simulation internals or while. Read user-facing records through fields rather than attributes. Keep search bounded by the real macro budget. Put helper def statements only at module top level, outside run. No nested def, no while, no set literals, no list.extend, no str.format. Use only allowed methods; helper names must not start with a double underscore.
+## Response
+Diagnose the first unsupported assumption or physical failure using case/call evidence. Preserve behaviors that already succeed. Choose a change possible with the listed perception, high-level actions and low-level motion; account for the macro budget and uncertain measurements. State a falsifiable prediction: what observable outcome or motion will differ if your change works? A routine repeated call without a new observation or action may have no effect. All strategy choices are yours.
+Return one JSON object with diagnosis, hypothesis, prediction, and source. source must be a complete Python module defining run(api, skills, task_meta). No markdown around the returned JSON.

@@ -1,0 +1,891 @@
+{
+  "by_task": {
+    "public": {
+      "all": {
+        "agent": 12,
+        "agent_extended": 12,
+        "n": 12,
+        "rsi": 12,
+        "rsi_extended": 12
+      },
+      "goal": {
+        "agent": 3,
+        "agent_extended": 3,
+        "gained": [],
+        "lost": [],
+        "n": 3,
+        "rsi": 3,
+        "rsi_extended": 3
+      },
+      "long": {
+        "agent": 3,
+        "agent_extended": 3,
+        "gained": [],
+        "lost": [],
+        "n": 3,
+        "rsi": 3,
+        "rsi_extended": 3
+      },
+      "object": {
+        "agent": 3,
+        "agent_extended": 3,
+        "gained": [],
+        "lost": [],
+        "n": 3,
+        "rsi": 3,
+        "rsi_extended": 3
+      },
+      "spatial": {
+        "agent": 3,
+        "agent_extended": 3,
+        "gained": [],
+        "lost": [],
+        "n": 3,
+        "rsi": 3,
+        "rsi_extended": 3
+      }
+    },
+    "unshown": {
+      "all": {
+        "agent": 12,
+        "agent_extended": 12,
+        "n": 16,
+        "rsi": 12,
+        "rsi_extended": 12
+      },
+      "goal": {
+        "agent": 2,
+        "agent_extended": 2,
+        "gained": [],
+        "lost": [],
+        "n": 4,
+        "rsi": 2,
+        "rsi_extended": 2
+      },
+      "long": {
+        "agent": 2,
+        "agent_extended": 2,
+        "gained": [],
+        "lost": [],
+        "n": 4,
+        "rsi": 2,
+        "rsi_extended": 2
+      },
+      "object": {
+        "agent": 4,
+        "agent_extended": 4,
+        "gained": [],
+        "lost": [],
+        "n": 4,
+        "rsi": 4,
+        "rsi_extended": 4
+      },
+      "spatial": {
+        "agent": 4,
+        "agent_extended": 4,
+        "gained": [],
+        "lost": [],
+        "n": 4,
+        "rsi": 4,
+        "rsi_extended": 4
+      }
+    }
+  },
+  "development_only": true,
+  "excluded_starts": 52,
+  "frozen_final": {
+    "agent_sha256": "813e3122efe728229798a6f413066e1e6b62e0e5e4346fc98e080bd3e614e69c",
+    "changed": [],
+    "retained_sha256": "813e3122efe728229798a6f413066e1e6b62e0e5e4346fc98e080bd3e614e69c",
+    "roster_sha256": "c89cf47185fa4d05fe5e3ddb1b682b0d0d93e315b39cd38e40ff127a723724a2",
+    "split": "development"
+  },
+  "model_calls": [
+    {
+      "completed": "2026-12-03T07:52:40.982214+00:00",
+      "effort": "high",
+      "family": "DeepSeek-V4.1-Flash",
+      "finish_reason": "stop",
+      "name": "seed",
+      "sent_images": 0,
+      "tokens": {
+        "completion_tokens": 9137,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7527
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 1587,
+        "prompt_tokens": 1971,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "total_tokens": 11108
+      }
+    },
+    {
+      "completed": "2026-12-03T07:52:51.927750+00:00",
+      "effort": "high",
+      "family": "DeepSeek-V4.1-Flash",
+      "finish_reason": "stop",
+      "name": "seed-static-repair",
+      "sent_images": 0,
+      "tokens": {
+        "completion_tokens": 3244,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1437
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 3660,
+        "prompt_tokens": 3660,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 6904
+      }
+    }
+  ],
+  "prompt_files_reviewed": 169,
+  "public": {
+    "cases": {
+      "dev_001": {
+        "agent": {
+          "extended": true,
+          "macros": 8,
+          "official_success_step": 89,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 89
+        },
+        "init_state_id": 1,
+        "rsi": {
+          "extended": true,
+          "macros": 8,
+          "official_success_step": 89,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 89
+        },
+        "task": "spatial",
+        "v8_agent": {
+          "extended": true,
+          "macros": 8,
+          "standard": true,
+          "steps": 89
+        }
+      },
+      "dev_011": {
+        "agent": {
+          "extended": true,
+          "macros": 8,
+          "official_success_step": 90,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 90
+        },
+        "init_state_id": 11,
+        "rsi": {
+          "extended": true,
+          "macros": 8,
+          "official_success_step": 90,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 90
+        },
+        "task": "spatial",
+        "v8_agent": {
+          "extended": true,
+          "macros": 8,
+          "standard": true,
+          "steps": 90
+        }
+      },
+      "dev_014": {
+        "agent": {
+          "extended": true,
+          "macros": 7,
+          "official_success_step": 90,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 90
+        },
+        "init_state_id": 14,
+        "rsi": {
+          "extended": true,
+          "macros": 7,
+          "official_success_step": 90,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 90
+        },
+        "task": "spatial",
+        "v8_agent": {
+          "extended": true,
+          "macros": 7,
+          "standard": true,
+          "steps": 90
+        }
+      },
+      "dev_028": {
+        "agent": {
+          "extended": true,
+          "macros": 11,
+          "official_success_step": 161,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 161
+        },
+        "init_state_id": 3,
+        "rsi": {
+          "extended": true,
+          "macros": 11,
+          "official_success_step": 161,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 161
+        },
+        "task": "object",
+        "v8_agent": {
+          "extended": false,
+          "macros": 9,
+          "standard": false,
+          "steps": 450
+        }
+      },
+      "dev_029": {
+        "agent": {
+          "extended": true,
+          "macros": 11,
+          "official_success_step": 160,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 160
+        },
+        "init_state_id": 4,
+        "rsi": {
+          "extended": true,
+          "macros": 11,
+          "official_success_step": 160,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 160
+        },
+        "task": "object",
+        "v8_agent": {
+          "extended": false,
+          "macros": 9,
+          "standard": false,
+          "steps": 450
+        }
+      },
+      "dev_039": {
+        "agent": {
+          "extended": true,
+          "macros": 11,
+          "official_success_step": 161,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 161
+        },
+        "init_state_id": 14,
+        "rsi": {
+          "extended": true,
+          "macros": 11,
+          "official_success_step": 161,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 161
+        },
+        "task": "object",
+        "v8_agent": {
+          "extended": false,
+          "macros": 9,
+          "standard": false,
+          "steps": 450
+        }
+      },
+      "dev_051": {
+        "agent": {
+          "extended": true,
+          "macros": 5,
+          "official_success_step": 81,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 81
+        },
+        "init_state_id": 1,
+        "rsi": {
+          "extended": true,
+          "macros": 5,
+          "official_success_step": 81,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 81
+        },
+        "task": "goal",
+        "v8_agent": {
+          "extended": true,
+          "macros": 5,
+          "standard": true,
+          "steps": 88
+        }
+      },
+      "dev_058": {
+        "agent": {
+          "extended": true,
+          "macros": 10,
+          "official_success_step": 187,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 187
+        },
+        "init_state_id": 8,
+        "rsi": {
+          "extended": true,
+          "macros": 10,
+          "official_success_step": 187,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 187
+        },
+        "task": "goal",
+        "v8_agent": {
+          "extended": false,
+          "macros": 3,
+          "standard": false,
+          "steps": 450
+        }
+      },
+      "dev_064": {
+        "agent": {
+          "extended": true,
+          "macros": 10,
+          "official_success_step": 190,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 190
+        },
+        "init_state_id": 14,
+        "rsi": {
+          "extended": true,
+          "macros": 10,
+          "official_success_step": 190,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 190
+        },
+        "task": "goal",
+        "v8_agent": {
+          "extended": false,
+          "macros": 5,
+          "standard": false,
+          "steps": 450
+        }
+      },
+      "dev_076": {
+        "agent": {
+          "extended": true,
+          "macros": 25,
+          "official_success_step": 382,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 382
+        },
+        "init_state_id": 1,
+        "rsi": {
+          "extended": true,
+          "macros": 25,
+          "official_success_step": 382,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 382
+        },
+        "task": "long",
+        "v8_agent": {
+          "extended": false,
+          "macros": 18,
+          "standard": false,
+          "steps": 750
+        }
+      },
+      "dev_079": {
+        "agent": {
+          "extended": true,
+          "macros": 22,
+          "official_success_step": 324,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 324
+        },
+        "init_state_id": 4,
+        "rsi": {
+          "extended": true,
+          "macros": 22,
+          "official_success_step": 324,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 324
+        },
+        "task": "long",
+        "v8_agent": {
+          "extended": true,
+          "macros": 18,
+          "standard": true,
+          "steps": 251
+        }
+      },
+      "dev_086": {
+        "agent": {
+          "extended": true,
+          "macros": 22,
+          "official_success_step": 308,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 308
+        },
+        "init_state_id": 11,
+        "rsi": {
+          "extended": true,
+          "macros": 22,
+          "official_success_step": 308,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 308
+        },
+        "task": "long",
+        "v8_agent": {
+          "extended": false,
+          "macros": 15,
+          "standard": false,
+          "steps": 750
+        }
+      }
+    },
+    "changed": [],
+    "rounds": []
+  },
+  "runtime": {
+    "agent": {
+      "episodes": 12,
+      "from": "2026-12-03T07:52:57+00:00",
+      "to": "2026-12-03T08:01:38+00:00",
+      "window_seconds": 521.0
+    },
+    "drawer-check-a": {
+      "episodes": 1,
+      "from": "2026-12-03T07:46:53+00:00",
+      "to": "2026-12-03T07:47:04+00:00",
+      "window_seconds": 11.0
+    },
+    "drawer-check-b": {
+      "episodes": 1,
+      "from": "2026-12-03T07:48:54+00:00",
+      "to": "2026-12-03T07:49:06+00:00",
+      "window_seconds": 12.0
+    },
+    "unshown-agent": {
+      "episodes": 16,
+      "from": "2026-12-03T08:01:48+00:00",
+      "to": "2026-12-03T08:12:45+00:00",
+      "window_seconds": 657.0
+    }
+  },
+  "simulations": 30,
+  "unshown": {
+    "additional_candidate_runs": 0,
+    "cases": {
+      "dev_009": {
+        "agent": {
+          "extended": true,
+          "macros": 7,
+          "official_success_step": 88,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 88
+        },
+        "init_state_id": 9,
+        "rsi": {
+          "extended": true,
+          "macros": 7,
+          "official_success_step": 88,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 88
+        },
+        "same_module_reused": true,
+        "task": "spatial"
+      },
+      "dev_013": {
+        "agent": {
+          "extended": true,
+          "macros": 7,
+          "official_success_step": 90,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 90
+        },
+        "init_state_id": 13,
+        "rsi": {
+          "extended": true,
+          "macros": 7,
+          "official_success_step": 90,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 90
+        },
+        "same_module_reused": true,
+        "task": "spatial"
+      },
+      "dev_016": {
+        "agent": {
+          "extended": true,
+          "macros": 7,
+          "official_success_step": 89,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 89
+        },
+        "init_state_id": 16,
+        "rsi": {
+          "extended": true,
+          "macros": 7,
+          "official_success_step": 89,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 89
+        },
+        "same_module_reused": true,
+        "task": "spatial"
+      },
+      "dev_022": {
+        "agent": {
+          "extended": true,
+          "macros": 7,
+          "official_success_step": 91,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 91
+        },
+        "init_state_id": 22,
+        "rsi": {
+          "extended": true,
+          "macros": 7,
+          "official_success_step": 91,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 91
+        },
+        "same_module_reused": true,
+        "task": "spatial"
+      },
+      "dev_030": {
+        "agent": {
+          "extended": true,
+          "macros": 11,
+          "official_success_step": 162,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 162
+        },
+        "init_state_id": 5,
+        "rsi": {
+          "extended": true,
+          "macros": 11,
+          "official_success_step": 162,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 162
+        },
+        "same_module_reused": true,
+        "task": "object"
+      },
+      "dev_034": {
+        "agent": {
+          "extended": true,
+          "macros": 11,
+          "official_success_step": 162,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 162
+        },
+        "init_state_id": 9,
+        "rsi": {
+          "extended": true,
+          "macros": 11,
+          "official_success_step": 162,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 162
+        },
+        "same_module_reused": true,
+        "task": "object"
+      },
+      "dev_040": {
+        "agent": {
+          "extended": true,
+          "macros": 11,
+          "official_success_step": 161,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 161
+        },
+        "init_state_id": 15,
+        "rsi": {
+          "extended": true,
+          "macros": 11,
+          "official_success_step": 161,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 161
+        },
+        "same_module_reused": true,
+        "task": "object"
+      },
+      "dev_045": {
+        "agent": {
+          "extended": true,
+          "macros": 11,
+          "official_success_step": 160,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 160
+        },
+        "init_state_id": 20,
+        "rsi": {
+          "extended": true,
+          "macros": 11,
+          "official_success_step": 160,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 160
+        },
+        "same_module_reused": true,
+        "task": "object"
+      },
+      "dev_063": {
+        "agent": {
+          "extended": true,
+          "macros": 9,
+          "official_success_step": 168,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 168
+        },
+        "init_state_id": 13,
+        "rsi": {
+          "extended": true,
+          "macros": 9,
+          "official_success_step": 168,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 168
+        },
+        "same_module_reused": true,
+        "task": "goal"
+      },
+      "dev_065": {
+        "agent": {
+          "extended": true,
+          "macros": 10,
+          "official_success_step": 202,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 202
+        },
+        "init_state_id": 15,
+        "rsi": {
+          "extended": true,
+          "macros": 10,
+          "official_success_step": 202,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 202
+        },
+        "same_module_reused": true,
+        "task": "goal"
+      },
+      "dev_071": {
+        "agent": {
+          "extended": false,
+          "macros": 7,
+          "official_success_step": null,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": false,
+          "steps": 450
+        },
+        "init_state_id": 21,
+        "rsi": {
+          "extended": false,
+          "macros": 7,
+          "official_success_step": null,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": false,
+          "steps": 450
+        },
+        "same_module_reused": true,
+        "task": "goal"
+      },
+      "dev_074": {
+        "agent": {
+          "extended": false,
+          "macros": 4,
+          "official_success_step": null,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": false,
+          "steps": 450
+        },
+        "init_state_id": 24,
+        "rsi": {
+          "extended": false,
+          "macros": 4,
+          "official_success_step": null,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": false,
+          "steps": 450
+        },
+        "same_module_reused": true,
+        "task": "goal"
+      },
+      "dev_085": {
+        "agent": {
+          "extended": false,
+          "macros": 7,
+          "official_success_step": null,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": false,
+          "steps": 750
+        },
+        "init_state_id": 10,
+        "rsi": {
+          "extended": false,
+          "macros": 7,
+          "official_success_step": null,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": false,
+          "steps": 750
+        },
+        "same_module_reused": true,
+        "task": "long"
+      },
+      "dev_095": {
+        "agent": {
+          "extended": true,
+          "macros": 22,
+          "official_success_step": 323,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 323
+        },
+        "init_state_id": 20,
+        "rsi": {
+          "extended": true,
+          "macros": 22,
+          "official_success_step": 323,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 323
+        },
+        "same_module_reused": true,
+        "task": "long"
+      },
+      "dev_096": {
+        "agent": {
+          "extended": true,
+          "macros": 22,
+          "official_success_step": 327,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 327
+        },
+        "init_state_id": 21,
+        "rsi": {
+          "extended": true,
+          "macros": 22,
+          "official_success_step": 327,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": true,
+          "steps": 327
+        },
+        "same_module_reused": true,
+        "task": "long"
+      },
+      "dev_097": {
+        "agent": {
+          "extended": false,
+          "macros": 7,
+          "official_success_step": null,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": false,
+          "steps": 750
+        },
+        "init_state_id": 22,
+        "rsi": {
+          "extended": false,
+          "macros": 7,
+          "official_success_step": null,
+          "policy_error": null,
+          "provider_errors": [],
+          "standard": false,
+          "steps": 750
+        },
+        "same_module_reused": true,
+        "task": "long"
+      }
+    },
+    "unique_ids": 16
+  }
+}

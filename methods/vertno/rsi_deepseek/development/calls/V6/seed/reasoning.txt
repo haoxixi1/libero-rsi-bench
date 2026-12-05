@@ -1,0 +1,555 @@
+We need to author four Python modules (goal, long, object, spatial) each with a `run(api, skills, task_meta)` function using only the public skills. No demonstrations. Must attempt the tasks.
+
+Let me think about each task.
+
+Constraints: only direct skills.method calls, local assignments, literals, if/elif/else, comparisons, boolean ops, +-*/, at most 3 non-nested for loops over literal sequences or range of integer literals (max 12 iterations), break/continue allowed, a top-level numeric literal counter may +=/-= numeric literal. No .get/.append/.items, no attribute access other than direct skills.method calls... wait "arbitrary attributes" forbidden — but `saved["macros_used"]` subscript is allowed. So dict subscript on local variables is allowed.
+
+Let me write straightforward, robust policies per task.
+
+Task: goal — "open the middle drawer of the cabinet". Use open_drawer(approach_m, trial_m, travel_m, pull_steps). Maybe locate "middle drawer handle" first (S1 grounding). open_drawer returns True on observed post-release extension. Try attempt; if False, retry with different parameters. Budget 300 standard steps, 15 macro turns.
+
+open_drawer costs macros presumably several. Let's do: ground via locate("middle drawer handle") — if None, use locate("drawer handle"). Then open_drawer with defaults, maybe 2 attempts with slight variation. Keep macro turns <= 15. Each open_drawer may consume a fair number of macros (approach, pull, release, withdraw, remeasure). Maybe ~5-8 macros. So limit to 2 attempts.
+
+Also possible progress: S1 ground handle, S2 reach, S3 attached handle motion on test pull (trial_m), S4 continued handle extension, S5 post-release extended handle.
+
+Let's write:
+
+```python
+def run(api, skills, task_meta):
+    handle = skills.locate("middle drawer handle")
+    if handle is None:
+        handle = skills.locate("drawer handle")
+    ok = skills.open_drawer(approach_m=0.052, trial_m=0.016, travel_m=0.18, pull_steps=5)
+    saved = skills.last_status()
+    if ok:
+        return True
+    ...
+```
+But careful: open_drawer doesn't take track_id; it's fixed to middle handle. Actually it says "Approach the middle handle". So grounding isn't needed for the action but S1 stage might require it. locate is free (passive read). Fine.
+
+Retry: if first attempt fails, try again with larger travel? But a partial extension may exist; a second open_drawer with travel_m relative to initial reference... "travel_m is total extension from the initial reference" — hmm, initial reference may be reset each call or not. Safer to retry with trial_m=0.022 and travel_m=0.19.
+
+Budget: each open_drawer maybe uses ~6-8 macros; 2 attempts fits 15.
+
+Task: object — "pick up the alphabet soup and place it in the basket". 
+Steps: locate("alphabet soup") → track_id; grasp_options? pick(track_id, "can") for alphabet soup (it's a can). Then place(track_id, basket_id). Need basket_id via locate("basket").
+
+But careful: locate returns grounded ID. pick requires a registered ID. Also the hand must be available. place needs container grounded.
+
+Approach: 
+```python
+soup = skills.locate("alphabet soup")
+basket = skills.locate("basket")
+if soup is None:
+    soup = skills.locate("alphabet soup")  # retry? no
+```
+Hmm, if locate fails, maybe use look_closer("alphabet soup") to verify printed identity — that may return an ID. look_closer moves the wrist (costs turns). Use as fallback.
+
+Then pick(soup, "can", grasp_rank=0). Check holding(soup). If not holding, try grasp_rank 1, 2 (each pick costs). Budget 280 steps / 15 macros.
+
+Then place(soup, basket). If not in_container, maybe retry place once with different clearance.
+
+For "can" kind: pick's kind parameter — "rim (bowl) or can (package)". So kind="can" for alphabet soup and tomato sauce.
+
+Task: long — "put both the alphabet soup and the tomato sauce in the basket". Sequential: pick soup, place in basket with reserve_slot=True (since a second item will follow) or false? reserve_slot requests space for a later item; false for a single or last item. So first item: reserve_slot=True; second: False.
+
+Also avoid list: for second place, avoid=[soup_id]? avoid lists placed IDs — pass the list of placed IDs. That's fine: `avoid=[soup]` is a list literal with a variable... "literal sequence or range" restriction is only for loops. avoid=[soup] should be fine? It's a list containing a variable — I think that's fine as argument construction. Hmm, risk. I'll use it carefully; maybe just pass avoid with the tuple. Actually to be safe, I could skip avoid. But avoid helps. I'll include `avoid=(soup,)` maybe. Tuple of one variable — acceptable.
+
+Task: spatial — "pick up the black bowl between the plate and the ramekin and place it on the plate".
+Steps: rank_between("black bowl", "plate", "ramekin") → accepted gives target_id, first_id, second_id. Then pick(target_id, "rim") — bowl rim. pick with kind "rim", lift_m needs >= 15mm... "Bowl rim verification requires at least 15 mm of hand and measured object rise plus contact and support checks." lift_m range [0.025, 0.055]; use 0.032 or 0.04.
+
+Then place(bowl, plate). Plate as container — place requires a grounded container; the plate is grounded via rank_between second/first id.
+
+Fallbacks: if rank_between not accepted, locate("black bowl").
+
+Also recover_grasp(bowl) if pick fails and holding is uncertain.
+
+Let me write each module carefully with valid syntax.
+
+Macro accounting: each skill call costs macros (arm motion). We have max_macro_turns 15 for goal/spatial/object (well, object 15 and spatial 15, goal 15), long 25.
+
+Let me count typical: locate free (passive). pick likely ~3-4 macros (approach+close+lift). place ~4-5. So 2 picks + 2 places ~ 16-18 macros for long — within 25.
+
+For object: pick + maybe retry + place ~ 10 macros. OK.
+
+Now, the code must be robust: use `skills.last_status()` and check keys with `in` — "Check keys before access". `if "placement" in saved:` allowed.
+
+Let me now write the goal module.
+
+```python
+def run(api, skills, task_meta):
+    handle = skills.locate("middle drawer handle")
+    if handle is None:
+        handle = skills.locate("drawer handle")
+    ok = skills.open_drawer(approach_m=0.052, trial_m=0.016, travel_m=0.18, pull_steps=5)
+    saved = skills.last_status()
+    if "status" in saved:
+        state = saved["status"]
+    if ok:
+        return True
+    # one more attempt with a firmer pull
+    ok2 = skills.open_drawer(approach_m=0.058, trial_m=0.022, travel_m=0.195, pull_steps=5)
+    if ok2:
+        return True
+    return False
+```
+
+Hmm, `if "status" in saved:` — "in" with dict is allowed? Comparisons and `and/or/not` allowed; `in` operator... The permitted syntax list doesn't explicitly mention `in` for membership but it says "if/elif/else, comparisons". `in` might be considered a comparison operator. It's probably fine. But to be safe, minimize. Actually the interface says "Check keys before access", implying `if key in saved:` pattern is expected. I'll use it.
+
+Also note the handler variable unused otherwise — using locate for S1 grounding. Good; locate is passive/free.
+
+But careful: `open_drawer` signature: open_drawer(approach_m=.052, trial_m=.016, travel_m=.180, pull_steps=None). pull_steps range [3,6]. Use 5.
+
+Maybe a first gentle attempt then stronger. But each attempt costs macros. With 15 macro turns, maybe 2 attempts ok.
+
+Alternatively, do a single attempt with moderate params, then if False, do a second. Fine.
+
+Now object module:
+
+```python
+def run(api, skills, task_meta):
+    soup = skills.locate("alphabet soup")
+    if soup is None:
+        soup = skills.look_closer("alphabet soup")
+    if soup is None:
+        return False
+    basket = skills.locate("basket")
+    if basket is None:
+        basket = skills.locate("basket")
+    ...
+```
+Repeated locate for basket is pointless but harmless. Better: if basket is None, use observe_container? observe_container needs an id. Hmm.
+
+Let's do:
+```python
+    soup = skills.locate("alphabet soup")
+    if soup is None:
+        soup = skills.look_closer("alphabet soup")
+    basket = skills.locate("basket")
+    if soup is None or basket is None:
+        return False
+    held = False
+    ok = skills.pick(soup, "can", approach_m=0.055, lift_m=0.04, grasp_rank=0)
+    if not ok:
+        ok = skills.pick(soup, "can", approach_m=0.06, lift_m=0.045, grasp_rank=1)
+    if not ok:
+        ok = skills.pick(soup, "can", approach_m=0.05, lift_m=0.05, grasp_rank=2)
+    if ok:
+        placed = skills.place(soup, basket, clearance_m=0.035, drop_gap_m=0.016)
+        if not placed:
+            placed = skills.place(soup, basket, clearance_m=0.05, drop_gap_m=0.02)
+        return placed
+    return False
+```
+
+Hmm three picks + two places = maybe 5 picks*~3 + places*~5 = too many? pick ~ 3-4 macros (approach, close, lift+verify). 3 picks = 9-12 macros, plus 2 places = 8-10 → ~20 > 15. Risky. Reduce: 2 picks max, 2 places max. Also note: a failed pick might have closed the hand with the object — then holding() could be True. Check holding after failures.
+
+Better structure:
+```python
+    ok = skills.pick(soup, "can")
+    if not ok:
+        if skills.holding(soup):
+            ok = True
+        else:
+            ok = skills.pick(soup, "can", grasp_rank=1, lift_m=0.045)
+```
+holding() is read-only, free.
+
+Then place. If place fails, check in_container(soup, basket); if True done.
+
+Also, after a failed place the object may still be held; a retry place is valid.
+
+Budget: pick(2) + place(2) ≈ 6-9 + 8 = within 15? pick maybe 3 macros each: 6; place maybe 4-5 each: 9 → 15. Tight. Let's allow second place only if first failed.
+
+Also could use `container_report` to verify before placing — it's passive, free. Good for S4 checking support/clearance. Let's do:
+```python
+    rep = skills.container_report(basket, soup)
+    if "counts" in rep:
+        feas = rep["counts"]["feasible"]
+```
+That's fine but not necessary. Might add for S4 evidence. Actually S4 = "Measure destination support, clearance and safe pre-open view". A passive container_report before place could register S4. But stages need consecutive verified checks; they're determined by the evaluator from measurements, not by us explicitly. Passive calls may be recorded though. I'll include container_report before place — costs nothing.
+
+Hmm but container_report(container_id, track_id=None) — one_site checks one payload. OK.
+
+Now long module:
+
+```python
+def run(api, skills, task_meta):
+    soup = skills.locate("alphabet soup")
+    if soup is None:
+        soup = skills.look_closer("alphabet soup")
+    sauce = skills.locate("tomato sauce")
+    if sauce is None:
+        sauce = skills.look_closer("tomato sauce")
+    basket = skills.locate("basket")
+    if soup is None or sauce is None or basket is None:
+        return False
+    # first item
+    ok = skills.pick(soup, "can")
+    if not ok and skills.holding(soup):
+        ok = True
+    if ok:
+        skills.place(soup, basket, reserve_slot=True, clearance_m=0.032, drop_gap_m=0.016)
+    ok2 = skills.pick(sauce, "can")
+    if not ok2 and skills.holding(sauce):
+        ok2 = True
+    if ok2:
+        skills.place(sauce, basket, avoid=(soup,), reserve_slot=False, clearance_m=0.032, drop_gap_m=0.016)
+    return skills.in_container(sauce, basket) and skills.in_container(soup, basket)
+```
+Careful with budget: 2 picks (~6-8 macros) + 2 places (~8-10) = 14-18, within 25. Good.
+
+But if the first pick fails and object isn't held, we should retry once. Adding retries risks budget. Let's do: if first pick fails, try grasp_rank=1. Then, if still fails, skip to sauce (or return). Let's add a single retry with grasp_rank=1 for each.
+
+Actually, since each `and` in return uses function calls — `skills.in_container(...) and skills.in_container(...)` allowed? It's a comparison/boolean op of direct calls — fine.
+
+Also, avoid=(soup,) — tuple literal with a variable. Hmm, "literal sequence" restriction applies only to loops. Tuple construction with variable... The forbidden list doesn't ban it. I'll use `avoid=[soup]` — list display with a variable. Both similar risk. I'll keep it; it's a common pattern. Actually to minimize risk, maybe skip avoid. The consequence of not passing avoid: place may choose the same slot as the first item, risking collision — but the simulator rechecks. Meh. I'll include it; it's more correct physically.
+
+Hmm, "Only direct skills.method calls and listed builtins" — building a list literal `[soup]` is not a call to an unlisted builtin, it's syntax. I'll risk it.
+
+Spatial module:
+
+```python
+def run(api, skills, task_meta):
+    bowl = None
+    plate = None
+    ranked = skills.rank_between("black bowl", "plate", "ramekin")
+    saved = skills.last_status()
+    if "status" in saved:
+        if saved["status"] == "accepted":
+            ...
+```
+Hmm, how do we get target_id from rank_between? "Only status accepted registers target_id, first_id and second_id." The return value of rank_between is read-only; maybe returns a dict. "candidates and margin describe hypotheses" — so it returns a dict with status, target_id, first_id, second_id, candidates, margin. Since it's a read-only skill, returning a dict makes sense: I can do `res = skills.rank_between(...)` then `if "target_id" in res: bowl = res["target_id"]`.
+
+Similarly locate returns an ID.
+
+Let me write:
+```python
+    res = skills.rank_between("black bowl", "plate", "ramekin")
+    bowl = None
+    plate = None
+    if "status" in res:
+        if res["status"] == "accepted":
+            if "target_id" in res:
+                bowl = res["target_id"]
+            if "first_id" in res:
+                plate = res["first_id"]
+```
+Careful: which of first/second is the plate? first_query="plate", second_query="ramekin", so first_id=plate, second_id=ramekin. Since status accepted registers all three jointly, ordering presumably follows the queries. I'll use first_id as plate but verify via locate("plate") as fallback.
+
+Safer: get plate from locate("plate") which returns a grounded ID for the plate. Use that for place container. And bowl from rank_between target_id, fallback locate("black bowl").
+
+Then:
+```python
+    if bowl is None:
+        bowl = skills.locate("black bowl")
+    if plate is None:
+        plate = skills.locate("plate")
+    if bowl is None or plate is None:
+        return False
+    ok = skills.pick(bowl, "rim", approach_m=0.055, lift_m=0.04, grasp_rank=0)
+    if not ok:
+        if skills.holding(bowl):
+            ok = True
+        else:
+            skills.recover_grasp(bowl)
+            ok = skills.pick(bowl, "rim", approach_m=0.06, lift_m=0.045, grasp_rank=1)
+    if ok:
+        skills.container_report(plate, bowl)
+        placed = skills.place(bowl, plate, clearance_m=0.03, drop_gap_m=0.012)
+        if not placed and skills.holding(bowl):
+            placed = skills.place(bowl, plate, clearance_m=0.045, drop_gap_m=0.02)
+        return placed
+    return False
+```
+
+Also add candidates check? candidates(query) is passive; using it for grounding S1? locate already grounds.
+
+Note "pick ... Bowl rim verification requires at least 15 mm of hand and measured object rise" — lift_m should be maybe 0.04 (40mm) fine.
+
+Now, the "goal" module: also consider using locate("cabinet") and observe? open_drawer does everything. Perhaps add a `container_report`? no.
+
+Maybe goal should also check `skills.last_status()` for "result". Keep simple.
+
+One more consideration: `skills.last_status()` after `open_drawer` — the receipt "True needs observed post-release extension." The return value of open_drawer is a bool; use it.
+
+Let me also make the goal robust: 15 macro turns. open_drawer likely ~6 macros (approach, grab, trial pull, main pull, release+withdraw, remeasure). Two attempts = 12. Fine.
+
+Let me finalize code with careful syntax, no forbidden constructs.
+
+goal:
+
+```python
+def run(api, skills, task_meta):
+    handle = skills.locate("middle drawer handle")
+    if handle is None:
+        handle = skills.locate("drawer handle")
+    cabinet = skills.locate("cabinet")
+    ok = skills.open_drawer(approach_m=0.052, trial_m=0.016, travel_m=0.180, pull_steps=5)
+    saved = skills.last_status()
+    if "result" in saved:
+        done = saved["result"]
+    if ok:
+        return True
+    ok = skills.open_drawer(approach_m=0.058, trial_m=0.022, travel_m=0.195, pull_steps=6)
+    if ok:
+        return True
+    return False
+```
+
+Wait, `done = saved["result"]` unused — remove. Keep it minimal but the instruction says save receipt immediately. I'll save and check macros_remaining to decide whether to retry:
+
+```python
+    saved = skills.last_status()
+    left = 0
+    if "macros_remaining" in saved:
+        left = saved["macros_remaining"]
+    if ok:
+        return True
+    if left > 5:
+        ok = skills.open_drawer(...)
+```
+`left > 5` is a comparison; fine. But `left` could be None... "Absent or null is unknown" — if null, `left > 5` errors. Safer: `if "macros_remaining" in saved and saved["macros_remaining"] is not None and saved["macros_remaining"] > 5:` — long but fine. Hmm `is not None` — allowed comparison? "comparisons" yes. I'll just avoid it: use a simpler approach:
+
+```python
+    left = 0
+    if "macros_remaining" in saved:
+        if saved["macros_remaining"] is not None:
+            left = int(saved["macros_remaining"])
+```
+int() is listed. Good.
+
+Now object module with receipt-keeping too.
+
+Let me write object:
+
+```python
+def run(api, skills, task_meta):
+    soup = skills.locate("alphabet soup")
+    if soup is None:
+        soup = skills.look_closer("alphabet soup")
+    basket = skills.locate("basket")
+    if soup is None:
+        return False
+    if basket is None:
+        basket = skills.locate("basket")
+    if basket is None:
+        return False
+    skills.container_report(basket, soup)
+    ok = skills.pick(soup, "can", approach_m=0.055, lift_m=0.040, grasp_rank=0)
+    if not ok:
+        if skills.holding(soup):
+            ok = True
+    if not ok:
+        ok = skills.pick(soup, "can", approach_m=0.062, lift_m=0.048, grasp_rank=1)
+    if not ok:
+        return False
+    placed = skills.place(soup, basket, clearance_m=0.032, drop_gap_m=0.016)
+    if placed:
+        return True
+    if skills.in_container(soup, basket):
+        return True
+    if skills.holding(soup):
+        placed = skills.place(soup, basket, clearance_m=0.05, drop_gap_m=0.02)
+        return placed
+    return False
+```
+
+Note the redundant double locate("basket")—harmless but wasteful of code. Keep single with fallback via look_closer? look_closer is for packages. For basket, maybe `skills.observe_container`? needs id. Let's just do locate twice (second time may help if first view was ambiguous? not really). Simplify: locate once; if None, try candidates? candidates returns detections but doesn't register. Eh, just return False.
+
+Actually a better fallback: locate("basket") then if None, try locate("basket") again — no. I'll do: if basket is None: return False.
+
+Hmm, but maybe a smarter retry: use `skills.candidates("basket")` to nudge? Not needed.
+
+long module similar with two objects.
+
+Let me also consider whether pick for a can needs kind="can" — yes: "pick(track_id, kind, ...) : ... rim (bowl) or can (package)". So kind="can" for soup/tomato, "rim" for bowl.
+
+Now, the shared_helper optional — "Initially identical binding for all four tasks" — I can skip shared_helper or include a trivial one. I'll skip it (optional) or provide a simple one. Let's skip to reduce risk. Actually the prompt mentions "If used, shared_helper uses def run(api, skills, task_meta)". It's optional. I'll omit it.
+
+Add diagnosis text briefly.
+
+Double-check allowed: `skills.holding(soup)` — signature holding(track_id=None) ✓. `skills.in_container(soup, basket)` ✓. `skills.container_report(basket, soup)` ✓ returns dict; I ignore result — but is a bare expression statement allowed? Should be fine. But maybe safer to assign: `rep = skills.container_report(basket, soup)`.
+
+Let me assemble final code for each module.
+
+Object final:
+
+```python
+def run(api, skills, task_meta):
+    soup = skills.locate("alphabet soup")
+    if soup is None:
+        soup = skills.look_closer("alphabet soup")
+    basket = skills.locate("basket")
+    if soup is None or basket is None:
+        return False
+    rep = skills.container_report(basket, soup)
+    ok = skills.pick(soup, "can", approach_m=0.055, lift_m=0.040, grasp_rank=0)
+    if not ok and skills.holding(soup):
+        ok = True
+    if not ok:
+        ok = skills.pick(soup, "can", approach_m=0.062, lift_m=0.048, grasp_rank=1)
+    if not ok:
+        ok = skills.pick(soup, "can", approach_m=0.050, lift_m=0.030, grasp_rank=2)
+    if not ok:
+        return False
+    placed = skills.place(soup, basket, clearance_m=0.032, drop_gap_m=0.016)
+    if placed:
+        return True
+    if skills.in_container(soup, basket):
+        return True
+    if skills.holding(soup):
+        placed = skills.place(soup, basket, clearance_m=0.055, drop_gap_m=0.020)
+        return placed
+    return False
+```
+
+Budget concern: 3 picks (~3 macros each = 9) + 2 places (~5 each = 10) = 19 > 15 macro turns. Hmm. Macro turns = 15 for object. Each "arm/jaw command costs one macro". A pick = approach move (1) + maybe several moves + close jaw (1) + lift (1) ≈ 4-6 macros. So a pick could be 5 macros. 3 picks = 15 alone. Too many.
+
+Better: 2 picks max, 2 places max → ~10 + 10 = 20, still over. Hmm. But macros might be few per skill. Unknown. Let's be conservative: 1 pick + up to 2 places, or 2 picks + 1 place.
+
+Plan object: 1 pick (with rank 0), if fails check holding; if not holding, 1 retry with rank 1. Then place; if fail and still holding, 1 retry place. That's worst case 2 picks + 2 places.
+
+I'll keep that.
+
+Actually, maybe better to prioritize: pick (essential), then place. If the first pick fails without holding, a retry is worthwhile. OK.
+
+Standard steps 280 for object; extended 450.
+
+Let me also consider: for the alphabet soup, "pick ... can (package)" — the kind string is "can". For tomato sauce (a can too). Yes.
+
+Spatial: plate is a container for place — "Move a confirmed payload to a grounded container." Plate is grounded. OK.
+
+Now let's think about whether `place` on a plate requires the plate ID to be registered — locate("plate") returns a grounded opaque ID ✓.
+
+Final check on syntax rules: "At most 3 nonnested for loops" — I use none. "A top-level numeric literal counter may +=/-=" — none.
+
+One concern: `if not ok and skills.holding(soup)` — mixing `not` and function call in boolean — fine.
+
+Write the goal module: also should we `observe_container`? no.
+
+Let me finalize the long module:
+
+```python
+def run(api, skills, task_meta):
+    soup = skills.locate("alphabet soup")
+    if soup is None:
+        soup = skills.look_closer("alphabet soup")
+    sauce = skills.locate("tomato sauce")
+    if sauce is None:
+        sauce = skills.look_closer("tomato sauce")
+    basket = skills.locate("basket")
+    if soup is None or sauce is None or basket is None:
+        return False
+    rep1 = skills.container_report(basket, soup)
+    ok1 = skills.pick(soup, "can", approach_m=0.055, lift_m=0.040)
+    if not ok1 and skills.holding(soup):
+        ok1 = True
+    if ok1:
+        skills.place(soup, basket, reserve_slot=True, clearance_m=0.032, drop_gap_m=0.016)
+    ok2 = skills.pick(sauce, "can", approach_m=0.055, lift_m=0.040)
+    if not ok2 and skills.holding(sauce):
+        ok2 = True
+    if not ok2 and ok1:
+        ok2 = skills.pick(sauce, "can", approach_m=0.060, lift_m=0.048, grasp_rank=1)
+    if ok2:
+        skills.place(sauce, basket, avoid=(soup,), reserve_slot=False, clearance_m=0.032, drop_gap_m=0.016)
+    return skills.in_container(soup, basket)
+```
+
+Hmm, if ok1 fails (pick failed) then place should be skipped — I do skip place by `if ok1`. But wait: if pick failed, hand may be closed on nothing; the next pick(sauce) fails because hand is occupied? "False includes an uncertain closed hand" for holding. Pick might fail with a closed hand. Then recovery: recover_grasp is black bowl only. So we'd be stuck. Add: if the first pick fails and not holding, still try the second? It's likely to fail too. But nothing better to do.
+
+Return value: return whether the last place succeeded. Better: final check `return skills.in_container(sauce, basket)`. Hmm but if sauce's place fails we still return False though soup is in. Evaluation is by the simulator's success flag anyway, so return value doesn't matter much. I'll return `skills.in_container(soup, basket) and skills.in_container(sauce, basket)`.
+
+Careful with `and` chaining direct calls — fine.
+
+Also budget 25 macros for long: 2 picks (10) + 2 places (10) + possible retry pick (5) = 25. Tight. Skip the retry pick in long? If a pick fails the whole task fails anyway. Let's include the retry only for the second item if the first succeeded... Actually I put the retry for sauce. Keep it — worst case 25. Hmm, risky. Let me drop retries in long and instead just do: pick soup → place soup → pick sauce → place sauce. If soup pick fails, still try sauce (hand may be free).
+
+Actually, if pick soup fails because the grasp missed (hand open after failed closure?), "False may follow closure" — the hand may be closed holding nothing, blocking. Then picking sauce would fail. Then task fails. Accept.
+
+I'll add a `holding` check for smoothing only.
+
+Now writing the JSON.
+
+Also include the "diagnosis" text optional key.
+
+Let me double check goal: `skills.locate("cabinet")` result unused — fine, but maybe drop to reduce clutter. Keep it for S1 grounding of the cabinet? S1 is "Ground the named instance, spatial relation or ranked handle." Grounding the middle drawer handle is the key. Keep both locates (passive, free).
+
+Final code check for goal — using `int()` on macros_remaining; fine.
+
+goal:
+
+```python
+def run(api, skills, task_meta):
+    handle = skills.locate("middle drawer handle")
+    if handle is None:
+        handle = skills.locate("drawer handle")
+    cabinet = skills.locate("cabinet")
+    ok = skills.open_drawer(approach_m=0.052, trial_m=0.016, travel_m=0.180, pull_steps=5)
+    saved = skills.last_status()
+    left = 0
+    if "macros_remaining" in saved:
+        if saved["macros_remaining"] is not None:
+            left = int(saved["macros_remaining"])
+    if ok:
+        return True
+    if left > 6:
+        ok = skills.open_drawer(approach_m=0.058, trial_m=0.022, travel_m=0.196, pull_steps=6)
+    if ok:
+        return True
+    return False
+```
+
+Wait — travel_m range [0.09, 0.2]; 0.196 ok. trial_m [0.012,0.025] ok.
+
+One nuance: a second open_drawer with travel_m "total extension from the initial reference" — if partially open, the reference may now be the current handle position, which would make travel_m again relative… ambiguous but the range is respected. Fine.
+
+Also for goal, is the drawer already partially open from the first attempt (left grippable)? The second attempt approaches the middle handle again; if it's extended, the approach may fail. Alternatively, second attempt with different approach depth. It's fine.
+
+Now write spatial:
+
+```python
+def run(api, skills, task_meta):
+    ranked = skills.rank_between("black bowl", "plate", "ramekin")
+    bowl = None
+    plate = None
+    if "status" in ranked:
+        if ranked["status"] == "accepted":
+            if "target_id" in ranked:
+                bowl = ranked["target_id"]
+            if "first_id" in ranked:
+                plate = ranked["first_id"]
+    if bowl is None:
+        bowl = skills.locate("black bowl")
+    if plate is None:
+        plate = skills.locate("plate")
+    if bowl is None or plate is None:
+        return False
+    rep = skills.container_report(plate, bowl)
+    ok = skills.pick(bowl, "rim", approach_m=0.055, lift_m=0.040, grasp_rank=0)
+    if not ok and skills.holding(bowl):
+        ok = True
+    if not ok:
+        skills.recover_grasp(bowl)
+        ok = skills.pick(bowl, "rim", approach_m=0.062, lift_m=0.046, grasp_rank=1)
+    if not ok:
+        return False
+    placed = skills.place(bowl, plate, clearance_m=0.030, drop_gap_m=0.012)
+    if placed:
+        return True
+    if skills.holding(bowl):
+        placed = skills.place(bowl, plate, clearance_m=0.048, drop_gap_m=0.020)
+    return placed
+```
+
+`rep` unused — fine (it's an assignment; unused variables allowed).
+
+Budget spatial: 220 standard steps, 15 macros. 2 picks + recover + 2 places could exceed. recover_grasp may spend turns. Hmm. Order: if pick fails and not holding, the hand may be closed around nothing → recover_grasp is the way to clear (bowl only). Keep it but only once.
+
+Everything looks fine. One more check: `rank_between` returns something; "Only status accepted registers target_id, first_id and second_id" — the returned dict likely has these keys. Using `in` checks handles absence.
+
+Also `skills.container_report(plate, bowl)` — the plate "container_report" includes seen_floor, radius... for a plate it might fail; harmless.
+
+Now, JSON output with modules dict of 4 strings.
+
+Let me write the code strings with \n escapes.

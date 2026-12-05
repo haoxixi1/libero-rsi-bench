@@ -1,0 +1,1204 @@
+Let me analyze the situation.
+
+The task: open the middle drawer of the cabinet.
+
+Key observations:
+
+T3/T4 succeed. In those, open_drawer() called once with defaults (5 macros, pull_steps=2, travel 0.18), and at the reported step (80 for T3, 71 for T4) segment 1 ended with gap 0.0174 m — and then the environment ended successfully (native success). So the success occurs... interesting: in T3/T4, success came after segment 1, but the environment terminated the episode before the tool returned? The recorded evidence says "environment_ended_before_tool_return" — meaning the drawer opened and the environment ended. Wait, but at step 80 the gap was 0.0174, and the segment ended. The episode ended at 88 (T3) with 5 macros. So a full pull_steps=2 with defaults: segment 1 ends at step 80 with gap 0.0174; segment 2 would proceed from step 80 to... but the env ended successfully at 88. So the second segment started and the drawer opened enough to trigger success. Actually macro count 5 = approach, contact, close, pull, pull. So 2 pull segments used; native success ended at 88 which was during the second pull.
+
+Hmm — but for T3, the measurement step 80 "segment 1" endpoint reached, gap 0.0174. Then success at 88. So the success is triggered mid-second-segment.
+
+Wait, actually is that right? In T3/T4 native success happened during call 1 with defaults. The policy in T1/T2 also called open_drawer() with defaults (call 1: 5 macros, two pull segments, arrives at drawer_pull step 74 and 91) and FAILED with "fingers closed during pull", opening 0.0024.
+
+Hold on. In T1 call 1, phases: drawer_approach 34, drawer_contact 52, drawer_close 60, drawer_pull 74, drawer_pull 91. And the drawer reason at step 91: "fingers closed during pull", opening_m 0.0024, handle_displacement null. But importantly, at step 102 (phase observe) opening_m = 0.0744! And step 114 opening_m = 0.0781. So the drawer DID open ~7.4 cm. But the tool reported failure because the second segment closed fingers? Yet the drawer opening is 0.074 m — the drawer is open! But not enough? The task requires opening the drawer — maybe needs more travel (travel_m=0.18 → 18 cm). Hmm.
+
+Wait, so the drawer in T1/T2 opened to 7.4-7.8 cm, but native success requires more opening. In T3/T4 native success occurred — presumably drawer opened more? Actually T3's episode ended at step 88, during second pull. Hmm, but the opening_m in T3 at step 80 was measured gap 0.0174... the segment measured hand progress 0.0775. Then second segment continues pulling to 0.09+ and success.
+
+Interesting: in T1/T2, the second segment ends with gap 0.0024 ("fingers closed during pull") - the fingers closed too much meaning the handle slipped out from between the fingers? gap_m = 0.0024 = jaw opening basically closed. In T3/T4, success happened before the second segment completed... Hmm, but in T1/T2 the opening progressed to 0.0744 even though the fingers closed. So the drawer did get pulled a lot.
+
+Hmm wait, in T1, at step 91 opening_m = 0.0024, then at step 102 opening_m = 0.0744 (measured from observing the drawer front, presumably). So the drawer was actually open 7.4 cm. Hmm. But "no registered drawer front" reason means it couldn't fit the front. And the opening measured 0.074 — but the task needs the drawer open enough, maybe requires ~? The success threshold may be larger.
+
+Hmm, this is confusing. Let's think about the reward: the task is to open the middle drawer. The environment's native success triggers. In T3/T4 it triggered at step 88/78 with 5 macros. So the difference: in T3/T4 the pull was smoother, the drawer opened fully (0.18 m?) and success fired before the tool returned. In T1/T2 the pull slipped after ~7.4-8 cm and success never fired (drawer only 7-8 cm open).
+
+Round 5 change: pull_steps=1 caused failure — it pulled only one segment ending at 0.0174 gap, drawer only ~8cm (measured_hand_progress 0.0775-0.081). That failed to trigger success — T1/T2 after: pull segments 1, macros 4, step 83/75, no success. And T3/T4 still succeeded but with pull_segments_reached 0 — wait, T3 after had pull segments 0 and macros 4, steps 82. Hmm, "drawer_pull_segments_reached": 0 with success? That's weird — the env ended before the pull segment receipt was recorded maybe. Anyway, success still occurred at step 82 with 4 macros. But with pull_steps=1 the drawer traveled 0.18? Hmm no.
+
+Wait: pull_steps=1 with travel_m=0.18 default. Hmm the segments: in T1 after the first call had 4 macros (approach, contact, close, pull), 1 pull segment reached, last call step 83. Measured? Not given. But it failed. In T3 after the same call succeeded at step 82 with 4 macros and 0 pull segments recorded. Confusing: T3 after succeeded with 0 pull segments. So maybe success is triggered by hand progress during the pull regardless (contact grasping the handle and pulling). But T1 after failed.
+
+Hmm. The differences between T1 and T3 environments: T1/T2 have "no registered drawer front" issue. The measured hand progress in T1 segment1: 0.081, gap 0.0174, cross-track 0.0057. In T3 segment1: progress 0.0775, gap 0.0174, cross-track 0.0090. Similar. So with pull_steps=1 in T1 after, the pull segment 1 completed with same numbers presumably, yet no success, while T3 after got success. Hmm.
+
+So maybe the difference is randomness in the simulator (the drawer being stuck?). Actually, the drawer's success may require opening beyond a threshold (e.g., 0.09 m?). The handler's approach: after pull segment 1, hand progressed 0.08 m. In T3 default, segment 2 pulled further and the drawer opened enough → success. In T1/T2, segment 2 lost grip (fingers closed), but the drawer still reached 0.074-0.078. Hmm but that's less than the 0.09 progress in segment 2 of T1? measured_hand_progress_m in segment 2 of T1: 0.0874 — the hand moved 8.7 cm while the drawer opened 0.078? Hmm.
+
+Actually maybe the drawer opening is a physical quantity, and success requires the drawer to be open, e.g., > 0.10 m or the drawer detected as open. In T1, the drawer ended at 0.078 m and "no registered drawer front" — the front was lost from the fit. So the drawer was partially open but not fully.
+
+Key question: what to change to make T1/T2 succeed? The failure mode: after grasp and pull, the fingers close during the second pull segment (jaw opening → 2.4 mm) — i.e., the handle slips out of the grip. In T3/T4, the same default call... hmm, in T3/T4 the episode ends before the tool returns; the tool receipt is "environment_ended_before_tool_return" — so we don't know whether the same failure would happen. But the drawer opened enough that success fired during segment 2 (or maybe at the moment the drawer crossed the threshold).
+
+So actually maybe both cases the same thing happens; in T1/T2 the success threshold wasn't crossed because the grip slipped earlier in segment 2. In T3/T4 success occurred.
+
+One hypothesis: the failure is losing grip; the fix is to maintain finger closure during the pull — but we can't control jaws inside open_drawer.
+
+Alternative: use trial mode with multiple small pulls? Or use pull_linear which can be checked, and continue with "still-loaded hand" continuation.
+
+Another observation: at step 102, opening_m = 0.0744 and "no registered drawer front". In T1 the drawer's front registration is lost. The handler then does drawer_reacquire (one macro) and fails again, repeating. Then the program does nothing else. That's why it idles to 450.
+
+Idea: After the pull, if the drawer is partially open, we could re-grasp the (now-protruded) handle and pull further. But the front isn't registered ("no registered drawer front"), so open_drawer can't do anything. But detect_3d on the fixed camera might still find candidate handle rows at step 0 — those are cached? Hmm, detect_3d returns source_step candidates. The fixed camera also caches static container geometry. Maybe detect_3d('middle drawer handle') returns the cached fixed-view handle fit with center_xyz and front_normal_xy even after the drawer moved? The manual says "Fixed camera also caches static container geometry" and "On fitted fixed-view handle/cabinet detections middle_handle is a boolean." So maybe detect_3d returns the handle even when the drawer front isn't fitted? In the round-5 candidate, pick_handle_id calls detect_3d('middle drawer handle') and propose_grasps(hid,'handle'), but the after-results show only one open_drawer call (macros 4) and no further calls — meaning alt was None and macro budget... wait, macros used = 4 out of 15? macros_remaining would be 11, so the code would proceed to pull_linear. Actually after T1: macros 4 used, last_call_step 83. So the code returned early? Hmm: after first open_drawer returns false (4 macros), pick_handle_id → detect_3d... free. propose_grasps → free. If no props, alt None; then robot_state check macros_remaining (11) ≥ 6; hid2, props2 → if empty, return False. So it returned False at step 83 with macros_remaining 11. So propose_grasps returned [] — meaning the handle part couldn't be registered after the pull (drawer moved, static geometry no longer fits? or front not registered).
+
+But wait — this is after the pull. Even the initial call pick_handle_id before the pull... Actually in the round-5 candidate, the first open_drawer used choice='center' — a named choice, so it doesn't need propose_grasps. Then after failure propose_grasps returned [] (macros 4 used and nothing more). So grasp proposals are unavailable after the drawer moves. Hmm, but were they available before the pull? Unknown.
+
+So the alternative plan: use the fixed-camera cached handle fit measured BEFORE the pull (propose_grasps before the first pull) to get handle_xyz and outward_xy, then use pull_linear with that measured pose to control the pull explicitly. pull_linear reports ok and gives more control: approach, contact (12 mm check, fails if gap < 5 mm), pull to absolute waypoints; "At an intermediate waypoint a still-loaded hand with at least 15 mm outward movement and limited cross-track motion can continue." So pull_linear with steps and can be continued: if ok False but the hand still loaded and moved ≥15 mm outward, we can call pull_linear again with an extended target to continue pulling.
+
+That seems promising: measure the handle pose, pull_linear with pull_dist maybe 0.08 for the first step, then continue with subsequent pull_linear calls extending outward (handle_xyz + outward * additional). Actually pull_linear takes an absolute desired hand contact pose, so we can compute target = handle_xyz + out*extra.
+
+Budget: 15 macros. Each pull_linear call costs macros: approach (move), close (1), pull steps? "steps" presumably motor steps per macro? Actually pull_linear(..., steps=2) — steps likely the number of motion segments, each a macro. Total macros for pull_linear: move to approach (1), close (1), pull steps (steps). So 4 macros for steps=2.
+
+Plan: 
+1. detect_3d('middle drawer handle') → find middle handle row with center_xyz and front_normal_xy, or use detect_3d on cabinet. Pick the row with middle_handle True, else the lowest/first? The candidates: a1,a2,a3 are handles ordered by bbox y: a1 bbox y 159-185 (lower in image = closer/lower on cabinet?), a2 y 142-168, a3 y 122-148. Cabinet bbox 94-212. Three drawers: bottom, middle, top. In image, y increases downward. The drawer with handle at y 159-185 vs 142-168 vs 122-148. The middle drawer is the middle one → a2. But which is middle? The image shows cabinet with three drawers? The visible: the drawer front candidates. Middle handle likely the middle row. Since the handle candidates' scores are close, use the one flagged middle_handle if any. The manual says "On fitted fixed-view handle/cabinet detections middle_handle is a boolean" and "The marked handle row's center_xyz is the 3-D point". So the detection labels which row is the middle handle. Round-5 code used d.get('middle_handle') flag, but got nothing apparently (alt None from propose_grasps, no handle detection?). Actually propose_grasps returned [] — could be because kind='handle' requires "the measured middle handle" fit; with the drawer moved, fit missing.
+
+Better: measure BEFORE the pull. Get the handle grasp proposal first (propose_grasps(hid, kind='handle')), obtain center choice grasp_xyz, rot_aa, outward_xy. Then do the pull ourselves via pull_linear in stages, checking last_status()/hand_state.
+
+But there's risk: our own pull may be less reliable than open_drawer, which worked for T3/T4. We must preserve T3/T4 successes. Hmm — "Preserve behaviors that already succeed." If we replace open_drawer with pull_linear, T3/T4 might still succeed or might not. Risky.
+
+Alternative: keep open_drawer with defaults (pull_steps=2) as first attempt, which succeeds in T3/T4. For T1/T2, it fails by losing grip at ~7.5 cm open. Then recovery: continue opening the drawer from its partially open state.
+
+The recovery: after the failed pull, the drawer is open 7.4 cm, handle moved outward ~7.5 cm from original. The handle should now be at handle_xyz_orig + out*0.075. We have the pre-measured handle pose from before the pull (propose_grasps before pulling). So after failure, call pull_linear(handle_xyz + out*0.075, out, approach_dist=0.075, pull_dist=0.10, steps=1?) to regrasp and pull further.
+
+But we need to detect the drawer opening to know how much it moved. We can measure: detect_3d('middle drawer front')? Round-5 showed front registration lost. Hmm. We could use the fixed-camera cached geometry? Hmm.
+
+Alternatively, use trial mode: open_drawer(choice='center', mode='trial', trial_m=0.016)? The trial mode pulls only 16 mm and releases. That's not enough.
+
+Hmm, let me reconsider: maybe the actual failure is not grip loss per se but that the second pull segment is executed when the drawer is already at the limit? No — the drawer opened only 7.8 cm while travel target is 18 cm.
+
+Let's reconsider the numbers. Segment 1: hand progress 0.081, gap 0.0174 (gap between fingers and handle? "gap_m" 17 mm — probably the distance from the hand to the handle contact at the end of the segment? The tool checks 12 mm approach/contact and reports ok=False if gap < 5mm). Hmm, for pull_linear "reports ok=False if the gap falls below 5 mm". So gap is distance from fingers to the target handle surface. Segment 1 ends with gap 17 mm — the hand hasn't reached the handle? Wait but it says drawer_close arrived then drawer_pull. Hmm, if gap 17 mm at end of segment 1, the fingers are 17 mm away from the handle — not in contact! Then segment 2 brings the hand to gap 2.4 mm — but that's fingers closing on nothing? Hmm no.
+
+Wait, the finger gap during pull: gap_m 0.0024 at step 91 with reason "fingers closed during pull" — the jaw opening is 2.4 mm, meaning the fingers closed completely (no object between). So the fingers slipped off the handle. And the drawer ended at 0.078 m.
+
+Hmm, actually maybe the gap_m is the distance between jaws (opening)? At step 91 gap 0.0024 and reason "fingers closed during pull". In segment 1 gap 0.0174 — that could be jaw opening 17.4 mm as the fingers closed around the handle? Hmm. Not clear. But "pull_linear ... reports ok=False if the gap falls below 5 mm" — that suggests gap is the clearance to the handle target. Hmm, both interpretations plausible.
+
+Actually wait, the drawer measurements: {"step":74,"segment":1,"measured_hand_progress_m":0.0810,"cross_track_m":0.0057,"gap_m":0.0174,"endpoint_reached":true}. Then {"step":91,"segment":2,...,"gap_m":0.0024}. In T3 (success): segment 1 gap 0.0174 as well. Identical gap 0.0174 in all four cases — so gap is probably a fixed parameter of the motion planning (distance from the handle surface where the hand stops, e.g. contact gap 17 mm), not a measured jaw state. Then segment 2's gap 0.0024 in T1/T2 is anomalous: "fingers closed during pull". Hmm, 2.4 mm.
+
+Well, regardless: the physical picture: pull moves the hand outward by 8 cm in segment 1 and another ~9 cm hand progress in segment 2, but the fingers close (grip lost) during segment 2 in T1/T2. The drawer front measured 0.074-0.078 m open at steps 102/114. In T3/T4, success during segment 2.
+
+So what distinguishes T1/T2 from T3/T4? In T3/T4 cross-track 0.0090/0.0059; T1 0.0057, T2 0.0049. Not it. Maybe the difference: initial handle lateral alignment: the gripper grabs the handle slightly off-center, slipping. Hmm, this is a randomization across episodes. T3/T4 succeed with the default; T1/T2 fail.
+
+So both candidate policies (parent and round-5) yield the same macro behavior for T1/T2: 5 macros default or 4 macros pull_steps=1. Neither succeeds.
+
+What would make T1/T2 succeed? If the drawer needs to open ~? Let's guess the success threshold is like 0.1 m or the drawer being detected as open. In T1 it reached 0.078 and stalled. Since we can't get more pull with the same call, we need to re-grasp the moved handle and pull further.
+
+Approach for recovery:
+1. Pre-measure the middle handle grasp candidate (propose_grasps before the pull) → store grasp_xyz, outward_xy, rot_aa. Free (passive).
+2. Call open_drawer(choice=..., pull_steps=... ) — hmm, which default? Preserve what succeeds: T3/T4 succeed with choice=None defaults (pull_steps=2). Round-5 used choice='center', pull_steps=1 and T3/T4 still succeeded (steps 82/72, macros 4). Interesting! With pull_steps=1, T3 and T4 still succeeded at 82/72 steps with 4 macros and pull segments 0. So T3/T4 succeed even with only 1 pull segment (or even before the pull segment registers). So maybe success in T3/T4 fires during the pull regardless.
+
+Hmm wait, "drawer_pull_segments_reached: 0" and success at step 82 with 4 macros (approach, contact, close, pull→ but that pull is the one that ended the episode). Actually with pull_steps=1, after the pull segment the tool would return... the episode ended before the tool returned at step 82 — 4 macros. Parent T3: 5 macros, step 88, pull segments 1. So in the candidate, the episode ended during segment 1's pull (step 82) rather than after. Whatever — both succeeded.
+
+So in T3/T4 the success is triggered around 8 cm of hand progress during the pull. In T1/T2 the same hand progress 0.081/0.0786 did NOT trigger success. So the environments differ in drawer friction etc. Perhaps T1/T2 drawers are stiffer and need more force/distance; the drawer opening measured 0.078 though.
+
+Hmm, maybe the drawer in T1/T2 is blocked (e.g., something in front?) or the drawer in T1/T2 is a different (stiffer) drawer requiring a full 0.18 m pull to count as "open".
+
+Wait — maybe in T1/T2 the actual opened drawer is not the middle one? Look at the images: T1/T3 agentview show the cabinet with a drawer sticking out. In T1 at step 114, a drawer is visibly open (the drawer front protrudes). In T3 the arm is at the drawer. Hmm.
+
+Let me look at the T1 wrist image: shows an open drawer front (dark) above the table, and the gripper near the bottom. Actually the wrist image shows two dark drawer fronts. Hard to tell.
+
+Alternatively maybe in T1/T2 the gripper grabbed the wrong drawer's handle (e.g., the bottom drawer's handle or the top drawer's) and the middle drawer remained closed. Interesting! The candidate lists show three handles a1,a2,a3 at different heights. If the policy grabs the wrong row (a1 = bottom drawer), opening the bottom drawer wouldn't count. In T1/T2 the "opening_m" measured 0.074-0.078 — measuring a drawer front opening, but maybe it was the wrong drawer. Then success never fires even though a drawer opened. Hmm! That's a plausible and important hypothesis: the default choice picks a bar patch but the row selection is wrong.
+
+But T3/T4 used the same default open_drawer() and succeeded — so the row selection is presumably the same logic. Unless the scene layout is different per episode... the layouts look identical across T1/T3. So no.
+
+Hmm, then the difference must be in the physical outcome. Let's compare T1's step-114 agentview vs T3's step-88 agentview. T1 step 114: the drawer front protrudes and the gripper is above/right of it, not attached. T3 step 88: the gripper is at the drawer front, holding the handle, drawer open. So T1 lost grip. OK.
+
+So in T1, the drawer at 0.078 m is open but not enough to count. What's the threshold? Unknown. Perhaps the success requires the drawer fully open (≥0.18 m travel or the "open" state where the drawer front clears). In the T1 image, at step 114, the drawer front appears to protrude maybe 7-8 cm — you can see a gap. In T3, the drawer appears more open? Actually T3's image shows the drawer roughly similarly protruded. Hmm hard.
+
+Let me think about the alternative: the success fires when handle_displacement... no, null.
+
+Alternatively, maybe success requires the drawer front to be registered as moved — but T1's fit fails ("no registered drawer front"), perhaps because the drawer front is only slightly out or because the arm occludes it. Hmm.
+
+Alternative idea: maybe in T1/T2 the episode ends at 450 because the program never terminates the task properly — but there's no terminating action; success is automatic.
+
+Given the limited information, a reasonable robust strategy: do the pull in controlled stages with pull_linear, using the measured pre-pull handle pose, and continue pulling while we still have grip and macros, extending outward in 6-8 cm increments. This would give a bigger opening (e.g., 3 segments → 0.20+ m) in T1/T2, hopefully crossing the threshold, while in T3/T4 the environment would already have ended successfully before the extra steps matter.
+
+But risk: replacing open_drawer with pull_linear might fail to grasp the handle in T3/T4-style episodes (which currently succeed). Hmm. The pull_linear is described as the raw primitive that open_drawer presumably uses internally: "pull_linear expects desired hand contact position and outward direction; it will approach, close and pull on its own." So it's a similar mechanism.
+
+However the measured-return requirement: "Use their measured return values." We should check last_status() after drawer actions.
+
+Safer hybrid: 
+1. Measure the middle handle grasp before pulling (propose_grasps). Free.
+2. Call open_drawer() with defaults (no choice) — this preserves T3/T4 success (as parent does).
+3. If it returns False, inspect last_status().get('drawer',{}) to get opening_m and reason. If opening_m indicates partial open (> ~0.02) and handle_displacement null...
+4. Recovery: compute the expected handle position = pre-measured grasp_xyz + out * opening_m (or a conservative fraction). Call pull_linear(target, out, approach_dist=0.075, pull_dist=0.08, steps=1) — 4ish macros. Then check status; if ok, continue with another pull_linear extending by another 0.07 outward, if macros remain.
+
+Budget: 15 macros. First open_drawer: 4-5 macros (T1: 5 macros for call 1 including 2 pull segments). Then remaining ~10 macros. pull_linear approach+close+pull(1 step) = 3 macros each; two stages = 6. Total 11. Plus maybe re-position. Feasible.
+
+But wait: after the first open_drawer failure, does the handle estimate remain valid? The drawer moved outward by opening_m. So handle now at grasp_xyz + out*opening_m approximately (plus cross-track drift). We should re-detect: detect_3d('middle drawer handle') may re-fit; but round-5 showed the reacquisition failed (no registered drawer front). We could try detect_3d first and use it if it returns a handle with center_xyz; else fall back to the pre-measured pose + out*opening_m.
+
+Actually, we also should consider: perhaps rather than relying on pre-measure, open_drawer(choice=...) in trial mode could be used repeatedly: mode='trial' pulls trial_m (16 mm) and releases; then another call with a different choice? Each open_drawer call after losing front registration returns in "drawer_reacquire" with 1 macro and no effect — useless (round-5 and parent both saw this).
+
+Another thought: maybe a simpler fix — increase travel or use trial mode repeatedly? Hmm.
+
+Let me reconsider a totally different hypothesis: maybe the first call in T1/T2 should use a different bar patch (bar_25 or bar_75) which gives a better grip and doesn't slip in segment 2. The secondary patches have "a slight wrist inclination and measured visible sweep scores". The center choice slips because... hmm, in T3/T4 center works.
+
+Honestly, the most plausible distinguishing factor is random physics. Our best lever: recover after grip loss and pull again with a fresh grasp.
+
+Let me now think carefully about what pull_linear needs: handle_xyz is a desired hand contact pose and pull_dir_xy points outward. So target = measured grasp_xyz + out*delta. The hand approaches from... approach_dist 0.075. So it will move to a pregrasp 7.5 cm back along -pull_dir, then contact, close, pull pull_dist along +pull_dir. Each motion = 1 macro. So pull_linear with steps=1: approach(1) + close(1) + pull(1) = 3 macros. Actually maybe approach includes the descent.
+
+In round-5, the code called pull_linear(..., steps=1) but never got there because propose_grasps returned [].
+
+So key: measure grasps BEFORE the first pull (passive, free), and reuse the stored pose.
+
+Now, careful: propose_grasps before any pull should return the three choices with grasp_xyz, rot_aa, outward_xy. Use the center one (matching what succeeded). Store grasp_xyz and outward.
+
+Then first call: open_drawer(choice='center', ...). Hmm, but parent used no choice and T3/T4 succeeded; the candidate used choice='center' and also succeeded. Fine either way; use no choice to match the parent's success, or 'center'. Using choice=None advances to untried patch automatically; the first call = center presumably. I'll use choice=None for the first call to be safest w.r.t. parent behavior (identical to the parent's first call). Actually parent's first call is open_drawer() with defaults pull_steps=2. That's the success case. Keep it exactly.
+
+After failure: check last_status drawer: phase, reason, opening_m, handle_displacement_m. In T1 call 1 returned at step 91 with opening 0.0024 (?) — that's the immediate drawer record. Then the second call (call 2) at step 102 records opening 0.0744 in phase observe. So after the first open_drawer returns, opening_m is ~0.0024 (misleading!), and we need another observation to get the real opening. Hmm, the "phase":"observe" records at step 102/114 came from the subsequent reacquire calls. Those calls are cheap (1 macro each) but produce no motion — they do a fresh observation though, giving opening_m 0.0744. That's actually useful: call open_drawer(choice='center') again just to get a measurement? It costs 1 macro and returns false with reason 'no registered drawer front' but gives opening_m.
+
+Hmm, but can we measure the drawer opening passively otherwise? detect_3d('middle drawer handle') or 'middle drawer front' — we could compare the detected handle's center_xyz to the stored pre-pull handle pose to estimate displacement! That's passive and free. If detect_3d returns the current handle position, then delta = current - initial → displacement along outward. If it fails (fit lost), we can't.
+
+Round-5 evidence: after the pull, propose_grasps returned [] and the code bailed. But did detect_3d return anything? Unknown. The 'drawer_reacquire' calls reported "no registered drawer front" — so the front fit fails after the pull. But detect_3d on the fixed camera might still return handle candidates from the static image? "Fixed camera also caches static container geometry" — implying detections use cached geometry and might be stale (from step 0). If detections are cached/static, the handle position would be the original one — useless for measuring displacement but fine for regrasping? No — the drawer moved, so the original pose is wrong.
+
+Safest estimate of the moved handle: original grasp_xyz + out * opening_m where opening_m from last_status drawer record. In T1, immediately after call 1, the drawer record says opening_m 0.0024 — wrong/meaningless ("fingers closed during pull" → opening computed as something degenerate). Hmm, at step 102 observe says 0.0744. So the reliable estimate comes only from a fresh observation.
+
+So: after the failed pull, do a cheap re-observation: call open_drawer() (no choice) which enters reacquire, spends 1 macro, and records opening_m ~0.074. That call also might advance the patch choice to an untried patch... Since choice=None "advances to an untried patch" — could that consume a patch and change behavior? In T1 parent, call 2 and call 3 both returned "drawer_reacquire" without an actual pull, so no patch consumed presumably.
+
+Alternatively use detect_3d('cabinet') or 'middle drawer front' to measure. Risky.
+
+Hmm, actually there might be a cleverer pure-measurement approach: after the pull, read last_status() — the drawer record from the pull phase includes "measured eef_xyz". Not the drawer position.
+
+OK here's a thought: we don't need precise opening measurement. We know the hand pulled ~8-9 cm outward (measured_hand_progress_m). If the grip held until the slip, the drawer opened approximately that much (7.8 cm measured in observe). We can just use hand progress: after the first open_drawer returns, read last_status().drawer.measured eef position and compute outward displacement from the initial grasp_xyz: delta = (eef_xyz - grasp_xyz)·out. The gripper was at the handle, so the drawer front moved about that much (assuming it held until the end). That's a decent estimate without extra macros.
+
+But caution: the fingers slipped at some point during segment 2, so the drawer may be less open than the hand. In T1, hand progress 0.0874 but opening 0.0781 — 1 cm less. Fine, use a conservative estimate 0.8×.
+
+Then target = grasp_xyz + out * (opening_est + small margin?) Hmm — careful: pull_linear's approach: it descends to contact the handle at handle_xyz. If we specify a point slightly beyond the finger contact point, hmm. The "handle_xyz is a desired hand contact pose" — meaning the hand's contact position. So we should give the position where the hand contacts the handle, i.e., the new handle location. But the original grasp_xyz from propose_grasps is grasp_xyz (a grasp pose). Presumably grasp_xyz is where the hand goes to grasp the handle. So the new grasp target ≈ grasp_xyz + out * opening_delta.
+
+Wait, actually maybe not: was the hand's contact pose at grasp_xyz and after pulling by d, the handle is at grasp_xyz + out*d, so the hand should be at grasp_xyz + out*d. And pull_linear(handle_xyz + out*d, out, approach_dist=0.075, pull_dist=0.08) would approach from 7.5 cm behind and pull 8 cm more. Good.
+
+Then total opening ≈ 0.078 + 0.08 = 0.158 — near the 0.18 travel. Then maybe a third stage if macros remain (0.158 + 0.08 = 0.24 > full open 0.18; the drawer would hit its stop).
+
+Macros: call1: 4-5. approach+close+pull for each stage: 3. Two stages = 6 → total ~11, leaving 4. Could do a third stage if needed.
+
+But there's the risk that pull_linear fails to grasp the handle (12 mm approach check, or gap below 5 mm → ok False). We should check ok and the residuals. Also after a successful pull_linear, hand is loaded; "At an intermediate waypoint a still-loaded hand with at least 15 mm outward movement and limited cross-track motion can continue." So continuing via another pull_linear with a further target may work.
+
+Alternatively, simpler and maybe more in the spirit: use pull_linear as the primary from the start, with a planned sequence of two pulls (e.g., 0.09 + 0.09) sharing one grasp. Since pull_linear with pull_dist 0.18 in one call = steps? Hmm, pull_dist controls total; steps controls number of motion macros? With steps=2 pull_dist=0.09 → two macros of 9 cm? Macro budget: approach, close, 2 pulls = 4.
+
+Hmm. I think keeping open_drawer for the first attempt (preserving success) and adding a measured recovery is best.
+
+But hold on: round 5's change used open_drawer(choice='center', pull_steps=1) first — T3/T4 still succeeded. So pull_steps=1 first call also preserves success. But it didn't help T1/T2. Do we even want pull_steps=1 first? If we do pull_steps=1 in T1, we save 1 macro but the drawer opens 0.078 either way? With pull_steps=2 the extra segment produced the slip and additional opening... Let's see: with pull_steps=1 in T1 (round-5 after), what was opening? Not reported. The macro count 4, last call step 83. Unknown opening. Hmm.
+
+To maximize opening in T1/T2, the first call should pull as far as possible without breaking. Since the slip happens in segment 2 near its end (hand progress 0.087), the drawer got 0.078. Then a re-grasp and pull.
+
+I'd keep the parent's exact first call (no choice, pull_steps=2 default) to preserve the T3/T4 success exactly, then recover.
+
+Hmm, but consider: in T1, after the first call, is the hand still near the handle? The hand ends at hand progress 0.087 from start, drawer at 0.078. The handle is at 0.078; the hand is 9 mm beyond it, fingers closed. A new pull_linear with target = grasp + out*0.078 will approach from 7.5 cm back (i.e., move inward toward the drawer), open? Hmm, does pull_linear open the gripper before approaching? "it will approach, close and pull on its own" — sounds like it may not open first. If the hand is already closed, closing again does nothing, and the approach to the handle contact point then pull... Without an open gripper, it can't grasp the handle. Hmm. We might need to open_gripper() explicitly first (1 macro).
+
+Yes: open_gripper() costs 1 macro, then pull_linear (approach 1, close 1, pull 1-2). Total 5-6 after 5. 15 total: 5 + 1 + 4 = 10, fine.
+
+Hmm, but wait: "An occluded front may need an open-hand reposition before refitting." Confirms opening the hand before re-approach.
+
+Now, is the middle handle at a height where the hand can approach? Yes.
+
+Another important consideration: the drawer front opened 7.8 cm; the handle now protrudes. The arm may need to reposition. pull_linear handles the approach.
+
+Let me also consider using the observed current handle position from detect_3d after the pull. We can try: dets = detect_3d('middle drawer handle'); pick the row with middle_handle True; if it has center_xyz, use it as the new handle position (converted to a contact pose). But center_xyz is the row's center — for a handle row, the center_xyz is "the 3-D point". Using it directly as handle_xyz for pull_linear might be offset (the hand contact should be at the handle bar center-ish). propose_grasps gives a refined grasp_xyz. If propose_grasps returns [] after the pull (as observed in round 5), we can fall back to the estimated pose. We could attempt propose_grasps on a re-detected handle id — cheap (free) — and use its grasp_xyz if available. That's better than the estimate. But we must be careful: if the detection returns a stale cached row (the static fit from step 0), its grasp_xyz would be the original pose → pulling there would be wrong (the drawer is now open; the hand would move inward and pull the drawer... actually it would try to grasp where the handle used to be, likely failing with gap<5mm... hmm, no: the handle moved outward, so the original spot is now empty; the approach would find a large gap? "reports ok=False if the gap falls below 5 mm" — gap below 5 mm means the hand is too close to the front? Hmm.)
+
+Ugh, ambiguous. Let's think about what "gap" means more carefully from the manual: "pull_linear checks 12 mm approach/contact, moves to absolute waypoints, reports ok=False if the gap falls below 5 mm." So there's a gap between the hand and the intended contact point; if it falls below 5 mm... that means something is in the way / hand overshoots? Hmm, actually gap probably = distance between the jaw and the handle surface as measured. Then the pull segment's gap 0.0174 at segment end: hand still 17 mm from the handle plane? That's the "contact" threshold-ish...
+
+Hmm, alternatively gap_m in the drawer record = jaw opening measured? At segment 2 in T1 gap 0.0024 with "fingers closed during pull" — jaw opening 2.4 mm. And "reports ok=False if the gap falls below 5 mm" — i.e., if the jaws close to less than 5 mm (no object between the fingers), ok False. That fits perfectly! Segment 1 ends at gap 0.0174 — jaw opening 17.4 mm around the handle bar (handle bar ~17-20 mm thick). Segment 2 ends with jaws at 2.4 mm — handle slipped out. Yes! This interpretation is consistent: "fingers closed during pull" = jaw opening 2.4 mm.
+
+Great, so gap_m = jaw opening. Then in T3, segment 1 ends with jaws at 17.4 mm — still gripping, and the episode ends successfully during segment 2 (which would have continued).
+
+So the failure is the grip slipping out of the jaws during segment 2 in T1/T2. The handle bar is ~17-20 mm; jaws at 17.4 mm are near the max opening... Actually the grasp closes to the bar thickness. Jaws at 2.4 mm = closed empty.
+
+So in T1/T2 the bar slipped downward/outward out of the jaws. Why? cross-track motion or the drawer's resistance. In T3/T4 the pull succeeded.
+
+Recovery options: after slip, re-grasp. The drawer is at 7.8 cm. We need a firm re-grasp. The handle bar is a horizontal bar; the hand approaches from above/front (top_down orientation) and closes on the bar. Pulling further (another 10 cm) may slip again.
+
+Alternative to reduce slip: use trial mode small pulls: mode='trial' pulls 16 mm then releases; repeat 3-4 times → but each open_drawer call after losing the front registration returns immediately (drawer_reacquire, 1 macro) — observed. So no.
+
+So re-grasp via pull_linear or pick_at. Hmm, pick_at is for a grasp not a pull; we'd need move_to... complicated.
+
+Plan with pull_linear: 
+- open_gripper() (1 macro)
+- pull_linear(target, out, approach_dist=0.075, pull_dist=0.09, steps=2) → approach(1), close(1), pull 2 macros = 4 macros.
+
+Hmm, does steps=2 mean 2 macros of pull (each half of pull_dist)? In the open_drawer record, "segment 1" and "segment 2" each ~8 cm, and travel_m=0.18 with pull_steps=2. So probably pull_steps = number of segments, each a macro; travel_m split. For pull_linear, steps=2 and pull_dist=0.18 would be two 9 cm segments (2 macros). That mirrors the successful T3/T4 pattern (segment 1 of ~8 cm then success). 
+
+So recovery: open_gripper, then pull_linear(new_handle_xyz, out, approach_dist=0.07, pull_dist=0.16, steps=2) → 4 macros. Total 5+1+4 = 10 ≤ 15. 
+
+If that fails (ok False), we could try one more with the remaining ~5 macros: open_gripper(1) + pull_linear(steps=1) (3) = 4.
+
+Now, the estimate of the new handle position. Options:
+(a) read last_status().get('drawer',{}) → "measured eef_xyz" and opening_m. After the failed call, the drawer record at the moment of return: phase 'drawer_pull', reason 'fingers closed during pull', measured eef_xyz available. The eef position is ~9 cm outward from the grasp. The handle is ~8 cm outward. So estimate handle = grasp_xyz + out * 0.075-ish. Better: use the returned eef_xyz and back off ~1 cm along -out, plus a vertical adjustment? Actually the hand's contact point was grasping the bar; at the end, the hand is just beyond the bar. Let's compute: handle_now ≈ eef_xyz - out*0.01. That's reasonable, and it's a measured value.
+
+But careful: does last_status() after open_drawer return the drawer record with measured eef_xyz? The manual says: "last_status().get('drawer',{}) immediately after either drawer action has phase, reason, macros_remaining, measured eef_xyz, opening_m and handle_displacement_m (null if unknown)." Great — measured eef_xyz available.
+
+Hmm, but is eef_xyz the finger position? "measured eef_xyz" — yes, the end effector. The grasp contact was at grasp_xyz which is the hand pose. So handle ≈ eef - out*small. But there's also vertical: the hand may have dropped. Use eef_xyz directly with a slight -out offset? Let me use: hx = eef - out*0.005 (5 mm back), and keep z from eef (the hand height should be fine since it was gripping the bar). Actually if the fingers escaped downward, the hand might be below the bar. The vertical in T1's case: the fingers closed on empty space; where did the bar go? Probably the bar slipped forward (outward) relative to the fingers, or the gripper slid off the end of the bar laterally (cross-track). Cross-track was only 5 mm.
+
+Let me just use: handle_est = eef_xyz - out * 0.01, which is on the bar plane. Approach with pull_linear and hope.
+
+Alternatively, better: use the drawer record's opening_m (which at the immediate return was 0.0024 — meaningless). Hmm. Use hand progress: not in last_status? It has residuals with subphase measured/target positions. We can compute outward displacement from the initial grasp_xyz: d = dot(eef-grasp, out). Then handle_est = grasp_xyz + out*d*0.9.
+
+I'll combine: if the drawer record gives a sane opening_m (0.02..0.25), use grasp + out*opening; else use eef-based estimate.
+
+Hmm, but honestly, maybe simpler & more robust: instead of estimating, re-detect passively and use propose_grasps on the current handle. But we saw propose_grasps returned [] after the pull. However! That was possibly because the *middle handle* fit was lost (no registered drawer front). Actually in round-5 the code called pick_handle_id → detect_3d('middle drawer handle'). If that returned dets with a handle id, then propose_grasps(hid, kind='handle') returned [] (since we proceeded past alt=None and then hit the macro check... wait no: after alt is None, `st = robot_state()`, macros_remaining 11 ≥ 6, then hid2 = pick_handle_id → props2 = propose_grasps(hid2,'handle'); `if not props2: return False`. And it returned False at step 83 with 4 macros (unchanged!). So yes, props2 was empty (or hid2 None). So propose_grasps fails after the pull. Confirms: the detector loses the drawer fit after the drawer moves.
+
+So the pre-pull measurement is the only source. Good: measure before the pull.
+
+Now: what if the first open_drawer succeeds (T3/T4)? Return True immediately. Good, preserves behavior.
+
+What if the first call returns false but the drawer didn't move at all (opening ~0)? Then our pull_linear on the original pose is also fine (handle still at grasp_xyz).
+
+Design the module:
+
+```python
+def middle_handle_grasp(skills):
+    dets = skills.detect_3d('middle drawer handle')
+    hid = None
+    if dets:
+        for d in dets:
+            if d.get('middle_handle'):
+                hid = d.get('id')
+                break
+        if hid is None:
+            # fall back: lowest score? pick first with center_xyz?
+            ...
+    ...
+```
+
+Hmm, what to do if none is flagged middle_handle? The round-5 code fell back to the first detection. Since we only need the pose for recovery, a wrong row would give a bad pose. But if the middle_handle flag is present (manual says on fitted fixed-view handle/cabinet detections it's a boolean), use it. Also we can cross-check with cabinet: the middle handle row should be the vertical middle of the cabinet's bbox. But we only have image bboxes, not world z. Alternative: detect_3d('cabinet') gives center/min/max xyz; the middle handle's z should be near the cabinet's vertical center. Since the cabinet has 3 drawers, the middle drawer is the vertical center. So choose the handle candidate whose center_xyz[2] is closest to the cabinet's mid z. That's a robust geometric rule using measurements, no hardcoded world coordinates (uses observed geometry). Good.
+
+Actually, do handle rows even have center_xyz? "List of visible candidates with id,label,score,center_xyz,..." yes.
+
+Let's write:
+
+```python
+def pick_middle_handle(skills):
+    dets = skills.detect_3d('middle drawer handle')
+    if not dets:
+        return (None, None)
+    cab = skills.detect_3d('cabinet')
+    cz = None
+    if cab:
+        best = None
+        bs = -1.0
+        for c in cab:
+            s = c.get('score', 0.0)
+            if s > bs:
+                bs = s
+                best = c
+        if best is not None:
+            lo = best.get('min_xyz')
+            hi = best.get('max_xyz')
+            if lo is not None and hi is not None:
+                cz = 0.5 * (lo[2] + hi[2])
+    chosen = None
+    for d in dets:
+        if d.get('middle_handle'):
+            chosen = d
+            break
+    if chosen is None and cz is not None:
+        bd = None
+        for d in dets:
+            c = d.get('center_xyz')
+            if c is None:
+                continue
+            dz = abs(c[2] - cz)
+            if bd is None or dz < bd:
+                bd = dz
+                chosen = d
+    if chosen is None:
+        chosen = dets[0]
+    return (chosen.get('id'), chosen.get('front_normal_xy'))
+```
+
+Hmm, careful with cabinet z range: min/max_xyz includes the whole cabinet, center is the middle drawer region. Fine.
+
+Then:
+
+```python
+def handle_pose(skills, hid):
+    props = skills.propose_grasps(hid, kind='handle')
+    best = None
+    for p in props:
+        if p.get('choice') == 'center':
+            best = p
+            break
+    if best is None and props:
+        best = props[0]
+    return best
+```
+
+Return the dict with grasp_xyz, rot_aa, outward_xy.
+
+Main run:
+
+```python
+def run(api, skills, task_meta):
+    hid, nrm = pick_middle_handle(skills)
+    pose = None
+    if hid is not None:
+        pose = handle_pose(skills, hid)
+    ok = skills.open_drawer()
+    if ok:
+        return True
+    # recovery
+    st = skills.robot_state()
+    if st.get('macros_remaining', 0) < 6:
+        return False
+    if pose is None:
+        # try to re-measure
+        hid2, _ = pick_middle_handle(skills)
+        if hid2 is not None:
+            pose = handle_pose(skills, hid2)
+    if pose is None:
+        return False
+    g = pose.get('grasp_xyz')
+    out = pose.get('outward_xy')
+    rot = pose.get('rot_aa')
+    if g is None or out is None:
+        return False
+    eef = st.get('eef_xyz')
+    dx = 0.0
+    if eef is not None:
+        dx = (eef[0] - g[0]) * out[0] + (eef[1] - g[1]) * out[1]
+    # drawer record
+    rec = skills.last_status()
+    dr = {}
+    if isinstance(rec, dict):
+        d2 = rec.get('drawer')
+        if isinstance(d2, dict):
+            dr = d2
+    op = dr.get('opening_m')
+    adv = dx
+    if isinstance(op, (int, float)) and op > 0.02:
+        adv = op
+    if adv < 0.0:
+        adv = 0.0
+    if adv > 0.25:
+        adv = 0.25
+    # aim slightly ahead of the handle centre measured before the pull
+    tgt = [g[0] + out[0] * adv, g[1] + out[1] * adv, g[2]]
+    eefz = None
+    if eef is not None:
+        eefz = eef[2]
+    # keep the original hand height unless the measured hand dropped a lot
+    ...
+```
+
+Hmm, keep it simpler: tgt z = g[2] (the grasp height of the bar). But wait, the bar is at the same height since the drawer moves horizontally. Good.
+
+But hmm — adv based on eef displacement: in T1, eef ended ~9 cm out while the drawer opened 7.8. Aiming at g + out*0.087 while the handle is at 0.078 → the target is 9 mm beyond the handle. pull_linear approaches to the contact pose; being 9 mm outward means the fingers contact the front face of the bar slightly off... approach_dist 7.5 cm from behind, so the hand comes from inside the drawer?? Wait, "approach_dist" — pull_linear approaches the contact pose from -pull_dir (i.e., from the drawer side). Hmm, the drawer front is at the handle; behind the handle (inside) is the drawer front panel. Approach from behind isn't possible... Actually for opening, the hand approaches the handle from outside/above. The approach direction is probably along -pull_dir, meaning the hand starts 7.5 cm inside (behind) the handle plane? That can't be.
+
+Hmm, maybe the approach is from the front: the hand starts at handle + pull_dir*approach_dist? No — "approach_dist=.075" and the response "drawer_approach 34 arrived", then "drawer_contact". If the hand starts at the handle + out*0.075 (outside), it moves inward to the handle. That makes sense! The hand approaches from outside toward the handle. Yes — the robot arm approaches the drawer from the front/outside toward the cabinet. So approach pose = handle + out*0.075, then move inward to contact.
+
+Then pull_dist is the outward pull. Good.
+
+So for the recovery, target = handle position (which equals g + out*adv). The approach starts at target + out*0.075. Fine.
+
+Also, importantly, the hand after the first pull is at eef ≈ handle + out*0.01. Since the approach wants to start at target + out*0.075, the robot will move outward first (fine, 1 macro), then in, close, pull.
+
+Total macros: open_gripper 1 + approach 1 + contact? Hmm, in the drawer record there were separate 'drawer_approach' and 'drawer_contact' phases (2 macros), then 'drawer_close' (1), then pulls. So pull_linear might cost approach(1) + contact(1) + close(1) + steps. For steps=1 → 4 macros; steps=2 → 5 macros.
+
+Budget: first open_drawer took 5 (T1). Remaining 10. open_gripper 1 + pull_linear steps=1 (4) = 5 → total 10, leaving 5 for a second stage: open_gripper 1 + pull_linear steps=1 (4) = 5. Total 15. Tight but feasible. Or do a first stage of 2 steps (5 macros) then, if ok and macros ≥ 5, another.
+
+Hmm, but with 15 max and the first call costing 5, we have 10: exactly two recovery attempts of 5 each (open_gripper + pull_linear 1 step). But we may not need 5 each: after a successful pull_linear the hand is loaded; we can call pull_linear again without opening? The manual: "At an intermediate waypoint a still-loaded hand with at least 15 mm outward movement and limited cross-track motion can continue." That's about continuing at a waypoint within a call. A second call would approach again from outside — with a closed hand it would collide. Hmm.
+
+Maybe better: one recovery call with steps=2 and pull_dist=0.14 → 5 macros: approach(1), contact(1), close(1), pull(2) = 5. Combined with open_gripper(1) = 6. 5+6 = 11, leaving 4.
+
+Then if ok is False and macros ≥ 4, another? Eh.
+
+Let me reconsider: do we even want the first full open_drawer with pull_steps=2? In T1 that wastes the second segment slipping. But it also gets ~8 cm of opening, and the slip happens at the end. Alternatively first call with pull_steps=1: 4 macros, drawer ~8 cm (same? In round 5, T1 after: 4 macros, step 83, 1 pull segment). We don't know the resulting opening. Segment 1 in parent pulled the hand 8.1 cm; in round 5 probably the same. Then the drawer would be at ~8 cm.
+
+Either way, similar. But preserving the parent's successful behavior in T3/T4 matters most; both variants succeeded there.
+
+I'll keep the parent's first call verbatim: `ok = skills.open_drawer()`.
+
+Hmm, wait. Let me reconsider whether the first call's slip is avoidable by choosing bar_25/bar_75. The manual says secondary patches have a slight wrist inclination and measured visible sweep scores. If the center patch slips in T1/T2 (grip on the bar center), maybe bar_25 grips near the bar end? Hmm, "bar quantiles refer to its measured axis, not image left or right" — so bar_25 = 25% along the bar, bar_75 = 75%. Gripping near the bar end could be worse (less material). Center is best. So no.
+
+Another idea: maybe the slip is because the gripper closes to 17.4 mm which is exactly the bar thickness, marginal. With a slight wrist inclination (bar patches) the grip could be more secure? Eh, speculative.
+
+Alternatively: use trial mode repeatedly to nudge the drawer in small increments, regripping each time. But open_drawer's reacquire fails after the first call. Hmm, but wait — in T1, call 2 and 3 gave 'drawer_reacquire' failed receipts. Would a *trial* call also fail? Presumably yes.
+
+I'll go with the recovery plan.
+
+One more consideration: maybe we should attempt the recovery even if the first call returned True? No — return True.
+
+Also handle the case where the first call fails but nothing moved (adv ~0): pull_linear at the original pose would effectively be a redo — acceptable.
+
+Also: if `ok` is False but the reason is 'no registered drawer front' with opening 0.074 — adv = 0.074.
+
+Let me now also think about whether to use `skills.last_status()` — it returns "most recent tool receipt, including entry arguments, start/end step, macros used and motion_residuals". And drawer record via .get('drawer',{}). Good.
+
+Should I check hand_state? For loaded/uncertain. Not needed.
+
+Let me write the code carefully within the allowed Python subset.
+
+```python
+def choose_middle_handle(skills):
+    dets = skills.detect_3d('middle drawer handle')
+    if not dets:
+        return None
+    for d in dets:
+        if d.get('middle_handle'):
+            return d.get('id')
+    cab = skills.detect_3d('cabinet')
+    cz = None
+    if cab:
+        best = None
+        bs = -1.0
+        for c in cab:
+            s = c.get('score', 0.0)
+            if isinstance(s, (int, float)) and s > bs:
+                bs = s
+                best = c
+        if best is not None:
+            lo = best.get('min_xyz')
+            hi = best.get('max_xyz')
+            if lo is not None and hi is not None:
+                cz = 0.5 * (lo[2] + hi[2])
+    pick = None
+    if cz is not None:
+        bd = None
+        for d in dets:
+            c = d.get('center_xyz')
+            if c is None:
+                continue
+            dz = abs(c[2] - cz)
+            if bd is None or dz < bd:
+                bd = dz
+                pick = d.get('id')
+    if pick is None:
+        pick = dets[0].get('id')
+    return pick
+```
+
+Wait — if cabinet is detected, cz is the vertical center of the whole cabinet. With 3 drawers, the middle drawer center ≈ cabinet center. Good.
+
+But hmm: what if there are only 2 drawers visible or the cabinet bbox covers all? Fine.
+
+Then:
+
+```python
+def center_grasp(skills, hid):
+    if hid is None:
+        return None
+    props = skills.propose_grasps(hid, kind='handle')
+    if not props:
+        return None
+    for p in props:
+        if p.get('choice') == 'center':
+            return p
+    return props[0]
+```
+
+Main:
+
+```python
+def run(api, skills, task_meta):
+    hid = choose_middle_handle(skills)
+    pose = center_grasp(skills, hid)
+    ok = skills.open_drawer()
+    if ok:
+        return True
+    st = skills.robot_state()
+    if st.get('macros_remaining', 0) < 6:
+        return False
+    if pose is None:
+        hid2 = choose_middle_handle(skills)
+        pose = center_grasp(skills, hid2)
+    if pose is None:
+        return False
+    g = pose.get('grasp_xyz')
+    out = pose.get('outward_xy')
+    rot = pose.get('rot_aa')
+    if g is None or out is None:
+        return False
+    n = math.sqrt(out[0]*out[0] + out[1]*out[1])
+    if n < 1e-6:
+        return False
+    ux = out[0]/n
+    uy = out[1]/n
+    adv = 0.0
+    eef = st.get('eef_xyz')
+    if eef is not None:
+        d = (eef[0]-g[0])*ux + (eef[1]-g[1])*uy
+        if d > adv:
+            adv = d
+    rec = skills.last_status()
+    dr = {}
+    if isinstance(rec, dict):
+        d2 = rec.get('drawer')
+        if isinstance(d2, dict):
+            dr = d2
+    op = dr.get('opening_m')
+    if isinstance(op, (int, float)) and op > 0.015 and op < 0.2:
+        adv = op
+    # hand may be slightly past the handle; keep the aim at the bar
+    if adv > 0.16:
+        adv = 0.16
+    if adv < 0.0:
+        adv = 0.0
+    tgt = [g[0] + ux*adv, g[1] + uy*adv, g[2]]
+    skills.open_gripper()
+    rem = skills.robot_state().get('macros_remaining', 0)
+    if rem < 3:
+        return False
+    need = 0.16
+    pull = 0.09
+    steps = 1
+    if rem >= 5:
+        pull = 0.08
+        steps = 2
+    res = skills.pull_linear(tgt, [ux, uy], approach_dist=0.07, pull_dist=pull, steps=steps, rot_aa=rot)
+    if res.get('ok'):
+        return True
+    # one more measured pull from the new hand position
+    ...
+```
+
+Hmm wait: careful about pull_linear's handle_xyz semantics — "handle_xyz is a desired hand contact pose". So the target is where the hand should be at contact. I set tgt to the estimated current handle position. OK.
+
+Hmm, but one concern: will pull_linear with a target equal to the pre-pull grasp pose + out*adv be accepted? It just does motion to absolute waypoints; fine.
+
+Now, after a failed second pull... let's think about whether to add a third attempt. Given budget 15: first open_drawer 5, open_gripper 1, pull_linear steps=2 (approach, contact, close, pull, pull = 5?) → total 11. Remaining 4. A third stage: open_gripper(1) + pull_linear steps=1 (4) = 5 > 4. Not feasible. So maybe do pull_linear steps=1 (4 macros) first → total 10, remaining 5 → another open_gripper(1)+pull_linear steps=1(4) = 15 exactly. Hmm, that's a full second attempt with only 8 cm of extra pull. Combined opening 0.078+0.08 = 0.158 < 0.18 travel. Maybe enough for success? Unknown threshold.
+
+Alternatively: steps=2 with pull_dist=0.14 in one call → 0.078+0.14 = 0.218 > full open; the drawer hits its stop and the tool continues (hand slides?). Actually if the drawer stops, the hand would keep pulling and slip — that's fine, the drawer is open. Success should fire.
+
+I think maximizing the opening in the first recovery is best: pull=0.14, steps=2 (2 macros of pull). Cost: approach 1 + contact 1 + close 1 + 2 = 5. Total 5+1+5 = 11. Remaining 4.
+
+Hmm, actually is "contact" a separate macro from "approach" in pull_linear? In open_drawer's record there were drawer_approach, drawer_contact, drawer_close, drawer_pull. That's 4 phases before the first pull, but the macro count for call 1 was 5 with 2 pull segments... so approach+contact = 2 macros? 2+1+2 = 5. Yes: approach(1), contact(1), close(1), pull(2) = 5. So pull_linear: approach 1, contact 1, close 1, pull steps.
+
+So steps=2 → 5 macros. Total 5 + 1 + 5 = 11 ≤ 15. Good. And maybe skip open_gripper? If the hand is still closed after the slip, we need to open. But if we skip it, the approach would push the closed hand into the drawer front. Let's keep open_gripper.
+
+Now, should we verify the pull after? We can check last_status drawer opening_m at the end; if it reveals more opening, maybe a second attempt with the remaining 4 macros: open_gripper(1) + pull_linear steps=1 (4)? = 5 > 4. Hmm. Alternatively pull_linear with steps=1 and skip open_gripper if hand_state says 'empty'... The macro budget after the first recovery is 4, which allows open_gripper(1)+... no, 4 total needed for pull_linear steps=1 alone (approach, contact, close, pull). If we skip open_gripper when the hand is already open (hand_state 'empty'), we can do a 4-macro pull. Since after a failed pull_linear the hand may be empty (slip) — hand_state would say 'empty' or 'uncertain'. But "Raw-coordinate grasps do not automatically register semantic ownership" — hand_state may be unreliable for pull_linear. Let's just check the drawer record: if the last pull didn't increase opening, a repeat with a re-aim is likely useless anyway.
+
+Hmm, I worry about overcomplicating. Let's also think about a fallback nudge: not needed.
+
+Let me reconsider the aim once more. Actually there's a subtlety: after the first open_drawer failure in T1, the drawer front is at 7.8 cm, but the *handle* is at 7.8 cm. The gripper is at ~8.7 cm outward (hand progress) and probably slightly below/above. Setting tgt = g + out*0.078 at the original z. But if the fingers slipped downward, the handle z might be slightly above the hand. The handle doesn't move vertically though. So g[2] (the original handle z) is right. Good — use g[2], not eef z.
+
+Now, one more thought about whether the center_grasp call before the first pull could be harmful: it's passive (no macros). If it returns [] (e.g., fit missing at step 0), pose is None and we just do the plain retries. Fine.
+
+Also: could the pre-pull propose_grasps be *needed* to make initial detection work? No.
+
+Another safety: the first open_drawer call — should I use choice='center' explicitly? The parent used none. None advances to an untried patch; the first is presumably 'center'. Keep none.
+
+Hmm, wait. Actually, let me reconsider a completely different reading of T1/T2 vs T3/T4.
+
+What if in T1/T2 the drawer that opens is not the middle one because the robot's approach at the top handle... no.
+
+Or: the drawer opening measured 0.074 at step 102 and 0.078 at step 114 — it grew slightly between the two reacquire calls even though no motion occurred? That means "opening_m" is measured by the front fit... it changed from 0.0744 to 0.0782 with no motion. Odd — perhaps the drawer settled/rebounded. Fine.
+
+Another thought: maybe the reason the succeed cases ended mid-call is that the environment's success check fires when the drawer's opening exceeds a threshold, e.g., when the drawer front is fully out. T1 reached 7.8 cm. In T3, the drawer opened... well, the pull segment 1 in T3 measured hand progress 0.0775 (same as T1's 0.081!). Then the environment ended at step 88 = ~1 macro after step 80. Hmm, so at step 88 in T3, the second pull macro had run (partially) and the drawer opened enough → success. Wait no — the episode ended during the second segment, meaning the drawer's opening crossed the threshold around 8-9 cm?? But T1 reached 7.8 cm.
+
+Hmm, so the threshold might be ~0.08-0.085 m. T1 got 0.0782. Very close! So another ~1-2 cm of pull would have succeeded in T1. That makes the recovery plan very promising: a second grip and a small extra pull of even 3-5 cm would push past the threshold.
+
+Also note in T1, at step 74 (end of segment 1) the hand progress was 0.081 and the drawer... we only know the drawer was at 0.074 by step 102. Hmm, so the drawer opened 7.4 while the hand moved 8.1. In T3, at end of segment 1, hand 0.0775, and the drawer probably ~0.078 at step 88.
+
+Whatever the exact threshold, more opening is better. Our recovery adding 8-14 cm should decisively cross it.
+
+But also consider: maybe success requires the drawer to be open (front displaced beyond ~8cm). Fine.
+
+Now, is there a cheaper way to gain the extra 1-2 cm? In T1 the second pull segment moved the hand from 8.1 to 8.7 cm — only 6 mm of additional opening. The slip limited it. Our re-grasp should do better.
+
+Alternatively, the slip might be avoidable by pulling in a "trial" mode which pulls 16 mm then releases — repeated trials might ratchet the drawer. But after the first failed call, subsequent calls return immediate failure (no front registration). But wait — does the trial call also fail? The reacquire phase failed both times. So no.
+
+Hmm, but here's a thought: what if we make the FIRST call a trial with a small distance, so the front stays registered and multiple trials accumulate? mode='trial', trial_m=0.016: pulls 16 mm then releases. Then another call: does the front remain registered after only 16 mm? Probably yes (the reacquire failure happened after 7.4 cm). Each trial call costs 4-5 macros (approach, contact, close, pull) — too expensive for 15 total, and 16 mm per call is nothing. No.
+
+Better: our recovery with one big re-grasp pull.
+
+Alternatively, reconsider: use trial mode with a large trial_m? "In trial mode trial_m sets it and the tool releases after that segment." So trial_m = 0.09, one pull segment then release. Cost: approach+contact+close+pull = 4 macros. That's cheaper than pull_linear (5). And it uses the drawer's own handle-fitting/targeting. But after the first failed call, the front registration is lost, so a trial call would return 'drawer_reacquire' failure without motion. Unless the reacquire needs an open hand! "An occluded front may need an open-hand reposition before refitting." Ooh — interesting! The reacquire failed twice with the hand closed and near the drawer. If we open the hand and back off (move_delta outward), a subsequent open_drawer call might re-register the front and pull again!
+
+That's an appealing, more "native" recovery: after failure, open_gripper() (1), move_delta back by ~0.08 outward (1), then open_drawer(pull_steps=1) (4-5). Total after first call: 1+1+5 = 7 → 5+7 = 12 ≤ 15.
+
+Hmm, but the round-5 evidence: after failure, the two reacquire calls could not register the front even after the hand was... the hand was closed and at the drawer. In round 5, call 2 and 3 both 'drawer_reacquire' failed. The hand was closed and adjacent to the front, occluding it. With an open hand moved back, refitting may work.
+
+Which recovery is more likely to work? The manual hints: "An occluded front may need an open-hand reposition before refitting." That's a strong hint that the intended recovery is: open hand + reposition, then re-call open_drawer. But it also could cost more macros.
+
+Hmm, but note the front fit failed not necessarily due to occlusion: after pulling the drawer out 7.8 cm, the front normal orientation is the same; the fit should still work... unless the fixed camera's cached geometry is used. "no registered drawer front" — this suggests the detector can't fit the front because the drawer is now displaced from the cached static container geometry. Hmm.
+
+Given uncertainty, I could do a hybrid: first try the re-detection + reposition approach, and if the drawer still doesn't open, fall back to pull_linear with the pre-measured pose. But budget is tight (15).
+
+Let me count a hybrid: 
+- open_drawer() → 5 (fails)
+- open_gripper() → 1 (total 6)
+- move_delta back 0.08 outward → 1 (total 7)  [need outward direction — we have `out` from the pre-pull pose]
+- open_drawer(pull_steps=1) → 4 (total 11); if front re-registers, it pulls ~8-9 cm more → total opening ~0.15 → success likely!
+- if that fails: remaining 4 macros; use pull_linear steps=1 (4) with target g + out*(opening est + ...) — but the hand is closed again... ugh, skip; or accept.
+
+Alternatively skip move_delta and just open_gripper then open_drawer. The reacquire might work with an open hand. Cheaper: 5+1+4 = 10, leaving 5.
+
+I like: open_gripper, (move_delta outward if macros allow), open_drawer(pull_steps=1 or 2).
+
+Hmm, but the exact failure mode of "no registered drawer front": the detector might be fitting the front using the cached cabinet geometry — since the drawer moved, the fit fails regardless. In that case repositioning won't help, and only pull_linear with a dead-reckoned pose works.
+
+Since we can't test, maybe combine in a smart order with a cheap probe:
+1. open_drawer() [5]
+2. open_gripper() [1]
+3. move_delta([out*0.08]) [1] — back off to clear the view; also this puts the hand roughly at the approach pose for a re-grasp.
+4. open_drawer(pull_steps=1) [4] — if the front re-registers, it pulls again ~8-9 cm → very likely success. If it returns a 'drawer_reacquire' failure in 1 macro, we lose only 1.
+5. If step 4 consumed only 1 macro (a reacquire bounce), we have 15-8=7 macros: do pull_linear with target = g + out*(adv+0.02), steps=1 → 4 macros (total 12). 
+
+That's a nice adaptive plan! Step 4 is a cheap probe (1 macro if it bounces, 4-5 if it pulls).
+
+Let's detail step 3: after step 2 (open_gripper), the hand is at the outer position ~8.7 cm out. Moving out by 0.08 more → 16.7 cm out from the original handle position. Hmm, that's far; the approach distance for a re-grasp is 7-7.5 cm from the handle (which is at 7.8 cm out) → the approach pose is at ~15 cm out. So moving out 0.07 puts us near the approach pose. Good. But does a far-away hand help the front registration? It clears the occlusion. Let's move out 0.07 and also maybe up? No, keep simple.
+
+But careful: move_delta is a world displacement from the measured hand; argument dxyz. Must check result.get('ok')? It returns dict with ok. Fine, we can ignore or check macros.
+
+Hmm, actually is moving outward safe (table/arm reach)? The drawer is at the front edge; moving outward toward the robot... The robot is above/behind. Moving outward (toward the front of the drawer) might be toward the robot's base? The workspace constraint could fail (ok False) but it's not fatal.
+
+Alternatively, skip the move and just open the hand: "An occluded front may need an open-hand reposition before refitting" suggests both. I'll do move_delta but tolerate failure.
+
+Actually wait. Is there a risk that opening and repositioning causes us to lose the draw? We already have the pre-measured pose. Fine.
+
+Let me reconsider the ordering: maybe the pull_linear recovery is more reliable than the open_drawer re-call. Hmm. In round 5, the open_drawer re-calls (with a closed hand) bounced. With an open hand + reposition, unknown.
+
+I'll go with: after failure, if macros ≥ 10: open_gripper + move_delta back + open_drawer(pull_steps=1). Then check result and last_status drawer opening to decide the final pull_linear.
+
+Hmm, but there's a subtlety: if open_drawer re-registers and pulls, its target is the *current* handle position — that's ideal, better than our dead-reckoning.
+
+Let's think about the cost of open_drawer(pull_steps=1): 4 macros. After the bounce case, it costs 1 (reacquire).
+
+Budget plan:
+- call1: 5 → used 5
+- open_gripper: 1 → 6
+- move_delta: 1 → 7
+- open_drawer(pull_steps=1): 4 → 11 (or 1 → 8 if bounce)
+- if the drawer is still not open and macros ≥ 4: pull_linear steps=1 → 4 → 12 or 15.
+
+Total ≤ 15. 
+
+But hmm — how do we know "the drawer is still not open"? open_drawer returns a bool; if True we return. If it bounces (1 macro) we can detect via last_status drawer phase 'drawer_reacquire'. Then do pull_linear.
+
+For pull_linear's target: estimate the current handle position. After the first pull, the handle is at g + out*adv where adv ≈ 0.078 (opening at the last observation). But if the open_drawer re-call did pull a bit more before failing, more. Use last_status drawer opening_m from the most recent record if sane, else the eef-based displacement.
+
+Let me restructure to compute `handle_est` at the time of the final pull:
+
+```python
+def current_handle_est(skills, g, ux, uy):
+    adv = 0.0
+    rec = skills.last_status()
+    dr = {}
+    if isinstance(rec, dict):
+        d2 = rec.get('drawer')
+        if isinstance(d2, dict):
+            dr = d2
+    op = dr.get('opening_m')
+    if isinstance(op, (int, float)) and op > 0.02 and op < 0.25:
+        adv = op
+    eef = None
+    st = skills.robot_state()
+    if isinstance(st, dict):
+        eef = st.get('eef_xyz')
+    if eef is not None:
+        d = (eef[0]-g[0])*ux + (eef[1]-g[1])*uy
+        if d > 0.02 and (adv <= 0.0 or d < adv + 0.05):
+            # hand sits slightly outside the handle; back off 1 cm
+            if d - 0.01 > adv:
+                adv = d - 0.01
+    return adv
+```
+
+Hmm, this is getting complicated; and the eef-based estimate is only valid while the hand is loaded. After we move back 0.07, the eef estimate becomes adv+0.07 → wrong! So if we moved back, only trust opening_m.
+
+Simplify: use `op` from the drawer record if sane; else advance from the hand position only if it's plausible (i.e., within +0.02 of the previous estimate?). Eh.
+
+Alternative simpler design: skip move_delta. Do open_gripper then open_drawer(pull_steps=1) directly (hand open but still near the drawer). If it bounces (1 macro), then pull_linear from a dead-reckoned target.
+
+But the reposition hint... With the hand open and right at the drawer front, does the front registration succeed? The fingers were closed and touching. Hmm.
+
+Hmm, let me think about what "no registered drawer front" really means. Possibly the front fit is done on the *initial* fixed-camera frame and cached; after the drawer opens, the cached front no longer matches the observed depth → fit fails. If the fit is against the current depth image, an open hand + backoff would help.
+
+I think the "open-hand reposition" hint is a genuine hint from the tool documentation about re-fitting. I'll include a modest backoff.
+
+OK let me also double check: does `move_delta` accept a list dxyz? Yes: move_delta(dxyz, drpy=None) — world displacement from the measured hand.
+
+Order refinement: open_gripper first (1), then move_delta(-out*0.06 → i.e., +out direction outward?). Wait: outward = away from the cabinet = +out. Backing off means moving outward, away from the drawer front: dxyz = [ux*0.06, uy*0.06, 0].
+
+Then open_drawer(pull_steps=1).
+
+Hmm, one concern: open_drawer's approach will move from the current hand position to the handle — fine.
+
+Another concern: if the re-call succeeds in registering and pulls 9 cm more, the drawer total would be ~0.17 → success. 
+
+Now the final fallback pull_linear. Let's include it but guard with macros ≥ 4 and use the drawer record opening as the advance (and the eef-based only if it exceeds opening by a plausible amount, i.e., between 0.02 and 0.12 and we did NOT move back). Meh — simplify: use opening_m if in (0.02, 0.25); else use the eef displacement but capped at 0.12.
+
+Actually hold on. Let's reconsider: is pull_linear's target even valid after backing off? We compute the absolute handle position from the pre-pull grasp + out*adv, independent of the hand's current position. So no issue. The only need is adv accuracy.
+
+Let me simplify by tracking adv deterministically: after the first call, ask last_status for opening_m; if sane use it, else fall back to the eef displacement (which is valid immediately after that call). Store that as `adv1` once, right after the first call. Then after the open_drawer re-call, update: if its drawer record has a sane opening_m, use it; the eef-based is unreliable after backing off but we can still use it if it's larger than adv1 by a plausible ≤0.12... hmm, after backing off 0.06, eef-derived d = adv1 + 0.06 → overestimate. Let's just not use eef after the first measurement.
+
+Fine.
+
+Now let's also double check the case where the first open_drawer call succeeds → return True. In T3/T4, the environment ends mid-call, so the function never returns — fine either way.
+
+Ah wait, important: in T3/T4, the environment ends during the first call, so our additional code doesn't matter. Good — the change preserves T3/T4 as long as the first call is identical to the parent's. Yes: `skills.open_drawer()` with no args.
+
+One more risk: the pre-pull `detect_3d` / `propose_grasps` calls are passive and free, but could detect_3d's fitting change state? No.
+
+Also `detect_3d('cabinet')` — fine.
+
+Now write the code within the allowed subset. No `while`, no nested defs, no imports, use math (bound at global). Use `isinstance(x, (int, float))` — allowed builtins include isinstance, int, float. Tuple literals allowed.
+
+Note: "Bounded comprehensions and simple pure sorting keys are supported." I'll use plain for loops.
+
+Let me write the final module.
+
+```python
+def middle_handle_id(skills):
+    dets = skills.detect_3d('middle drawer handle')
+    if not dets:
+        return None
+    for d in dets:
+        if d.get('middle_handle'):
+            return d.get('id')
+    cz = None
+    cab = skills.detect_3d('cabinet')
+    if cab:
+        best = None
+        bs = -1.0
+        for c in cab:
+            s = c.get('score', 0.0)
+            if isinstance(s, (int, float)) and s > bs:
+                bs = s
+                best = c
+        if best is not None:
+            lo = best.get('min_xyz')
+            hi = best.get('max_xyz')
+            if lo is not None and hi is not None:
+                cz = 0.5 * (lo[2] + hi[2])
+    pick = None
+    if cz is not None:
+        bd = None
+        for d in dets:
+            p = d.get('center_xyz')
+            if p is None:
+                continue
+            dz = abs(p[2] - cz)
+            if bd is None or dz < bd:
+                bd = dz
+                pick = d.get('id')
+    if pick is None:
+        first = None
+        for d in dets:
+            if d.get('center_xyz') is not None:
+                return d.get('id')
+            if first is None:
+                first = d.get('id')
+        return first
+    return pick
+
+
+def handle_pose(skills, hid):
+    if hid is None:
+        return None
+    props = skills.propose_grasps(hid, kind='handle')
+    if not props:
+        return None
+    for p in props:
+        if p.get('choice') == 'center':
+            return p
+    for p in props:
+        if p.get('grasp_xyz') is not None and p.get('outward_xy') is not None:
+            return p
+    return None
+
+
+def drawer_record(skills):
+    rec = skills.last_status()
+    if isinstance(rec, dict):
+        d = rec.get('drawer')
+        if isinstance(d, dict):
+            return d
+    return {}
+
+
+def outward_unit(out):
+    if out is None:
+        return None
+    n = math.sqrt(out[0] * out[0] + out[1] * out[1])
+    if n < 1e-6:
+        return None
+    return (out[0] / n, out[1] / n)
+
+
+def run(api, skills, task_meta):
+    hid = middle_handle_id(skills)
+    pose = handle_pose(skills, hid)
+    g = None
+    u = None
+    rot = None
+    if pose is not None:
+        g = pose.get('grasp_xyz')
+        u = outward_unit(pose.get('outward_xy'))
+        rot = pose.get('rot_aa')
+    ok = skills.open_drawer()
+    if ok:
+        return True
+    st = skills.robot_state()
+    rem = st.get('macros_remaining', 0)
+    if not isinstance(rem, (int, float)):
+        rem = 0
+    adv = 0.0
+    dr = drawer_record(skills)
+    op = dr.get('opening_m')
+    if isinstance(op, (int, float)) and op > 0.01 and op < 0.25:
+        adv = op
+    elif g is not None and u is not None and st.get('eef_xyz') is not None:
+        eef = st.get('eef_xyz')
+        d = (eef[0] - g[0]) * u[0] + (eef[1] - g[1]) * u[1]
+        if d > 0.01 and d < 0.2:
+            adv = d - 0.008
+    if adv < 0.0:
+        adv = 0.0
+    # 1) clear the hand and give the drawer front a clean view
+    if rem >= 8:
+        skills.open_gripper()
+        rem = skills.robot_state().get('macros_remaining', 0)
+        if u is not None and rem >= 7:
+            res = skills.move_delta([u[0] * 0.06, u[1] * 0.06, 0.0])
+            rem = skills.robot_state().get('macros_remaining', 0)
+        # 2) let the drawer tool refit and pull one measured segment
+        if rem >= 4:
+            ok = skills.open_drawer(pull_steps=1)
+            if ok:
+                return True
+            dr2 = drawer_record(skills)
+            op2 = dr2.get('opening_m')
+            if isinstance(op2, (int, float)) and op2 > 0.01 and op2 < 0.25 and op2 > adv:
+                adv = op2
+            rem = skills.robot_state().get('macros_remaining', 0)
+    # 3) last resort: raw pull from the pre-measured handle pose
+    if g is None or u is None or rem < 4:
+        return False
+    tgt = [g[0] + u[0] * adv, g[1] + u[1] * adv, g[2]]
+    res = skills.pull_linear(tgt, [u[0], u[1]], approach_dist=0.07, pull_dist=0.09, steps=1, rot_aa=rot)
+    return bool(res.get('ok'))
+```
+
+Wait, issue: in step 3, if the hand is closed (after a failed open_drawer pull), we should open it. After a failed open_drawer pull, the hand is closed. If open_drawer bounced (reacquire), the hand is open (we opened it). Hmm. We can check hand_state. Or just call open_gripper() before pull_linear — costs 1 macro. If we bounced (macros: 5 used +1 +1 = 7, open_drawer bounce 1 → 8; remaining 7), then open_gripper (9), pull_linear steps=1 (4) → 13. OK. If open_drawer actually pulled and failed (4): total 11, open_gripper 12, pull_linear 4 → 16 > 15. Over budget! Need a guard: check rem ≥ 5 before open_gripper+pull_linear; else just pull_linear with rem≥4.
+
+Hmm, alternatively skip the open_gripper before pull_linear and trust hand_state: if hand_state says 'empty' or 'open'... Actually hand_state returns state empty/held/uncertain for high-level grasps; pull_linear isn't a high-level grasp so ownership isn't registered. The jaw opening is in robot_state()['opening_m']. If opening_m < 0.005, the hand is closed → open it.
+
+That's a clean measured check! opening_m from robot_state. If opening_m < 0.01, call open_gripper (1 macro) if rem ≥ 5.
+
+Let me finalize:
+
+```python
+    if g is None or u is None or rem < 4:
+        return False
+    st2 = skills.robot_state()
+    op_m = st2.get('opening_m')
+    if isinstance(op_m, (int, float)) and op_m < 0.01 and rem >= 5:
+        skills.open_gripper()
+        rem = skills.robot_state().get('macros_remaining', 0)
+        if rem < 4:
+            return False
+    tgt = ...
+    res = skills.pull_linear(...)
+```
+
+Total worst case: 5 + 1 + 1 + 4 + 1 + 4 = 16 — one over! Hmm. Let's count carefully: call1 = 5 macros (T1: phase approach 34, contact 52, close 60, pull 74, pull 91 → 5 macros used per record macros 0→5). So used 5, remaining 10.
+
+Then open_gripper → 1 (used 6, rem 9). move_delta → 1 (used 7, rem 8). open_drawer(pull_steps=1) → 4 (used 11, rem 4). Then step 3: rem=4, which is < 5, so we skip open_gripper and just call pull_linear (4 macros) → total 15. But the hand might be closed (after the failed pull). Hmm — pull_linear presumably manages the gripper itself ("it will approach, close and pull on its own"). If the hand is closed while approaching the handle, it would just push the drawer front... but the drawer is already open; the hand is at the outer surface. Then it moves to the contact pose (pushing the front inward? No — the target is at the *current* handle position, which is outside; the hand is already outward of it, so it moves inward to touch, then closes (already closed), then pulls). Since the fingers are closed (2.4 mm), closing does nothing and the pull slides along the front face without grabbing the bar. Likely fails.
+
+So maybe the ordering should be: skip the move_delta to save a macro? Then: 5 + 1 (open) + 4 (open_drawer) = 10, rem 5 → open_gripper (1) + pull_linear (4) = 15. Feasible.
+
+Alternatively drop the second open_drawer entirely and go straight to open_gripper + pull_linear steps=2 (5 macros): 5+1+5 = 11, rem 4 → possible final pull_linear steps=1 (4) but need an open hand... rem exactly 4, no macro for opening. Hmm.
+
+Trade-offs. Which recovery is more likely to work: the open_drawer refit (needs the front registration to recover) or the raw pull from a dead-reckoned pose (needs the pose estimate to be good and the grip to hold)?
+
+The dead-reckoned pose: adv ≈ 0.078 estimated; the real handle at 0.078; error maybe 5-10 mm; approach tolerance 12 mm; pull_linear checks the 12 mm approach/contact. Should be OK-ish. And the grip: approaching the bar from outside with the fingers opening to whatever they are; the bar is a horizontal cylinder; closing should capture it if the hand is centered on it. Risk: vertical misalignment (the hand may be slightly below/above the bar).
+
+The open_drawer refit: if it works, it's the natural path and the tool handles targeting. But the evidence says the front fit failed twice after the pull, and backing off with an open hand is speculative.
+
+Hmm. What about trying open_drawer(pull_steps=1) *without* the hand clearing first, purely as a cheap probe (1 macro if it bounces, 4 if it actually pulls)? We already know from round 5/parent that with a closed hand near the drawer, it bounces (1 macro, no effect). With an open hand and backed off, it may work.
+
+Given the parent's observations, I'd rate the raw pull_linear path as at least as likely. But the macro budget...
+
+Let me reconsider: what if we skip the initial `open_drawer()`'s second pull segment by using pull_steps=1 in the FIRST call? Then call1 = 4 macros (T1: 4). Rem 11. And T3/T4 still succeed (round-5 evidence: yes, 4 macros, success). Then: open_gripper(1)=5, move_delta(1)=6, open_drawer(pull_steps=1)(4)=10, rem 5 → if it bounced (used 1 → 7), we have 8 left: open_gripper? hand is open, pull_linear(4) = 11. Plenty.
+
+Hmm, but with pull_steps=1, does the drawer open as much in T1? Segment 1 gives hand progress 0.081 and the drawer ~0.074-0.078. Probably similar. The second segment added only 6 mm. So pull_steps=1 first costs nothing in opening but saves a macro and avoids the slip message. Round-5's T1-after didn't show the opening, but pull segment 1 is the same motion.
+
+Hmm, but risky: what if the second segment in T1 was actually what got the drawer to 0.078, and with 1 segment it's only 0.074? Marginal either way.
+
+Actually — wait. Important: with pull_steps=1, the tool releases after the pull ("mode='trial' releases after that segment" — no, that's trial mode; pull_steps just limits the number of complete-mode segments). With pull_steps=1 in complete mode, the drawer is at ~8 cm and the tool returns (probably ok False since travel 0.18 not reached). Then the hand is closed on/near the bar. Then we open, back off, and re-call. That's the same as with 2 segments, minus 6 mm.
+
+I'll use pull_steps=1 for the first call to save a macro? Hmm, "Preserve behaviors that already succeed." T3/T4 succeeded with both 5 and 4 macros. The round-5 evidence shows pull_steps=1 keeps T3/T4 succeeding. OK.
+
+Hmm, but actually, hmm: in T3/T4 after round-5, success at step 82/72 with macros 4 and pull segments 0. Interesting: "drawer_pull_segments_reached": 0 — meaning the pull segment hadn't completed at the end. With the parent (pull_steps=2) T3: 5 macros, 1 segment. So with pull_steps=1 the first pull macro's *end* triggers...? Anyway, both succeed. Fine.
+
+Decision: first call `skills.open_drawer(pull_steps=1)`.
+
+Hmm, hmm. But there's a subtle risk: if the T3/T4-style success depends on continuing to pull (segment 2), pull_steps=1 with the env ending before the tool returns means the env judged success based on the drawer state during segment 1. The round-5 evidence proves success with pull_steps=1. OK, keep research: it's evidence-based.
+
+Now, budget with pull_steps=1 first:
+- call1: 4 macros (T1). rem 11.
+- open_gripper: 1 → 5, rem 10.
+- move_delta +out*0.06: 1 → 6, rem 9.
+- open_drawer(pull_steps=1): pulls one segment ~9 cm → total ~0.17 → success (env ends) or returns false after 4 → 10, rem 5.
+- fallback pull_linear: open_gripper if closed (1) → 11, rem 4; pull_linear steps=1 (4) → 15.
+
+Nice, fits.
+
+But hold on, in the bounce case: after open_gripper + move_delta, the open_drawer refit might bounce (1 macro) → used 7, rem 8 → then open_gripper check (hand is open, skip) → pull_linear steps=1 (4) → 11, rem 4 → could even do one more? Not needed.
+
+Alright. But is the move_delta outward safe? It could hit the workspace boundary (ok False, no harm). 6 cm back.
+
+Hmm, another thought: should I use move_to instead with orientation='keep'? move_delta is simpler.
+
+One more consideration on the first call: with pull_steps=1, does the drawer end at ~0.074 and the "no registered drawer front" still occur? Probably similar.
+
+Now let me reconsider the risk to the overall score. The metric is native standard successes: currently 2/4 (T3, T4). Our change should keep those and hopefully convert T1/T2.
+
+Risk of breaking T3/T4: the first call with pull_steps=1 — evidenced by round 5 to still succeed. Good.
+
+Now let's double-check the first-call failure return in T1: does open_drawer with pull_steps=1 return False quickly (step ~84)? Round-5 T1 after: macros 4, last call step 83. Yes.
+
+Then the recovery. Also in T2: 4 macros, step 75.
+
+OK. Another detail: after the first call fails, `drawer_record(skills)` — does last_status hold the drawer record? "last_status().get('drawer',{}) immediately after either drawer action has phase, reason, macros_remaining, measured eef_xyz, opening_m and handle_displacement_m". Yes. In T1 the segment-2 record had opening_m 0.0024... wait, that was the record at step 91: {"step":91,"phase":"drawer_pull","ok":false,"reason":"fingers closed during pull","opening_m":0.002429}. Hmm! That's the drawer record after the failed call: opening_m = 0.0024! That's a jaw-derived value, not the drawer opening, apparently. And later, the 'observe' phase records show opening_m 0.0744 (a fitted drawer-front measurement).
+
+So after our first call (pull_steps=1), the drawer record might show opening_m ≈ 0.0174? (the segment-1 gap) or a proper fit? In the segment-1 record {"step":74,"segment":1,..."gap_m":0.0174} there is no "opening_m" field, just gap. The failure record at step 91 had opening_m 0.0024 which matches gap_m of segment 2 (0.0024). So opening_m in the failure record equals the jaw gap! So it's NOT the drawer opening in that phase. Dangerous.
+
+So my adv estimate from opening_m would be 0.0024 (bad) in the T1 case. But I guard: `op > 0.01` — 0.0024 fails, so we'd fall back to the eef-based estimate. Good. And with pull_steps=1, the failure reason would probably be something like "travel not reached" with opening_m = jaw gap 0.0174 (17 mm) — which passes the >0.01 guard and gives adv = 0.0174, badly underestimating (the drawer is at 0.078). Hmm! Dangerous.
+
+So the eef-based estimate is more reliable: eef displacement along out from the grasp pose ≈ 0.08. In T1 the eef-based d = (eef-g)·u ≈ 0.081 (hand progress). Since the drawer lagged ~0.3-0.4 cm, adv = d - 0.008 ≈ 0.073. A bit under the true 0.078. That's fine — aiming slightly inward (behind the handle) is safer? If we aim 5 mm inside the handle's outer surface, the fingers would contact the bar's front face mid-bar... The grasp_xyz presumably is the hand pose centered on the bar. Aiming 5 mm short means the hand center is 5 mm inside the bar center — within the 12 mm tolerance, probably OK. The manual says pull_linear checks the 12 mm approach/contact; gap < 5 mm → ok False. Hmm, "gap" again. If the target is 5 mm inside the bar, the fingers would be at the bar surface... 
+
+Let me choose adv = d - 0.005 but also compare with the drawer record's opening only when it's plausibly large (> 0.03). Since opening_m in the pull-phase failure record mirrors the jaw gap, only trust opening_m if > 0.03 (a fitted drawer measurement is 0.074+).
+
+Rule: 
+- op = dr opening_m; if 0.03 < op < 0.25 → adv = op (a real front fit).
+- else compute from the eef displacement: d = (eef-g)·u; if 0.02 < d < 0.2 → adv = d - 0.006.
+- else adv = 0.
+
+In T1 with pull_steps=1: opening_m likely 0.0174 or 0.0 → fall to eef: 0.081 - 0.006 = 0.075 → target at 7.5 cm out. Handle at 7.8 cm. Error 3 mm inward. Good.
+
+Now, after the second open_drawer pull (if it happened) we'd update adv from its record similarly — but its record's opening_m might again be a jaw gap. Hmm, after a *successful* pull the tool may report the fitted opening. With the failure record being read at 'observe' phase (0.0744), a reacquire record gives the good measure. Complicated. Let's just update adv only if the new op is > 0.03 (a fitted value), else keep the old adv (don't use the eef because the hand moved during open_drawer — actually after the re-call, the eef displacement is a valid measure of the new hand progress which tracks the drawer... but if the re-call bounced, the eef is unchanged, so d stays ~0.075 → fine, no harm!).
+
+Hmm wait, if the re-call bounced, the hand didn't move, d = current eef displacement ≈ 0.075 (the hand was near the handle). But we moved back 6 cm before the re-call! So the eef displacement becomes ~0.135 → overestimate → adv = 0.13 → targeting 5 cm beyond the actual handle → pull_linear approaches to a point outside the handle and closes on air. Bad.
+
+So after the backoff, don't use the eef-based estimate. Use it only immediately after the first call. Then, if the second call's record gives a fitted op (>0.03), use it.
+
+OK. Also: after the backoff and the second pull call, if it fails, the hand is likely at the drawer again. We could compute the eef-based again... but the backoff contaminates. Let's simply keep adv from the first measurement and, if op2 > 0.03, use op2.
+
+Hmm, but actually — after a second pull attempt (a real one, 4 macros), if it pulled again 9 cm, the drawer would be at 0.17, likely success and the env ends. So the fallback matters less.
+
+Let me now also double check the 12 mm approach check of pull_linear: "pull_linear checks 12 mm approach/contact" — it approaches and requires the hand to reach the contact pose within 12 mm. Fine.
+
+Let me finalize the code.
+
+Also to be safe about `rem` types: robot_state returns a dict with macros_remaining int.
+
+One more: `skills.move_delta([...])` returns a dict; I check nothing (maybe ensure no policy error by ignoring). Actually, if the move fails due to workspace limits, that's fine — continue.
+
+Edge: if `u` is None (no pose), skip the backoff.
+
+Let me also handle: what if the first `open_drawer(pull_steps=1)` succeeded (returns True)? Return True.
+
+Now writing:
+
+```python
+def middle_handle_id(skills):
+    dets = skills.detect_3d('middle drawer handle')
+    if not dets:
+        return None
+    for d in dets:
+        if d.get('middle_handle'):
+            return d.get('id')
+    cz = None
+    cab = skills.detect_3d('cabinet')
+    if cab:
+        best = None
+        bs = -1.0
+        for c in cab:
+            s = c.get('score', 0.0)
+            if isinstance(s, (int, float)) and s > bs:
+                bs = s
+                best = c
+        if best is not None:
+            lo = best.get('min_xyz')
+            hi = best.get('max_xyz')
+            if lo is not None and hi is not None:
+                cz = 0.5 * (lo[2] + hi[2])
+    pick = None
+    if cz is not None:
+        bd = None
+        for d in dets:
+            p = d.get('center_xyz')
+            if p is None:
+                continue
+            dz = abs(p[2] - cz)
+            if bd is None or dz < bd:
+                bd = dz
+                pick = d.get('id')
+        if pick is not None:
+            return pick
+    for d in dets:
+        if d.get('center_xyz') is not None:
+            return d.get('id')
+    return dets[0].get('id')
+```
+
+Wait: careful — if the middle_handle flag is never set and the cabinet isn't found, we fall back to the first handle with center_xyz. The rows a1,a2,a3 — which is first? The list order is by detection score: a1 0.9015 (bbox y 159-185), a2 0.873 (142-168), a3 0.86 (122-148). If the "middle drawer" is the one whose handle is at the cabinet's vertical center... cabinet bbox y 94-212, center y = 153. a1's center y = 172, a2's = 155, a3's = 135. So a2 (the middle) is closest. My z-based rule uses world z which correlates inversely with image y. Both give the middle row. Good — but I'm using world coordinates: cabinet min/max z spans the whole cabinet, so its mid-z is the middle drawer. 
+
+Now the full run function. Also note "Put helper def statements only at module top level" — done.
+
+Potential concern: `isinstance(x, (int, float))` with a tuple — allowed in the subset? The listed builtins include isinstance and tuple literals are allowed. Should be fine. To be safe I could avoid isinstance and use `op is not None and op > 0.03` with a try... no try allowed. Comparison with None errors in Python 3. Use isinstance. I'll keep it but minimize.
+
+Actually, in the provided allowed list: "isinstance" yes.
+
+Let me write the final module.
+
+```python
+def middle_handle_id(skills):
+    ...
+
+def best_handle_pose(skills, hid):
+    if hid is None:
+        return None
+    props = skills.propose_grasps(hid, kind='handle')
+    if not props:
+        return None
+    for p in props:
+        if p.get('choice') == 'center':
+            return p
+    for p in props:
+        if p.get('grasp_xyz') is not None and p.get('outward_xy') is not None:
+            return p
+    return None
+
+
+def unit_xy(out):
+    if out is None:
+        return None
+    x = out[0]
+    y = out[1]
+    n = math.sqrt(x * x + y * y)
+    if n < 1e-6:
+        return None
+    return (x / n, y / n)
+
+
+def drawer_info(skills):
+    rec = skills.last_status()
+    if isinstance(rec, dict):
+        d = rec.get('drawer')
+        if isinstance(d, dict):
+            return d
+    return {}
+
+
+def nice_opening(dr):
+    op = dr.get('opening_m')
+    if isinstance(op, (int, float)) and op > 0.03 and op < 0.25:
+        return op
+    return None
+
+
+def macros_left(skills):
+    st = skills.robot_state()
+    m = st.get('macros_remaining', 0)
+    if isinstance(m, (int, float)):
+        return int(m)
+    return 0
+
+
+def run(api, skills, task_meta):
+    hid = middle_handle_id(skills)
+    pose = best_handle_pose(skills, hid)
+    g = None
+    u = None
+    rot = None
+    if pose is not None:
+        g = pose.get('grasp_xyz')
+        u = unit_xy(pose.get('outward_xy'))
+        rot = pose.get('rot_aa')
+    ok = skills.open_drawer(pull_steps=1)
+    if ok:
+        return True
+    st = skills.robot_state()
+    adv = 0.0
+    op = nice_opening(drawer_info(skills))
+    if op is not None:
+        adv = op
+    elif g is not None and u is not None:
+        eef = st.get('eef_xyz')
+        if eef is not None:
+            d = (eef[0] - g[0]) * u[0] + (eef[1] - g[1]) * u[1]
+            if d > 0.02 and d < 0.2:
+                adv = d - 0.006
+    if adv < 0.0:
+        adv = 0.0
+    if macros_left(skills) >= 8:
+        skills.open_gripper()
+        if u is not None and macros_left(skills) >= 7:
+            skills.move_delta([u[0] * 0.06, u[1] * 0.06, 0.0])
+        if macros_left(skills) >= 4:
+            ok = skills.open_drawer(pull_steps=1)
+            if ok:
+                return True
+            op2 = nice_opening(drawer_info(skills))
+            if op2 is not None and op2 > adv:
+                adv = op2
+    if g is None or u is None or macros_left(skills) < 4:
+        return False
+    om = skills.robot_state().get('opening_m')
+    if isinstance(om, (int, float)) and om < 0.01 and macros_left(skills) >= 5:
+        skills.open_gripper()
+    if macros_left(skills) < 4:
+        return False
+    tgt = [g[0] + u[0] * adv, g[1] + u[1] * adv, g[2]]
+    res = skills.pull_linear(tgt, [u[0], u[1]], approach_dist=0.07, pull_dist=0.09, steps=1, rot_aa=rot)
+    return bool(res.get('ok'))
+```
+
+Hmm: in the branch where movd_delta happened, then the open_drawer re-call — if that pull succeeds partially, adv update uses nice_opening. OK.
+
+Wait, there's an issue with `if macros_left(skills) >= 8:` — after the first call (4 macros), rem = 11 in T1. Good. In some episode the first call might take 5 → rem 10, still ≥8.
+
+Hmm, what if the first call fails immediately with 0-1 macros (e.g., front not fitted at all)? Then rem ~14, we proceed.
+
+Now, potential issue: after `open_gripper` and `move_delta`, the open_drawer re-call with pull_steps=1 — if it re-fits and pulls, the drawer moves from 0.078 to ~0.16 → likely success. 
+
+One more consideration: should the re-call use pull_steps=1 or 2? With pull_steps=1 it costs 4 macros and pulls ~9 cm. With 2 it costs 5 and pulls 18 cm (probably hitting the stop). Budget: after 6 used, rem 9; pull_steps=2 (5) → 11, rem 4 → fallback possible but hand closed. I'll use 1: enough (0.078+0.09 = 0.168 ≈ full 0.18).
+
+Hmm, but what if the drawer is stiffer and the pull slips early (6 cm)? Then 0.14. Probably still enough.
+
+OK.
+
+Also, before the final pull_linear: `skills.robot_state().get('opening_m')` — the jaw opening. If < 0.01 (closed) and rem ≥ 5, open. Good.
+
+But note: after the open_drawer re-call, the hand is at the drawer, closed. The rem in the full-pull case is 4 → we can't open (≥5 required) → we call pull_linear with a closed hand → likely fails. Hmm. Should I reduce elsewhere to preserve a macro? Drop the move_delta (save 1). Then: 4 + 1 + 4 = 9, rem 6 → open (1) → 10, pull_linear (4) → 14. Fits with slack.
+
+Is move_delta important? The manual hint "An occluded front may need an open-hand reposition before refitting" — the reposition may be essential. But "open-hand" is the key part; the reposition may just be opening the fingers (the hand stays near but the fingers open, letting the depth camera see the front). Hmm.
+
+Given the budget math, maybe: keep move_delta, but drop the open_gripper→re-pull structure? No.
+
+Alternative: make the final fallback conditional on rem ≥ 5 so we can always open first, and rely on the second pull_linear attempt if it fails at the approach (ok False, still loaded?). Hmm.
+
+Let me think about which fallback is more valuable. If the second open_drawer pulls (cost 4), the drawer likely opens fully → success, and the fallback never runs. If the second open_drawer bounces (cost 1), we have 11-1... let's recompute: 4 (first) + 1 (open) + 1 (move) + 1 (bounce) = 7, rem 8 → open check (hand is open, om ≥ 0.01? After move_delta and a bounce, the gripper opening is whatever it was — open ~0.08) → skip open → pull_linear (4) → 11, rem 4. Fine.
+
+If the second open_drawer pulls and fails (4 macros): used 10, rem 5 → open_gripper (1) → 11, rem 4 → pull_linear (4) → 15. Exactly fits!
+
+So keeping move_delta is fine given rem ≥ 5 check for the gripper open. Let me re-verify: after the second open_drawer (4 macros), rem = 15-10 = 5 ≥ 5 → open_gripper → rem 4 → pull_linear 4 → 15. Total exactly 15. OK, no overflow.
+
+But careful: could pull_linear cost more than 4 macros? approach(1) + contact(1) + close(1) + pull steps(1) = 4. If it also does a retreat or something, 5 → overflow → the env might cut it. Not fatal (just wasted).
+
+Let me set pull_dist=0.08, steps=1.
+
+Also the final safety: if macros run out, the episode idles but no error.
+
+Now, the prediction statement: In T1/T2, the second attempt after the first failed pull will produce either a non-trivial open_drawer receipt (4 macros with a drawer_pull phase) or a pull_linear with ok, and the measured drawer opening_m from the following observation will exceed ~0.10 m (vs 0.078), and the drawer record phases will not end in 'drawer_reacquire' with the hand closed; ideally the episode ends with native success before 450 steps and macros > 4.
+
+Let me write the final JSON.
+
+Also the "source" must be a complete Python module defining run(api, skills, task_meta). No markdown.
+
+Double check allowed syntax: no f-strings (none). No set literals. No nested defs. Helper names don't start with "__". Uses math.sqrt — math is bound globally. Uses int(), isinstance with a tuple type. Should be OK.
+
+One more check on `middle_handle_id`: `cab = skills.detect_3d('cabinet')` — fine.
+
+Also should I worry that `detect_3d('middle drawer handle')` at step 0 might return many rows and `d.get('middle_handle')` might be False/absent? Handled.
+
+Final consideration on the diagnosis text: state the first unsupported assumption. Round-5's assumption was that a single pull segment (pull_steps=1) would suffice — falsified: T1/T2 still failed with 1 pull segment, showing the failure is grip loss/drawer stiffness, not the second segment. Actually wait — with pull_steps=1 the failure was presumably "travel not reached" (only 9 cm of the 18 cm). So the drawer needs more than 8-9 cm of travel; and a repeat no-arg call doesn't continue (it bounces in drawer_reacquire with a closed hand and no front fit).
+
+New diagnosis: the drawer in T1/T2 needs more opening than the first pull delivers; the tool's reacquire path returns in 1 macro without motion because the front no longer fits (the hand is closed and occupies the view); the parent's repeated no-arg calls are pure repetition. Also note the failure record's opening_m mirrors the jaw gap (0.0024), so it must not be used as the drawer travel.
+
+Hypothesis: after a failed pull, opening the jaws and backing off along the measured outward normal restores the front fit so one more measured pull segment adds ~9 cm, pushing the opening past the success threshold; if the refit still fails, a dead-reckoned pull_linear from the pre-pull handle pose (grasp_xyz + outward*measured hand travel) regrasps and pulls.
+
+Prediction: In T1/T2, the second drawer attempt will show 4 macros with a drawer_approach/contact/close/pull sequence (not a 1-macro drawer_reacquire bounce), the first call will be 4 macros with one pull segment, and the final measured opening_m (via a later fitted observation) will exceed ~0.10 m; if the drawer tool still bounces, the pull_linear receipt will report ok True or an approach within 12 mm, and the episode will end in native success before step 450 with macros used > 4. Falsified if T1/T2 again show only a 1-macro reacquire receipt and an opening ≤0.08 m, or if T3/T4 stop succeeding.
+
+Let me write it all out.

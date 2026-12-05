@@ -1,0 +1,35 @@
+--- a/task_object.py
++++ b/task_object.py
+@@ -5,8 +5,30 @@
+         target = skills.locate("alphabet soup")
+     if target is None or basket is None:
+         return False
+-    ok = skills.pick(target, "can", approach_m=0.055, lift_m=0.032, grasp_rank=0)
++    opts = skills.grasp_options(target, "can", approach_m=0.055)
++    rank = 0
++    best_z = -1.0
++    for i in range(3):
++        if i < len(opts):
++            if "contact_xyz" in opts[i] and "rank" in opts[i]:
++                z = opts[i]["contact_xyz"][2]
++                if z > best_z:
++                    best_z = z
++                    rank = opts[i]["rank"]
++    ok = skills.pick(target, "can", approach_m=0.055, lift_m=0.032, grasp_rank=rank)
+     if not ok:
+         return False
++    skills.observe_container(basket, side="near")
+     ok = skills.place(target, basket, clearance_m=0.032, drop_gap_m=0.016)
+-    return ok
++    if ok:
++        return True
++    if skills.holding(target):
++        report = skills.container_report(basket, target)
++        side = "far"
++        if "next_survey_side" in report:
++            if report["next_survey_side"] is not None:
++                side = report["next_survey_side"]
++        skills.observe_container(basket, side=side)
++        ok = skills.place(target, basket, clearance_m=0.032, drop_gap_m=0.016)
++        return ok
++    return False

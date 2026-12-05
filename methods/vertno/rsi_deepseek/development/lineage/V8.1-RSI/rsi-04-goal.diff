@@ -1,0 +1,116 @@
+--- parent.py
++++ candidate.py
+@@ -1,7 +1,108 @@
++def clampv(v, lim):
++    if v > lim:
++        return lim
++    if v < -lim:
++        return -lim
++    return v
++
++
++def pick_middle(cands):
++    marked = []
++    rest = []
++    for c in cands:
++        if c.get('middle_handle') is True:
++            marked.append(c)
++        else:
++            rest.append(c)
++    pool = marked
++    if len(pool) == 0:
++        pool = rest
++    if len(pool) == 0:
++        return None
++    pool.sort(key=lambda c: -float(c.get('score') or 0.0))
++    return pool[0]
++
++
++def norm2(cand):
++    n = cand.get('front_normal_xy')
++    if n is None:
++        return None
++    nx = float(n[0])
++    ny = float(n[1])
++    d = math.hypot(nx, ny)
++    if d < 0.0001:
++        return None
++    return [nx / d, ny / d]
++
++
++def grasp_options(skills, cand):
++    hid = cand.get('id')
++    opts = []
++    if hid is not None:
++        opts = skills.propose_grasps(hid, kind='handle')
++    if not opts:
++        c = cand.get('center_xyz')
++        if c is not None:
++            opts = skills.propose_grasps(list(c), kind='handle')
++    if not opts:
++        return None
++    g = opts[0]
++    if g is None:
++        return None
++    xyz = g.get('grasp_xyz')
++    if xyz is None:
++        return None
++    out = g.get('outward_xy')
++    if out is None:
++        out = norm2(cand)
++    if out is None:
++        return None
++    rot = g.get('rot_aa')
++    return [list(xyz), list(out), rot]
++
++
++def horizon_of(task_meta):
++    h = 450
++    if isinstance(task_meta, dict):
++        v = task_meta.get('extended_steps')
++        if v is not None:
++            h = int(v)
++    return h
++
++
+ def run(api, skills, task_meta):
+     ok = skills.open_drawer()
+-    if not ok:
+-        ok = skills.open_drawer()
+-    if not ok:
+-        ok = skills.open_drawer()
+-    return ok
++    if ok:
++        return True
++    horizon = horizon_of(task_meta)
++    st = skills.robot_state()
++    left = int(st.get('macros_remaining') or 0)
++    step = int(st.get('step') or 0)
++    cands = skills.detect_3d('drawer handle')
++    cand = None
++    if cands:
++        cand = pick_middle(cands)
++    if cand is None:
++        return bool(skills.open_drawer(approach_m=0.12, pull_steps=3))
++    out = norm2(cand)
++    pose = grasp_options(skills, cand)
++    pulled = False
++    if pose is not None and left >= 6 and step + 240 <= horizon:
++        if pose[2] is not None:
++            pulled = skills.pull_linear(pose[0], pose[1], pull_dist=0.19, steps=2, rot_aa=pose[2])
++        else:
++            pulled = skills.pull_linear(pose[0], pose[1], pull_dist=0.19, steps=2)
++        if pulled:
++            return True
++    st = skills.robot_state()
++    left = int(st.get('macros_remaining') or 0)
++    step = int(st.get('step') or 0)
++    if out is not None and left >= 5 and step + 170 <= horizon:
++        skills.move_delta((-0.05 * out[0], -0.05 * out[1], 0.03))
++        st = skills.robot_state()
++        left = int(st.get('macros_remaining') or 0)
++        step = int(st.get('step') or 0)
++        if left >= 5 and step + 170 <= horizon:
++            return bool(skills.open_drawer(approach_m=0.12, pull_steps=3))
++        return False
++    return False

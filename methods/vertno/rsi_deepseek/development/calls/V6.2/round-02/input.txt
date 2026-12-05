@@ -1,0 +1,138 @@
+Revise the current parent for spatial. Goal: pick up the black bowl between the plate and the ramekin and place it on the plate. Standard/extended physical steps: 220/450. Macro cap: 15.
+Preserve existing successes. Propose one change and a public observation that tests it against an alternative. Match code conditions to your claim, including motion cost. Use public API. Physical progress starts at S3. Return JSON.
+
+Parent to edit, SHA256 d783b9216312b802bd7bf37a80fd0a6ec84c4681a6381c02373f25e7aaca4a35
+```python
+def run(api, skills, task_meta):
+    rb = skills.rank_between('black bowl', 'plate', 'ramekin')
+    saved = skills.last_status()
+    bowl = None
+    plate = None
+    if rb != None:
+        if 'status' in rb and rb['status'] == 'accepted':
+            if 'target_id' in rb:
+                bowl = rb['target_id']
+            if 'first_id' in rb:
+                plate = rb['first_id']
+    if bowl == None:
+        bowl = skills.locate('black bowl')
+    if plate == None:
+        plate = skills.locate('plate')
+    saved = skills.last_status()
+    if bowl == None or plate == None:
+        return saved
+    picked = skills.pick(bowl, 'rim', lift_m=0.045)
+    saved = skills.last_status()
+    rem = 0
+    if 'macros_remaining' in saved:
+        if saved['macros_remaining'] != None:
+            rem = saved['macros_remaining']
+    if picked == False and rem > 6:
+        rec = skills.recover_grasp(bowl)
+        saved = skills.last_status()
+        rem = 0
+        if 'macros_remaining' in saved:
+            if saved['macros_remaining'] != None:
+                rem = saved['macros_remaining']
+        if rec == True and rem > 4:
+            picked = skills.pick(bowl, 'rim', lift_m=0.05, grasp_rank=1)
+            saved = skills.last_status()
+    if picked == True:
+        placed = skills.place(bowl, plate, clearance_m=0.04, drop_gap_m=0.012)
+        saved = skills.last_status()
+        rem = 0
+        if 'macros_remaining' in saved:
+            if saved['macros_remaining'] != None:
+                rem = saved['macros_remaining']
+        if placed == False and rem > 4:
+            placed = skills.place(bowl, plate, clearance_m=0.06, drop_gap_m=0.018)
+            saved = skills.last_status()
+        if placed == True:
+            ok = skills.in_container(bowl, plate)
+            saved = skills.last_status()
+    return saved
+```
+
+Bound helper, SHA256 6cd7b9520654272ca3c036b3c5f344495364cd633d09b5c32606cd1fd5cee3ff
+```python
+def run(api, skills, task_meta):
+    return False
+```
+
+Native success at the standard cutoff is primary. The extended cutoff is reported separately. Matched physical progress counts targets reaching S5, S4, then S3 per start. Stages are consecutive verified checks. Native success can interrupt a running skill before a receipt or S5 verification. Each arm/jaw command costs one macro and advances simulation. Passive queries cost zero. Active wrist observations may move the arm. Only the simulator awards native success.
+{"S1":"Ground the named instance, spatial relation or ranked handle.","S2":"Reach measured contact pose on a checked path.","S3":"Confirm grip and measured object lift with the hand, or attached handle motion on a test pull.","S4":"Measure destination support, clearance and safe pre-open view, or continued handle extension relative to cabinet.","S5":"Verify opened jaws, withdrawn hand and settled object in two observations, or post-release extended handle."}
+
+Public coverage on eight matched starts, parent
+{"completed_by_start":{"look_closer_receipt":0,"pick_receipt":7,"pick_true":3,"place_receipt":3,"place_true":0},"first_failed_receipts":[["pick","unsafe_to_release",3],["place","rejected",2],["pick","observation_gap",1],["place","observation_gap",1],["rank_between","ambiguous",1]],"native_extended":0,"native_standard":0,"starts":8,"target":"black bowl"}
+Counts below are starts with a completed receipt; a native end may interrupt a call. Statuses are observations, not necessarily the physical cause. null = unknown or not measured, 0 = measured zero. named_reads and surveys give confirmed/attempted. still_holding=null is unknown; holding() false can also mean uncertain. Grid counts are [tested,edge,support,occupied,obstacle,feasible]. Counts are positions, not object capacity. unread parameters did not determine that return. For historical first grids, a later unlogged resurvey is unknown. Image steps are exposures; decision step is listed separately. A zero-motion refusal has no action change to photograph. A before/after comparison alone cannot prove an untried counterfactual.
+
+Case P05, parent. {"commands":6,"official":false,"stages":{"black bowl":3}}
+{"macros":0,"op":"rank_between","status":"accepted","step":0}
+{"contact_verified":true,"event":"test_lift","hand_mm":33.9,"jaw_mm":7.2,"object_mm":25.9,"step":47}
+{"args":{"lift_m":0.045},"macros":4,"op":"pick","status":"ok","step":47}
+{"args":{"clearance_m":0.04,"drop_gap_m":0.012},"macros":2,"op":"place","reason":"no measured collision-free descent and jaw sweep in the allowed release interval","search":{"grid_counts":[225,222,0,0,0,3],"reserve_slot":false,"scan":"last_recorded_search","single_sites":3,"step":47,"transport_started":true,"two_slot_found":null,"unread":["clearance_m","drop_gap_m"]},"status":"observation_gap","step":68}
+{"macros":0,"op":"place","reason":"observed obstacle in swept hand or payload volume","search":{"grid_counts":[225,222,0,0,0,3],"reserve_slot":false,"scan":"last_recorded_search","single_sites":3,"transport_started":false,"two_slot_found":null,"unread":["clearance_m","drop_gap_m"]},"status":"rejected","step":68}
+RGB exposures: F01.png agentview@68 (anchor 68), F02.png wrist@68 (anchor 68), F05.png agentview@54 (anchor 68)
+
+Case P06, parent. {"commands":4,"official":false,"stages":{"black bowl":2}}
+{"macros":0,"op":"rank_between","status":"accepted","step":0}
+{"contact_verified":true,"event":"test_lift","hand_mm":33.9,"jaw_mm":3.6,"object_mm":21.3,"step":47}
+{"event":"release_safety","reason":"the jaws may carry an unsupported object","safe_to_open":false,"step":47}
+{"args":{"lift_m":0.045},"macros":4,"op":"pick","reason":"the jaws may carry an unsupported object","status":"unsafe_to_release","step":47}
+{"macros":0,"op":"recover_grasp","reason":"the jaws may carry an unsupported object","status":"unsafe_to_release","step":47}
+RGB exposures: F03.png agentview@47 (anchor 47), F04.png wrist@47 (anchor 47), F06.png agentview@39 (anchor 47)
+
+Parent records, all eight starts
+slot | native standard/extended | verified stages by target | macros | holding | first blocked call | measurements
+P01 | 0/0 | {"black bowl":3} | 4 | null | {"macros":0,"op":"place","reason":"observed obstacle in swept hand or payload volume","status":"rejected","step":46} | {"lift":{"contact_verified":true,"hand_mm":33.9,"jaw_mm":7.2,"object_mm":27.6,"step":46},"place":{"grid_counts":[225,220,0,0,0,5],"reserve_slot":false,"scan":"last_recorded_search","single_sites":5,"step":46,"transport_started":false,"two_slot_found":null,"unread":["clearance_m","drop_gap_m"]},"stage_gap":{"kind":"missing_measurement","stage":4,"state":"UNKNOWN","step":46}}
+P02 | 0/0 | {"black bowl":2} | 2 | null | {"macros":2,"op":"pick","reason":"fixed target lost or changed position on final approach","status":"observation_gap","step":31} | {"grasp_choices":{"chosen":0,"n":3,"pad_vs_lip_mm":-26.9,"step":0},"rank_margin":0.138}
+P03 | 0/0 | {"black bowl":3} | 4 | null | {"macros":0,"op":"place","reason":"observed obstacle in swept hand or payload volume","status":"rejected","step":46} | {"lift":{"contact_verified":true,"hand_mm":34.0,"jaw_mm":7.4,"object_mm":27.8,"step":46},"place":{"grid_counts":[225,220,0,0,0,5],"reserve_slot":false,"scan":"last_recorded_search","single_sites":5,"step":46,"transport_started":false,"two_slot_found":null,"unread":["clearance_m","drop_gap_m"]},"stage_gap":{"kind":"missing_measurement","stage":4,"state":"UNKNOWN","step":46}}
+P04 | 0/0 | {"black bowl":2} | 3 | null | {"macros":3,"op":"pick","reason":"the jaws may carry an unsupported object","status":"unsafe_to_release","step":38} | {"grasp_choices":{"chosen":0,"n":3,"pad_vs_lip_mm":-27.0,"step":0},"rank_margin":0.196,"stage_gap":{"kind":"missing_measurement","stage":3,"state":"UNKNOWN","step":38}}
+P05 | 0/0 | {"black bowl":3} | 6 | null | {"macros":2,"op":"place","reason":"no measured collision-free descent and jaw sweep in the allowed release interval","status":"observation_gap","step":68} | {"lift":{"contact_verified":true,"hand_mm":33.9,"jaw_mm":7.2,"object_mm":25.9,"step":47},"place":{"grid_counts":[225,222,0,0,0,3],"reserve_slot":false,"scan":"last_recorded_search","single_sites":3,"step":68,"transport_started":false,"two_slot_found":null,"unread":["clearance_m","drop_gap_m"]},"rank_margin":0.158}
+P06 | 0/0 | {"black bowl":2} | 4 | null | {"macros":4,"op":"pick","reason":"the jaws may carry an unsupported object","status":"unsafe_to_release","step":47} | {"grasp_choices":{"chosen":0,"n":3,"pad_vs_lip_mm":-26.1,"step":0},"lift":{"contact_verified":true,"hand_mm":33.9,"jaw_mm":3.6,"object_mm":21.3,"step":47},"rank_margin":0.132,"stage_gap":{"kind":"lift","stage":3,"state":"FAIL","step":47}}
+P07 | 0/0 | {"black bowl":2} | 4 | null | {"macros":4,"op":"pick","reason":"the jaws may carry an unsupported object","status":"unsafe_to_release","step":47} | {"grasp_choices":{"chosen":0,"n":3,"pad_vs_lip_mm":-26.7,"step":0},"lift":{"contact_verified":true,"hand_mm":34.0,"jaw_mm":7.4,"object_mm":9.8,"step":47},"rank_margin":0.25,"stage_gap":{"kind":"lift","stage":3,"state":"FAIL","step":47}}
+P08 | 0/0 | {"black bowl":0} | 0 | null | {"macros":0,"op":"rank_between","status":"ambiguous","step":0} | {"rank_margin":0.137,"stage_gap":{"kind":"observation_gap","reason":"no unique grounded selection","stage":1,"state":"UNKNOWN","step":0}}
+
+Earlier public attempts for this task (not the parent unless stated). Native counts [before,after,gained,lost]; physical changes [starts up,starts down].
+None.
+
+Shared robot interface
+Save the receipt immediately: holding(), grasp_options() and container_report() each replace it. last_status() itself reads a copy. Example immediately after the relevant action:
+    saved = skills.last_status()
+    if "macros_used" in saved:
+        used = saved["macros_used"]
+In the reports, op/macros/search describe prior trials. In code use operation/macros_used/placement. Absent or null is unknown. The arm controller has a 12 mm position tolerance. Requested motion and measured hand/object displacement may differ.
+candidates(query) : Read visible detections without moving. A list may be empty. Records may have id, label, score, camera, source_step, bbox, center_xyz_m, visible_words and OCR. A detection alone does not register a target.
+carry_segment(track_id, container_id, segment='over', clearance_m=0.05) : Guarded motion with a confirmed grasp. Select lift or over. Rechecks the route and grip. Does not open the jaws. A blocked motion can leave the payload held.
+container_report(container_id, track_id=None) : Passive dict. seen_floor, radius_m and counts["feasible"] are available only as measured. one_site checks one payload; two_equal_sites assumes equal radii; measured_pairs[peer_id]["two_sites"] uses a measured second item. next_survey_side may be absent. A visible floor alone cannot verify release.
+grasp_options(track_id, kind, approach_m=.055) : Passive list for a registered object and available hand. Rank is local to source_step; empty may be unavailable or no checked path. pre_xyz/contact_xyz are planned world positions in meters (+z up), not measured contact. Rim options may include rim_azimuth_deg, rim_contact_height_from_lip_m (negative = pad below nearby visible lip).
+helper(action, track_id=None, container_id=None) : Run the bound helper with helper_action/helper_target/helper_destination in task_meta. Its public motions consume the same budget. Return value is defined by the helper source.
+holding(track_id=None) : Read only. True confirms the current grip or the specified ID. False includes an uncertain closed hand.
+in_container(track_id, container_id) : Read only. True confirms the registered release of that same object in that container after withdrawal. False also covers an unobserved relation.
+inspect_instance(candidate_id, query, side='auto') : Move an available empty hand to check candidate_id from auto/left/right. Returns dict with status, candidate_id, query, reason. corroborated adds visual evidence without registering a pickable ID; unconfirmed/unavailable leave it unresolved. Does not verify printed identity.
+last_status() : Copy the last recorded skill receipt: operation, status, reason, start_step, end_step, macros_used, macros_remaining, result, last_motion. place may add placement (single_sites, two_slot_found, transport_started) and site_searches. Check keys before access.
+locate(query, between=(), exclude=()) : Read the fixed camera. Returns one grounded opaque ID or None if missing/ambiguous. between uses two grounded reference IDs; exclude uses IDs. Query strings and detection boxes are not handles.
+look_closer(query, exclude=(), side='auto') : Read a named package with an available hand. auto/left/right may move the wrist and spend turns. Returns an ID only when printed identity is verified, otherwise None.
+observe_container(container_id, side='center') : Actively move the wrist above the basket (center/near/far/left/right); this changes the arm pose and later views, including label visibility. Returns whether floor was measured. An empty or confirmed loaded hand needs a checked route. Refusal may cost zero.
+open_drawer(approach_m=.052, trial_m=.016, travel_m=.180, pull_steps=None) : Approach the middle handle, pull, release, withdraw and remeasure. travel_m is total extension from the initial reference; trial_m is the first pull. pull_steps is optional. True needs observed post-release extension. False can leave partial extension or an unsafe grip.
+pick(track_id, kind, approach_m=.055, lift_m=.032, grasp_rank=0) : Move to a registered ID, rim (bowl) or can (package). approach_m sets standoff, lift_m the test lift, grasp_rank 0..2 a checked pose. Bowl rim verification requires at least 15 mm of hand and measured object rise plus contact and support checks. True confirms grip. False may follow closure; can recovery is internal when safe.
+place(track_id, container_id, avoid=(), reserve_slot=False, clearance_m=.032, drop_gap_m=.016) : Move a confirmed payload to a grounded container. avoid lists placed IDs. reserve_slot requests space for a later item; false for a single or last item. It may resurvey. A pre-open failure can leave a held object; after opening, detachment may be unknown. True confirms release, retreat and support.
+rank_between(target_query, first_query, second_query) : Read only. Jointly rank three distinct objects. Only status accepted registers target_id, first_id and second_id. ambiguous/unavailable means unresolved. candidates and margin describe hypotheses.
+recover_grasp(track_id) : Black bowl only. A different object returns False with zero motion. True means the grip was safely cleared. May spend turns. Possible unsupported suspension keeps the jaws guarded and returns False.
+
+Permitted Python
+Use the following values for each named argument, including when using a local variable.
+locate(query): 'black bowl', 'plate', 'ramekin', 'alphabet soup', 'tomato sauce', 'basket'.
+look_closer(query): 'alphabet soup', 'tomato sauce'. Only these labeled packages accept active printed-name verification.
+candidates(query): 'black bowl', 'plate', 'ramekin', 'alphabet soup', 'tomato sauce', 'basket', 'drawer handle', 'middle drawer handle', 'cabinet', 'can', 'carton'. Returns candidate evidence, not a registered target ID.
+rank_between(target_query, first_query, second_query): three distinct names among 'black bowl', 'plate', 'bowl', 'ramekin'.
+inspect_instance(candidate_id, query): direct query names accepted by both validator and camera: 'black bowl', 'plate', 'ramekin', 'basket'.
+look_closer/inspect_instance side: 'auto', 'left', 'right'. observe_container side: 'center', 'near', 'far', 'left', 'right'.
+pick/grasp_options kind: 'rim', 'can'. carry_segment segment: 'lift', 'over'.
+open_drawer takes no target name or ID. It locates the middle handle internally. All four optional parameters are numeric.
+Loops accept literal tuples/lists or range with integer literals. For a returned list, use a bounded literal such as range(3) and check each index against len(the_list) before indexing. A runtime list or range(len(the_list)) is invalid.
+{"builtins":["abs","bool","float","int","len","max","min","range","round"],"candidate_queries":["black bowl","plate","ramekin","alphabet soup","tomato sauce","basket","drawer handle","middle drawer handle","cabinet","can","carton"],"numeric_ranges_inclusive":{"carry_segment":{"clearance_m":[0.025,0.08]},"grasp_options":{"approach_m":[0.035,0.085]},"open_drawer":{"approach_m":[0.035,0.075],"pull_steps":[3,6],"travel_m":[0.09,0.2],"trial_m":[0.012,0.025]},"pick":{"approach_m":[0.035,0.085],"grasp_rank":[0,2],"lift_m":[0.025,0.055]},"place":{"clearance_m":[0.025,0.08],"drop_gap_m":[0.01,0.024]}},"queries":["black bowl","plate","ramekin","alphabet soup","tomato sauce","basket"],"signature":"def run(api, skills, task_meta)","syntax":"One unannotated run function. Direct skills.method calls, local assignments, literal task_meta keys, subscripts, numbers, strings, bool/None, lists/tuples/dicts, if/elif/else, comparisons, and/or/not, + - * /. At most 3 nonnested for loops (literal sequence or range of integer literals, max 12 iterations); break/continue allowed. A top-level numeric literal counter may +=/-= a numeric literal. Forbidden: imports, access to api, aliases, arbitrary attributes, .get/.append/.items, comprehensions, unpacking, exceptions, while, nested functions, files, network. Only direct skills.method calls and listed builtins.","task_meta_keys":["control_mode","extended_steps","instruction","max_macro_turns","standard_steps"]}
+
+Return one JSON object shaped like the example. Copy this parent SHA and task. Each old string must match exactly one parent span; give its replacement in new. Choose the affected expected_stage from S1, S2, S3, S4, S5; S3 below only illustrates the format. reflection, diagnosis (text) and helper are optional. For helper, use base_sha256 with source, or use_sha256 for a verified helper. Empty edits require a helper change. At most 4 edits, 48 changed task lines, 24576 source bytes and 64 changed helper lines. Do not add required, optional, limits, max_source_bytes or type.
+Example JSON output:
+{"edits":[{"new":"<replacement>","old":"<exact parent span>"}],"expected_stage":"S3","hypothesis":"<observable prediction>","parent_sha256":"d783b9216312b802bd7bf37a80fd0a6ec84c4681a6381c02373f25e7aaca4a35","reflection":{"alternative":"<other explanation>","falsifier":"<observable contrary result>"},"task":"spatial"}

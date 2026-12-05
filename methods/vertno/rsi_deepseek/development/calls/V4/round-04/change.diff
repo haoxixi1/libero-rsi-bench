@@ -1,0 +1,30 @@
+--- a/task_long.py
++++ b/task_long.py
+@@ -2,16 +2,20 @@
+     basket = skills.locate('basket')
+     if basket is None:
+         return False
++    skills.observe_container(basket, side='center')
+     for name in ['alphabet soup', 'tomato sauce']:
+-        target = skills.look_closer(name)
++        target = skills.locate(name)
+         if target is None:
+-            target = skills.locate(name)
++            target = skills.look_closer(name)
+         if target is None:
+-            return False
+-        picked = skills.pick(target, 'can', approach_m=0.055, lift_m=0.032, grasp_rank=0)
++            continue
++        picked = skills.pick(target, 'can', approach_m=0.055, lift_m=0.04, grasp_rank=0)
+         if not picked:
+-            return False
+-        placed = skills.place(target, basket, clearance_m=0.045, drop_gap_m=0.016)
++            picked = skills.pick(target, 'can', approach_m=0.075, lift_m=0.04, grasp_rank=1)
++        if not picked:
++            continue
++        placed = skills.place(target, basket, reserve_slot=True, clearance_m=0.05, drop_gap_m=0.018)
+         if not placed:
+-            return False
++            skills.observe_container(basket, side='center')
++            placed = skills.place(target, basket, reserve_slot=True, clearance_m=0.05, drop_gap_m=0.018)
+     return True

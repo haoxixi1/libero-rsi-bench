@@ -1,0 +1,105 @@
+We need answer JSON object only with four keys spatial, object, goal, long, each complete Python source string. The repair_scope says correct only reported static interface or syntax error; preserve policy decisions. Static issue: "line 2: unsupported policy expression FunctionDef" — likely nested function definitions are not supported by the policy interpreter. We need rewrite without nested def. The previous_source contains nested functions in object and long, and spatial has top-level main body. Goal has straightforward. The static error likely from nested defs (FunctionDef unsupported at line 2). Need produce code preserving decisions but inline the nested helper logic.
+
+We need ensure each value is string with run(api, skills, task_meta). No markdown. Fix nested def. Let's rewrite spatial maybe unchanged but can keep. However static issue line 2: unsupported policy expression FunctionDef likely in object (line 2 def find_product) and long. So inline find_product and find_container logic.
+
+Need preserve policy decisions. We can write object run without helper functions. Use loops. Need maintain nested helper fallback. We can inline each find_product call. For object: soup = find_product('alphabet soup'); basket = find_container('basket'). Inline.
+
+For long: soup, sauce find_product, basket find_container. Need preserve attempts and read_package. We can write repeated blocks.
+
+Need be careful Python supported: No imports, while. Local variable assignment, loops, if. Bounded comprehensions okay. We can use for loops. No nested def.
+
+Spatial currently fine no nested def, but could still be okay. However static issue maybe all? "line 2: unsupported policy expression FunctionDef" refers one module? We return four. To be safe, avoid nested defs everywhere. Spatial no def inside. Goal no. Need ensure no unsupported expressions e.g. default args in run? run signature is required. That's a FunctionDef at line1 but allowed. Nested defs unsupported.
+
+Let's craft each source string. Need JSON escaping. We'll return valid JSON only. No markdown.
+
+Let's design object code:
+
+def run(api, skills, task_meta):
+    soup = skills.locate('alphabet soup')
+    if soup is None:
+        soup = skills.look_closer('alphabet soup')
+    if soup is None:
+        cands = skills.detect_3d('alphabet soup')
+        if not cands:
+            cands = skills.detect_3d('can')
+        if cands:
+            n = len(cands)
+            if n > 4:
+                n = 4
+            for i in range(n):
+                cid = cands[i].get('id')
+                if cid is None:
+                    continue
+                rec = skills.read_package(cand_id=cid, query='alphabet soup')
+                if isinstance(rec, dict) and rec.get('verified') and rec.get('id') is not None:
+                    soup = rec.get('id')
+                    break
+    if soup is None:
+        rec = skills.read_package(query='alphabet soup')
+        if isinstance(rec, dict) and rec.get('verified') and rec.get('id') is not None:
+            soup = rec.get('id')
+    basket = skills.locate('basket')
+    if basket is None:
+        cands = skills.detect_3d('basket')
+        if cands:
+            n = len(cands)
+            for i in range(n):
+                cid = cands[i].get('id')
+                if cid is not None:
+                    basket = cid
+                    break
+    if soup is None or basket is None:
+        return False
+    ok = skills.pick(soup, 'can')
+    if not ok:
+        ok = skills.pick(soup, 'can')
+    if not ok:
+        return False
+    ok = skills.place(soup, basket)
+    if not ok:
+        ok = skills.place(soup, basket)
+    return ok
+
+Wait find_product original order: locate, look_closer, detect candidates read_package, then read_package(query=query). Good. For basket find_container original: locate then detect_3d query first candidate. Good.
+
+Long similarly for soup and sauce. Need be careful with variable names and repeated candidate loops. We can write sequential.
+
+long:
+
+def run(...):
+    soup = skills.locate('alphabet soup')
+    ...
+    if soup None: rec = read_package(query='alphabet soup')...
+    sauce = skills.locate('tomato sauce')
+    ...
+    basket = skills.locate('basket')
+    ...
+    if ...
+    pick soup...
+    placed = skills.place(soup,basket,reserve_slot=True)
+    if not placed: placed = skills.place(soup,basket)
+    if not placed: return False
+    pick sauce...
+    placed = skills.place(sauce,basket,avoid=(soup,))
+    if not placed: placed = skills.place(sauce,basket,avoid=(soup,))
+    return placed
+
+Need preserve helper's n>5 for long. Use n>5.
+
+Spatial original uses rank_between etc. Keep. But maybe static issue "line 2: unsupported policy expression FunctionDef" could be because run body starts line 1? In previous_source spatial line1 def run, line2 bowl = None. Not FunctionDef. Object line2 def find_product. So fix object/long enough. But we can also make spatial unchanged.
+
+Need ensure JSON string escaping. We'll output raw JSON object with strings containing newlines escaped as \n. It's okay.
+
+Could simplify by only fixing object and long, leaving spatial and goal same. The requested "Return one JSON object with exactly four keys spatial, object, goal, long." We'll include all.
+
+Need ensure no trailing commas. Let's craft final exactly JSON. Need valid JSON; strings with single quotes okay. Newlines escaped. We can produce compact with \n. Let's write carefully.
+
+One issue: In object, if first candidate read_package verified, break. The original helper returns immediately. If not verified loop continues. Then after loop, original runs read_package(query=query) unconditionally (after candidate loop), even if candidate loop maybe set? Actually helper returns if verified; if candidate not verified, after loop runs read_package. Our code sets soup if verified then after loop has if soup is None: rec = read_package. Good, but original still calls read_package even if candidate loop set verified? It returns before. If candidate verified, our soup not None so skip final read. Good.
+
+For long same.
+
+Could there be unsupported `break`? likely supported. `continue` supported? probably. Original uses continue. Fine.
+
+Need maybe avoid `isinstance`? supported.
+
+Let's produce.

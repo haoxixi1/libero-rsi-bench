@@ -1,0 +1,125 @@
+# Static compatibility check before robot execution
+The program has not run. Keep all robot calls, observations, branching decisions, ordering, numeric parameters and goals. Only express the same program in accepted Python. Provide one JSON object with source containing the full corrected module. No policy redesign.
+Diagnostic: Only named functions at module level; math is provided
+Python contract: Named functions, if/for, tuple unpacking including _, subscripts, dict.get, local list append/sort/reassignment, and arithmetic. String methods lower, upper, strip, split, startswith, endswith; math is available (sin,cos,atan2,sqrt,hypot,radians,degrees,pi). Builtins: abs,all,any,bool,dict,enumerate,float,int,isinstance,len,list,max,min,next,range,reversed,round,sorted,str,sum,tuple,zip. Bounded comprehensions and simple pure sorting keys are supported. No imports, external IO, simulation internals or while. Read user-facing records through fields rather than attributes. Keep search bounded by the real macro budget. Put helper def statements only at module top level, outside run. No nested def, no while, no set literals, no list.extend, no str.format. Use only allowed methods; helper names must not start with a double underscore.
+Program:
+```python
+import math
+
+
+def clamp(v, lim):
+    if v > lim:
+        return lim
+    if v < -lim:
+        return -lim
+    return v
+
+
+def find_middle_handle(skills):
+    cands = skills.detect_3d('drawer handle')
+    if not cands:
+        return None
+    marked = []
+    rest = []
+    for c in cands:
+        if c.get('middle_handle') is True:
+            marked.append(c)
+        else:
+            rest.append(c)
+    pool = marked
+    if len(pool) == 0:
+        pool = rest
+    if len(pool) == 0:
+        return None
+    pool.sort(key=lambda c: -float(c.get('score') or 0.0))
+    return pool[0]
+
+
+def outward_of(cand):
+    n = cand.get('front_normal_xy')
+    if n is None:
+        return None
+    nx = float(n[0])
+    ny = float(n[1])
+    d = math.hypot(nx, ny)
+    if d < 0.0001:
+        return None
+    return [nx / d, ny / d]
+
+
+def grasp_pose(skills, cand):
+    hid = cand.get('id')
+    options = []
+    if hid is not None:
+        options = skills.propose_grasps(hid, kind='handle')
+    if not options:
+        c = cand.get('center_xyz')
+        if c is not None:
+            options = skills.propose_grasps(c, kind='handle')
+    if not options:
+        return None
+    g = options[0]
+    xyz = g.get('grasp_xyz')
+    out = g.get('outward_xy')
+    if out is None:
+        out = outward_of(cand)
+    if xyz is None or out is None:
+        return None
+    return [list(xyz), list(out)]
+
+
+def servo_gap(skills):
+    st = skills.last_status()
+    if st is None:
+        return None
+    res = st.get('motion_residuals')
+    if not res:
+        return None
+    last = res[len(res) - 1]
+    if last is None:
+        return None
+    tgt = last.get('target')
+    if tgt is None:
+        tgt = last.get('target_world_m')
+    act = last.get('measured')
+    if act is None:
+        act = last.get('measured_world_m')
+    if act is None:
+        act = last.get('actual_world_m')
+    if tgt is None or act is None:
+        return None
+    if len(tgt) < 3 or len(act) < 3:
+        return None
+    return [float(tgt[0]) - float(act[0]), float(tgt[1]) - float(act[1]), float(tgt[2]) - float(act[2])]
+
+
+def run(api, skills, task_meta):
+    ok = skills.open_drawer()
+    if ok:
+        return True
+    st = skills.robot_state()
+    left = int(st.get('macros_remaining') or 0)
+    cand = find_middle_handle(skills)
+    pose = None
+    if cand is not None:
+        pose = grasp_pose(skills, cand)
+    if pose is not None and left >= 5:
+        xyz = pose[0]
+        out = pose[1]
+        if skills.pull_linear(xyz, out, steps=2):
+            return True
+        gap = servo_gap(skills)
+        st = skills.robot_state()
+        left = int(st.get('macros_remaining') or 0)
+        if gap is not None and left >= 5:
+            dx = clamp(gap[0], 0.045)
+            dy = clamp(gap[1], 0.03)
+            dz = clamp(gap[2], 0.02)
+            skills.move_delta((dx, dy, dz))
+            xyz2 = [xyz[0] + dx, xyz[1] + dy, xyz[2] + dz]
+            if skills.pull_linear(xyz2, out, steps=2):
+                return True
+    ok = skills.open_drawer(approach_m=0.05, pull_steps=3)
+    return bool(ok)
+
+```

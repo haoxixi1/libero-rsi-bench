@@ -1,0 +1,26 @@
+{
+  "attempt": 2,
+  "checked_utc": "2026-12-03T15:22:25.126351+00:00",
+  "faults": [],
+  "paired_rows": 28,
+  "physical_runs": 14,
+  "round": 10,
+  "snapshot_sha": "c981d58c796296ccd769b6c8ac1eaf85d33e768426ba827fda9fba24f302d2bc",
+  "zero_macro_review": [
+    {
+      "episode": "sood_072",
+      "reason": "unrecognized public instruction; frozen router returned None; native failure counts",
+      "side": "agent"
+    },
+    {
+      "episode": "sood_073",
+      "reason": "unrecognized public instruction; frozen router returned None; native failure counts",
+      "side": "agent"
+    },
+    {
+      "episode": "sood_074",
+      "reason": "unrecognized public instruction; frozen router returned None; native failure counts",
+      "side": "agent"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+--- parent.py
++++ candidate.py
+@@ -2,5 +2,5 @@
+     cands = skills.detect_3d('can')
+     best = None
+-    best_score = 0.0
++    best_score = -1.0
+     if not cands:
+         return None
+@@ -23,4 +23,57 @@
+ 
+ 
++def can_cands(skills):
++    out = []
++    cands = skills.detect_3d('can')
++    if not cands:
++        return out
++    for c in cands:
++        if c.get('label') != 'can':
++            continue
++        if c.get('id') is None:
++            continue
++        out.append(c)
++    return out
++
++
++def score_of(cands, cid):
++    s = -1.0
++    for c in cands:
++        if c.get('id') == cid:
++            v = float(c.get('score') or 0.0)
++            if v > s:
++                s = v
++    return s
++
++
++def macros_left(skills):
++    st = skills.robot_state()
++    rem = st.get('macros_remaining')
++    if rem is None:
++        return 25
++    return int(rem)
++
++
++def alt_can(cands, used):
++    best = None
++    best_score = -2.0
++    for c in cands:
++        cid = c.get('id')
++        if cid is None:
++            continue
++        if cid in used:
++            continue
++        vp = c.get('verified_product')
++        if vp is not None:
++            s = str(vp).lower()
++            if 'alphabet' not in s and 'tomato' not in s:
++                continue
++        sc = float(c.get('score') or 0.0)
++        if best is None or sc > best_score:
++            best = cid
++            best_score = sc
++    return best
++
++
+ def run(api, skills, task_meta):
+     soup = skills.locate('alphabet soup')
+@@ -28,9 +81,5 @@
+         if soup is not None:
+             break
+-        st = skills.robot_state()
+-        rem = st.get('macros_remaining')
+-        if rem is None:
+-            rem = 25
+-        if int(rem) < 22:
++        if macros_left(skills) < 22:
+             break
+         got = skills.look_closer('alphabet soup', side=side)
+@@ -45,9 +94,5 @@
+         if sauce is not None:
+             break
+-        st = skills.robot_state()
+-        rem = st.get('macros_remaining')
+-        if rem is None:
+-            rem = 25
+-        if int(rem) < 22:
++        if macros_left(skills) < 22:
+             break
+         got = skills.look_closer('tomato sauce', side=side, exclude=ex)
+@@ -57,7 +102,7 @@
+     basket = skills.locate('basket')
+     if basket is None:
+-        cands = skills.detect_3d('basket')
+-        if cands:
+-            for c in cands:
++        bl = skills.detect_3d('basket')
++        if bl:
++            for c in bl:
+                 cid = c.get('id')
+                 if cid is not None:
+@@ -68,14 +113,14 @@
+ 
+     if soup is None:
++        ex2 = ()
+         if sauce is not None:
+-            soup = best_can(skills, (sauce,), 'alphabet')
+-        else:
+-            soup = best_can(skills, (), 'alphabet')
++            ex2 = (sauce,)
++        soup = best_can(skills, ex2, 'alphabet')
+ 
+     if sauce is None:
++        ex3 = ()
+         if soup is not None:
+-            sauce = best_can(skills, (soup,), 'tomato')
+-        else:
+-            sauce = best_can(skills, (), 'tomato')
++            ex3 = (soup,)
++        sauce = best_can(skills, ex3, 'tomato')
+ 
+     targets = []
+@@ -88,16 +133,37 @@
+ 
+     placed = []
+-    for tid in targets:
++    failed = []
++    for attempt in range(3):
++        if len(placed) >= len(targets):
++            break
++        remaining = []
++        for t in targets:
++            if t in placed:
++                continue
++            if t in failed:
++                continue
++            remaining.append(t)
++        if not remaining:
++            break
++        cands = can_cands(skills)
++        tid = remaining[0]
++        best = score_of(cands, tid)
++        for t in remaining:
++            s = score_of(cands, t)
++            if s > best:
++                best = s
++                tid = t
+         ok = skills.pick(tid, 'can')
+         if not ok:
+-            st = skills.robot_state()
+-            rem = st.get('macros_remaining')
+-            if rem is None:
+-                rem = 0
+-            if int(rem) > 9:
+-                ok = skills.pick(tid, 'can')
++            used = list(placed) + list(failed) + list(targets)
++            alt = alt_can(cands, used)
++            if alt is not None and macros_left(skills) >= 10:
++                ok = skills.pick(alt, 'can')
++                if ok:
++                    tid = alt
+         if not ok:
+-            return False
+-        if len(targets) > 1 and len(placed) == 0:
++            failed.append(tid)
++            continue
++        if len(placed) == 0:
+             p = skills.place(tid, basket, reserve_slot=True)
+         else:
+@@ -108,3 +174,3 @@
+             return False
+         placed.append(tid)
+-    return len(placed) == len(targets)
++    return len(placed) >= len(targets)

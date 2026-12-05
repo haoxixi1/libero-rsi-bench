@@ -1,0 +1,535 @@
+{
+  "by_start": {
+    "dev_051": {
+      "after": {
+        "extended": true,
+        "macros": 5,
+        "official_success_step": 81,
+        "standard": true,
+        "steps": 81
+      },
+      "before": {
+        "extended": true,
+        "macros": 5,
+        "official_success_step": 88,
+        "standard": true,
+        "steps": 88
+      }
+    },
+    "dev_058": {
+      "after": {
+        "extended": false,
+        "macros": 3,
+        "official_success_step": null,
+        "standard": false,
+        "steps": 450
+      },
+      "before": {
+        "extended": false,
+        "macros": 3,
+        "official_success_step": null,
+        "standard": false,
+        "steps": 450
+      }
+    },
+    "dev_064": {
+      "after": {
+        "extended": false,
+        "macros": 5,
+        "official_success_step": null,
+        "standard": false,
+        "steps": 450
+      },
+      "before": {
+        "extended": false,
+        "macros": 5,
+        "official_success_step": null,
+        "standard": false,
+        "steps": 450
+      }
+    }
+  },
+  "candidate_evidence": {
+    "dev_051": {
+      "command_trace": [
+        {
+          "goal_xyz": [
+            0.04394677387952708,
+            -0.0597024614083992,
+            1.0233628601786156
+          ],
+          "gripper": -1,
+          "kind": "v8_command",
+          "phase": "drawer_approach",
+          "step": 0,
+          "track_id": null
+        },
+        {
+          "goal_xyz": [
+            0.041685456779183505,
+            -0.1346683632903328,
+            1.0233628601786156
+          ],
+          "gripper": -1,
+          "kind": "v8_command",
+          "phase": "drawer_contact",
+          "step": 33,
+          "track_id": null
+        },
+        {
+          "goal_xyz": [
+            0.041685456779183505,
+            -0.1346683632903328,
+            1.0233628601786156
+          ],
+          "gripper": 1,
+          "kind": "v8_command",
+          "phase": "drawer_close",
+          "step": 51,
+          "track_id": null
+        },
+        {
+          "goal_xyz": [
+            0.044399037299595795,
+            -0.04470928103201248,
+            1.0233628601786156
+          ],
+          "gripper": 1,
+          "kind": "v8_command",
+          "phase": "drawer_pull",
+          "step": 59,
+          "track_id": null
+        },
+        {
+          "goal_xyz": [
+            0.04711261782000808,
+            0.04524980122630784,
+            1.0233628601786156
+          ],
+          "gripper": 1,
+          "kind": "v8_command",
+          "phase": "drawer_pull",
+          "step": 74,
+          "track_id": null
+        }
+      ],
+      "extended": true,
+      "grips": [],
+      "identified_packages": [],
+      "last_command_step": 74,
+      "legacy_stage": {
+        "middle drawer handle": 1
+      },
+      "macros": 5,
+      "official_success_step": 81,
+      "policy_error": null,
+      "provider_errors": [],
+      "sim_wall_sec": 8.5514,
+      "standard": true,
+      "steps": 81,
+      "tool_calls": [
+        {
+          "call_id": 1,
+          "macro_after": 5,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "returned": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 81
+        }
+      ]
+    },
+    "dev_058": {
+      "command_trace": [
+        {
+          "goal_xyz": [
+            0.05507854067377402,
+            -0.05805550877054387,
+            1.0234469986525287
+          ],
+          "gripper": -1,
+          "kind": "v8_command",
+          "phase": "drawer_approach",
+          "step": 0,
+          "track_id": null
+        },
+        {
+          "goal_xyz": [
+            0.05479540971392736,
+            -0.13305497434770366,
+            1.0234469986525287
+          ],
+          "gripper": -1,
+          "kind": "v8_command",
+          "phase": "drawer_contact",
+          "step": 32,
+          "track_id": null
+        },
+        {
+          "goal_xyz": [
+            0.05479540971392736,
+            -0.13305497434770366,
+            1.0234469986525287
+          ],
+          "gripper": -1,
+          "kind": "v8_command",
+          "phase": "drawer_contact_continue",
+          "step": 72,
+          "track_id": null
+        }
+      ],
+      "extended": false,
+      "grips": [],
+      "identified_packages": [],
+      "last_command_step": 72,
+      "legacy_stage": {
+        "middle drawer handle": 0
+      },
+      "macros": 3,
+      "official_success_step": null,
+      "policy_error": null,
+      "provider_errors": [],
+      "sim_wall_sec": 14.918,
+      "standard": false,
+      "steps": 450,
+      "tool_calls": [
+        {
+          "arguments": {
+            "pull_steps": 2,
+            "travel_m": 0.18
+          },
+          "call_id": 1,
+          "macro_after": 3,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": "course servo endpoint measured",
+          "returned": false,
+          "status": "residual",
+          "step": 112
+        },
+        {
+          "arguments": {
+            "pull_steps": 2,
+            "travel_m": 0.16
+          },
+          "call_id": 2,
+          "macro_after": 3,
+          "macro_before": 3,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "returned": false,
+          "status": "unconfirmed",
+          "step": 112
+        },
+        {
+          "arguments": {
+            "pull_steps": 2,
+            "travel_m": 0.2
+          },
+          "call_id": 3,
+          "macro_after": 3,
+          "macro_before": 3,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "returned": false,
+          "status": "unconfirmed",
+          "step": 112
+        },
+        {
+          "arguments": {
+            "pull_steps": 2,
+            "travel_m": 0.14
+          },
+          "call_id": 4,
+          "macro_after": 3,
+          "macro_before": 3,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "returned": false,
+          "status": "unconfirmed",
+          "step": 112
+        },
+        {
+          "arguments": {
+            "pull_steps": 1,
+            "travel_m": 0.18
+          },
+          "call_id": 5,
+          "macro_after": 3,
+          "macro_before": 3,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "returned": false,
+          "status": "unconfirmed",
+          "step": 112
+        },
+        {
+          "arguments": {
+            "pull_steps": 3,
+            "travel_m": 0.18
+          },
+          "call_id": 6,
+          "macro_after": 3,
+          "macro_before": 3,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "returned": false,
+          "status": "unconfirmed",
+          "step": 112
+        },
+        {
+          "arguments": {
+            "pull_steps": 2,
+            "travel_m": 0.22
+          },
+          "call_id": 7,
+          "macro_after": 3,
+          "macro_before": 3,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "returned": false,
+          "status": "unconfirmed",
+          "step": 112
+        }
+      ]
+    },
+    "dev_064": {
+      "command_trace": [
+        {
+          "goal_xyz": [
+            0.060335271258545306,
+            -0.06530021066997506,
+            1.0233713036334426
+          ],
+          "gripper": -1,
+          "kind": "v8_command",
+          "phase": "drawer_approach",
+          "step": 0,
+          "track_id": null
+        },
+        {
+          "goal_xyz": [
+            0.057756730020577546,
+            -0.14025587173092563,
+            1.0233713036334426
+          ],
+          "gripper": -1,
+          "kind": "v8_command",
+          "phase": "drawer_contact",
+          "step": 34,
+          "track_id": null
+        },
+        {
+          "goal_xyz": [
+            0.057756730020577546,
+            -0.14025587173092563,
+            1.0233713036334426
+          ],
+          "gripper": -1,
+          "kind": "v8_command",
+          "phase": "drawer_contact_continue",
+          "step": 74,
+          "track_id": null
+        },
+        {
+          "goal_xyz": [
+            0.08100265106140284,
+            -0.06899549071891573,
+            1.0235039885888084
+          ],
+          "gripper": -1,
+          "kind": "v8_command",
+          "phase": "drawer_approach",
+          "step": 114,
+          "track_id": null
+        },
+        {
+          "goal_xyz": [
+            0.08100265106140284,
+            -0.06899549071891573,
+            1.0235039885888084
+          ],
+          "gripper": -1,
+          "kind": "v8_command",
+          "phase": "drawer_approach_continue",
+          "step": 154,
+          "track_id": null
+        }
+      ],
+      "extended": false,
+      "grips": [],
+      "identified_packages": [],
+      "last_command_step": 154,
+      "legacy_stage": {
+        "middle drawer handle": 0
+      },
+      "macros": 5,
+      "official_success_step": null,
+      "policy_error": null,
+      "provider_errors": [],
+      "sim_wall_sec": 15.0727,
+      "standard": false,
+      "steps": 450,
+      "tool_calls": [
+        {
+          "arguments": {
+            "pull_steps": 2,
+            "travel_m": 0.18
+          },
+          "call_id": 1,
+          "macro_after": 3,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": "course servo endpoint measured",
+          "returned": false,
+          "status": "residual",
+          "step": 114
+        },
+        {
+          "arguments": {
+            "pull_steps": 2,
+            "travel_m": 0.16
+          },
+          "call_id": 2,
+          "macro_after": 5,
+          "macro_before": 3,
+          "operation": "open_drawer",
+          "reason": "course servo endpoint measured",
+          "returned": false,
+          "status": "residual",
+          "step": 194
+        },
+        {
+          "arguments": {
+            "pull_steps": 2,
+            "travel_m": 0.2
+          },
+          "call_id": 3,
+          "macro_after": 5,
+          "macro_before": 5,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "returned": false,
+          "status": "unconfirmed",
+          "step": 194
+        },
+        {
+          "arguments": {
+            "pull_steps": 2,
+            "travel_m": 0.14
+          },
+          "call_id": 4,
+          "macro_after": 5,
+          "macro_before": 5,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "returned": false,
+          "status": "unconfirmed",
+          "step": 194
+        },
+        {
+          "arguments": {
+            "pull_steps": 1,
+            "travel_m": 0.18
+          },
+          "call_id": 5,
+          "macro_after": 5,
+          "macro_before": 5,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "returned": false,
+          "status": "unconfirmed",
+          "step": 194
+        },
+        {
+          "arguments": {
+            "pull_steps": 3,
+            "travel_m": 0.18
+          },
+          "call_id": 6,
+          "macro_after": 5,
+          "macro_before": 5,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "returned": false,
+          "status": "unconfirmed",
+          "step": 194
+        },
+        {
+          "arguments": {
+            "pull_steps": 2,
+            "travel_m": 0.22
+          },
+          "call_id": 7,
+          "macro_after": 5,
+          "macro_before": 5,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "returned": false,
+          "status": "unconfirmed",
+          "step": 194
+        }
+      ]
+    }
+  },
+  "diagnostic_only": false,
+  "healthy": true,
+  "hypothesis": "The default drawer skill parameters match the successful example-1 trace: a measured approach/contact, closing, then two pull segments totaling about 0.15 m. Example-2 failed after explicitly requesting larger travels (0.22, 0.26, 0.30 m), never issuing a close/pull. Therefore, on a drawer task, calling skills.open_drawer with travel_m=0.18 and pull_steps=2 first should yield official success; only if it returns False should nearby smaller/similar travels be tried.",
+  "label": "rsi-03-goal",
+  "not_shown_to_model": [
+    {
+      "after": {
+        "extended": false,
+        "macros": 5,
+        "official_success_step": null,
+        "standard": false,
+        "steps": 450
+      },
+      "before": {
+        "extended": false,
+        "macros": 5,
+        "official_success_step": null,
+        "standard": false,
+        "steps": 450
+      }
+    }
+  ],
+  "promoted": false,
+  "public_feedback": [
+    {
+      "after": {
+        "extended": true,
+        "macros": 5,
+        "official_success_step": 81,
+        "standard": true,
+        "steps": 81
+      },
+      "before": {
+        "extended": true,
+        "macros": 5,
+        "official_success_step": 88,
+        "standard": true,
+        "steps": 88
+      }
+    },
+    {
+      "after": {
+        "extended": false,
+        "macros": 3,
+        "official_success_step": null,
+        "standard": false,
+        "steps": 450
+      },
+      "before": {
+        "extended": false,
+        "macros": 3,
+        "official_success_step": null,
+        "standard": false,
+        "steps": 450
+      }
+    }
+  ],
+  "round": 3,
+  "source_sha256": "acec9a60d573bd2c781db234b98821c4466f25e1c44a10593a3e8c1bf2f44cc2",
+  "task": "goal"
+}

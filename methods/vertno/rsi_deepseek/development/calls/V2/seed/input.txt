@@ -1,0 +1,181 @@
+{
+  "purpose": "Author the shared zero-demonstration seed for Agent and Agent+RSI. Each module must attempt the instructed physical task using the public interface. No example policies, demonstrations, episode outcomes, or start IDs are supplied.",
+  "tasks": {
+    "spatial": {
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "standard_steps": 220,
+      "extended_steps": 450,
+      "max_macro_turns": 15
+    },
+    "object": {
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "standard_steps": 280,
+      "extended_steps": 450,
+      "max_macro_turns": 15
+    },
+    "goal": {
+      "instruction": "open the middle drawer of the cabinet",
+      "standard_steps": 300,
+      "extended_steps": 450,
+      "max_macro_turns": 15
+    },
+    "long": {
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+      "standard_steps": 520,
+      "extended_steps": 750,
+      "max_macro_turns": 25
+    }
+  },
+  "contract": {
+    "signature": "def run(api, skills, task_meta)",
+    "skill_methods": [
+      "candidates",
+      "grasp_options",
+      "holding",
+      "in_container",
+      "last_status",
+      "locate",
+      "look_closer",
+      "open_drawer",
+      "pick",
+      "place"
+    ],
+    "queries": [
+      "black bowl",
+      "plate",
+      "ramekin",
+      "alphabet soup",
+      "tomato sauce",
+      "basket"
+    ],
+    "candidate_queries": [
+      "black bowl",
+      "plate",
+      "ramekin",
+      "alphabet soup",
+      "tomato sauce",
+      "basket",
+      "drawer handle",
+      "middle drawer handle",
+      "cabinet",
+      "can",
+      "carton"
+    ],
+    "numeric_ranges_inclusive": {
+      "pick": {
+        "approach_m": [
+          0.035,
+          0.085
+        ],
+        "lift_m": [
+          0.025,
+          0.055
+        ],
+        "grasp_rank": [
+          0,
+          2
+        ]
+      },
+      "grasp_options": {
+        "approach_m": [
+          0.035,
+          0.085
+        ]
+      },
+      "place": {
+        "clearance_m": [
+          0.025,
+          0.08
+        ],
+        "drop_gap_m": [
+          0.01,
+          0.024
+        ]
+      },
+      "open_drawer": {
+        "approach_m": [
+          0.035,
+          0.075
+        ],
+        "trial_m": [
+          0.012,
+          0.025
+        ],
+        "travel_m": [
+          0.09,
+          0.2
+        ],
+        "pull_steps": [
+          3,
+          6
+        ]
+      }
+    },
+    "syntax": {
+      "module": "One unannotated run function, optional docstring. Return a value or return early.",
+      "values": "Local names, strings, numbers, booleans, None, tuple/list/dict literals, subscripts, if/elif/else, conditional expressions, and/or/not, comparisons, + - * /.",
+      "loops": "At most three non-nested for loops per module, at most 12 iterations each. Use a literal list/tuple of names or constants, or range with integer literal arguments. break and continue are allowed.",
+      "counters": "A local initialized unconditionally at function level to a numeric literal may use += or -= with a numeric literal. Use ordinary local assignments for other expressions.",
+      "builtins": [
+        "abs",
+        "bool",
+        "float",
+        "int",
+        "len",
+        "max",
+        "min",
+        "range",
+        "round"
+      ],
+      "optional_metadata_keys": [
+        "control_mode",
+        "extended_steps",
+        "instruction",
+        "max_macro_turns",
+        "standard_steps"
+      ],
+      "access": "Call skills.method(...) directly. Use literal keys for task_meta. No attribute reads, api calls, method aliases, .get/.append/.format, imports, helper functions, comprehensions, while, exception handling, tuple unpacking or file/network access."
+    },
+    "max_source_bytes": 24576,
+    "max_changed_lines": 48,
+    "max_exact_edits": 4,
+    "patch_fields": [
+      "edits",
+      "expected_stage",
+      "hypothesis",
+      "parent_sha256",
+      "task"
+    ],
+    "optional_diagnosis": "brief public observation, up to 600 characters"
+  },
+  "skills": {
+    "candidates(query)": "Read-only list of currently visible candidates for a public candidate_query. Records may contain id, label, score, query, camera, source_step, bbox, center_xyz_m, model_category, visible_words, ocr and confirmed_product. A detector candidate is a hypothesis; identity and motion checks still apply. An empty list is possible. The bbox is on the named original camera grid.",
+    "grasp_options(track_id, kind, approach_m=.055)": "Read-only list of ranked grasp options for this observed ID and kind. Each available record may carry rank, source, width_m, pre_xyz and contact_xyz. Empty means no option passed the current checks. Planning does not move the robot. Ranks address this local ordering, and new evidence can change the list.",
+    "last_status()": "Read the last public operation receipt as a dictionary. Available fields include operation, status, reason, start_step, end_step, macro_before, macro_after, macros_used, macros_remaining, result and last_motion. last_motion can contain residual_m, angle_rad, ik_checked and path_clear. Missing fields or None mean unobserved. Check key membership before subscripting a dictionary, and length before indexing a returned list. A zero-macro refusal is a real result; a prior approach in the picture is not a new command.",
+    "locate(query, between=(), exclude=())": "Read the fixed camera without arm motion. Return one grounded instance ID or None for missing/ambiguous evidence. Use the exact public query strings. between accepts two previously grounded reference IDs; exclude accepts IDs. An ID is an opaque handle for this episode. A query string, pixel box or a guessed ID is not a handle.",
+    "look_closer(query, exclude=(), side='auto')": "Read the name of 'alphabet soup' or 'tomato sauce' and return a confirmed ID or None. side accepts 'auto', 'left' or 'right' for the inspection approach. May move the wrist for side views and spend several macro turns. In auto mode, stronger partial text evidence from the same stationary package guides selection of a safe next view. Requires an available hand. A generic can/carton shape alone does not establish the printed product identity.",
+    "holding(track_id=None)": "Read-only boolean, zero macro turns. True means the skills have confirmed a held object, or that exact object when an ID is supplied. False also covers an unconfirmed closed grip, uncertain release or occlusion; it is not proof that the hand is clear.",
+    "pick(track_id, kind, approach_m=.055, lift_m=.032, grasp_rank=0)": "kind='rim' for the black bowl, 'can' for either named package. approach_m is pre-contact standoff; grasp_rank chooses a checked option from rank 0, 1 or 2, if that rank exists. For a can at rank 0, a contact path blocked before closure can trigger one checked alternative if the hand can safely reposition. lift_m is the height of the verification lift, in metres. True records a confirmed grasp after measuring contact, jaw response and object/hand motion. An obscured rim can be verified by a short checked lift when calibrated fixed-view measurements support the intended contact. False may occur before closing or while checking the grip. After an uncertain closure the skill attempts an evidence-gated opening and retreat only when safe. Otherwise the grip stays pending. Exit or another guarded call cannot assume a free hand; recovery costs actions.",
+    "place(track_id, container_id, avoid=(), reserve_slot=False, clearance_m=.032, drop_gap_m=.016)": "When a deep basket has insufficient local support evidence, the skill can spend a bounded extra wrist observation and combine calibrated depth before transporting or releasing. Requires the confirmed held ID and a grounded container ID. avoid lists already placed object IDs; reserve_slot preserves space inside the container. clearance_m is transit clearance above the rim; drop_gap_m is the intended bottom clearance above the measured support, both in metres. False BEFORE a jaw-opening command can leave the object held. AFTER opening, False may indicate uncertain detachment, retreat failure, occlusion, or failed settling. An uncertain opening is guarded against a second transfer. True means a release, retreat and subsequent in_container check succeeded.",
+    "in_container(track_id, container_id)": "Read-only boolean, zero macro turns. For a registered release into this same container, examine the same object, boundary, support and withdrawn gripper. False also covers an unregistered release or missing view. This observation produces no arm motion.",
+    "open_drawer(approach_m=.052, trial_m=.016, travel_m=.180, pull_steps=None)": "The skill identifies the middle handle against fixed cabinet landmarks, approaches, grips, measures outward motion, opens the jaws, withdraws and measures again. approach_m sets the standoff. trial_m sets the requested first pull. travel_m is the requested TOTAL outward extension from the episode reference in metres (allowed 0.09 to 0.20). A supported regrasp only pulls the remaining distance. An explicit pull_steps is an integer from 3 to 6 requesting samples/moves along the pull. Omit it to choose 4, 5 or 6 bounded segments from the travel distance. The skill may shorten the schedule to reserve turns for release. True requires measured extension after release. False can leave partial opening, pending grip, or too little action budget for another measured attempt. An unsafe pending grip blocks further manipulation."
+  },
+  "action_budget": "One high-level skill call can spend several macro turns. Each actual arm move or jaw command spends a macro turn and advances the simulator. Some refused commands spend none; a retry or safe recovery can spend more. The motion layer enforces both remaining simulation steps and the macro cap (15, or 25 on the long task). max_macro_turns is the episode cap, not the remaining count. A read-only observation advances neither. A policy returns when finished or evidence/budget is insufficient. Returning True does not award official success.",
+  "public_process_stages": {
+    "S1": "Ground the required instance with observed identity, a two-reference spatial relation or handle rank on a visible cabinet.",
+    "S2": "Measure the end effector at the contact pose with a feasible collision-checked approach.",
+    "S3": "Confirm the closed grip, supported source and measured motion of the intended object with the hand during lift, or measure the attached handle moving with the gripper during a short pull.",
+    "S4": "Measure the object's footprint, bottom clearance, pre-open wrist observation and clear opening path at the destination, or measure a continued outward pull relative to stable cabinet references.",
+    "S5": "Observe jaw opening, two supported measurements of the same released object and gripper withdrawal, or observe the same handle still extended against fixed references after release and withdrawal."
+  },
+  "progress_semantics": "The evaluator counts each target's consecutive measured prefix starting with S1. A missing observation is UNKNOWN and breaks the prefix. The simulator's success flag is separate. A policy cannot read, write or promote a stage or an official score.",
+  "reply": {
+    "modules": {
+      "spatial": "complete UTF-8 Python source",
+      "object": "complete UTF-8 Python source",
+      "goal": "complete UTF-8 Python source",
+      "long": "complete UTF-8 Python source"
+    }
+  },
+  "optional_field": "diagnosis may be a brief public note about interface assumptions only, up to 600 characters."
+}

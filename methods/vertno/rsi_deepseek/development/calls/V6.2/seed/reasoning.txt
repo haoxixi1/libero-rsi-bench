@@ -1,0 +1,1485 @@
+We need to author four policy modules (goal, long, object, spatial), each a complete Python `run(api, skills, task_meta)` function. They must be zero-demonstration seeds using only the public skills. The tasks:
+
+- goal: open the middle drawer of the cabinet (use open_drawer).
+- long: put both alphabet soup and tomato sauce in the basket.
+- object: pick up alphabet soup and place in basket.
+- spatial: pick up black bowl between plate and ramekin and place on plate.
+
+Need to use measured return values, save receipts.
+
+Constraints: One unannotated run function per module. At most 3 nonnested for loops with literal sequence or range of integer literals (max 12 iterations). No nested functions, no imports, etc.
+
+Let me design each.
+
+Common pattern: use locate to get IDs, pick, place, open_drawer.
+
+For open drawer: just call open_drawer() perhaps with a couple of attempts. Maybe attempt with default, if False try again with different trial_m? But each arm command costs a macro. Budget: goal standard 300 steps, extended 450, max_macro_turns 15. Actually "max_macro_turns" is 15 — maybe that's the limit on macro turns for the agent? Hmm. The skills themselves may consume multiple simulation steps. We have standard_steps 300 for native success. Each skill call has macros_used from receipt.
+
+For goal: open_drawer likely does locate handle, approach, pull, release, withdraw, remeasure internally. True needs observed post-release extension. So just call open_drawer() once. If False, maybe retry once with pull_steps=5 or different travel. But retrying might leave partial extension. Perhaps a second attempt is fine.
+
+Let me check: "open_drawer(approach_m=.052, trial_m=.016, travel_m=.180, pull_steps=None)". We can call with defaults, check status. If not success, call again maybe with pull_steps=5, travel_m=0.19.
+
+But honestly, simplest seed: call open_drawer() and return the receipt. That's a single call demonstrating the instructed task. However the seed should "attempt the instructed physical task using the public interface." It could include S1-S5 progression checks but those are implicit.
+
+For object (alphabet soup into basket):
+1. locate('alphabet soup') -> id1. If None, try look_closer('alphabet soup') to verify printed identity, which returns ID when verified.
+2. locate('basket') -> bid.
+3. pick(id1, 'can', lift_m=...). Check holding(id1) or last_status.
+4. place(id1, bid).
+5. Maybe verify in_container.
+
+But there's a subtlety: pick requires kind 'can' for packages. The alphabet soup is a can/carton. 'can' kind for package. Yes.
+
+For look_closer: "Returns an ID only when printed identity is verified, otherwise None." And "corroborated adds visual evidence without registering a pickable ID". So for locating the alphabet soup, we should first use locate('alphabet soup'). If None, use look_closer('alphabet soup') to get a verified ID. But careful: look_closer may move the wrist and spend turns.
+
+Actually rely on locate first. But locate may be ambiguous if multiple cans. Use look_closer as fallback.
+
+For long: both alphabet soup and tomato sauce into basket. Need to pick one, place, then pick the other, place. Use avoid list for the second place. The place signature has avoid=() to list placed IDs. So:
+- aid = locate('alphabet soup') or look_closer
+- tid = locate('tomato sauce') or look_closer
+- bid = locate('basket')
+- pick(aid, 'can'), place(aid, bid, reserve_slot=True) maybe. reserve_slot True for first item when two items.
+- pick(tid, 'can'), place(tid, bid, avoid=(aid,), reserve_slot=False).
+
+But careful about the order: we need to locate both before picking? The basket may be occluded. Actually locate returns grounded opaque ID from fixed camera. Should be okay.
+
+Potential issue: after placing first item, the second item might be occluded? Unlikely.
+
+For spatial: black bowl between plate and ramekin, place on plate.
+- rank_between('black bowl','plate','ramekin') returns status accepted with target_id, first_id, second_id. If accepted, use target_id, plate id from first_id (plate query is first) — wait, rank_between(target_query, first_query, second_query): three distinct names. So rank_between('black bowl','plate','ramekin') -> target_id is black bowl, first_id is plate, second_id is ramekin. Good.
+- If not accepted, fallback: locate('black bowl'), locate('plate'), locate('ramekin').
+- pick(bowl_id, 'rim', lift_m >= 0.025; bowl rim verification requires at least 15 mm hand and measured object rise). set lift_m=0.04.
+- place(bowl_id, plate_id). Note: placing on plate—place takes container_id; plate is a container? Hmm, place(track_id, container_id): container_id grounded container. The plate could be a "container" for placement. The task says place it on the plate. place should work with plate as container? The container_report says "seen_floor, radius_m and counts['feasible']". For a plate, maybe it works. Alternatively use carry_segment then open jaws? No, place is the right skill. The instruction "place it on the plate" means container_id = plate id. I'll use place(bowl_id, plate_id).
+
+But there is risk: place may require container to be a basket-like. But the task explicitly says on the plate, and the skills are generic. I'll use place.
+
+Also for the bowl, before pick, maybe verify with grasp_options? Not necessary.
+
+Need to handle receipts: "Save the receipt immediately: holding(), grasp_options() and container_report() each replace it. last_status() itself reads a copy." So after each action, save = skills.last_status() to inspect macros_used etc. We should record status. But we can just check the boolean returns.
+
+The policy should be robust: attempt, if failure, retry or recover. But we have limited macros (max_macro_turns 15 for most). Each pick/place might consume several macros. Let's keep it concise.
+
+Important: "Native success can interrupt a running skill before a receipt or S5 verification." So a skill may return before completion. We can't rely on internal S5; we just call skills.
+
+Let me think about the structure of each run function.
+
+For goal:
+
+```python
+def run(api, skills, task_meta):
+    ok = False
+    r = skills.open_drawer()
+    saved = skills.last_status()
+    if "result" in saved:
+        ok = bool(saved["result"])
+    if not ok:
+        # retry once with a longer trial pull
+        r2 = skills.open_drawer(trial_m=0.022, travel_m=0.185, pull_steps=5)
+        saved = skills.last_status()
+    return saved
+```
+
+But careful: open_drawer returns True/False. And last_status has "result" maybe. Also "status" and "reason". We can just return saved. But the function return value may not matter; the evaluator only checks simulator success. Still, return something benign.
+
+Should we include S1-S5 progression? The evaluator counts consecutive measured prefix from S1. We can't promote stages. The skills internally do the checking (S2 reach, S3 grip, etc.). Our job is to invoke skills in the right order. open_drawer internally does approach, pull, release, withdraw, remeasure. So one call attempts all stages.
+
+But for the drawer, "open_drawer ... True needs observed post-release extension." So if the pull is too small, false. Retry with larger travel_m maybe helps. But "False can leave partial extension or an unsafe grip." A second attempt might be risky but we can try.
+
+Let me consider: default travel_m=0.180 is total extension from initial reference. That should be enough for a drawer. trial_m=0.016 first pull. If it returns False due to insufficient observed extension, retrying with travel_m=0.19 and trial_m=0.02 might help. But if it's already partially open, a second pull might extend further or maybe it's already open. Hmm.
+
+Maybe a better approach: call open_drawer() once. If false, call again with pull_steps=6 (max) and travel_m=0.2. That's an aggressive pull.
+
+But we have 15 macro turns. Each open_drawer call consumes maybe 6-10 macros? Actually "pull_steps" is optional; default maybe 4. Each pull step is a macro. Approach and withdraw also. So one call could be ~8 macros. Two calls ~16 > 15. So maybe only one call fits. Hmm.
+
+Wait, "max_macro_turns": maybe this is the number of high-level macro actions the agent can take, not the internal skill macros. The skill's macros_used counts simulation steps. The instruction says "Each arm/jaw command costs one macro and advances simulation." And "max_macro_turns" could be the agent's action budget, while "standard_steps" is simulator steps. Ambiguous. But likely max_macro_turns is the number of skill calls? No, 15 for goal, 25 for long. Long has two objects, so more calls. That suggests max_macro_turns is the number of top-level skill invocations (macro turns) the agent can take. But the skills themselves consume macros internally? The receipt has "macros_used" which counts arm/jaw commands. Hmm.
+
+Given "max_macro_turns": 15 for a task that requires maybe 2-3 skill calls, 15 is plenty if it's top-level calls. If it's internal macros, open_drawer with pull_steps up to 6 plus approach might be ~8. For long: two picks and two places each ~4-6 macros = 20, within 25. So max_macro_turns might be total internal macro commands? But "turns" suggests agent turns. Let's not overthink; keep policies efficient.
+
+We can't read max_macro_turns? We can read task_meta["max_macro_turns"]. But that's just a number. We could use it to decide retries.
+
+Given zero-demonstration seed, best to keep simple and direct.
+
+Let me write the goal module:
+
+```python
+def run(api, skills, task_meta):
+    saved = None
+    r = skills.open_drawer()
+    saved = skills.last_status()
+    if "result" in saved and not saved["result"]:
+        r2 = skills.open_drawer(trial_m=0.022, travel_m=0.19, pull_steps=6)
+        saved = skills.last_status()
+    return saved
+```
+
+But `saved["result"]` may be None or not bool. Use `saved["result"] is False`? The instruction: "Absent or null is unknown." So check if key exists and is False. `if saved.get("result") is False` — but .get is forbidden? "Forbidden: ... .get/.append/.items". So use `if "result" in saved and saved["result"] == False`. Actually `== False` is fine? Use `if "result" in saved and saved["result"] is False:`. `is` is allowed? Comparisons listed include `and/or/not`, `==` etc. `is` maybe not listed but "comparisons" includes `is`? It says "comparisons" generally. To be safe use `not saved["result"]` but only if key exists and value is bool. `if "result" in saved and not saved["result"]:` — if result is None, `not None` is True, which would trigger retry on unknown. But unknown means we shouldn't necessarily retry? Actually if unknown, maybe retry. But if result is None, retry may be okay. Hmm.
+
+Better: `if "result" in saved and saved["result"] == False:` — `==` is a comparison. But `False == 0` is True; result is likely bool. Fine.
+
+Actually `saved["result"]` for open_drawer might be True/False. Let's use `is False`? `is` is a comparator in Python. The allowed syntax says "comparisons" — I'd assume `is` is allowed but to be safe use `==`.
+
+I'll use `if "result" in saved and saved["result"] == False:`.
+
+But also check `last_status()["status"]` maybe "failed". The receipt has "status". Could be "success"/"failure". We can check both.
+
+Let's consider a more robust approach: after open_drawer, if not success, maybe try again but with a smaller approach to avoid collision? The default approach_m=0.052. If the first attempt fails due to grip, a second with different approach may help. But too many retries exceed budget.
+
+Given it's a seed, keep one retry.
+
+Now for object (alphabet soup to basket):
+
+```python
+def run(api, skills, task_meta):
+    aid = skills.locate('alphabet soup')
+    if aid is None:
+        aid = skills.look_closer('alphabet soup')
+    bid = skills.locate('basket')
+    if aid is None or bid is None:
+        return skills.last_status()
+    # pick
+    picked = skills.pick(aid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    if not picked:
+        # try grasp_rank 1
+        picked = skills.pick(aid, 'can', lift_m=0.045, grasp_rank=1)
+        saved = skills.last_status()
+    if picked:
+        placed = skills.place(aid, bid)
+        saved = skills.last_status()
+        if not placed:
+            # retry place with different clearance
+            placed = skills.place(aid, bid, clearance_m=0.05, drop_gap_m=0.02)
+            saved = skills.last_status()
+    return saved
+```
+
+But `picked` is return of pick. pick returns bool? "True confirms grip. False may follow closure." So yes.
+
+However, `if not picked:` where picked could be None? pick returns bool per doc. Fine.
+
+But there is an issue: after a failed pick, the hand may be closed and holding uncertain. Calling pick again might be problematic. The doc: "False may follow closure; can recovery is internal when safe." So a second pick may be attempted. But if the hand is closed, pick may fail because hand not empty. There's `recover_grasp` only for black bowl. For cans, recovery is internal. So maybe a single pick is better. Let's not retry pick for cans. Instead, if pick fails, we could open jaws? There's no explicit open-jaw skill. So pick is the only way.
+
+Maybe just one pick and one place.
+
+Also, maybe use `look_closer` first to verify identity before locate? locate already grounds the object. But look_closer verifies printed identity. The task says "pick up the alphabet soup" — we should ensure it's the alphabet soup, not just any can. locate('alphabet soup') returns a grounded ID if the label is recognized? The doc: "locate(query) : Read the fixed camera. Returns one grounded opaque ID or None if missing/ambiguous." Query strings are object names. So locate('alphabet soup') should return the can if visible. But detection may be ambiguous. look_closer actively verifies printed identity, returning ID only when verified. So a good strategy: try locate first; if None, look_closer. But if locate returns an ID, is it verified? The doc says "A detection alone does not register a target." locate returns "grounded opaque ID" — that seems registered. But for printed identity, look_closer is explicit. The task "pick up the alphabet soup" — if the scene has only one can, locate is fine. If multiple, ambiguous returns None.
+
+Maybe better: always use look_closer for packages to verify identity, since the evaluator likely checks the correct object. But look_closer may move the wrist and cost turns. For a seed, using look_closer first could be more reliable. However, "look_closer(query) ... Returns an ID only when printed identity is verified, otherwise None." If the object is not visible or wrist can't reach, returns None. Then fallback to locate. Hmm.
+
+I think: `aid = skills.locate('alphabet soup')` then if None, `aid = skills.look_closer('alphabet soup')`. That covers both.
+
+But wait: locate may return a can that is actually tomato sauce if labels are similar? Possibly misgrounding. look_closer verifies. Should we prefer look_closer? Since the object is a package, the instruction emphasizes "alphabet soup". To be safe, use look_closer first, and if None, locate. But look_closer moves the arm, which might disturb the scene or consume macros. The task is simple; I'll do locate first, then look_closer fallback. Many seeds do that.
+
+Now for long: both soup and tomato sauce.
+
+```python
+def run(api, skills, task_meta):
+    aid = skills.locate('alphabet soup')
+    if aid is None:
+        aid = skills.look_closer('alphabet soup')
+    tid = skills.locate('tomato sauce')
+    if tid is None:
+        tid = skills.look_closer('tomato sauce')
+    bid = skills.locate('basket')
+    saved = skills.last_status()
+    if aid is None or tid is None or bid is None:
+        return saved
+    # first item
+    p1 = skills.pick(aid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    if p1:
+        pl1 = skills.place(aid, bid, reserve_slot=True)
+        saved = skills.last_status()
+    # second item
+    p2 = skills.pick(tid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    if p2:
+        pl2 = skills.place(tid, bid, avoid=(aid,), reserve_slot=False)
+        saved = skills.last_status()
+    return saved
+```
+
+Order: maybe place soup first then tomato. Fine.
+
+Potential issue: after placing first item, the basket may occlude the second item? The second item is elsewhere. Should be okay.
+
+Also `avoid=(aid,)` — avoid lists placed IDs. Good.
+
+For spatial:
+
+```python
+def run(api, skills, task_meta):
+    r = skills.rank_between('black bowl', 'plate', 'ramekin')
+    saved = skills.last_status()
+    bowl = None
+    plate = None
+    if "status" in saved and saved["status"] == "accepted":
+        if "target_id" in saved:
+            bowl = saved["target_id"]
+        if "first_id" in saved:
+            plate = saved["first_id"]
+    if bowl is None:
+        bowl = skills.locate('black bowl')
+    if plate is None:
+        plate = skills.locate('plate')
+    saved = skills.last_status()
+    if bowl is None or plate is None:
+        return saved
+    picked = skills.pick(bowl, 'rim', lift_m=0.045)
+    saved = skills.last_status()
+    if picked:
+        placed = skills.place(bowl, plate, clearance_m=0.04, drop_gap_m=0.012)
+        saved = skills.last_status()
+    return saved
+```
+
+Wait: rank_between returns a dict? "Only status accepted registers target_id, first_id and second_id." The return value of rank_between is presumably a dict with status, target_id, etc. But we also call last_status() right after — that would replace the receipt with the last recorded skill receipt, which is rank_between's receipt. Does rank_between's receipt include target_id? The doc says "Only status accepted registers target_id, first_id and second_id." That suggests the rank_between function returns those keys in its result, and last_status captures the receipt including result dict? Actually last_status returns "operation, status, reason, start_step, end_step, macros_used, macros_remaining, result, last_motion". So result may be the dict returned by rank_between. So `saved["result"]` could be the dict with target_id etc. Hmm.
+
+Better to use the direct return value of rank_between: `rb = skills.rank_between(...)`. Then `rb` is the dict. The doc: "Read only. Jointly rank three distinct objects. Only status accepted registers target_id, first_id and second_id." So rb["status"] == "accepted", rb["target_id"], rb["first_id"]. Yes, use return value directly. Similarly, locate returns ID directly.
+
+Let me adjust: use direct return values for locate, pick, place, rank_between, look_closer, open_drawer, holding, in_container. These skills return meaningful values. last_status is for receipts with macros_used.
+
+For rank_between:
+
+```python
+    rb = skills.rank_between('black bowl', 'plate', 'ramekin')
+    bowl = None
+    plate = None
+    if rb is not None:
+        if "status" in rb and rb["status"] == "accepted":
+            if "target_id" in rb:
+                bowl = rb["target_id"]
+            if "first_id" in rb:
+                plate = rb["first_id"]
+```
+
+But `rb` may not be a dict? The doc says "Only status accepted registers target_id..." so rb is a dict. Check `isinstance`? Not allowed. Use `if rb is not None and "status" in rb:` — `in` on dict works. But if rb is a string, `in` checks substring, risky. But probably dict. The examples in docs for other skills: locate returns ID or None. rank_between likely returns dict. I'll assume dict.
+
+Actually to be safe, check `if rb is not None: if "status" in rb and rb["status"] == 'accepted':` — if rb is a string, "status" in rb is False. Fine.
+
+Also plate could be from rb["first_id"] because plate is first_query. Good.
+
+If rb unavailable, fallback locate both.
+
+Now, for the bowl pick, kind 'rim'. "Bowl rim verification requires at least 15 mm of hand and measured object rise plus contact and support checks." lift_m=0.045 is 45 mm, above 15. Good.
+
+Place bowl on plate: place(bowl, plate). The plate may not have a "floor" measured; container_report for plate might say feasible. The task says place on plate. I'll use place with clearance_m=0.04, drop_gap_m=0.012.
+
+Potential issue: place may require container to be a basket. But the skill is generic "container". The plate is a support surface. The container_report measures "seen_floor, radius_m and counts['feasible']". For a plate, seen_floor might be the plate surface. Should work.
+
+Alternatively, use carry_segment(bowl, plate, segment='over') then open jaws? No open-jaws skill. place is the only way to release. So place.
+
+Now let's think about stages and progress. Our policies don't explicitly verify S1-S5, but the skills internally do. The evaluator counts consecutive measured prefix starting with S1. S1 is "Ground the named instance, spatial relation or ranked handle." That's locate/rank_between. S2 is "Reach measured contact pose on a checked path." That's pick/grasp_options. S3 is "Confirm grip and measured object lift" — pick returns True. S4 is "Measure destination support, clearance and safe pre-open view" — place internally checks. S5 is "Verify opened jaws, withdrawn hand and settled object in two observations" — place returns True and we might verify with in_container. To ensure S5, we could call in_container(bowl, plate) or for basket, in_container(aid, bid). That's passive and costs zero. Let's add verification after place.
+
+For object:
+```python
+    if placed:
+        ok = skills.in_container(aid, bid)
+```
+in_container returns True/False. That verifies release and withdrawal? "True confirms the registered release of that same object in that container after withdrawal." So it's S5-ish. Good to call.
+
+For long, after each place, call in_container. Or at the end verify both: `skills.in_container(aid, bid)` and `skills.in_container(tid, bid)`. Passive.
+
+For spatial, after place(bowl, plate), call in_container(bowl, plate)? Does in_container work for plate? It says "in_container(track_id, container_id)" — container could be plate? The doc: "True confirms the registered release of that same object in that container after withdrawal." For plate, maybe not registered as container. But it's a support surface. Might return False if plate not a container. But calling it costs zero, so harmless. However, false would break our conditional if we use it. We can just call and ignore.
+
+For S5 on drawer: open_drawer itself does post-release remeasure. No separate verification needed.
+
+Let's also consider S1 for drawer: open_drawer internally locates the middle handle. So it handles S1.
+
+Now about `last_status` and saving receipts. The instruction: "Save the receipt immediately: holding(), grasp_options() and container_report() each replace it. last_status() itself reads a copy." So after calling holding, grasp_options, container_report, we should save last_status to inspect. But our policies call pick/place which may internally call those. We just need to save after each action if we need macros_used. But we don't actually need macros_used for logic. We can just use return values.
+
+However, the task says "Use their measured return values." So we should base decisions on returns, not assume. Our conditionals use returns. Good.
+
+But we also need to "Save the receipt immediately" — maybe we should demonstrate saving. We can save after each skill call into a variable. But we can't store many. We can just use the return value.
+
+Let me refine each module with proper structure and comments (comments allowed? "One unannotated run function. Direct skills.method calls, local assignments, literal task_meta keys, subscripts, numbers, strings, bool/None, lists/tuples/dicts, if/elif/else, comparisons, and/or/not, + - * /. At most 3 nonnested for loops...". Comments are not mentioned but likely allowed as they are not syntax. I'll include minimal comments or none.)
+
+Need to be careful with `"result" in saved` — saved is dict. `in` works. `saved["result"]` subscript allowed.
+
+Also `task_meta["instruction"]` etc. allowed but not needed.
+
+Let's think about the "goal" task: "open the middle drawer of the cabinet". open_drawer takes no target name; it locates the middle handle internally. So the entire task is just open_drawer. Maybe we should first verify the drawer handle exists using candidates('middle drawer handle')? That's passive. Could help S1? But open_drawer does it. Extra calls cost zero only for passive queries. candidates is read-only, "without moving". So calling candidates is free. But might not help. Could use it to ensure visibility. But open_drawer internally locates. Keep it simple.
+
+Maybe for robustness, if open_drawer returns False, we could try `open_drawer(approach_m=0.06, trial_m=0.02, travel_m=0.19, pull_steps=6)`. But as discussed, macro budget. Let's estimate: open_drawer with pull_steps=6 might use: approach (1), grip (1), pull steps (6), release (1), withdraw (1), remeasure (1) = 11 macros. Budget max_macro_turns=15. A second call would exceed. So only one attempt should be made unless the first fails early (e.g., couldn't locate handle, uses 1 macro). But we can't know. To be safe, do one call with good parameters. Perhaps use pull_steps=5, travel_m=0.19, trial_m=0.02 to maximize success. But changing from defaults might be worse. Defaults are likely tuned. Use defaults.
+
+Actually, the doc: "open_drawer(approach_m=.052, trial_m=.016, travel_m=.180, pull_steps=None)". Defaults likely reasonable. Use default.
+
+But "travel_m is total extension from the initial reference; trial_m is the first pull." If travel_m=0.180, that's 18 cm, a lot for a drawer. Maybe the drawer only opens 15 cm. If travel_m too large, the pull might hit a stop and fail? The skill rechecks and might stop. Hmm. Defaults are probably safe. Use default.
+
+For object: pick lift_m default 0.032. But for a can, maybe 0.032 is fine. The doc says "pick ... lift_m the test lift". For bowl, need >=15mm. For can, default 32mm good. Use default lift_m for cans. For bowl, use 0.04.
+
+Let me also consider grasp_options. We could call grasp_options to check available grasps before pick, and choose a rank. That's passive but may be useful. "grasp_options(track_id, kind, approach_m=.055) : Passive list for a registered object and available hand. Rank is local to source_step; empty may be unavailable or no checked path." We can call it, check len>0, and use rank 0. But pick defaults to grasp_rank=0 anyway. Not necessary.
+
+For the bowl, grasp_options(bowl, 'rim') could confirm a checked path. Then pick with grasp_rank=0. Again optional.
+
+Given zero-demonstration seed, the simplest robust policy is best. Let's write clean code.
+
+One more thing: "A policy cannot read, write or promote a stage or an official score." So don't try to check stages.
+
+Let's also handle the case where locate returns None but look_closer also None. Then return saved (failure). That's fine.
+
+For long, what if first pick fails? Then we might still try second? If first pick fails, the hand may be uncertain. Better to abort and return. But we could still attempt second pick if the hand is open? We don't know. Safer to only continue if first pick succeeded. But if first pick fails, maybe the object is out of reach; trying second might also fail. Aborting is fine.
+
+Actually, we could attempt both picks independently: pick soup, if success place; then pick tomato, if success place. If soup pick fails, skip place and try tomato. That might waste a macro but could still complete partial. The task is both; partial is not success but progress. Let's keep sequential with conditionals.
+
+For spatial, if rank_between fails, fallback locate. If bowl pick fails, we could try `recover_grasp(bowl)` then retry pick? "recover_grasp(track_id) : Black bowl only. A different object returns False with zero motion. True means the grip was safely cleared. May spend turns. Possible unsupported suspension keeps the jaws guarded and returns False." So if pick fails, we can call recover_grasp(bowl) to clear. Then maybe retry pick with a different approach. But budget. Let's add a single retry with recover_grasp and grasp_rank=1.
+
+```python
+    picked = skills.pick(bowl, 'rim', lift_m=0.045)
+    saved = skills.last_status()
+    if not picked:
+        rec = skills.recover_grasp(bowl)
+        saved = skills.last_status()
+        if rec:
+            picked = skills.pick(bowl, 'rim', lift_m=0.05, grasp_rank=1)
+            saved = skills.last_status()
+```
+
+But if recover_grasp returns False due to unsupported suspension, we shouldn't retry. Only retry if rec is True. Good.
+
+For cans, no recover. But "can recovery is internal when safe" in pick. So pick may internally recover. We could still retry pick once with a different lift_m/grasp_rank. But if the hand is closed, pick might fail. Hmm.
+
+Maybe for object, if pick fails, try `pick(aid, 'can', lift_m=0.05, grasp_rank=1)` once. That's a second attempt. Let's include it.
+
+For long, similarly retry once per object? That may exceed budget. max_macro_turns 25; two objects with retries could be ~4 pick attempts + 2 places = 6 skill calls, each ~4-6 macros = 24-36. Might exceed. So keep one pick per object.
+
+Let's estimate macros per skill:
+- pick: approach, close, lift, maybe release (if fail) = ~3-4 macros.
+- place: approach, open, retreat, maybe survey = ~4-5 macros.
+- locate: passive? "Read visible detections without moving" — candidates is passive. locate is "Read the fixed camera" — likely passive, cost zero? It says "Passive queries cost zero." locate is a query, probably zero. But "look_closer ... may move the wrist and spend turns." So locate is free.
+- rank_between: read only, likely free.
+- in_container: read only, free.
+- holding: read only, free.
+
+So for long: pick soup (~4), place soup (~5), pick tomato (~4), place tomato (~5) = 18 macros. Within 25. A retry pick would add ~4, total 22. Still within 25. So one retry per pick might be okay. But if place fails and retries, that adds. Let's allow one retry for pick only if the first returns False, and one retry for place if first returns False. But multiple failures could exceed. Given seed, maybe one retry for the whole object? Hmm.
+
+Let's keep it simple: single attempt per skill call, but with well-chosen parameters. Maybe add a retry only for the most critical: pick for bowl (since rim grasp is tricky) and place.
+
+Actually, the evaluator's primary is native success at standard cutoff. We want to maximize success. Retries improve robustness but risk budget. Since max_macro_turns is 15 for object, and a pick+place is ~9 macros, we can afford one retry.
+
+For object: pick (4) + place (5) = 9. Retry pick (+4) = 13. Retry place (+5) = 18 > 15. So retry pick only. Or retry place only. Which is more likely to fail? Placing in basket is usually reliable if pick succeeded. Pick is the tricky part. So retry pick.
+
+For long: budget 25. Two objects. Each: pick (4) + place (5) = 9. Two = 18. One retry per object = +8 = 26 > 25. So maybe only retry pick for the first object? Or no retries. Actually max_macro_turns might be the number of top-level skill calls, not internal macros. If it's top-level calls, 25 is huge for 4 calls. Then retries are fine. Ambiguous. The phrase "max_macro_turns" with "Each arm/jaw command costs one macro and advances simulation" suggests macros are arm/jaw commands. And "max_macro_turns" could be the max number of macro actions the agent can take? That would be ~15 for goal, 25 for long. A single open_drawer with 5 pull steps might use 10 macros. So 15 is tight. For long, 25 for ~18 macros is tight. So avoid unnecessary retries.
+
+Given uncertainty, I'll avoid retries for long and object, except maybe a single retry for the bowl pick in spatial because it's the most failure-prone and spatial budget is 15? spatial max_macro_turns 15, standard_steps 220. A pick+place is ~9. One retry pick +4 = 13. Fits. So spatial can retry pick once.
+
+For object, budget 15, pick+place = 9. Retry pick +4 = 13. Fits. So object can retry pick once.
+
+For goal, budget 15, open_drawer ~10. No retry.
+
+For long, budget 25, two picks + two places = 18. No retry.
+
+But what if place fails? For object, if place fails, we could try place again with different clearance. But budget 15-9=6 left, a retry place ~5 fits. So object: retry pick once if fails; retry place once if fails? That would be 9+4+5=18 >15. So either retry pick or retry place, not both. We don't know which will fail. Maybe do: if pick fails, retry pick; if pick succeeds but place fails, retry place. Since only one of those paths will execute, budget is fine! Because if pick fails, we retry pick; if pick succeeds, we don't retry pick, and if place fails we retry place. So max path: pick (4) + place fail (5) + place retry (5) = 14. Or pick fail (4) + pick retry (4) + place (5) = 13. Both within 15. Great.
+
+So design with conditional retries on the failure path only, not both. That's efficient.
+
+For long, with two objects, we could do similar per object: if pick fails, retry pick; if pick succeeds and place fails, retry place. For two objects, worst case: object1 pick fail (4) + retry (4) + place (5) = 13; object2 same = 13; total 26 > 25. Slightly over. But if one object succeeds first try, total less. Worst case is rare. Could still be okay. Or skip retry for long. I'll include one retry per object but not both. Actually, to be safe with 25, maybe no retry for long. But robustness matters. Hmm.
+
+Let's compute more accurately. What are macros per pick/place? The doc doesn't specify. Could be fewer. Let's assume pick ~3 (move, close, lift) and place ~4 (move, open, retreat, verify). Then 2*(3+4)=14, plenty of room for retries. The max_macro_turns 25 is generous. So retries are fine. I'll include retries for long too, but limit to one retry per operation per object. That could be up to 2 objects * 2 operations * (3+4) = 28 worst case. Slightly over 25 but unlikely.
+
+Given it's a seed, I'll include modest retries to show recovery.
+
+Let me finalize the code for each.
+
+Also need to consider that `skills.locate` returns ID or None. `skills.look_closer` returns ID or None. Use them.
+
+For look_closer, side argument can be 'auto','left','right'. Default 'auto'. Fine.
+
+For locate, exclude param. Not needed.
+
+Now write the code carefully following syntax restrictions.
+
+Goal module:
+
+```python
+def run(api, skills, task_meta):
+    saved = None
+    r = skills.open_drawer()
+    saved = skills.last_status()
+    ok = False
+    if "result" in saved:
+        if saved["result"] == True:
+            ok = True
+    if not ok:
+        r2 = skills.open_drawer(approach_m=0.055, trial_m=0.022, travel_m=0.195, pull_steps=6)
+        saved = skills.last_status()
+    return saved
+```
+
+But this retries unconditionally if not ok. As discussed, could exceed budget. For goal, open_drawer with pull_steps=6 is ~11 macros; two calls could be 22 > 15. So don't retry. Let's just do one call. Maybe with slightly stronger parameters? Use defaults.
+
+```python
+def run(api, skills, task_meta):
+    r = skills.open_drawer()
+    saved = skills.last_status()
+    return saved
+```
+
+That's the simplest. But does it "attempt the instructed physical task"? Yes. It uses the public interface. It doesn't use measured return values beyond returning them. The task says "Use their measured return values." Returning saved is using it. But maybe we should check and maybe reattempt if there's a clear failure? Given budget, I'll keep single call. However, the seed should be a bit more elaborate to show S1-S5? The skills do it.
+
+Maybe we can add a passive check before: `candidates('middle drawer handle')` to ensure visibility. That costs zero. If empty, maybe we could try `candidates('drawer handle')`. But open_drawer handles it.
+
+I'll keep goal simple with one open_drawer call and save receipt.
+
+Object module:
+
+```python
+def run(api, skills, task_meta):
+    aid = skills.locate('alphabet soup')
+    if aid is None:
+        aid = skills.look_closer('alphabet soup')
+    bid = skills.locate('basket')
+    saved = skills.last_status()
+    if aid is None or bid is None:
+        return saved
+
+    picked = skills.pick(aid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    if picked == False:
+        picked = skills.pick(aid, 'can', lift_m=0.05, grasp_rank=1)
+        saved = skills.last_status()
+
+    if picked == True:
+        placed = skills.place(aid, bid, clearance_m=0.04, drop_gap_m=0.016)
+        saved = skills.last_status()
+        if placed == False:
+            placed = skills.place(aid, bid, clearance_m=0.055, drop_gap_m=0.02)
+            saved = skills.last_status()
+        if placed == True:
+            ok = skills.in_container(aid, bid)
+            saved = skills.last_status()
+    return saved
+```
+
+But `picked` could be None? pick returns bool per doc. Use `if picked:` instead of `== True`. But if picked is None, `if picked:` treats None as False, which would trigger retry on unknown. Better to check explicitly: `if picked is True:`. `is` allowed? To be safe, `if picked == True:`. But `None == True` is False. So `if picked == True:` only proceeds on True. For retry, `if picked == False:` triggers on False only, not None. Good. But if pick returns None due to unknown, we skip retry and skip place, returning saved. That's safe. The doc says pick returns True/False. So fine.
+
+However, after first pick fails, the hand may be closed. Second pick might fail because the hand isn't empty. The doc: "False may follow closure; can recovery is internal when safe." So the second pick will attempt recovery internally. Good.
+
+But if first pick returns False due to no grasp, second pick with grasp_rank=1 might help.
+
+For place retry: if first place returns False, it "may leave a held object". So second place would attempt from held state. Probably okay.
+
+Now, `skills.in_container` is read-only and returns bool. We call it but ignore return. Fine.
+
+Long module:
+
+```python
+def run(api, skills, task_meta):
+    aid = skills.locate('alphabet soup')
+    if aid is None:
+        aid = skills.look_closer('alphabet soup')
+    tid = skills.locate('tomato sauce')
+    if tid is None:
+        tid = skills.look_closer('tomato sauce')
+    bid = skills.locate('basket')
+    saved = skills.last_status()
+    if aid is None or tid is None or bid is None:
+        return saved
+
+    # first item
+    p1 = skills.pick(aid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    if p1 == False:
+        p1 = skills.pick(aid, 'can', lift_m=0.05, grasp_rank=1)
+        saved = skills.last_status()
+    if p1 == True:
+        pl1 = skills.place(aid, bid, reserve_slot=True, clearance_m=0.04)
+        saved = skills.last_status()
+        if pl1 == False:
+            pl1 = skills.place(aid, bid, reserve_slot=True, clearance_m=0.055)
+            saved = skills.last_status()
+
+    # second item
+    p2 = skills.pick(tid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    if p2 == False:
+        p2 = skills.pick(tid, 'can', lift_m=0.05, grasp_rank=1)
+        saved = skills.last_status()
+    if p2 == True:
+        pl2 = skills.place(tid, bid, avoid=(aid,), reserve_slot=False, clearance_m=0.04)
+        saved = skills.last_status()
+        if pl2 == False:
+            pl2 = skills.place(tid, bid, avoid=(aid,), reserve_slot=False, clearance_m=0.055)
+            saved = skills.last_status()
+
+    return saved
+```
+
+But what if first place fails and leaves item held? Then second pick would attempt with closed hand, fail. We could check holding(aid) before second pick. If still holding, we shouldn't pick second. But that's complex. Maybe after first place attempt, check `skills.holding(aid)`. If True, it's still held; we can't pick second. Then we should try place again. Our retry place handles that. If after retry still held, abort. Then we can't complete both. But that's a failure mode.
+
+We can add: after placing first, if `skills.holding(aid)` is True, try one more place? But budget. Let's keep as is.
+
+Actually, a cleaner approach: after first place, verify with `in_container(aid, bid)`. If not in container, and holding(aid) is True, we might attempt place again. But the retry already does that if pl1 == False. If pl1 returns True but in_container returns False (unknown), we might proceed to second pick while still holding. That's bad. To be safe, after place, check holding(aid). If True, do not proceed to second pick; maybe try place again. But place returned True supposedly confirms release. So if True, holding should be False. Trust it.
+
+Spatial module:
+
+```python
+def run(api, skills, task_meta):
+    rb = skills.rank_between('black bowl', 'plate', 'ramekin')
+    saved = skills.last_status()
+    bowl = None
+    plate = None
+    if rb is not None:
+        if "status" in rb and rb["status"] == 'accepted':
+            if "target_id" in rb:
+                bowl = rb["target_id"]
+            if "first_id" in rb:
+                plate = rb["first_id"]
+    if bowl is None:
+        bowl = skills.locate('black bowl')
+    if plate is None:
+        plate = skills.locate('plate')
+    saved = skills.last_status()
+    if bowl is None or plate is None:
+        return saved
+
+    picked = skills.pick(bowl, 'rim', lift_m=0.045)
+    saved = skills.last_status()
+    if picked == False:
+        rec = skills.recover_grasp(bowl)
+        saved = skills.last_status()
+        if rec == True:
+            picked = skills.pick(bowl, 'rim', lift_m=0.05, grasp_rank=1)
+            saved = skills.last_status()
+
+    if picked == True:
+        placed = skills.place(bowl, plate, clearance_m=0.04, drop_gap_m=0.012)
+        saved = skills.last_status()
+        if placed == False:
+            placed = skills.place(bowl, plate, clearance_m=0.06, drop_gap_m=0.018)
+            saved = skills.last_status()
+        if placed == True:
+            ok = skills.in_container(bowl, plate)
+            saved = skills.last_status()
+    return saved
+```
+
+Wait: `in_container(bowl, plate)` — plate as container. Might be invalid but read-only. If it raises? Skills likely return False rather than raise. Fine.
+
+Now, about `rb` being a dict. If rank_between returns something else, `"status" in rb` could be problematic if rb is an int. But doc says returns dict-like. Use `if rb is not None and "status" in rb:` — if rb is int, `in` raises TypeError. But rank_between returns status, so it's probably a dict. To be safe, we can check `if rb is not None:` then `if "status" in rb:` — if it's not a dict, the `in` check on a non-container raises. But Python `in` on int raises TypeError. Since we can't use try/except, we rely on the documented return type. The doc: "Only status accepted registers target_id, first_id and second_id." That implies a dict with status. I'll assume dict.
+
+Alternative: use `skills.last_status()` after rank_between. The receipt's "result" might be the dict. But then we have `saved["result"]["status"]`. That's more nested and might not exist. Direct return is better.
+
+For locate, it returns ID string or None. Good.
+
+Now, check syntax restrictions: "At most 3 nonnested for loops (literal sequence or range of integer literals, max 12 iterations)". We don't use any for loops. Good. "A top-level numeric literal counter may +=/-= a numeric literal." We don't use counters. "Forbidden: imports, access to api, aliases, arbitrary attributes, .get/.append/.items, comprehensions, unpacking, exceptions, while, nested functions, files, network." We don't use any. We use `in` on dicts, which is allowed? `in` is a comparison operator, allowed. `rb["status"]` subscript allowed. `is None` allowed? "comparisons" includes `is`? The syntax says "comparisons, and/or/not". Usually `is` is a comparison operator. To be safe, use `== None`? But `== None` is allowed too. However `is None` is idiomatic. The allowed list includes `bool/None`, so comparing to None is fine. I'll use `is None` and `is True`? The doc says "comparisons". I'll use `== None` and `== True` to be safe, since `==` is explicitly a comparison. Actually `is` might not be allowed. Let's use `== None`. But `None == None` is True. So `if bowl == None:` works. For booleans, `if picked == True:` and `if picked == False:`.
+
+But `picked == False` when picked is None evaluates False, good. `picked == True` when None evaluates False, good.
+
+Also `rb is not None` -> `rb != None`. But `!=` is a comparison. Use `if rb != None:`. But if rb is a dict, `rb != None` is True. Good.
+
+Now, `"result" in saved` — saved is dict. Good.
+
+Let me also consider: `saved = skills.last_status()` — last_status returns a copy of the last recorded skill receipt. After calling locate (passive), does it replace the receipt? The doc: "holding(), grasp_options() and container_report() each replace it." It doesn't mention locate replacing. It says "last_status() itself reads a copy." locate is a query; does it record a receipt? Possibly. But we call saved after locate in object module before pick. That saved may be from locate or from previous. Doesn't matter.
+
+Actually, in object module:
+```python
+    bid = skills.locate('basket')
+    saved = skills.last_status()
+    if aid is None or bid is None:
+        return saved
+```
+If locate is passive, last_status may be from the last active skill or None. Fine.
+
+Now, one more thing: the task says "Each module must attempt the instructed physical task using the public interface." Our modules do. "No example policies, demonstrations, episode outcomes, or start IDs are supplied." So we start from scratch. We use locate/rank_between to ground.
+
+For the drawer, open_drawer internally locates. Good.
+
+Let's also consider whether to use `candidates` for grounding. Not needed.
+
+Potential improvement for goal: before open_drawer, maybe check `candidates('middle drawer handle')` to see if visible. If empty, open_drawer will fail. But no alternative. Keep.
+
+Now, the JSON output must contain "modules" with keys "goal","long","object","spatial". Optionally "diagnosis" and "shared_helper". We don't need shared_helper. We can include a diagnosis text. The example shows diagnosis optional. I'll include a brief diagnosis.
+
+Need to ensure each source is a complete Python source with `def run(api, skills, task_meta):` and proper indentation.
+
+Let's finalize the code strings.
+
+Goal:
+
+```python
+def run(api, skills, task_meta):
+    r = skills.open_drawer()
+    saved = skills.last_status()
+    return saved
+```
+
+But does this "use their measured return values"? It returns the receipt. Maybe we should inspect and possibly do a second attempt if clearly failed? Given budget, no. But maybe we can attempt with `pull_steps` based on `task_meta["max_macro_turns"]`? Not needed.
+
+Actually, the seed should be a reasonable policy. A single open_drawer call is a valid policy. It attempts the task. The open_drawer skill handles S1-S5 internally. So it's fine.
+
+However, "Native success can interrupt a running skill before a receipt or S5 verification." So if the simulator awards success mid-skill, our subsequent code won't run. That's fine.
+
+Let me reconsider goal: maybe open_drawer might fail due to not finding handle. Could we try `open_drawer(approach_m=0.06)`? The default is 0.052. If the handle is further, approach fails. But we don't know. A second attempt with different approach could help, but budget. Since standard_steps=300, maybe max_macro_turns=15 is the number of top-level calls, not internal macros. If so, a second attempt is fine. The phrase "max_macro_turns" with "turns" suggests agent turns (skill calls). "Each arm/jaw command costs one macro and advances simulation" — that's about simulation steps, not agent turns. Hmm. Let's parse: "Each arm/jaw command costs one macro and advances simulation." So a macro is an arm/jaw command. "max_macro_turns": maybe the max number of macro commands the agent can issue? In many robot benchmarks, the agent issues macro actions, each of which might be a skill call that internally executes several arm commands. But here the skills themselves consume macros (receipt has macros_used). The agent calls skills; each skill call may use several macros. The agent's "macro turns" might be the number of skill calls. 15 for goal, 25 for long. That makes sense: goal needs ~1-2 skill calls, long needs ~4-6. So 15/25 is the agent's action budget (number of skill invocations). If so, we have plenty of room for retries. The internal macros_used are for simulation step tracking, but max_macro_turns limits agent actions, not internal macros? The name "macro_turns" suggests turns at the macro level (skill calls). So retries are fine!
+
+Let's look at the budget: goal standard_steps 300, extended 450. max_macro_turns 15. object standard_steps 280, max_macro_turns 15. spatial standard_steps 220, max_macro_turns 15. long standard_steps 520, max_macro_turns 25. If max_macro_turns were internal arm commands, 15 for goal is plausible (open_drawer ~10). For object, 15 for pick+place (~9) plausible. For long, 25 for two objects (~18) plausible. Both interpretations are plausible. Retries might still fit if internal commands are fewer than estimated. E.g., pick might be 3 macros, place 4. Then object retry both = 3+3+4+4=14, fits in 15. Long retry both per object = 2*(3+3+4+4)=28 >25. Slightly over. So for long, avoid double retries.
+
+Given ambiguity, I'll include retries but keep them limited. For long, I'll include one retry per pick/place but maybe skip place retry if pick retry was used? Complex. Simpler: for long, do one attempt per operation, no retries. That's safest for budget. For object and spatial, include one retry per operation.
+
+Actually, to maximize native success, retries help. Since standard_steps are generous (280 for object), internal macros likely not the limiting factor. I'll include retries for all, but for long maybe only retry pick once per object and place once per object, accepting possible budget overrun. The evaluator might penalize overrun by stopping? Better not to overrun. Let's be conservative for long: no retries, but use slightly better parameters (lift_m=0.04, clearance_m=0.04). Or retry only if the first returns False, which is a failure path; if the first succeeds, no extra cost. In the worst case of multiple failures, overrun. But failures are less likely. I'll include retries for long too, because a failed attempt without retry guarantees failure for that object. A retry might recover. Overrun risk is only if many things fail. I'll include one retry per operation per object. It's a seed; robustness matters.
+
+Wait, but if the first pick fails, the hand may be closed, and a second pick might fail too and consume macros. If the first pick fails due to object out of reach, retry won't help. But if it fails due to grasp pose, retry with different rank helps. So worth it.
+
+Let's finalize with retries.
+
+Now, check the use of `saved`. We assign saved multiple times; that's fine.
+
+One more consideration: `skills.last_status()` returns a dict. We check `"result" in saved`. For goal, open_drawer's receipt may not have "result"? It probably does. If not, we ignore. Fine.
+
+Let's write the final code strings.
+
+Goal:
+
+```python
+def run(api, skills, task_meta):
+    r = skills.open_drawer()
+    saved = skills.last_status()
+    ok = False
+    if "result" in saved:
+        if saved["result"] == True:
+            ok = True
+    if not ok:
+        r2 = skills.open_drawer(approach_m=0.06, trial_m=0.022, travel_m=0.19, pull_steps=6)
+        saved = skills.last_status()
+    return saved
+```
+
+This retries if not ok. If first succeeded, ok=True, no retry. If first failed, retry with larger approach and pull. This is reasonable. If the first failed due to partial extension, retry might finish. If first failed due to no handle, retry also fails. Budget: two open_drawer calls. If each ~10 macros, 20 > 15. But if max_macro_turns is agent turns, 2 <=15. Hmm. I'm torn. The instruction explicitly says "max_macro_turns": 15. The skills' receipts have "macros_used" and "macros_remaining". That strongly suggests the budget is counted in the same macros as macros_used. Because the receipt reports macros_used and macros_remaining. The agent can't read macros_remaining? The instruction says "Save the receipt immediately... last_status()... Check keys before access." So the agent can read macros_remaining. That means the budget is in macros, and the agent can monitor it. "Each arm/jaw command costs one macro and advances simulation." So max_macro_turns is the number of macro commands (arm/jaw) allowed. Thus, for goal, 15 macros total. A single open_drawer with pull_steps=6 might use: approach (1), close (1), 6 pulls (6), release (1), withdraw (1), remeasure (1) = 11. A second call would exceed 15. So no retry for goal. Good catch.
+
+Thus, we must be very frugal. Let's compute macros per skill more carefully.
+
+- open_drawer with default pull_steps=None: maybe default 4. Approach (1), close (1), trial pull (1), then travel in steps? "trial_m is the first pull" and travel_m total extension. pull_steps optional. If None, it might use a default number of steps. Could be 4-5. Plus release (1), withdraw (1), remeasure (1). Total ~9-10. Fits in 15. No room for retry.
+
+- pick: approach (1), close (1), lift (1) = 3. If it fails, it might open jaws (1) = 4. So pick ~3-4.
+
+- place: approach (1), open (1), retreat (1), maybe survey (1) = 3-4. If pre-open failure, maybe more.
+
+- carry_segment: could be used instead of place? No.
+
+For object: budget 15. pick (4) + place (4) = 8. Leaves 7 for one retry of pick (4) or place (4). So one retry is possible. Good.
+
+For long: budget 25. Two picks + two places = 8*2=16. Leaves 9 for one retry (4). But two retries (8) would be 24, still within 25! Actually 16+8=24 <=25. So two retries possible. Three retries = 28 >25. So we can afford one retry per object, or one retry for pick and one for place across both objects. Let's allow one retry per operation per object? That's up to 4 retries (16 extra) -> 32 >25. So limit.
+
+A good strategy: for each object, if pick fails, retry pick once (cost +4). If pick succeeds but place fails, retry place once (+4). Since only one failure path per object executes, total retries <=2 (one per object). Total macros <= 16 + 8 = 24. Fits in 25. Great.
+
+For object: single object, so one retry path. Fits.
+
+For spatial: budget 15. pick (4) + place (4) = 8. Plus recover_grasp maybe (1-2) + retry pick (4) = 14. Fits. If place fails, retry place (4) = 12. Fits.
+
+For goal: budget 15. No retry. But maybe we can adjust parameters to maximize first-attempt success. Use default. Maybe pull_steps=5, travel_m=0.185. Hmm. The default is likely tuned. Use default. If default fails, we can't retry. But maybe we can first do a passive check to ensure handle visible? Not needed.
+
+Actually, open_drawer may use fewer macros than 10. If it uses 6, we could retry. But we don't know. To be safe, no retry.
+
+Alternatively, we could call open_drawer with `pull_steps=3` to save macros, then if failed, retry with more. But if it fails due to insufficient pull, retry costs more. Hmm.
+
+I'll keep goal single call with defaults. The seed is a starting point; evaluation runs separately.
+
+Now, let's ensure the code uses `saved` correctly and doesn't reference undefined vars.
+
+Goal final:
+
+```python
+def run(api, skills, task_meta):
+    r = skills.open_drawer()
+    saved = skills.last_status()
+    return saved
+```
+
+This is minimal. But does it "attempt the instructed physical task"? Yes.
+
+Maybe add a passive `candidates('middle drawer handle')` before? Not necessary.
+
+Object final:
+
+```python
+def run(api, skills, task_meta):
+    aid = skills.locate('alphabet soup')
+    if aid == None:
+        aid = skills.look_closer('alphabet soup')
+    bid = skills.locate('basket')
+    saved = skills.last_status()
+    if aid == None or bid == None:
+        return saved
+
+    picked = skills.pick(aid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    if picked == False:
+        picked = skills.pick(aid, 'can', lift_m=0.05, grasp_rank=1)
+        saved = skills.last_status()
+
+    if picked == True:
+        placed = skills.place(aid, bid, clearance_m=0.04, drop_gap_m=0.016)
+        saved = skills.last_status()
+        if placed == False:
+            placed = skills.place(aid, bid, clearance_m=0.055, drop_gap_m=0.02)
+            saved = skills.last_status()
+        if placed == True:
+            ok = skills.in_container(aid, bid)
+            saved = skills.last_status()
+    return saved
+```
+
+Check: `if picked == False:` when picked is None, `None == False` is False, so no retry. Good. `if picked == True:` when None, False, skip place. Good.
+
+Long final:
+
+```python
+def run(api, skills, task_meta):
+    aid = skills.locate('alphabet soup')
+    if aid == None:
+        aid = skills.look_closer('alphabet soup')
+    tid = skills.locate('tomato sauce')
+    if tid == None:
+        tid = skills.look_closer('tomato sauce')
+    bid = skills.locate('basket')
+    saved = skills.last_status()
+    if aid == None or tid == None or bid == None:
+        return saved
+
+    p1 = skills.pick(aid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    if p1 == False:
+        p1 = skills.pick(aid, 'can', lift_m=0.05, grasp_rank=1)
+        saved = skills.last_status()
+    if p1 == True:
+        pl1 = skills.place(aid, bid, reserve_slot=True, clearance_m=0.04)
+        saved = skills.last_status()
+        if pl1 == False:
+            pl1 = skills.place(aid, bid, reserve_slot=True, clearance_m=0.055)
+            saved = skills.last_status()
+
+    p2 = skills.pick(tid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    if p2 == False:
+        p2 = skills.pick(tid, 'can', lift_m=0.05, grasp_rank=1)
+        saved = skills.last_status()
+    if p2 == True:
+        pl2 = skills.place(tid, bid, avoid=(aid,), reserve_slot=False, clearance_m=0.04)
+        saved = skills.last_status()
+        if pl2 == False:
+            pl2 = skills.place(tid, bid, avoid=(aid,), reserve_slot=False, clearance_m=0.055)
+            saved = skills.last_status()
+    return saved
+```
+
+Spatial final:
+
+```python
+def run(api, skills, task_meta):
+    rb = skills.rank_between('black bowl', 'plate', 'ramekin')
+    saved = skills.last_status()
+    bowl = None
+    plate = None
+    if rb != None:
+        if "status" in rb and rb["status"] == 'accepted':
+            if "target_id" in rb:
+                bowl = rb["target_id"]
+            if "first_id" in rb:
+                plate = rb["first_id"]
+    if bowl == None:
+        bowl = skills.locate('black bowl')
+    if plate == None:
+        plate = skills.locate('plate')
+    saved = skills.last_status()
+    if bowl == None or plate == None:
+        return saved
+
+    picked = skills.pick(bowl, 'rim', lift_m=0.045)
+    saved = skills.last_status()
+    if picked == False:
+        rec = skills.recover_grasp(bowl)
+        saved = skills.last_status()
+        if rec == True:
+            picked = skills.pick(bowl, 'rim', lift_m=0.05, grasp_rank=1)
+            saved = skills.last_status()
+
+    if picked == True:
+        placed = skills.place(bowl, plate, clearance_m=0.04, drop_gap_m=0.012)
+        saved = skills.last_status()
+        if placed == False:
+            placed = skills.place(bowl, plate, clearance_m=0.06, drop_gap_m=0.018)
+            saved = skills.last_status()
+        if placed == True:
+            ok = skills.in_container(bowl, plate)
+            saved = skills.last_status()
+    return saved
+```
+
+Now, check that `rb != None` works. If rb is a dict, `!= None` is True. If rb is None, False. Good.
+
+`"status" in rb` — if rb is a dict, works. If rb is a string, works. If rb is an int, raises. But rank_between returns dict per doc.
+
+Also, `rb["status"] == 'accepted'` — the doc says "Only status accepted registers...". Good.
+
+But wait: the doc says "rank_between(target_query, first_query, second_query) : Read only. Jointly rank three distinct objects. Only status accepted registers target_id, first_id and second_id. ambiguous/unavailable means unresolved. candidates and margin describe hypotheses." So the return is a dict with status, and when accepted, target_id, first_id, second_id. So our usage is correct.
+
+One issue: `saved = skills.last_status()` after `rank_between` — rank_between is read-only and may not create a receipt? It might. But we overwrite saved later anyway. It's fine.
+
+Another issue: `skills.locate('basket')` — basket is a container. locate returns ID. Good.
+
+Now, what about `look_closer` side? Default 'auto' fine. But if the object is not visible from auto, it may fail. Could try side='left' then 'right'? That costs turns. We have budget. For object, budget 15, we used retries. Adding side attempts could exceed. Keep default.
+
+For long, budget 25, maybe try side. Not necessary.
+
+Now, the task "put both the alphabet soup and the tomato sauce in the basket" — order doesn't matter. We place soup first with reserve_slot=True, then tomato with avoid=(aid,). Good.
+
+For spatial, "pick up the black bowl between the plate and the ramekin and place it on the plate". We use rank_between to ground the bowl relative to plate and ramekin. If accepted, we get bowl and plate. If not, we fallback to locate. Good.
+
+One more thing: `skills.place(bowl, plate)` — plate as container. The place doc: "Move a confirmed payload to a grounded container." A plate is a surface, not a container. But the task says place on plate. There might be a specific skill for placing on a plate? Only `place`. So use it. The `container_report` for plate might return seen_floor. It should work.
+
+If `place` with plate fails because plate isn't a container, we could try `carry_segment(bowl, plate, segment='over')` then what? We can't open jaws. There's no open_jaw skill except `place` does opening. So `place` is the only option.
+
+Maybe `place` can accept any support surface. I'll trust it.
+
+Now, let's ensure no forbidden syntax. We use `== None`, `== True`, `== False`, `!= None`. These are comparisons. `in` is allowed. Subscripts allowed. Local assignments allowed. `if/elif/else` allowed. `and/or/not` allowed. No loops. No imports. No .get. Good.
+
+We use `(aid,)` tuple literal. Allowed.
+
+We use `skills.place(aid, bid, reserve_slot=True, clearance_m=0.04)` — keyword arguments allowed? The syntax says "Direct skills.method calls, local assignments, literal task_meta keys, subscripts, numbers, strings, bool/None, lists/tuples/dicts, if/elif/else, comparisons, and/or/not, + - * /." It doesn't explicitly forbid keyword arguments. The examples in the interface show `skills.pick(track_id, kind, approach_m=.055, ...)`. So keyword arguments are fine.
+
+We use `saved["result"]` only in goal, which we removed. In goal final, we just return saved. No need to check result. But maybe we should use measured return? `r` is the return value. We can return it? The run function's return value probably doesn't matter. But we can `return saved`. That's fine.
+
+Actually, for goal, should we use `r`? We can check if `r == False` and maybe do something? But no retry. We can just ignore `r`. Or we can return `r`? The evaluator only checks simulator success. Returning saved is okay.
+
+But "Use their measured return values." We do in object/long/spatial. In goal, we could check `r` and if False, maybe try a different approach? But budget. We could at least check `skills.holding()`? Not relevant. I'll leave goal returning saved. Maybe add a check that if `r == False`, we attempt `open_drawer(trial_m=0.02)` but that would exceed. Hmm.
+
+Maybe open_drawer uses fewer macros. Let's estimate: The doc says "open_drawer(approach_m=.052, trial_m=.016, travel_m=.180, pull_steps=None) : Approach the middle handle, pull, release, withdraw and remeasure." Approach (1), pull (trial + travel, maybe 1 command if continuous? "pull_steps" suggests discrete steps. If pull_steps=None, maybe it defaults to a number. Could be 4. So pull = 4-5 macros. Release (1), withdraw (1), remeasure (1). Total ~8-9. Budget 15 leaves 6-7. A second attempt would add ~8, total ~16-17. Slightly over. But if the first attempt fails early (e.g., can't locate handle), it may use only 1-2 macros. Then a second attempt fits. We could conditionally retry only if the first attempt used few macros. We can read `saved["macros_used"]`. If macros_used < 8, we have room. Let's implement that.
+
+Goal robust:
+
+```python
+def run(api, skills, task_meta):
+    r = skills.open_drawer()
+    saved = skills.last_status()
+    used = 0
+    if "macros_used" in saved:
+        used = saved["macros_used"]
+    ok = False
+    if "result" in saved:
+        if saved["result"] == True:
+            ok = True
+    if not ok and used < 8:
+        r2 = skills.open_drawer(approach_m=0.06, trial_m=0.022, travel_m=0.19, pull_steps=6)
+        saved = skills.last_status()
+    return saved
+```
+
+This uses macros_used to decide. If the first attempt used fewer than 8 macros, we have room for a second. Max remaining = 15 - used. If used=7, remaining=8, a second attempt might use 8. Could be tight but okay. If used<8, second attempt might fit. If used>=8, no retry. This is smart. Let's include it. It uses the receipt's macros_used, which is a measured return value. Good.
+
+But `used = saved["macros_used"]` — assume numeric. If None, `used < 8` would raise TypeError. Check `if "macros_used" in saved and saved["macros_used"] != None: used = saved["macros_used"]`. Then `if used < 8:` works if used is int. If not int, skip. Let's add type check? Can't use isinstance? It's not forbidden but not in builtins list. The builtins list: ["abs","bool","float","int","len","max","min","range","round"]. `isinstance` not allowed. So trust it's numeric.
+
+```python
+    used = 0
+    if "macros_used" in saved:
+        if saved["macros_used"] != None:
+            used = saved["macros_used"]
+```
+
+Then `if not ok and used < 8:`. If used is float, `<` works. Good.
+
+This is better.
+
+Similarly for object/long/spatial, we could monitor macros_used to avoid overrun. But our retries are conditional on failure, and a failure path likely used some macros. We can check remaining before retry. Let's add a helper pattern: after a failed pick, check `macros_remaining` before retrying. The receipt has "macros_remaining". We can read it.
+
+For object:
+
+```python
+    picked = skills.pick(aid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    rem = 0
+    if "macros_remaining" in saved:
+        if saved["macros_remaining"] != None:
+            rem = saved["macros_remaining"]
+    if picked == False and rem > 5:
+        picked = skills.pick(...)
+```
+
+But `rem` from the receipt after pick: macros_remaining is how many macros left in the budget? Yes, "macros_remaining". So if >5, we can afford a retry. This is robust. Let's implement for all retries.
+
+But careful: `macros_remaining` might be absent or null. Default 0 means no retry. That's safe.
+
+For long, after each pick/place, check remaining before retry. But there are two objects; we want to save budget for the second object. So for the first object, if pick fails, retrying might consume budget needed for second object. But if we don't retry, we definitely fail first object. Retrying might succeed and leave enough for second. Hard to know. We can require rem > 8 before retry for first object, to ensure enough for second object (pick+place ~8). For second object, require rem > 4. Let's implement.
+
+Given complexity, maybe keep retries simple without remaining checks for long. But we can add a check.
+
+Let's write the code with `rem` checks.
+
+Object final v2:
+
+```python
+def run(api, skills, task_meta):
+    aid = skills.locate('alphabet soup')
+    if aid == None:
+        aid = skills.look_closer('alphabet soup')
+    bid = skills.locate('basket')
+    saved = skills.last_status()
+    if aid == None or bid == None:
+        return saved
+    picked = skills.pick(aid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    rem = 0
+    if "macros_remaining" in saved:
+        if saved["macros_remaining"] != None:
+            rem = saved["macros_remaining"]
+    if picked == False and rem > 5:
+        picked = skills.pick(aid, 'can', lift_m=0.05, grasp_rank=1)
+        saved = skills.last_status()
+        rem = 0
+        if "macros_remaining" in saved:
+            if saved["macros_remaining"] != None:
+                rem = saved["macros_remaining"]
+    if picked == True:
+        placed = skills.place(aid, bid, clearance_m=0.04, drop_gap_m=0.016)
+        saved = skills.last_status()
+        rem = 0
+        if "macros_remaining" in saved:
+            if saved["macros_remaining"] != None:
+                rem = saved["macros_remaining"]
+        if placed == False and rem > 5:
+            placed = skills.place(aid, bid, clearance_m=0.055, drop_gap_m=0.02)
+            saved = skills.last_status()
+        if placed == True:
+            ok = skills.in_container(aid, bid)
+            saved = skills.last_status()
+    return saved
+```
+
+This is getting verbose but okay. We can simplify by not re-reading rem after retry, since we only need rem before retry. After a retry, we don't retry again. So:
+
+```python
+    picked = skills.pick(aid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    rem = 0
+    if "macros_remaining" in saved:
+        if saved["macros_remaining"] != None:
+            rem = saved["macros_remaining"]
+    if picked == False and rem > 5:
+        picked = skills.pick(aid, 'can', lift_m=0.05, grasp_rank=1)
+        saved = skills.last_status()
+    if picked == True:
+        placed = skills.place(aid, bid, clearance_m=0.04, drop_gap_m=0.016)
+        saved = skills.last_status()
+        rem = 0
+        if "macros_remaining" in saved:
+            if saved["macros_remaining"] != None:
+                rem = saved["macros_remaining"]
+        if placed == False and rem > 5:
+            placed = skills.place(aid, bid, clearance_m=0.055, drop_gap_m=0.02)
+            saved = skills.last_status()
+        if placed == True:
+            ok = skills.in_container(aid, bid)
+            saved = skills.last_status()
+    return saved
+```
+
+No need to update rem after retry because no further conditional depends on it. Good.
+
+For long, we need to manage budget across two objects. Let's write:
+
+```python
+def run(api, skills, task_meta):
+    aid = skills.locate('alphabet soup')
+    if aid == None:
+        aid = skills.look_closer('alphabet soup')
+    tid = skills.locate('tomato sauce')
+    if tid == None:
+        tid = skills.look_closer('tomato sauce')
+    bid = skills.locate('basket')
+    saved = skills.last_status()
+    if aid == None or tid == None or bid == None:
+        return saved
+
+    # first object: soup
+    p1 = skills.pick(aid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    rem = 0
+    if "macros_remaining" in saved:
+        if saved["macros_remaining"] != None:
+            rem = saved["macros_remaining"]
+    if p1 == False and rem > 8:
+        p1 = skills.pick(aid, 'can', lift_m=0.05, grasp_rank=1)
+        saved = skills.last_status()
+    if p1 == True:
+        pl1 = skills.place(aid, bid, reserve_slot=True, clearance_m=0.04)
+        saved = skills.last_status()
+        rem = 0
+        if "macros_remaining" in saved:
+            if saved["macros_remaining"] != None:
+                rem = saved["macros_remaining"]
+        if pl1 == False and rem > 8:
+            pl1 = skills.place(aid, bid, reserve_slot=True, clearance_m=0.055)
+            saved = skills.last_status()
+
+    # second object: tomato sauce
+    p2 = skills.pick(tid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    rem = 0
+    if "macros_remaining" in saved:
+        if saved["macros_remaining"] != None:
+            rem = saved["macros_remaining"]
+    if p2 == False and rem > 5:
+        p2 = skills.pick(tid, 'can', lift_m=0.05, grasp_rank=1)
+        saved = skills.last_status()
+    if p2 == True:
+        pl2 = skills.place(tid, bid, avoid=(aid,), reserve_slot=False, clearance_m=0.04)
+        saved = skills.last_status()
+        rem = 0
+        if "macros_remaining" in saved:
+            if saved["macros_remaining"] != None:
+                rem = saved["macros_remaining"]
+        if pl2 == False and rem > 5:
+            pl2 = skills.place(tid, bid, avoid=(aid,), reserve_slot=False, clearance_m=0.055)
+            saved = skills.last_status()
+    return saved
+```
+
+Thresholds: for first object retry, require rem > 8 to leave enough for second object (pick+place ~8). For second object, require rem > 5. If first pick fails and rem <=8, we skip retry and then proceed to second object (since p1 != True, skip place). Then we attempt second object. That's good: we conserve budget for the second object. So the first object is abandoned if retry not affordable. This maximizes chance of at least one object, and maybe both if first succeeds.
+
+But if first pick succeeds and first place fails, and rem >8, we retry place. That consumes more, but if successful, we still need budget for second object. If rem after first place is, say, 17 (25-8), >8, retry place uses ~4, rem 13, enough for second (8). Good.
+
+If first pick fails and rem = 10, we retry pick (cost ~4), rem 6, then place (cost ~4), rem 2, then second pick fails due to no budget. So we complete first object only. That's better than nothing.
+
+If first pick fails and rem = 7, we skip retry, p1 not True, so no place. Then second object: p2 pick uses ~4, rem 3, place maybe fails. So we might fail both. But with rem 7, we couldn't complete two objects anyway. Maybe better to retry first pick and complete one object. Hmm. If rem=7, retrying first pick (4) leaves 3, can't place. So retry is useless. Skipping to second object gives a chance to complete second if pick uses few macros. Hard to know. Our threshold >8 for first retry is a heuristic.
+
+For spatial, similar:
+
+```python
+def run(api, skills, task_meta):
+    rb = skills.rank_between('black bowl', 'plate', 'ramekin')
+    saved = skills.last_status()
+    bowl = None
+    plate = None
+    if rb != None:
+        if "status" in rb and rb["status"] == 'accepted':
+            if "target_id" in rb:
+                bowl = rb["target_id"]
+            if "first_id" in rb:
+                plate = rb["first_id"]
+    if bowl == None:
+        bowl = skills.locate('black bowl')
+    if plate == None:
+        plate = skills.locate('plate')
+    saved = skills.last_status()
+    if bowl == None or plate == None:
+        return saved
+
+    picked = skills.pick(bowl, 'rim', lift_m=0.045)
+    saved = skills.last_status()
+    rem = 0
+    if "macros_remaining" in saved:
+        if saved["macros_remaining"] != None:
+            rem = saved["macros_remaining"]
+    if picked == False and rem > 6:
+        rec = skills.recover_grasp(bowl)
+        saved = skills.last_status()
+        rem = 0
+        if "macros_remaining" in saved:
+            if saved["macros_remaining"] != None:
+                rem = saved["macros_remaining"]
+        if rec == True and rem > 4:
+            picked = skills.pick(bowl, 'rim', lift_m=0.05, grasp_rank=1)
+            saved = skills.last_status()
+    if picked == True:
+        placed = skills.place(bowl, plate, clearance_m=0.04, drop_gap_m=0.012)
+        saved = skills.last_status()
+        rem = 0
+        if "macros_remaining" in saved:
+            if saved["macros_remaining"] != None:
+                rem = saved["macros_remaining"]
+        if placed == False and rem > 4:
+            placed = skills.place(bowl, plate, clearance_m=0.06, drop_gap_m=0.018)
+            saved = skills.last_status()
+        if placed == True:
+            ok = skills.in_container(bowl, plate)
+            saved = skills.last_status()
+    return saved
+```
+
+This is robust.
+
+Now, check for syntax errors. We use `rb["status"] == 'accepted'` — string literal single quotes allowed? The syntax says "strings". Both single and double quotes fine. I'll use double quotes for consistency? The example uses single quotes in queries: 'black bowl'. Both work. I'll use single quotes for strings to match the allowed values.
+
+But note: `rb["status"] == 'accepted'` — if rb is a dict, fine.
+
+One issue: `if "status" in rb` — if rb is a dict, works. If rb is a string, works. If rb is None, we already checked `rb != None`. So safe.
+
+Another issue: `saved = skills.last_status()` after `in_container` — in_container is read-only, may not create a receipt. But we just save. Fine.
+
+Now, the final JSON. We need to escape newlines and quotes for JSON. The output is a JSON object with strings. We'll produce the Python source as a single string with \n escaped, or we can use a JSON encoder. Since I'm writing manually, I'll write the JSON with proper escaping: each newline as \n, and double quotes inside the Python code escaped as \". Actually, to avoid escaping hell, I can use single quotes in Python strings, and the JSON string will be double-quoted, so single quotes need no escaping. Newlines must be \n. Backslashes none.
+
+Let's compose the JSON.
+
+diagnosis: "Zero-demonstration seed policies using only public skills. Goal: single open_drawer call. Object: locate/look_closer, pick with one retry if macros permit, place with one retry, verify in_container. Long: same for two objects, with budget-aware retries. Spatial: rank_between grounding with locate fallback, rim pick with recover_grasp retry, place on plate with retry. All policies save receipts and check macros_remaining before retries."
+
+Now, write the modules.
+
+Let me double-check the goal code with macros_used.
+
+```python
+def run(api, skills, task_meta):
+    r = skills.open_drawer()
+    saved = skills.last_status()
+    used = 0
+    if "macros_used" in saved:
+        if saved["macros_used"] != None:
+            used = saved["macros_used"]
+    ok = False
+    if "result" in saved:
+        if saved["result"] == True:
+            ok = True
+    if not ok and used < 8:
+        r2 = skills.open_drawer(approach_m=0.06, trial_m=0.022, travel_m=0.19, pull_steps=6)
+        saved = skills.last_status()
+    return saved
+```
+
+If `saved["result"]` is None, `ok` remains False, and if used<8, retry. That's okay—retry on unknown. If used is 0 (macros_used absent), retry. That might be too aggressive if macros_used is absent but the skill actually used many macros. But if macros_used is absent, we don't know. Retrying could overrun. But absent is rare. To be safe, only retry if "macros_used" exists and used < 8. Otherwise, no retry. Let's require the key exists:
+
+```python
+    used = 0
+    has_used = False
+    if "macros_used" in saved:
+        if saved["macros_used"] != None:
+            used = saved["macros_used"]
+            has_used = True
+    ...
+    if not ok and has_used and used < 8:
+```
+
+This is safer. If macros_used is unknown, don't risk retry. Let's use that.
+
+But `has_used` boolean local assignment allowed.
+
+Goal final v3:
+
+```python
+def run(api, skills, task_meta):
+    r = skills.open_drawer()
+    saved = skills.last_status()
+    used = 0
+    has_used = False
+    if "macros_used" in saved:
+        if saved["macros_used"] != None:
+            used = saved["macros_used"]
+            has_used = True
+    ok = False
+    if "result" in saved:
+        if saved["result"] == True:
+            ok = True
+    if not ok and has_used and used < 8:
+        r2 = skills.open_drawer(approach_m=0.06, trial_m=0.022, travel_m=0.19, pull_steps=6)
+        saved = skills.last_status()
+    return saved
+```
+
+Good.
+
+Now, object: we used `rem` from macros_remaining. If macros_remaining is absent, rem=0, no retry. Safe.
+
+Long: same.
+
+Spatial: same.
+
+Now, ensure we don't use `is` anywhere. We use `== None`, `!= None`, `== True`, `== False`. Good.
+
+We use `and` and `or`. Good.
+
+We use `not`. Good.
+
+We use tuple `(aid,)`. Good.
+
+We use keyword arguments. Good.
+
+We use `len`? No. `range`? No. Loops? No.
+
+Now, let's check the spatial code: `if rb != None:` then `if "status" in rb and rb["status"] == 'accepted':`. If rb is a dict, fine. If rb is a string like "ambiguous", `"status" in rb` is False. If rb is an int, raises. Assume dict.
+
+One more thing: `skills.place(bowl, plate, clearance_m=0.04, drop_gap_m=0.012)` — plate is a container_id. If plate isn't a valid container, place may return False. Our retry uses different clearance. Fine.
+
+Now, we should consider whether `place` requires `avoid` to be a list or tuple. We pass `avoid=(aid,)` tuple. The doc: "avoid lists placed IDs". A tuple is a sequence, likely accepted. The allowed syntax includes tuples. Good.
+
+Now, output JSON. Must be valid JSON. I'll write the modules as strings with \n for newlines. To make it easier, I'll write the Python code with actual newlines in my mind, then escape. Since I'm generating text, I'll output the JSON with \n sequences.
+
+Let me write the final JSON carefully. I'll use double quotes for JSON keys and values. Inside the Python source, I'll use single quotes for strings to avoid escaping. But the Python code contains double quotes? I used double quotes for `"macros_used"`, `"result"`, `"macros_remaining"`, `"status"`, `"target_id"`, `"first_id"`. These need escaping in JSON. I can use single quotes in Python for dict keys? In Python, `saved['macros_used']` is valid. Let's use single quotes for all Python string literals to minimize escaping. Then the JSON string will contain single quotes, no problem. The only double quotes are the JSON delimiters. So I'll rewrite Python code with single quotes for all strings.
+
+Revised Python code with single quotes:
+
+Goal:
+```python
+def run(api, skills, task_meta):
+    r = skills.open_drawer()
+    saved = skills.last_status()
+    used = 0
+    has_used = False
+    if 'macros_used' in saved:
+        if saved['macros_used'] != None:
+            used = saved['macros_used']
+            has_used = True
+    ok = False
+    if 'result' in saved:
+        if saved['result'] == True:
+            ok = True
+    if not ok and has_used and used < 8:
+        r2 = skills.open_drawer(approach_m=0.06, trial_m=0.022, travel_m=0.19, pull_steps=6)
+        saved = skills.last_status()
+    return saved
+```
+
+Object:
+```python
+def run(api, skills, task_meta):
+    aid = skills.locate('alphabet soup')
+    if aid == None:
+        aid = skills.look_closer('alphabet soup')
+    bid = skills.locate('basket')
+    saved = skills.last_status()
+    if aid == None or bid == None:
+        return saved
+    picked = skills.pick(aid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    rem = 0
+    if 'macros_remaining' in saved:
+        if saved['macros_remaining'] != None:
+            rem = saved['macros_remaining']
+    if picked == False and rem > 5:
+        picked = skills.pick(aid, 'can', lift_m=0.05, grasp_rank=1)
+        saved = skills.last_status()
+    if picked == True:
+        placed = skills.place(aid, bid, clearance_m=0.04, drop_gap_m=0.016)
+        saved = skills.last_status()
+        rem = 0
+        if 'macros_remaining' in saved:
+            if saved['macros_remaining'] != None:
+                rem = saved['macros_remaining']
+        if placed == False and rem > 5:
+            placed = skills.place(aid, bid, clearance_m=0.055, drop_gap_m=0.02)
+            saved = skills.last_status()
+        if placed == True:
+            ok = skills.in_container(aid, bid)
+            saved = skills.last_status()
+    return saved
+```
+
+Long:
+```python
+def run(api, skills, task_meta):
+    aid = skills.locate('alphabet soup')
+    if aid == None:
+        aid = skills.look_closer('alphabet soup')
+    tid = skills.locate('tomato sauce')
+    if tid == None:
+        tid = skills.look_closer('tomato sauce')
+    bid = skills.locate('basket')
+    saved = skills.last_status()
+    if aid == None or tid == None or bid == None:
+        return saved
+    p1 = skills.pick(aid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    rem = 0
+    if 'macros_remaining' in saved:
+        if saved['macros_remaining'] != None:
+            rem = saved['macros_remaining']
+    if p1 == False and rem > 8:
+        p1 = skills.pick(aid, 'can', lift_m=0.05, grasp_rank=1)
+        saved = skills.last_status()
+    if p1 == True:
+        pl1 = skills.place(aid, bid, reserve_slot=True, clearance_m=0.04)
+        saved = skills.last_status()
+        rem = 0
+        if 'macros_remaining' in saved:
+            if saved['macros_remaining'] != None:
+                rem = saved['macros_remaining']
+        if pl1 == False and rem > 8:
+            pl1 = skills.place(aid, bid, reserve_slot=True, clearance_m=0.055)
+            saved = skills.last_status()
+    p2 = skills.pick(tid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    rem = 0
+    if 'macros_remaining' in saved:
+        if saved['macros_remaining'] != None:
+            rem = saved['macros_remaining']
+    if p2 == False and rem > 5:
+        p2 = skills.pick(tid, 'can', lift_m=0.05, grasp_rank=1)
+        saved = skills.last_status()
+    if p2 == True:
+        pl2 = skills.place(tid, bid, avoid=(aid,), reserve_slot=False, clearance_m=0.04)
+        saved = skills.last_status()
+        rem = 0
+        if 'macros_remaining' in saved:
+            if saved['macros_remaining'] != None:
+                rem = saved['macros_remaining']
+        if pl2 == False and rem > 5:
+            pl2 = skills.place(tid, bid, avoid=(aid,), reserve_slot=False, clearance_m=0.055)
+            saved = skills.last_status()
+    return saved
+```
+
+Spatial:
+```python
+def run(api, skills, task_meta):
+    rb = skills.rank_between('black bowl', 'plate', 'ramekin')
+    saved = skills.last_status()
+    bowl = None
+    plate = None
+    if rb != None:
+        if 'status' in rb and rb['status'] == 'accepted':
+            if 'target_id' in rb:
+                bowl = rb['target_id']
+            if 'first_id' in rb:
+                plate = rb['first_id']
+    if bowl == None:
+        bowl = skills.locate('black bowl')
+    if plate == None:
+        plate = skills.locate('plate')
+    saved = skills.last_status()
+    if bowl == None or plate == None:
+        return saved
+    picked = skills.pick(bowl, 'rim', lift_m=0.045)
+    saved = skills.last_status()
+    rem = 0
+    if 'macros_remaining' in saved:
+        if saved['macros_remaining'] != None:
+            rem = saved['macros_remaining']
+    if picked == False and rem > 6:
+        rec = skills.recover_grasp(bowl)
+        saved = skills.last_status()
+        rem = 0
+        if 'macros_remaining' in saved:
+            if saved['macros_remaining'] != None:
+                rem = saved['macros_remaining']
+        if rec == True and rem > 4:
+            picked = skills.pick(bowl, 'rim', lift_m=0.05, grasp_rank=1)
+            saved = skills.last_status()
+    if picked == True:
+        placed = skills.place(bowl, plate, clearance_m=0.04, drop_gap_m=0.012)
+        saved = skills.last_status()
+        rem = 0
+        if 'macros_remaining' in saved:
+            if saved['macros_remaining'] != None:
+                rem = saved['macros_remaining']
+        if placed == False and rem > 4:
+            placed = skills.place(bowl, plate, clearance_m=0.06, drop_gap_m=0.018)
+            saved = skills.last_status()
+        if placed == True:
+            ok = skills.in_container(bowl, plate)
+            saved = skills.last_status()
+    return saved
+```
+
+Now, JSON escaping: replace newlines with \n. The strings contain no double quotes, so no need to escape double quotes. But the JSON string itself must be double-quoted. So the value for "goal" will be `"def run(api, skills, task_meta):\n    r = skills.open_drawer()\n..."`. That's valid JSON as long as newlines are \n. The Python code contains backslashes? None. Contains `\n`? No, actual newlines. We'll encode as `\n`.
+
+I need to produce the JSON as a single line? Not necessarily; JSON can have whitespace. But the strings must have escaped newlines. I'll write the JSON with the modules values as strings containing `\n` escapes. To avoid manual errors, I can write the Python source as a single line with `\n` between statements, but that's unreadable. Better to use actual newlines in the JSON string? JSON strings cannot contain literal newlines. They must be escaped as `\n`. So I need to write `\n`.
+
+I'll construct the JSON carefully. Let me create a helper in my mind: write each module source as a sequence of lines, join with `\n`. Then put inside double quotes.
+
+Given the length, I'll output the JSON directly.
+
+Let me assemble the diagnosis string: "Zero-demonstration seed policies. Goal: single open_drawer with conditional retry if macros_used < 8. Object: locate/look_closer, pick with one budget-aware retry, place with one budget-aware retry, verify in_container. Long: two objects, budget-aware retries leaving reserve for second object. Spatial: rank_between grounding with locate fallback, rim pick with recover_grasp retry, place on plate with retry. All save receipts and check macros_remaining before retries."
+
+Now, ensure the JSON is valid. I'll write it.
+
+One more check: In long, after first object, we don't verify in_container. Should we? It could help S5. Let's add a passive in_container after first place and second place? That costs zero. But it may replace the receipt. We can call it and save. For long, after pl1 success, call in_container(aid, bid); after pl2 success, call in_container(tid, bid). This verifies release. Let's add for completeness.
+
+In long, after `if pl1 == True:` block, we could add:
+```python
+        if pl1 == True:
+            ok1 = skills.in_container(aid, bid)
+            saved = skills.last_status()
+```
+But `pl1` might be True after retry. Add inside the `if p1 == True:` block after the retry logic. Similarly for second.
+
+Let's update long:
+
+```python
+    if p1 == True:
+        pl1 = skills.place(aid, bid, reserve_slot=True, clearance_m=0.04)
+        saved = skills.last_status()
+        rem = 0
+        if 'macros_remaining' in saved:
+            if saved['macros_remaining'] != None:
+                rem = saved['macros_remaining']
+        if pl1 == False and rem > 8:
+            pl1 = skills.place(aid, bid, reserve_slot=True, clearance_m=0.055)
+            saved = skills.last_status()
+        if pl1 == True:
+            ok1 = skills.in_container(aid, bid)
+            saved = skills.last_status()
+```
+
+Similarly for p2/pl2.
+
+Also for object, we already have in_container. For spatial, we have in_container(bowl, plate).
+
+Let's add to long. I'll rewrite the long module with these additions.
+
+Long final:
+
+```python
+def run(api, skills, task_meta):
+    aid = skills.locate('alphabet soup')
+    if aid == None:
+        aid = skills.look_closer('alphabet soup')
+    tid = skills.locate('tomato sauce')
+    if tid == None:
+        tid = skills.look_closer('tomato sauce')
+    bid = skills.locate('basket')
+    saved = skills.last_status()
+    if aid == None or tid == None or bid == None:
+        return saved
+    p1 = skills.pick(aid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    rem = 0
+    if 'macros_remaining' in saved:
+        if saved['macros_remaining'] != None:
+            rem = saved['macros_remaining']
+    if p1 == False and rem > 8:
+        p1 = skills.pick(aid, 'can', lift_m=0.05, grasp_rank=1)
+        saved = skills.last_status()
+    if p1 == True:
+        pl1 = skills.place(aid, bid, reserve_slot=True, clearance_m=0.04)
+        saved = skills.last_status()
+        rem = 0
+        if 'macros_remaining' in saved:
+            if saved['macros_remaining'] != None:
+                rem = saved['macros_remaining']
+        if pl1 == False and rem > 8:
+            pl1 = skills.place(aid, bid, reserve_slot=True, clearance_m=0.055)
+            saved = skills.last_status()
+        if pl1 == True:
+            ok1 = skills.in_container(aid, bid)
+            saved = skills.last_status()
+    p2 = skills.pick(tid, 'can', lift_m=0.04)
+    saved = skills.last_status()
+    rem = 0
+    if 'macros_remaining' in saved:
+        if saved['macros_remaining'] != None:
+            rem = saved['macros_remaining']
+    if p2 == False and rem > 5:
+        p2 = skills.pick(tid, 'can', lift_m=0.05, grasp_rank=1)
+        saved = skills.last_status()
+    if p2 == True:
+        pl2 = skills.place(tid, bid, avoid=(aid,), reserve_slot=False, clearance_m=0.04)
+        saved = skills.last_status()
+        rem = 0
+        if 'macros_remaining' in saved:
+            if saved['macros_remaining'] != None:
+                rem = saved['macros_remaining']
+        if pl2 == False and rem > 5:
+            pl2 = skills.place(tid, bid, avoid=(aid,), reserve_slot=False, clearance_m=0.055)
+            saved = skills.last_status()
+        if pl2 == True:
+            ok2 = skills.in_container(tid, bid)
+            saved = skills.last_status()
+    return saved
+```
+
+Now, one more consideration: In object and long, after `skills.look_closer`, we don't save the receipt before locate basket. We do `bid = skills.locate('basket')` then `saved = skills.last_status()`. Fine.
+
+Now, write the JSON.
+
+I need to ensure the Python code strings in JSON use `\n` for newlines. I'll write them out.
+
+Let me produce the final answer.
+
+Check for any accidental double quotes inside Python code: none, since all strings are single-quoted. Good. The JSON values will be double-quoted strings containing single quotes and `\n`. No need to escape single quotes in JSON. Valid.
+
+I'll now write the JSON object.

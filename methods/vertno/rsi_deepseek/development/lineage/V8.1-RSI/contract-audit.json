@@ -1,0 +1,461 @@
+{
+  "active_first_angle": "first_angle=0. if side==\"auto\" else np.deg2rad(45.*sign)",
+  "active_product_reader_parameter_names": "(self, query, exclude=(), side='auto')",
+  "handle_flag_is_boolean": true,
+  "installed_world_tools": {
+    "move_delta": "(self, dxyz, drpy=None)",
+    "place": "(self, track_id, container_id, avoid=(), reserve_slot=False, clearance_m=0.09, drop_gap_m=0.04, choice=None, resume=False)",
+    "propose_grasps": "(self, obj_or_xyz, kind='auto')",
+    "pull_linear": "(self, handle_xyz, pull_dir_xy, approach_dist=0.075, pull_dist=0.18, steps=2, rot_aa=None)",
+    "read_package": "(self, cand_id=None, query=None, side='auto')"
+  },
+  "named_products_accepted_by_candidate_inspector": [],
+  "reader_dispatch_test": [
+    [
+      "candidate",
+      "unit",
+      "tomato sauce",
+      "left"
+    ],
+    [
+      "active",
+      "tomato sauce",
+      "auto"
+    ],
+    [
+      "candidate",
+      "unit",
+      "tomato sauce",
+      "right"
+    ],
+    [
+      "active",
+      "tomato sauce",
+      "auto"
+    ]
+  ],
+  "release_clears_cargo_then_can_observe": true,
+  "runtime_base_sha": "813e3122efe728229798a6f413066e1e6b62e0e5e4346fc98e080bd3e614e69c",
+  "specific_candidate_inspector_source": {
+    "file": "bowl_v5.py",
+    "line": 290
+  },
+  "trace_replay": {
+    "dev_077": {
+      "official": false,
+      "tool_timeline": [
+        [
+          "locate",
+          0,
+          0,
+          0
+        ],
+        [
+          "look_closer",
+          0,
+          33,
+          2
+        ],
+        [
+          "locate",
+          33,
+          33,
+          0
+        ],
+        [
+          "look_closer",
+          33,
+          79,
+          2
+        ],
+        [
+          "detect_3d",
+          79,
+          79,
+          0
+        ],
+        [
+          "read_package",
+          79,
+          79,
+          0
+        ],
+        [
+          "read_package",
+          79,
+          79,
+          0
+        ],
+        [
+          "read_package",
+          79,
+          79,
+          0
+        ],
+        [
+          "read_package",
+          79,
+          79,
+          0
+        ],
+        [
+          "read_package",
+          79,
+          79,
+          0
+        ],
+        [
+          "read_package",
+          79,
+          102,
+          1
+        ],
+        [
+          "locate",
+          102,
+          102,
+          0
+        ]
+      ],
+      "unsupported_candidate_dispatch": 5
+    },
+    "dev_087": {
+      "official": false,
+      "tool_timeline": [
+        [
+          "locate",
+          0,
+          0,
+          0
+        ],
+        [
+          "look_closer",
+          0,
+          32,
+          2
+        ],
+        [
+          "locate",
+          32,
+          32,
+          0
+        ],
+        [
+          "look_closer",
+          32,
+          153,
+          4
+        ],
+        [
+          "detect_3d",
+          153,
+          153,
+          0
+        ],
+        [
+          "read_package",
+          153,
+          153,
+          0
+        ],
+        [
+          "read_package",
+          153,
+          153,
+          0
+        ],
+        [
+          "read_package",
+          153,
+          153,
+          0
+        ],
+        [
+          "read_package",
+          153,
+          153,
+          0
+        ],
+        [
+          "read_package",
+          153,
+          153,
+          0
+        ],
+        [
+          "read_package",
+          153,
+          247,
+          4
+        ],
+        [
+          "locate",
+          247,
+          247,
+          0
+        ]
+      ],
+      "unsupported_candidate_dispatch": 5
+    },
+    "dev_092": {
+      "official": true,
+      "tool_timeline": [
+        [
+          "locate",
+          0,
+          0,
+          0
+        ],
+        [
+          "look_closer",
+          0,
+          68,
+          4
+        ],
+        [
+          "locate",
+          68,
+          68,
+          0
+        ],
+        [
+          "locate",
+          68,
+          68,
+          0
+        ],
+        [
+          "pick",
+          68,
+          114,
+          4
+        ],
+        [
+          "place",
+          114,
+          195,
+          5
+        ],
+        [
+          "pick",
+          195,
+          251,
+          4
+        ],
+        [
+          "place",
+          251,
+          311,
+          5
+        ]
+      ],
+      "unsupported_candidate_dispatch": 0
+    },
+    "goal": {
+      "protected_episodes_disclosed": false,
+      "static_form": "markdown plus Python source and exact action snapshots",
+      "text_chars": 16489,
+      "wire_images": [
+        {
+          "file": "T2-agentview.png",
+          "height": 256,
+          "origins": [
+            {
+              "call_id": 1,
+              "camera": "agentview",
+              "policy": "parent",
+              "slot": "T2",
+              "step": 160
+            }
+          ],
+          "rgb_sha256": "023b848948943d667d54c8dc1c116a3c112d882a7408c38a7878f64e96af0f99",
+          "sha256": "2cc42ff758a07b0e5005531dea4fe386236c3db45fbadb158b658ac68d24e303",
+          "width": 256
+        },
+        {
+          "file": "T2-wrist.png",
+          "height": 256,
+          "origins": [
+            {
+              "call_id": 1,
+              "camera": "wrist",
+              "policy": "parent",
+              "slot": "T2",
+              "step": 160
+            }
+          ],
+          "rgb_sha256": "1ef5a7cd6d7f6d6a5a964834f37e3ff7fd0d30efaa8d8b0b2bbf25006a88296d",
+          "sha256": "2b6a6d93d71b4a00fc64cbd54bd6cd4092c47c183d1cd1cfb3a64628918d7e65",
+          "width": 256
+        },
+        {
+          "file": "T4-agentview.png",
+          "height": 256,
+          "origins": [
+            {
+              "call_id": 1,
+              "camera": "agentview",
+              "policy": "parent",
+              "slot": "T4",
+              "step": 160
+            }
+          ],
+          "rgb_sha256": "7109b033e2ceb370a779a076f799eedefe371c2cdeb6dd8bd06aee9a25dbc483",
+          "sha256": "80e6f63d7d36a4c26b12b9f4b9f0e3573ab0847236c99c89c93ec912f9726d7a",
+          "width": 256
+        },
+        {
+          "file": "T4-wrist.png",
+          "height": 256,
+          "origins": [
+            {
+              "call_id": 1,
+              "camera": "wrist",
+              "policy": "parent",
+              "slot": "T4",
+              "step": 160
+            }
+          ],
+          "rgb_sha256": "7b8bde8dcdb337a6e311d24bc0688cd7aeda5942f019b32dc380109ddb0a4826",
+          "sha256": "f52f561c4d3e4b4fec91a19fe1f7590fd6c27a2e2055b78c1c2dd542d1b01702",
+          "width": 256
+        },
+        {
+          "file": "T1-agentview.png",
+          "height": 256,
+          "origins": [
+            {
+              "call_id": 1,
+              "camera": "agentview",
+              "policy": "parent",
+              "slot": "T1",
+              "step": 78
+            }
+          ],
+          "rgb_sha256": "9e736c9531f7c3f261b00a7a571e6f6d6a8cb4c856eb1c4d1486baec85b0c5c7",
+          "sha256": "d0442eb51b994cbd959cce6c2ed3230665902ac365050890854266b75ce8941d",
+          "width": 256
+        },
+        {
+          "file": "T1-wrist.png",
+          "height": 256,
+          "origins": [
+            {
+              "call_id": 1,
+              "camera": "wrist",
+              "policy": "parent",
+              "slot": "T1",
+              "step": 78
+            }
+          ],
+          "rgb_sha256": "0f58c338bbc66c8b3429676c97ca2c013562d476f97d4722aba774fb91a35ab3",
+          "sha256": "aa90898732c3a6067460a4bfaad1e2f2b97284a5374aff36bf46581d96dc77c8",
+          "width": 256
+        }
+      ]
+    },
+    "long": {
+      "protected_episodes_disclosed": false,
+      "static_form": "markdown plus Python source and exact action snapshots",
+      "text_chars": 27192,
+      "wire_images": [
+        {
+          "file": "T2-agentview.png",
+          "height": 256,
+          "origins": [
+            {
+              "call_id": 11,
+              "camera": "agentview",
+              "policy": "parent",
+              "slot": "T2",
+              "step": 247
+            }
+          ],
+          "rgb_sha256": "3bf84772a029863b1a06542f065af2ed89ebf61dfa39e9aaec8c5dcae8c11020",
+          "sha256": "99839d88f36b7f73857e10d659510651471bc56d2b210757b883aae822f93b56",
+          "width": 256
+        },
+        {
+          "file": "T2-wrist.png",
+          "height": 256,
+          "origins": [
+            {
+              "call_id": 11,
+              "camera": "wrist",
+              "policy": "parent",
+              "slot": "T2",
+              "step": 247
+            }
+          ],
+          "rgb_sha256": "8b239bad5f0261bde2abe67fb9f164b1dec4fd623975a176940f4da3c47b60e7",
+          "sha256": "31f60f0bc2bfab8f670696086de49419772678723ef832efb383b499f2625da6",
+          "width": 256
+        },
+        {
+          "file": "T3-agentview.png",
+          "height": 256,
+          "origins": [
+            {
+              "call_id": 11,
+              "camera": "agentview",
+              "policy": "parent",
+              "slot": "T3",
+              "step": 102
+            }
+          ],
+          "rgb_sha256": "8a947b2b1a1ee91b0052b1b0638db0a2eeec7e8f387ee2a9e479f8bb88fa49f5",
+          "sha256": "4e75ec76e0afe21f87a2e7f6a7beefbe776141bc5f6682608bcd856197ea0c08",
+          "width": 256
+        },
+        {
+          "file": "T3-wrist.png",
+          "height": 256,
+          "origins": [
+            {
+              "call_id": 11,
+              "camera": "wrist",
+              "policy": "parent",
+              "slot": "T3",
+              "step": 102
+            }
+          ],
+          "rgb_sha256": "26ce5ee3cca41ce6d5d3632cc1eae5e21c9563ad5cd355a3cf861dc622e2f502",
+          "sha256": "f263fd0cc06a8cc982951f7077c540fa269e1876008e05d82735359c841ca962",
+          "width": 256
+        },
+        {
+          "file": "T1-agentview.png",
+          "height": 256,
+          "origins": [
+            {
+              "call_id": 8,
+              "camera": "agentview",
+              "policy": "parent",
+              "slot": "T1",
+              "step": 311
+            }
+          ],
+          "rgb_sha256": "d9d1ba817bf8af2e1ce3050a11e1e94d27c883fef638b0357bb48d6f4bbab81a",
+          "sha256": "a002c5cc86713e69578836b3cca030dfe568908d5b4014e53569025e668c1b82",
+          "width": 256
+        },
+        {
+          "file": "T1-wrist.png",
+          "height": 256,
+          "origins": [
+            {
+              "call_id": 8,
+              "camera": "wrist",
+              "policy": "parent",
+              "slot": "T1",
+              "step": 311
+            }
+          ],
+          "rgb_sha256": "f4656a27f5a00f6cea7cd9dd27231aa192002e5f7e67dbfc2fbea22ed15104a1",
+          "sha256": "bb213fd0e7474576e9c69a3bfee06e608d681ded8a21fe0e1d6d86edfb677ee6",
+          "width": 256
+        }
+      ]
+    }
+  }
+}

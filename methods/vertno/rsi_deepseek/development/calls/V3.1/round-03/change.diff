@@ -1,0 +1,11 @@
+--- a/task_goal.py
++++ b/task_goal.py
+@@ -1,6 +1,6 @@
+ def run(api, skills, task_meta):
+-    opened = skills.open_drawer(approach_m=0.052, trial_m=0.016, travel_m=0.19, pull_steps=6)
++    opened = skills.open_drawer(approach_m=0.05, trial_m=0.014, travel_m=0.2)
+     if opened:
+         return True
+-    opened = skills.open_drawer(approach_m=0.05, trial_m=0.014, travel_m=0.2, pull_steps=4)
++    opened = skills.open_drawer(approach_m=0.045, trial_m=0.012, travel_m=0.09, pull_steps=3)
+     return opened

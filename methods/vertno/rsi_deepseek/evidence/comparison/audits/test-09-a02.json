@@ -1,0 +1,16 @@
+{
+  "attempt": 2,
+  "checked_utc": "2026-12-03T15:19:53.774135+00:00",
+  "faults": [],
+  "paired_rows": 28,
+  "physical_runs": 14,
+  "round": 9,
+  "snapshot_sha": "450f50ce93e74126212dfcde1964770eb2df92c8f303edd29b569552818d6582",
+  "zero_macro_review": [
+    {
+      "episode": "sood_061",
+      "reason": "policy called public perception/actions and abstained",
+      "side": "agent"
+    }
+  ]
+}

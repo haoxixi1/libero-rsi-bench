@@ -1,0 +1,188 @@
+We need propose one change and a public observation testing it against alternative. Preserve existing successes. Parent: calls open_drawer() default (approach .052, trial .016, travel .180, pull_steps None), then if not ok and used<8, calls open_drawer with approach .06, trial .022, travel .19, pull_steps 6.
+
+Failures: P02, P04, P07, P08 fail with "unsafe_to_release: opening already requested or the cabinet attachment cannot be re-observed" - meaning the drawer already got partial extension (17.9mm, 93.4, 17.8) and then a second open_drawer call was refused because opening already requested. P03, P05 IK rejected at zero macros. P06 obstacle rejection.
+
+Key insight: the parent's retry with a second open_drawer call is being rejected as "opening already requested". So the fallback retry wastes turns and doesn't help. In P02, initial call had drawer motion 17.9mm at step 91, then the retry at step 131 refused. Note the retry arguments show macros 0 and status unsafe_to_release — the retry refused. So the parent's conditional retry: does it help? In P01 it succeeded with 8 macros (first call succeeded natively? Actually P01 stages 4 and native success). Hmm P01 macros 8 — the first call default uses ~? The retry may have run in P01.
+
+The change: instead of a second open_drawer with different params, do nothing (or make the first call use better parameters directly). Since "opening already requested" blocks a second open_drawer, the alternative approach: pass pull_steps=6 with travel_m=0.19 on the first call? Or increase trial_m so the first pull makes progress. But failures show small travel (17.9mm) then refusal; the refusal is due to "opening already requested" — second call blocked. So the fix is to not spend turns on a blocked retry, saving macros (P02 6 macros, P04 7, P07 5) — but does that gain native success? Not directly.
+
+Alternatively, the deeper issue: the drawer stops at ~18mm and the skill considers "opening already requested". Perhaps the single call with larger travel_m and pull_steps=6 handles more of the pull in one invocation. But P01's own retry used travel .19 and pull_steps 6 and reached 132mm.
+
+Hmm, what single change maximizes gains? Consider making the retry conditional on the first call's status/result and last_motion. Actually current code checks 'result' == True; ok. If first call returned False with status unsafe_to_release, retry is useless.
+
+Practical proposal: Replace retry with an alternative that re-establishes the handle view before re-requesting: but that's not available.
+
+Better: hypothesis — the first call's partial pull leaves the drawer needing more extension; the refusal occurs because the handle anchor cannot be re-observed from the current wrist pose. A second open_drawer call with a larger approach_m (.06 vs .052) stands farther back... but that's what parent already does. Hmm, P02 retry used those exact args and was refused at step 131 with 0 macros used (refused before motion).
+
+So the change: remove the retry and instead make the single initial call with the larger parameters (approach 0.06, trial 0.022, travel 0.19, pull_steps 6), i.e., swap the order: do the aggressive call first. Would that help P02? The first call at step 91 got 17.9mm; the retry refused at 131. With pull_steps=6 and travel 0.19 in a single call, the pull might continue further within the same invocation (the "opening already requested" arises between calls, not within). P01 shows a single call with travel 0.19, pull_steps 6 reached 132mm across steps 67→98. That suggests a call with pull_steps 6 does multiple pulls within one invocation. In P01, was that first call or retry? P01 had 8 macros.
+
+Hypothesis: the pull budget is consumed in one invocation; using pull_steps=6 and travel_m=0.19 on the first call lets a single call complete the full extension, whereas the default (pull_steps None → trial 0.016 incremental) stops after ~18mm and the follow-up call is refused. Test: on starts where default stops near 18mm, a single first call with pull_steps=6 gives relative travel >60mm or a receipt.
+
+But careful: is the default a single call already reaching 132 in P01? P01 shows motions at steps 67,77,87,98 within 8 macros total; a call takes multiple steps per pull. Not certain.
+
+Alternative change worth considering: use saved['last_motion'] / status to decide, and use 'opening already requested' awareness: if the first call ends with status 'unsafe_to_release', the retry is guaranteed refused, so skip it and instead call open_drawer with approach... no, still refused.
+
+Which change preserves P01's success? P01 succeeded. If we change the first call parameters to (0.06, 0.022, 0.19, 6), P01's first call would then be the aggressive one — likely still succeeds (same params that produced its success). Then drop the retry (which would be refused anyway). That preserves P01 success and saves macros elsewhere (though saving macros alone isn't native success).
+
+But the "measured return values" instruction: use status keys properly. The parent reads macros_used which is fine.
+
+I think the cleanest single change with a testable public observation: replace the second-call parameters with executing the full pull in the first call, and make the retry only when the first call's status indicates the drawer was not extended (relative travel small) AND status != 'unsafe_to_release'. Hmm, but that's two edits; allowed up to 4.
+
+Let's design edits:
+
+Edit 1: first call → `r = skills.open_drawer(approach_m=0.06, trial_m=0.022, travel_m=0.19, pull_steps=6)`.
+
+Edit 2: retry block guard: instead of `if not ok and has_used and used < 8:` → check status not unsafe_to_release and result false. Something like:
+
+```
+    if 'status' in saved:
+        st = saved['status']
+        if st == 'unsafe_to_release':
+            ok = True  # no, that's semantic abuse
+```
+
+Better: guard the retry with status check:
+```
+    if not ok and has_used and used < 8:
+```
+replace with
+```
+    blocked = False
+    if 'status' in saved:
+        if saved['status'] == 'unsafe_to_release':
+            blocked = True
+    if not ok and has_used and used < 8 and not blocked:
+```
+And keep retry with smaller params (trial 0.012)? The retry should be a gentler re-pull since the drawer is partially open: actually for a partially extended drawer, a smaller approach and shorter trial makes sense to re-grip without collision. Hmm.
+
+Simplest alternative proposal to test: "The default first pull leaves the drawer ~18 mm out and the follow-up identical request is refused, so the pull budget must be spent in one call." Prediction: with pull_steps=6/travel 0.19 on the first call, P02/P07-style starts show relative_travel > 60 mm measured within a single call, with no 'unsafe_to_release' blocked call in last_status. Falsifier: measured travel stays ≤ 20 mm and status is unsafe_to_release on the first call (then the blocker is anchor re-observation, not budget).
+
+Alternative explanation: refusal due to handle anchor not re-observable from the current wrist pose, so no parameter change in a first call helps; only wrist re-approach would.
+
+Expected stage: S4 (continued handle extension relative to cabinet / pre-release measurement).
+
+Code must use measured values: e.g., check saved['status'], saved keys.
+
+Let me write final code:
+
+```python
+def run(api, skills, task_meta):
+    r = skills.open_drawer(approach_m=0.06, trial_m=0.022, travel_m=0.19, pull_steps=6)
+    saved = skills.last_status()
+    ok = False
+    if 'result' in saved:
+        if saved['result'] == True:
+            ok = True
+    blocked = False
+    if 'status' in saved:
+        if saved['status'] == 'unsafe_to_release':
+            blocked = True
+    used = 0
+    has_used = False
+    if 'macros_used' in saved:
+        if saved['macros_used'] != None:
+            used = saved['macros_used']
+            has_used = True
+    travelling = False
+    if 'measurements' ... 
+```
+
+Hmm last_status may not have measurements. Keep simple: retry only if not ok, not blocked, used<8, and status indicates 'rejected' (e.g., IK rejected or obstacle) — those are the zero-progress cases where a different approach may help: P03/P05 rejected with zero motion, P06 obstacle at step 37. For rejected endpoints, a gentler approach (approach_m=0.035 min... allowed range 0.035-0.075) might find IK. Actually rejected IK endpoint — varying approach_m to 0.045 might change the endpoint. And obstacle rejection — vary approach_m smaller so hand volume is smaller? Hmm.
+
+Let's do retry condition: status == 'rejected' → retry with approach_m=0.045, trial_m=0.016, travel_m=0.19, pull_steps=6.
+
+That's a coherent single change? The instruction says "Propose one change" — one change to parent. I could frame the one change as: "spend the pull budget in the first call and only retry when the first call was rejected without motion." That's arguably one change (restructure of the retry). Keep edits minimal: two edits, but change is one conceptual.
+
+Actually maybe just one edit: rewrite the whole run function body? Old string can be a large span. That's simplest: replace the entire body with new code. One edit.
+
+Let me write new code carefully within syntax rules.
+
+```python
+def run(api, skills, task_meta):
+    r = skills.open_drawer(approach_m=0.06, trial_m=0.022, travel_m=0.19, pull_steps=6)
+    saved = skills.last_status()
+    used = 0
+    has_used = False
+    if 'macros_used' in saved:
+        if saved['macros_used'] != None:
+            used = saved['macros_used']
+            has_used = True
+    ok = False
+    if 'result' in saved:
+        if saved['result'] == True:
+            ok = True
+    rejected = False
+    if 'status' in saved:
+        if saved['status'] == 'rejected':
+            rejected = True
+    if not ok and rejected and has_used and used < 14:
+        r2 = skills.open_drawer(approach_m=0.045, trial_m=0.016, travel_m=0.19, pull_steps=6)
+        saved = skills.last_status()
+    return saved
+```
+
+Macro cap 15; used<14 guard.
+
+Hmm but does the retry after rejection add value? P06 rejected due to obstacle at step 37 with 1 macro. A different approach_m wouldn't avoid an obstacle. Eh.
+
+Alternatively retry when status == 'unsafe_to_release' but with... it's refused deterministically. So better to not retry at all, saving macros. But preserving P01: P01 had 8 macros; if first call alone gives success, macros lower.
+
+Which prediction do we test publicly? "On starts where the parent's first call ends with a partial extension (≈18 mm) and the second call is refused as unsafe_to_release, the revised single call reaches >60 mm travel within that call and no call returns unsafe_to_release." That's testable via measurements and last blocked call.
+
+Also chance that pull_steps=6 with a fresh grip is exactly what makes P01 succeed at 132mm. Good.
+
+Risk: does the aggressive first call hurt anything? P01 succeeded with aggressive call already (probably the retry). Unknown whether first call in P01 was default (which yielded 132mm by step 98 before retry). If P01's travel came from the default first call, aggressive first call likely also works.
+
+Now regarding "Match code conditions to your claim, including motion cost": claim is that budget in one call; code does that and doesn't spend a blocked retry.
+
+Also, expected_stage: S4.
+
+Reflection alternative: refusal stems from the drawer handle anchor not being re-observable once the drawer is ajar (view-dependent), so no in-call budget change helps; only re-approach with wrist repositioning would.
+
+Falsifier: first call with pull_steps=6 also stops at ≤20 mm and returns unsafe_to_release/blocked, with macro count similar to before and no increased travel.
+
+Edits: I'll do a single edit replacing the whole function body? Need old string to match exactly one parent span. I'll copy the full body from `    r = skills.open_drawer()` through `    return saved`. Let me reproduce exactly.
+
+Parent body:
+```
+def run(api, skills, task_meta):
+    r = skills.open_drawer()
+    saved = skills.last_status()
+    used = 0
+    has_used = False
+    if 'macros_used' in saved:
+        if saved['macros_used'] != None:
+            used = saved['macros_used']
+            has_used = True
+    ok = False
+    if 'result' in saved:
+        if saved['result'] == True:
+            ok = True
+    if not ok and has_used and used < 8:
+        r2 = skills.open_drawer(approach_m=0.06, trial_m=0.022, travel_m=0.19, pull_steps=6)
+        saved = skills.last_status()
+    return saved
+```
+
+I'll do two edits: (1) first call line; (2) the retry condition line. Safer for exact matching.
+
+Edit1 old: "    r = skills.open_drawer()\n    saved = skills.last_status()" new: "    r = skills.open_drawer(approach_m=0.06, trial_m=0.022, travel_m=0.19, pull_steps=6)\n    saved = skills.last_status()"
+
+Edit2 old: "    if not ok and has_used and used < 8:\n        r2 = skills.open_drawer(approach_m=0.06, trial_m=0.022, travel_m=0.19, pull_steps=6)\n        saved = skills.last_status()"
+new: 
+```
+    blocked = False
+    if 'status' in saved:
+        if saved['status'] == 'unsafe_to_release':
+            blocked = True
+    if not ok and not blocked and has_used and used < 14:
+        r2 = skills.open_drawer(approach_m=0.045, trial_m=0.012, travel_m=0.2, pull_steps=3)
+        saved = skills.last_status()
+```
+travel_m 0.2 max allowed, pull_steps 3 min. Hmm, for a blocked handle a gentler re-grip with less approach (0.045) and short trial may reach the handle from a different standoff. Fine.
+
+But if status is 'unsafe_to_release' we skip retry — saves macros 5-7 wasted.
+
+Claim covers: travel budget in one call + no wasted refused call.
+
+Return JSON.

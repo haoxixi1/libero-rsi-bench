@@ -1,0 +1,3391 @@
+{
+  "agent": [
+    {
+      "folder": "runs/test-03-a01-agent/trials/1",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_050",
+        "failure_cluster": "approach_miss",
+        "llm_calls": 0,
+        "macro_turns": 0,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 450,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 14.8677
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/2",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_051",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 5,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 84,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 84,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.3521
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/3",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_052",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 5,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 76,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 76,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 9.8189
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/4",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_053",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 9,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 180,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 180,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 11.192
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/5",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_054",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 9,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 177,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 177,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 10.9524
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/6",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_055",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 5,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 82,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 82,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.6256
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/7",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_056",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 6,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 90,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 90,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.2514
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/8",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_057",
+        "failure_cluster": "approach_miss",
+        "llm_calls": 0,
+        "macro_turns": 9,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 450,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 16.31
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/9",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_058",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 9,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 198,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 198,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 13.0679
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/10",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_059",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 9,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 174,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 174,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 11.2544
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/11",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_060",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 6,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 88,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 88,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.1546
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/12",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_061",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 9,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 187,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 187,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 10.3939
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/13",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_062",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 6,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 97,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 97,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.9996
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/14",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_063",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 6,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 94,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 94,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.7097
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/15",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_064",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 6,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 91,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 91,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 10.7145
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/16",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_065",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 10,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 194,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 194,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 11.8092
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/17",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_066",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 5,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 80,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 80,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 10.4753
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/18",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_067",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 5,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 79,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 79,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 9.6292
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/19",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_068",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 6,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 89,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 89,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.3874
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/20",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_069",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 5,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 83,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 83,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.3481
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/21",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_070",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 9,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 178,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 178,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 10.684
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/22",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_071",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 8,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 145,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 145,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 11.5344
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/23",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_072",
+        "failure_cluster": "approach_miss",
+        "llm_calls": 0,
+        "macro_turns": 8,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 450,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 15.4729
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/24",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_073",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 6,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 88,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 88,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.2537
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/25",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_074",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 5,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 77,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 77,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.7075
+    }
+  ],
+  "attempt": 1,
+  "frozen_sha": "de698c9aa5b7d0ac522887121224a80266848e7aabb7c01da64e6365b92b47a4",
+  "number": 3,
+  "official_specs_sha": "e9049e9056848d4026d487b9f36348f9c56dfc396c9889a69092cc2921dccfa7",
+  "pairing": "identical_code_shared_rollout",
+  "rsi": [
+    {
+      "folder": "runs/test-03-a01-agent/trials/1",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_050",
+        "failure_cluster": "approach_miss",
+        "llm_calls": 0,
+        "macro_turns": 0,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 450,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 14.8677
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/2",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_051",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 5,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 84,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 84,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.3521
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/3",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_052",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 5,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 76,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 76,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 9.8189
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/4",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_053",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 9,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 180,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 180,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 11.192
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/5",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_054",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 9,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 177,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 177,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 10.9524
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/6",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_055",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 5,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 82,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 82,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.6256
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/7",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_056",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 6,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 90,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 90,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.2514
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/8",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_057",
+        "failure_cluster": "approach_miss",
+        "llm_calls": 0,
+        "macro_turns": 9,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 450,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 16.31
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/9",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_058",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 9,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 198,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 198,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 13.0679
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/10",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_059",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 9,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 174,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 174,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 11.2544
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/11",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_060",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 6,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 88,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 88,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.1546
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/12",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_061",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 9,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 187,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 187,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 10.3939
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/13",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_062",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 6,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 97,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 97,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.9996
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/14",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_063",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 6,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 94,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 94,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.7097
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/15",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_064",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 6,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 91,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 91,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 10.7145
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/16",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_065",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 10,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 194,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 194,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 11.8092
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/17",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_066",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 5,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 80,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 80,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 10.4753
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/18",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_067",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 5,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 79,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 79,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 9.6292
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/19",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_068",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 6,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 89,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 89,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.3874
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/20",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_069",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 5,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 83,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 83,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.3481
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/21",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_070",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 9,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 178,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 178,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 10.684
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/22",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_071",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 8,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 145,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 145,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 11.5344
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/23",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_072",
+        "failure_cluster": "approach_miss",
+        "llm_calls": 0,
+        "macro_turns": 8,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 450,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 15.4729
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/24",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_073",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 6,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 88,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 88,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.2537
+    },
+    {
+      "folder": "runs/test-03-a01-agent/trials/25",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "open the middle drawer of the cabinet",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sid_074",
+        "failure_cluster": "success",
+        "llm_calls": 0,
+        "macro_turns": 5,
+        "ood_axis": null,
+        "split": "sealed_id",
+        "steps_taken": 77,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 77,
+        "task_key": "goal_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "wall_sec": 8.7075
+    }
+  ],
+  "runtime_sha": "c92e93c5937708a01d9342673cf422ff60de46fc075c2285224d885c805f9ba8",
+  "split": "sealed_id",
+  "started_roster": [
+    "sid_050",
+    "sid_051",
+    "sid_052",
+    "sid_053",
+    "sid_054",
+    "sid_055",
+    "sid_056",
+    "sid_057",
+    "sid_058",
+    "sid_059",
+    "sid_060",
+    "sid_061",
+    "sid_062",
+    "sid_063",
+    "sid_064",
+    "sid_065",
+    "sid_066",
+    "sid_067",
+    "sid_068",
+    "sid_069",
+    "sid_070",
+    "sid_071",
+    "sid_072",
+    "sid_073",
+    "sid_074"
+  ],
+  "task": "goal"
+}

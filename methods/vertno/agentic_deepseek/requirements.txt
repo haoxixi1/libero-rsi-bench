@@ -1,0 +1,9 @@
+# Linux simulator/evaluator, Python 3.10. GPU inference runs in separate environments.
+-r ../../../requirements-harness.txt
+numpy==1.26.4
+scipy==1.14.1
+Pillow==12.3.0
+pyzmq==27.3.0
+msgpack-numpy==0.4.8
+torch==2.5.1
+

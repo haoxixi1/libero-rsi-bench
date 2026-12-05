@@ -1,0 +1,455 @@
+{
+  "cases": {
+    "dev_052": {
+      "after": {
+        "active_calls": [
+          [
+            "open_drawer",
+            8,
+            "ok"
+          ]
+        ],
+        "drawer_close_reached": true,
+        "drawer_pull_segments_reached": 2,
+        "extended": false,
+        "last_residual": {
+          "actual_world_m": [
+            0.060577098940691916,
+            -0.05965527030878842,
+            1.0171540869395397
+          ],
+          "jaw_opening_mm": 78.99,
+          "phase": "drawer_approach",
+          "position_error_mm": 17.31,
+          "reason": "course servo endpoint measured",
+          "rotation_error_rad": 0.05368821310717823,
+          "status": "residual",
+          "step": 40,
+          "target_world_m": [
+            0.050765729081614974,
+            -0.07248085478958641,
+            1.023384055569138
+          ]
+        },
+        "macros": 8,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      },
+      "before": {
+        "active_calls": [
+          [
+            "open_drawer",
+            8,
+            "ok"
+          ]
+        ],
+        "drawer_close_reached": true,
+        "drawer_pull_segments_reached": 2,
+        "extended": false,
+        "last_residual": {
+          "actual_world_m": [
+            0.060577098940691916,
+            -0.05965527030878842,
+            1.0171540869395397
+          ],
+          "jaw_opening_mm": 78.99,
+          "phase": "drawer_approach",
+          "position_error_mm": 17.31,
+          "reason": "course servo endpoint measured",
+          "rotation_error_rad": 0.05368821310717823,
+          "status": "residual",
+          "step": 40,
+          "target_world_m": [
+            0.050765729081614974,
+            -0.07248085478958641,
+            1.023384055569138
+          ]
+        },
+        "macros": 8,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      }
+    },
+    "dev_054": {
+      "after": {
+        "active_calls": [
+          [
+            "open_drawer",
+            4,
+            "residual"
+          ],
+          [
+            "open_drawer",
+            0,
+            "unconfirmed"
+          ]
+        ],
+        "drawer_close_reached": false,
+        "drawer_pull_segments_reached": 0,
+        "extended": false,
+        "last_residual": {
+          "actual_world_m": [
+            0.03913694306457599,
+            -0.03416267576221031,
+            1.0354891281046412
+          ],
+          "jaw_opening_mm": 78.96,
+          "phase": "drawer_clear_failed_contact_continue",
+          "position_error_mm": 41.44,
+          "reason": "course servo endpoint measured",
+          "rotation_error_rad": 0.10698495210184952,
+          "status": "residual",
+          "step": 160,
+          "target_world_m": [
+            0.07344170706091746,
+            -0.011546186483201437,
+            1.0300813012714323
+          ]
+        },
+        "macros": 4,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      },
+      "before": {
+        "active_calls": [
+          [
+            "open_drawer",
+            4,
+            "residual"
+          ],
+          [
+            "open_drawer",
+            0,
+            "unconfirmed"
+          ],
+          [
+            "open_drawer",
+            0,
+            "unconfirmed"
+          ]
+        ],
+        "drawer_close_reached": false,
+        "drawer_pull_segments_reached": 0,
+        "extended": false,
+        "last_residual": {
+          "actual_world_m": [
+            0.03913694306457599,
+            -0.03416267576221031,
+            1.0354891281046412
+          ],
+          "jaw_opening_mm": 78.96,
+          "phase": "drawer_clear_failed_contact_continue",
+          "position_error_mm": 41.44,
+          "reason": "course servo endpoint measured",
+          "rotation_error_rad": 0.10698495210184952,
+          "status": "residual",
+          "step": 160,
+          "target_world_m": [
+            0.07344170706091746,
+            -0.011546186483201437,
+            1.0300813012714323
+          ]
+        },
+        "macros": 4,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      }
+    },
+    "dev_056": {
+      "after": {
+        "active_calls": [
+          [
+            "open_drawer",
+            10,
+            "environment_ended_before_tool_return"
+          ]
+        ],
+        "drawer_close_reached": true,
+        "drawer_pull_segments_reached": 1,
+        "extended": true,
+        "last_residual": {
+          "actual_world_m": [
+            0.06744867120821957,
+            -0.11633487919305119,
+            1.033717636350133
+          ],
+          "jaw_opening_mm": 79.26,
+          "phase": "drawer_contact_continue",
+          "position_error_mm": 25.2,
+          "reason": "course servo endpoint measured",
+          "rotation_error_rad": 0.008767059945361106,
+          "status": "residual",
+          "step": 114,
+          "target_world_m": [
+            0.05569649484019156,
+            -0.1361459359435297,
+            1.0235023219588233
+          ]
+        },
+        "macros": 10,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 194
+      },
+      "before": {
+        "active_calls": [
+          [
+            "open_drawer",
+            10,
+            "environment_ended_before_tool_return"
+          ]
+        ],
+        "drawer_close_reached": true,
+        "drawer_pull_segments_reached": 1,
+        "extended": true,
+        "last_residual": {
+          "actual_world_m": [
+            0.06744867120821957,
+            -0.11633487919305119,
+            1.033717636350133
+          ],
+          "jaw_opening_mm": 79.26,
+          "phase": "drawer_contact_continue",
+          "position_error_mm": 25.2,
+          "reason": "course servo endpoint measured",
+          "rotation_error_rad": 0.008767059945361106,
+          "status": "residual",
+          "step": 114,
+          "target_world_m": [
+            0.05569649484019156,
+            -0.1361459359435297,
+            1.0235023219588233
+          ]
+        },
+        "macros": 10,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 194
+      }
+    },
+    "dev_061": {
+      "after": {
+        "active_calls": [
+          [
+            "open_drawer",
+            4,
+            "residual"
+          ],
+          [
+            "open_drawer",
+            0,
+            "unconfirmed"
+          ]
+        ],
+        "drawer_close_reached": false,
+        "drawer_pull_segments_reached": 0,
+        "extended": false,
+        "last_residual": {
+          "actual_world_m": [
+            0.04456620101004037,
+            -0.0386900678979516,
+            1.0359594137276462
+          ],
+          "jaw_opening_mm": 78.96,
+          "phase": "drawer_clear_failed_contact_continue",
+          "position_error_mm": 36.78,
+          "reason": "course servo endpoint measured",
+          "rotation_error_rad": 0.09552737579370196,
+          "status": "residual",
+          "step": 160,
+          "target_world_m": [
+            0.07542894512371653,
+            -0.019394395684280946,
+            1.0306851909088375
+          ]
+        },
+        "macros": 4,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      },
+      "before": {
+        "active_calls": [
+          [
+            "open_drawer",
+            4,
+            "residual"
+          ],
+          [
+            "open_drawer",
+            0,
+            "unconfirmed"
+          ],
+          [
+            "open_drawer",
+            0,
+            "unconfirmed"
+          ]
+        ],
+        "drawer_close_reached": false,
+        "drawer_pull_segments_reached": 0,
+        "extended": false,
+        "last_residual": {
+          "actual_world_m": [
+            0.04456620101004037,
+            -0.0386900678979516,
+            1.0359594137276462
+          ],
+          "jaw_opening_mm": 78.96,
+          "phase": "drawer_clear_failed_contact_continue",
+          "position_error_mm": 36.78,
+          "reason": "course servo endpoint measured",
+          "rotation_error_rad": 0.09552737579370196,
+          "status": "residual",
+          "step": 160,
+          "target_world_m": [
+            0.07542894512371653,
+            -0.019394395684280946,
+            1.0306851909088375
+          ]
+        },
+        "macros": 4,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      }
+    },
+    "dev_062": {
+      "after": {
+        "active_calls": [
+          [
+            "open_drawer",
+            5,
+            "environment_ended_before_tool_return"
+          ]
+        ],
+        "drawer_close_reached": true,
+        "drawer_pull_segments_reached": 1,
+        "extended": true,
+        "last_residual": null,
+        "macros": 5,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 78
+      },
+      "before": {
+        "active_calls": [
+          [
+            "open_drawer",
+            5,
+            "environment_ended_before_tool_return"
+          ]
+        ],
+        "drawer_close_reached": true,
+        "drawer_pull_segments_reached": 1,
+        "extended": true,
+        "last_residual": null,
+        "macros": 5,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 78
+      }
+    },
+    "dev_069": {
+      "after": {
+        "active_calls": [
+          [
+            "open_drawer",
+            4,
+            "residual"
+          ],
+          [
+            "pull_linear",
+            2,
+            "ok"
+          ]
+        ],
+        "drawer_close_reached": false,
+        "drawer_pull_segments_reached": 0,
+        "extended": false,
+        "last_residual": {
+          "actual_world_m": [
+            0.07618427868347039,
+            -0.04867572562032306,
+            1.0191160949023974
+          ],
+          "jaw_opening_mm": 78.96,
+          "phase": "drawer_approach_continue",
+          "position_error_mm": 27.5,
+          "reason": "course servo endpoint measured",
+          "rotation_error_rad": 0.0660279268172805,
+          "status": "residual",
+          "step": 240,
+          "target_world_m": [
+            0.05479784393053669,
+            -0.06526082008022921,
+            1.0239903602493325
+          ]
+        },
+        "macros": 6,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      },
+      "before": {
+        "active_calls": [
+          [
+            "open_drawer",
+            4,
+            "residual"
+          ],
+          [
+            "open_drawer",
+            9,
+            "environment_ended_before_tool_return"
+          ]
+        ],
+        "drawer_close_reached": true,
+        "drawer_pull_segments_reached": 1,
+        "extended": true,
+        "last_residual": {
+          "actual_world_m": [
+            0.07618427868347039,
+            -0.04867572562032306,
+            1.0191160949023974
+          ],
+          "jaw_opening_mm": 78.96,
+          "phase": "drawer_approach_continue",
+          "position_error_mm": 27.5,
+          "reason": "course servo endpoint measured",
+          "rotation_error_rad": 0.0660279268172805,
+          "status": "residual",
+          "step": 240,
+          "target_world_m": [
+            0.05479784393053669,
+            -0.06526082008022921,
+            1.0239903602493325
+          ]
+        },
+        "macros": 13,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 335
+      }
+    }
+  },
+  "changed_any_frozen_policy": false,
+  "formal": false,
+  "model_calls": 0
+}

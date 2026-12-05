@@ -1,0 +1,240 @@
+{
+  "by_axis": {
+    "sealed_id": {
+      "none": {
+        "agent": [
+          80,
+          80,
+          100
+        ],
+        "rsi": [
+          88,
+          88,
+          100
+        ]
+      }
+    },
+    "sealed_ood": {
+      "camera_visual": {
+        "agent": [
+          24,
+          24,
+          28
+        ],
+        "rsi": [
+          27,
+          27,
+          28
+        ]
+      },
+      "language_instruction": {
+        "agent": [
+          20,
+          20,
+          28
+        ],
+        "rsi": [
+          20,
+          20,
+          28
+        ]
+      },
+      "objects_layout": {
+        "agent": [
+          18,
+          18,
+          28
+        ],
+        "rsi": [
+          20,
+          20,
+          28
+        ]
+      },
+      "robot_init_state": {
+        "agent": [
+          24,
+          24,
+          28
+        ],
+        "rsi": [
+          26,
+          26,
+          28
+        ]
+      }
+    }
+  },
+  "by_task": {
+    "sealed_id": {
+      "goal": {
+        "agent": [
+          22,
+          22,
+          25
+        ],
+        "rsi": [
+          22,
+          22,
+          25
+        ]
+      },
+      "long": {
+        "agent": [
+          8,
+          8,
+          25
+        ],
+        "rsi": [
+          16,
+          16,
+          25
+        ]
+      },
+      "object": {
+        "agent": [
+          25,
+          25,
+          25
+        ],
+        "rsi": [
+          25,
+          25,
+          25
+        ]
+      },
+      "spatial": {
+        "agent": [
+          25,
+          25,
+          25
+        ],
+        "rsi": [
+          25,
+          25,
+          25
+        ]
+      }
+    },
+    "sealed_ood": {
+      "goal": {
+        "agent": [
+          22,
+          22,
+          28
+        ],
+        "rsi": [
+          22,
+          22,
+          28
+        ]
+      },
+      "long": {
+        "agent": [
+          13,
+          13,
+          28
+        ],
+        "rsi": [
+          20,
+          20,
+          28
+        ]
+      },
+      "object": {
+        "agent": [
+          27,
+          27,
+          28
+        ],
+        "rsi": [
+          27,
+          27,
+          28
+        ]
+      },
+      "spatial": {
+        "agent": [
+          24,
+          24,
+          28
+        ],
+        "rsi": [
+          24,
+          24,
+          28
+        ]
+      }
+    }
+  },
+  "counts_order": [
+    "standard",
+    "extended",
+    "episodes"
+  ],
+  "official_sealed_sha256": "792b1a0dee9acd25d33a27d4ac9d10a53b8b7faa50dd3772cb1d5be591bdec9a",
+  "physical_episodes": 265,
+  "rounds": [
+    {
+      "attempt": 1,
+      "number": 1,
+      "pairing": "identical_code_shared_rollout"
+    },
+    {
+      "attempt": 1,
+      "number": 2,
+      "pairing": "identical_code_shared_rollout"
+    },
+    {
+      "attempt": 1,
+      "number": 3,
+      "pairing": "identical_code_shared_rollout"
+    },
+    {
+      "attempt": 1,
+      "number": 4,
+      "pairing": "independent_paired_rollouts"
+    },
+    {
+      "attempt": 1,
+      "number": 5,
+      "pairing": "identical_code_shared_rollout"
+    },
+    {
+      "attempt": 2,
+      "number": 6,
+      "pairing": "identical_code_shared_rollout"
+    },
+    {
+      "attempt": 2,
+      "number": 7,
+      "pairing": "identical_code_shared_rollout"
+    },
+    {
+      "attempt": 2,
+      "number": 8,
+      "pairing": "identical_code_shared_rollout"
+    },
+    {
+      "attempt": 2,
+      "number": 9,
+      "pairing": "identical_code_shared_rollout"
+    },
+    {
+      "attempt": 2,
+      "number": 10,
+      "pairing": "identical_code_shared_rollout"
+    },
+    {
+      "attempt": 2,
+      "number": 11,
+      "pairing": "independent_paired_rollouts"
+    },
+    {
+      "attempt": 2,
+      "number": 12,
+      "pairing": "independent_paired_rollouts"
+    }
+  ],
+  "scored_policy_episode_pairs": 424
+}

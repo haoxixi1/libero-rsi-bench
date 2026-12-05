@@ -1,0 +1,382 @@
+{
+  "sealed_id": {
+    "goal_t0": {
+      "id": {
+        "success_1_0x": {
+          "agent": 22,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 25,
+          "rsi": 22,
+          "rsi_only": 0
+        },
+        "success_1_5x": {
+          "agent": 22,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 25,
+          "rsi": 22,
+          "rsi_only": 0
+        }
+      }
+    },
+    "long_t0": {
+      "id": {
+        "success_1_0x": {
+          "agent": 8,
+          "agent_only": 1,
+          "exact_p": 0.02148437500000002,
+          "n": 25,
+          "rsi": 16,
+          "rsi_only": 9
+        },
+        "success_1_5x": {
+          "agent": 8,
+          "agent_only": 1,
+          "exact_p": 0.02148437500000002,
+          "n": 25,
+          "rsi": 16,
+          "rsi_only": 9
+        }
+      }
+    },
+    "object_t0": {
+      "id": {
+        "success_1_0x": {
+          "agent": 25,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 25,
+          "rsi": 25,
+          "rsi_only": 0
+        },
+        "success_1_5x": {
+          "agent": 25,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 25,
+          "rsi": 25,
+          "rsi_only": 0
+        }
+      }
+    },
+    "spatial_t0": {
+      "id": {
+        "success_1_0x": {
+          "agent": 25,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 25,
+          "rsi": 25,
+          "rsi_only": 0
+        },
+        "success_1_5x": {
+          "agent": 25,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 25,
+          "rsi": 25,
+          "rsi_only": 0
+        }
+      }
+    }
+  },
+  "sealed_ood": {
+    "goal_t0": {
+      "camera_visual": {
+        "success_1_0x": {
+          "agent": 6,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 6,
+          "rsi_only": 0
+        },
+        "success_1_5x": {
+          "agent": 6,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 6,
+          "rsi_only": 0
+        }
+      },
+      "language_instruction": {
+        "success_1_0x": {
+          "agent": 4,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 4,
+          "rsi_only": 0
+        },
+        "success_1_5x": {
+          "agent": 4,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 4,
+          "rsi_only": 0
+        }
+      },
+      "objects_layout": {
+        "success_1_0x": {
+          "agent": 6,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 6,
+          "rsi_only": 0
+        },
+        "success_1_5x": {
+          "agent": 6,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 6,
+          "rsi_only": 0
+        }
+      },
+      "robot_init_state": {
+        "success_1_0x": {
+          "agent": 6,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 6,
+          "rsi_only": 0
+        },
+        "success_1_5x": {
+          "agent": 6,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 6,
+          "rsi_only": 0
+        }
+      }
+    },
+    "long_t0": {
+      "camera_visual": {
+        "success_1_0x": {
+          "agent": 4,
+          "agent_only": 0,
+          "exact_p": 0.25000000000000006,
+          "n": 7,
+          "rsi": 7,
+          "rsi_only": 3
+        },
+        "success_1_5x": {
+          "agent": 4,
+          "agent_only": 0,
+          "exact_p": 0.25000000000000006,
+          "n": 7,
+          "rsi": 7,
+          "rsi_only": 3
+        }
+      },
+      "language_instruction": {
+        "success_1_0x": {
+          "agent": 5,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 5,
+          "rsi_only": 0
+        },
+        "success_1_5x": {
+          "agent": 5,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 5,
+          "rsi_only": 0
+        }
+      },
+      "objects_layout": {
+        "success_1_0x": {
+          "agent": 0,
+          "agent_only": 0,
+          "exact_p": 0.5,
+          "n": 7,
+          "rsi": 2,
+          "rsi_only": 2
+        },
+        "success_1_5x": {
+          "agent": 0,
+          "agent_only": 0,
+          "exact_p": 0.5,
+          "n": 7,
+          "rsi": 2,
+          "rsi_only": 2
+        }
+      },
+      "robot_init_state": {
+        "success_1_0x": {
+          "agent": 4,
+          "agent_only": 0,
+          "exact_p": 0.5,
+          "n": 7,
+          "rsi": 6,
+          "rsi_only": 2
+        },
+        "success_1_5x": {
+          "agent": 4,
+          "agent_only": 0,
+          "exact_p": 0.5,
+          "n": 7,
+          "rsi": 6,
+          "rsi_only": 2
+        }
+      }
+    },
+    "object_t0": {
+      "camera_visual": {
+        "success_1_0x": {
+          "agent": 7,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 7,
+          "rsi_only": 0
+        },
+        "success_1_5x": {
+          "agent": 7,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 7,
+          "rsi_only": 0
+        }
+      },
+      "language_instruction": {
+        "success_1_0x": {
+          "agent": 7,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 7,
+          "rsi_only": 0
+        },
+        "success_1_5x": {
+          "agent": 7,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 7,
+          "rsi_only": 0
+        }
+      },
+      "objects_layout": {
+        "success_1_0x": {
+          "agent": 6,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 6,
+          "rsi_only": 0
+        },
+        "success_1_5x": {
+          "agent": 6,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 6,
+          "rsi_only": 0
+        }
+      },
+      "robot_init_state": {
+        "success_1_0x": {
+          "agent": 7,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 7,
+          "rsi_only": 0
+        },
+        "success_1_5x": {
+          "agent": 7,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 7,
+          "rsi_only": 0
+        }
+      }
+    },
+    "spatial_t0": {
+      "camera_visual": {
+        "success_1_0x": {
+          "agent": 7,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 7,
+          "rsi_only": 0
+        },
+        "success_1_5x": {
+          "agent": 7,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 7,
+          "rsi_only": 0
+        }
+      },
+      "language_instruction": {
+        "success_1_0x": {
+          "agent": 4,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 4,
+          "rsi_only": 0
+        },
+        "success_1_5x": {
+          "agent": 4,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 4,
+          "rsi_only": 0
+        }
+      },
+      "objects_layout": {
+        "success_1_0x": {
+          "agent": 6,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 6,
+          "rsi_only": 0
+        },
+        "success_1_5x": {
+          "agent": 6,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 6,
+          "rsi_only": 0
+        }
+      },
+      "robot_init_state": {
+        "success_1_0x": {
+          "agent": 7,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 7,
+          "rsi_only": 0
+        },
+        "success_1_5x": {
+          "agent": 7,
+          "agent_only": 0,
+          "exact_p": 1.0,
+          "n": 7,
+          "rsi": 7,
+          "rsi_only": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,652 @@
+We need to produce four Python source strings for run(api, skills, task_meta). Let me think about the skill API.
+
+Skills available (via `skills` object presumably): `skills.detect_3d`, `skills.locate`, `skills.look_closer`, `skills.read_package`, `skills.propose_grasps`, `skills.pick`, `skills.place`, `skills.open_drawer`, `skills.move_to`, `skills.move_delta`, `skills.open_gripper`, `skills.close_gripper`, `skills.hand_state`, `skills.last_status`, `skills.robot_state`, `skills.rank_between`, `skills.pick_at`, `skills.place_at`, `skills.pull_linear`, `skills.recover_grasp`.
+
+Hmm, but skills are accessed how? Typically `skills.detect_3d(...)` or maybe `api` has the same? The prompt says "Call skills only." So use `skills.<name>(...)`.
+
+We need robust code with bounded loops, no while loops. Use for loops.
+
+Let me write a common helper pattern in each module.
+
+Spatial task: "pick up the black bowl between the plate and the ramekin and place it on the plate"
+
+Approach:
+1. `r = skills.rank_between('black bowl', 'plate', 'ramekin')` — if status accepted, target_id, first_id (plate), second_id (ramekin).
+2. If not accepted, fallback: `tid = skills.locate('black bowl')`, `pid = skills.locate('plate')`.
+3. `skills.pick(tid, 'rim')` — bowl likely rim grasp. Then `skills.place(tid, pid)`.
+
+Budget 15 macros. pick and place each maybe a few macros? Actually pick is one macro? "Motion and jaws each cost one macro". Hmm, "composed" actions like pick probably cost multiple macros (each internal movement). The budget says single-object tasks allow 15. So pick might be ~4-5 macros, place ~4-5. Fine.
+
+Let's write:
+
+```python
+def run(api, skills, task_meta):
+    def log(x):
+        pass
+    tid = None
+    pid = None
+    r = skills.rank_between('black bowl', 'plate', 'ramekin')
+    if r.get('status') == 'accepted':
+        tid = r.get('target_id')
+        pid = r.get('first_id')
+    if tid is None:
+        tid = skills.locate('black bowl')
+    if pid is None:
+        pid = skills.locate('plate')
+    if tid is None:
+        cands = skills.detect_3d('black bowl')
+        if cands:
+            tid = cands[0].get('id')
+    if pid is None:
+        cands = skills.detect_3d('plate')
+        if cands:
+            pid = cands[0].get('id')
+    if tid is None or pid is None:
+        return 'failed-grounding'
+    ok = False
+    for kind in ('rim', 'auto', 'can'):
+        if skills.pick(tid, kind):
+            ok = True
+            break
+    if not ok:
+        return 'pick-failed'
+    if skills.place(tid, pid):
+        return 'ok'
+    # retry
+    ...
+```
+
+Careful: pick with 'can' kind for a bowl is wrong; try 'rim' and 'auto'. Note after failure, a new pick tries next geometric option.
+
+Also should consider excluding already? For spatial we need "between the plate and the ramekin" — rank_between handles that.
+
+Now the object task: "pick up the alphabet soup and place it in the basket".
+
+Need verified product identity: `skills.look_closer('alphabet soup')` returns verified id, or `skills.read_package(query='alphabet soup')`.
+
+Plan:
+1. `tid = skills.locate('alphabet soup')` — this may return id only if verified. Actually locate returns grounded id; product names require observed identity evidence.
+2. Then `tid = skills.read_package(query='alphabet soup')` → dict with verified, id.
+3. `bid = skills.locate('basket')` or detect_3d('basket').
+4. pick(tid, 'can' or 'rim'), place(tid, bid).
+
+For the long task: "put both the alphabet soup and the tomato sauce in the basket" — 25 macros.
+
+Do alphabet soup first then tomato sauce. After placing the first, the basket id may still be valid (cached container geometry). Use `avoid=()` and second place with avoid=(first_id,) maybe reserve_slot.
+
+Long task:
+- read alphabet soup, pick it, place in basket (avoid nothing)
+- read tomato sauce, pick, place in basket with avoid=(soup_id,)
+
+Budget 25: each item pick+place ~8 macros, plus reads. Should fit.
+
+Goal task: "open the middle drawer of the cabinet" — use `skills.open_drawer()`. Detect cabinet to get id? open_drawer signature takes approach_m, trial_m, travel_m, pull_steps. Maybe it takes a cabinet id? The signature shown is `open_drawer(approach_m=.075,trial_m=.016,travel_m=.18,pull_steps=2)`. Hmm, it "Identifies a middle bar and cabinet normal from depth." So it finds the middle drawer bar itself. So just call `skills.open_drawer()`.
+
+But better: first `detect_3d('cabinet')` to confirm; then `open_drawer(pull_steps=3)` maybe with bigger travel. Try default first; if fails, retry with larger travel_m and more pull_steps.
+
+Budget 15 for goal.
+
+Let's write:
+
+```python
+def run(api, skills, task_meta):
+    cabs = skills.detect_3d('cabinet')
+    ...
+    for steps in (2, 3, 4):
+        for travel in (0.18, 0.26):
+            if skills.open_drawer(travel_m=travel, pull_steps=steps):
+                return 'ok'
+    return 'failed'
+```
+
+That's up to 6 macros — fine within 15. But each open_drawer costs several macros internally (approach, close, pulls, open, withdraw ≈ 2 + pull_steps + 2). With pull_steps=4 that's ~8 macros. So limit the loop: maybe 3 attempts total.
+
+Let me estimate: open_drawer with pull_steps=2: approach(1) + close(1) + pulls(2) + open(1) + withdraw(1) = 6 macros. Three attempts = 18 > 15. So limit to 2 attempts. First default, then stronger: travel_m=0.26, pull_steps=4 → 8 macros → total 14. OK.
+
+Better strategy: single strong attempt with pull_steps=3? Hmm. The middle drawer needs to be pulled open. travel_m is the pull distance. A drawer needs maybe 0.2-0.3 m. Let's do first attempt with default (travel 0.18, steps 2) — 6 macros; if fail, second attempt travel 0.3, steps 4 — 8 macros. Total 14 ≤15. That risks failing. Alternatively single attempt with travel_m=0.3, pull_steps=4 → 8 macros, leaves room for a second smaller attempt (6) = 14. Hmm, same.
+
+Maybe better: first attempt travel 0.28, steps 3 (7 macros); second attempt travel 0.32, steps 4 (8) = 15. Tight.
+
+I'll do: attempts list [(0.20, 3), (0.30, 4)] → 7 + 8 = 15. Hmm exactly at limit. Let's do [(0.22,3),(0.30,3)] → 7+7=14.
+
+Actually since detection of the middle bar happens inside, first attempt may fail purely due to not identifying the bar. Let me keep two attempts.
+
+Now, does success detection stop early? Yes, official environment can stop. Fine.
+
+Also, the middle drawer specifically: open_drawer "Identifies a middle bar" — good.
+
+Now let's think about whether skills functions are accessed as attributes on `skills` — yes, e.g. `skills.pick(...)`. And can we call `api`? Maybe api has the same. We'll use skills.
+
+Note: `skills.locate(query, between=(), exclude=())`.
+
+For the basket: `skills.locate('basket')` should work since basket is a container, maybe needs detect_3d. Use detect_3d('basket') fallback.
+
+Let me write helper for grounding a container:
+
+```python
+def _container(skills, name):
+    oid = skills.locate(name)
+    if oid is not None:
+        return oid
+    cands = skills.detect_3d(name)
+    best = None
+    for c in cands:
+        if best is None or c.get('score', 0) > best.get('score', 0):
+            best = c
+    if best is not None:
+        return best.get('id')
+    return None
+```
+
+Since each module is its own source string, I'll define helper functions inside the module (at module level, since "Ordinary named functions" allowed).
+
+Now pick strategy for a can (alphabet soup, tomato sauce): kinds 'can' and 'rim'. For robustness, try pick(tid,'can'), then pick(tid,'rim'), then pick(tid,'auto').
+
+Actually pick signature: `pick(track_id,kind,approach_m=.085,lift_m=.115,grasp_rank=None)`. kind is 'rim' or 'can'.
+
+Place: `place(track_id, container_id, avoid=(), reserve_slot=False, clearance_m=.09, drop_gap_m=.04)`.
+
+For placing into a basket with two items, use reserve_slot=True for the first item in the long task.
+
+Let me also verify grasp after pick via hand_state: state should be 'held'. If 'uncertain', we can try recover_grasp then continue, or re-pick.
+
+Let's write the object module:
+
+```python
+import math  # not allowed? "No imports" - math is already available.
+
+def _find_product(skills, name):
+    res = skills.read_package(query=name)
+    if res and res.get('verified') and res.get('id') is not None:
+        return res.get('id')
+    oid = skills.locate(name)
+    if oid is not None:
+        return oid
+    oid = skills.look_closer(name)
+    if oid is not None:
+        return oid
+    return None
+```
+
+Careful: read_package can move the wrist (costs macros). It returns macros_used. Fine.
+
+Budget for object task: 15 macros. read_package ~1-2, pick ~4, place ~4. OK.
+
+Order: locate the basket first (passive, free), then read the product.
+
+Now write the actual code.
+
+Object module:
+
+```python
+def _pick_any(skills, tid):
+    for kind in ('can', 'rim', 'auto'):
+        if skills.pick(tid, kind):
+            return True
+    return False
+
+def run(api, skills, task_meta):
+    basket = skills.locate('basket')
+    if basket is None:
+        c = skills.detect_3d('basket')
+        if c:
+            basket = c[0].get('id')
+    tid = skills.locate('alphabet soup')
+    if tid is None:
+        tid = skills.look_closer('alphabet soup')
+    if tid is None:
+        r = skills.read_package(query='alphabet soup')
+        if r and r.get('verified'):
+            tid = r.get('id')
+    if tid is None:
+        r = skills.read_package(query='alphabet soup')
+        if r and r.get('id') is not None:
+            tid = r.get('id')
+    if tid is None or basket is None:
+        return 'grounding-failed'
+    for attempt in range(2):
+        if _pick_any(skills, tid):
+            if skills.place(tid, basket):
+                return 'ok'
+            break
+        if basket is None:
+            break
+    ...
+```
+
+Hmm, careful with repeated pick attempts: "After failure, a new pick tries the next geometric option unless a rank is supplied." So calling pick again with same kind retries with a different grasp option — that's fine.
+
+Also, after a successful pick but failed place, the object may still be held; try place again with clearance variations.
+
+Let me limit: 
+```
+placed = False
+for i in range(2):
+    if not _pick_any(skills, tid):
+        continue
+    st = skills.hand_state()
+    for cl in (0.09, 0.14):
+        if skills.place(tid, basket, clearance_m=cl):
+            return 'ok'
+```
+Hmm that's a lot of macros. Keep simpler.
+
+Let me write a bounded, sensible flow:
+
+```
+ok_pick = False
+for attempt in range(2):
+    if _pick_any(skills, tid):
+        ok_pick = True
+        break
+if not ok_pick:
+    return 'pick-failed'
+for cl in (0.09, 0.13, 0.18):
+    if skills.place(tid, basket, clearance_m=cl):
+        return 'ok'
+return 'place-failed'
+```
+
+Each pick ~4 macros, each place ~4. If first pick succeeds, 4 + up to 12 = 16 > 15. Too many place retries. Limit to 2 places: 4 + 8 = 12. OK.
+
+Now the long module: two items, 25 macros.
+
+```
+def run(api, skills, task_meta):
+    basket = ground('basket')
+    if basket is None: return 'no-basket'
+    soup = product('alphabet soup')
+    sauce = product('tomato sauce')
+    ...
+    placed = []
+    for (tid, reserve) in ((soup, True), (sauce, False)):
+        if tid is None: continue
+        pick...
+        place with avoid=tuple(placed), reserve_slot=reserve
+```
+
+But read_package for both items costs macros and moves the wrist. Order: read soup, pick soup, place soup, then read sauce, pick sauce, place sauce. That's better because read_package moves the wrist near the object.
+
+But basket id must be obtained before? The basket container geometry is cached from the fixed camera at first detect. `place` uses "earlier observed container center and rim". So detect the basket early.
+
+Let me structure the long task:
+
+```python
+def run(api, skills, task_meta):
+    basket = _ground_container(skills, 'basket')
+    if basket is None:
+        return 'no-basket'
+    placed = []
+    names = ('alphabet soup', 'tomato sauce')
+    for i in range(2):
+        name = names[i]
+        tid = _ground_product(skills, name)
+        if tid is None:
+            continue
+        got = False
+        for k in range(2):
+            if _pick_any(skills, tid):
+                got = True
+                break
+        if not got:
+            continue
+        done = False
+        for cl in (0.09, 0.14):
+            if skills.place(tid, basket, avoid=tuple(placed), reserve_slot=(i == 0), clearance_m=cl):
+                done = True
+                break
+        if done:
+            placed.append(tid)
+    if len(placed) >= 2:
+        return 'ok'
+    return 'partial'
+```
+
+Macro estimate: 2 items × (read 1-2 + pick 4 + place 4-8). Could be 2×(2+4+4)=20, plus retries up to 25ish. Might exceed. Let's tighten: only retry place once (cl 0.09 then 0.14).
+
+Actually careful: pick for can might need 1 call usually. Let's assume pick succeeds on first 'can' for soup (it's a can). Cost per pick ~3-4 macros (move overhead, descend, close, lift = 4).
+
+Estimate: read_package ~1-2 macros each. Pick 4. Place: overhead move, descend, open, withdraw = 4-5. So per item ~10. Two items = 20, within 25. Retries would blow it. So limit retries: one pick retry only if the first pick fails, and one place retry only if first place fails.
+
+I'll structure with early exit as above but be careful: the "for k in range(2)" retries pick only when it fails (loop breaks on success). Good. The place loop tries cl 0.09 then 0.14 only on failure. Good.
+
+Now `avoid` should be a tuple; `reserve_slot` bool.
+
+Note that place's `avoid` accepts already deposited ids. Since we place soup first with reserve_slot=True, then sauce with avoid=(soup,).
+
+Also should we exclude the placed item when re-grounding? Not needed.
+
+Now the spatial module in detail.
+
+"pick up the black bowl between the plate and the ramekin and place it on the plate"
+
+rank_between(target_query='black bowl', first_query='plate', second_query='ramekin') → target is the bowl, first is the plate, second is the ramekin. Presumably it checks that target lies between first and second geometrically. Good.
+
+Fallback: locate('black bowl'), locate('plate').
+
+Pick kind: bowl → 'rim'.
+
+Then place(tid, pid).
+
+Budget 15: rank_between free, pick 4, place 4-6. Room for a retry.
+
+Careful: place on the plate — the plate is a flat container; place should handle it.
+
+Now write final code strings. Each must be a string in JSON with escaped newlines. Let me write them carefully.
+
+Module: spatial
+
+```python
+def _ground(skills, name, fallback=None):
+    oid = skills.locate(name)
+    if oid is not None:
+        return oid
+    cands = skills.detect_3d(name)
+    best = None
+    for c in cands:
+        if best is None or float(c.get('score', 0.0)) > float(best.get('score', 0.0)):
+            best = c
+    if best is not None:
+        return best.get('id')
+    if fallback is not None:
+        return fallback
+    return None
+
+
+def run(api, skills, task_meta):
+    tid = None
+    pid = None
+    r = skills.rank_between('black bowl', 'plate', 'ramekin')
+    if r is not None and r.get('status') == 'accepted':
+        tid = r.get('target_id')
+        pid = r.get('first_id')
+    if tid is None:
+        tid = _ground(skills, 'black bowl')
+    if pid is None:
+        pid = _ground(skills, 'plate')
+    if tid is None or pid is None:
+        return 'grounding-failed'
+    picked = False
+    for kind in ('rim', 'auto', 'can'):
+        if skills.pick(tid, kind):
+            picked = True
+            break
+    if not picked:
+        return 'pick-failed'
+    for cl in (0.09, 0.13):
+        if skills.place(tid, pid, clearance_m=cl):
+            return 'ok'
+        st = skills.hand_state()
+        if st is not None and st.get('state') == 'empty':
+            for kind in ('rim', 'auto'):
+                if skills.pick(tid, kind):
+                    break
+    return 'place-failed'
+```
+
+Hmm the re-pick inside the loop after failed place is reasonable but complicated. Keep it — but careful to only attempt if hand empty.
+
+Actually simpler: after failed place, check hand_state; if empty, re-pick. Fine.
+
+Wait — 'can' for a bowl is wrong and wastes macros. But pick kind 'can' for a bowl may just fail fast, wasting 1-2 macros. Use ('rim','auto') only.
+
+Module: object
+
+```python
+def _ground_container(skills, name): ...
+def _ground_product(skills, name):
+    oid = skills.locate(name)
+    if oid is not None:
+        return oid
+    oid = skills.look_closer(name)
+    if oid is not None:
+        return oid
+    r = skills.read_package(query=name)
+    if r is not None and r.get('id') is not None and r.get('verified'):
+        return r.get('id')
+    ...
+```
+
+Order matters: read_package is authoritative and costs macros. locate might return None for an unverified product. Let's do: locate first (free). If None, read_package(query) which does verification and returns id. look_closer as another option.
+
+Actually look_closer "Actively seek package identity" — also costs macros. read_package seems best for cans.
+
+I'll do: locate → read_package → look_closer → locate again.
+
+Module: long, same helpers.
+
+Module: goal
+
+```python
+def run(api, skills, task_meta):
+    cabs = skills.detect_3d('cabinet')
+    attempts = ((0.22, 3), (0.30, 3))
+    for i in range(len(attempts)):
+        travel, steps = attempts[i]
+        if skills.open_drawer(travel_m=travel, pull_steps=steps):
+            return 'ok'
+    return 'open-failed'
+```
+
+Hmm, should we also detect 'drawer'? Optional passive. Maybe detect to check middle_handle exists. Not needed.
+
+Maybe first attempt with default-ish (0.18, 2). Actually pulling a drawer open needs enough travel; 0.18 might be enough for the middle drawer? The default is 0.18 with 2 steps. Let's try (0.20, 3) then (0.30, 4)? That's 7 + 8 = 15 macros. But other macros: detect is passive/free. So exactly 15. Risky if 15 allowed—should be fine, max is 15.
+
+Hmm, but does open_drawer count "open and withdraw" as separate macros? approach(1)+close(1)+pull segments(3)+open(1)+withdraw(1) = 7. Yes. So two attempts of 7 = 14 with (0.22,3) and (0.28,3). Let's use those. Or (0.20,2)=6 and (0.30,4)=8 → 14.
+
+I'd guess the middle drawer needs a decent pull. Let's do attempts = ((0.22, 3), (0.30, 4)) → 7 + 8 = 15. Hmm exactly at limit; if the environment counts a retry of something extra we'd exceed. Use ((0.24, 3), (0.32, 4))? Same cost.
+
+Safer: ((0.22, 3), (0.30, 3)) = 14 macros.
+
+Actually consider: maybe a single attempt with travel 0.28, steps 4 (8 macros) succeeds, leaving 7 spare for a retry with different travel. That's what we do.
+
+Fine — go with two attempts.
+
+Now, do skills functions get called with keyword args? E.g. `skills.open_drawer(travel_m=0.22, pull_steps=3)`. The signature suggests so. And `skills.place(tid, pid, clearance_m=0.09)` — signature `place(track_id, container_id, avoid=(), reserve_slot=False, clearance_m=.09, drop_gap_m=.04)`. Keyword ok.
+
+`skills.read_package(query='alphabet soup')` — signature read_package(cand_id=None, query=None, side='auto'). OK.
+
+`skills.rank_between(target, first, second)` — positional fine.
+
+`detect_3d(query, camera='agentview')`.
+
+Now writing JSON with escaped strings. I'll produce the four source strings with \n escapes.
+
+Let me write final code for each.
+
+Spatial:
+
+```python
+def _ground(skills, name):
+    oid = skills.locate(name)
+    if oid is not None:
+        return oid
+    cands = skills.detect_3d(name)
+    best = None
+    for c in cands:
+        sc = float(c.get('score', 0.0))
+        if best is None or sc > best[0]:
+            best = (sc, c.get('id'))
+    if best is not None:
+        return best[1]
+    return None
+
+
+def run(api, skills, task_meta):
+    tid = None
+    pid = None
+    r = skills.rank_between('black bowl', 'plate', 'ramekin')
+    if r is not None and r.get('status') == 'accepted':
+        tid = r.get('target_id')
+        pid = r.get('first_id')
+    if tid is None:
+        tid = _ground(skills, 'black bowl')
+    if pid is None:
+        pid = _ground(skills, 'plate')
+    if tid is None or pid is None:
+        return 'grounding-failed'
+    picked = False
+    for kind in ('rim', 'auto'):
+        if skills.pick(tid, kind):
+            picked = True
+            break
+    if not picked:
+        return 'pick-failed'
+    for cl in (0.09, 0.13):
+        if skills.place(tid, pid, clearance_m=cl):
+            return 'ok'
+        st = skills.hand_state()
+        if st is not None and st.get('state') == 'empty':
+            for kind in ('rim', 'auto'):
+                if skills.pick(tid, kind):
+                    break
+    return 'place-failed'
+```
+
+Wait, 'auto' as a kind for pick — the doc says "kind rim or can". 'auto' might not be accepted. Use ('rim', 'can')? For a bowl, 'rim' is right. Fallback 'can'. Hmm, propose_grasps has kind 'auto' but pick says rim or can. I'll use ('rim','can').
+
+Hmm for spatial, bowl → rim. Use ('rim','can') as fallback, cheap enough? If kind invalid it errors, which might raise an exception. Safer to just use 'rim' then rely on repeated pick with different grasp options. Actually the doc says "After failure, a new pick tries the next geometric option" — so repeated pick(tid,'rim') explores options. Good, that avoids invalid kinds.
+
+Use for kind in ('rim','rim','can')? Let's just do: try pick 'rim' up to 2 times, then 'can' once. Simpler: 
+
+```
+picked = False
+for attempt in (0, 1, 2):
+    if skills.pick(tid, 'rim'):
+        picked = True
+        break
+```
+
+Three pick attempts × 4 macros = 12, too many if combined with place. Limit to 2 pick attempts.
+
+For the object task with cans: kind 'can' first, then 'rim'.
+
+OK, finalize.
+
+Object module code:
+
+```python
+def _ground(skills, name):
+    oid = skills.locate(name)
+    if oid is not None:
+        return oid
+    cands = skills.detect_3d(name)
+    best = None
+    for c in cands:
+        sc = float(c.get('score', 0.0))
+        if best is None or sc > best[0]:
+            best = (sc, c.get('id'))
+    if best is not None:
+        return best[1]
+    return None
+
+
+def _product(skills, name):
+    oid = _ground(skills, name)
+    if oid is not None:
+        return oid
+    r = skills.read_package(query=name)
+    if r is not None:
+        if r.get('verified') and r.get('id') is not None:
+            return r.get('id')
+        if r.get('id') is not None:
+            return r.get('id')
+    oid = skills.look_closer(name)
+    if oid is not None:
+        return oid
+    return None
+
+
+def run(api, skills, task_meta):
+    basket = _ground(skills, 'basket')
+    if basket is None:
+        return 'no-basket'
+    tid = _product(skills, 'alphabet soup')
+    if tid is None:
+        return 'no-product'
+    got = False
+    for kind in ('can', 'rim', 'can'):
+        if skills.pick(tid, kind):
+            got = True
+            break
+    if not got:
+        return 'pick-failed'
+    for cl in (0.09, 0.14):
+        if skills.place(tid, basket, clearance_m=cl):
+            return 'ok'
+    return 'place-failed'
+```
+
+Note repeated 'can' pick thrice — 3 attempts could be 12 macros + place. Risky for 15. Limit to ('can','rim').
+
+Hmm but if 'can' fails and 'rim' fails, we're out. Accept.
+
+Actually consider: for placing in a basket, drop_gap default 0.04; clearance 0.09 might be fine. Basket depth — clearance_m is the approach clearance above the container rim. Larger clearance means higher release. For a basket, higher might drop the can in. Use 0.09 first, 0.15 second.
+
+Long module similar with two products.
+
+Let me now also handle: in the long task, after placing the soup, ground the tomato sauce. Then pick, place with avoid=(soup_id,) and reserve_slot False.
+
+Careful: reserve_slot=True on first place reserves room for another item.
+
+Write long:
+
+```python
+def run(api, skills, task_meta):
+    basket = _ground(skills, 'basket')
+    if basket is None:
+        return 'no-basket'
+    names = ('alphabet soup', 'tomato sauce')
+    placed = []
+    for i in range(2):
+        name = names[i]
+        tid = _product(skills, name)
+        if tid is None:
+            continue
+        got = False
+        for kind in ('can', 'rim'):
+            if skills.pick(tid, kind):
+                got = True
+                break
+        if not got:
+            continue
+        for cl in (0.09, 0.14):
+            if skills.place(tid, basket, avoid=tuple(placed), reserve_slot=(i == 0), clearance_m=cl):
+                placed.append(tid)
+                break
+    if len(placed) >= 2:
+        return 'ok'
+    return 'partial'
+```
+
+That's fine.
+
+Now produce JSON. Strings with \n.
+
+Let me write out the code text once for each module and escape.
+
+I'll be careful with quotes inside strings — use single quotes in Python, so no escaping needed in JSON except \n and backslashes and double quotes. I'll avoid double quotes entirely in Python code.
+
+Goal module:
+
+```python
+def run(api, skills, task_meta):
+    cabs = skills.detect_3d('cabinet')
+    if cabs is not None and len(cabs) == 0:
+        dr = skills.detect_3d('drawer')
+    plans = ((0.22, 3), (0.30, 3))
+    for i in range(len(plans)):
+        travel = plans[i][0]
+        steps = plans[i][1]
+        if skills.open_drawer(travel_m=travel, pull_steps=steps):
+            return 'ok'
+    return 'open-failed'
+```
+
+The `dr` variable unused — remove that. Just detection for logging isn't needed; drop it to save nothing (it's passive anyway). I'll keep a simple detect call but not required. Actually skip.
+
+Final JSON.
+
+One more consideration on macro budget spending in the object task: read_package may use 1-2 macros. locate is passive. pick ~4. place ~4-5. Total ~10-11. Fine.
+
+Let me finalize the strings.

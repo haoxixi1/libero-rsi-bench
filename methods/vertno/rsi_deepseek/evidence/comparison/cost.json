@@ -1,0 +1,184 @@
+{
+  "accepted_sealed_cost": {
+    "completion_tokens": 102136,
+    "demo_count": 0,
+    "eval_wall_sec": 16612.198999999997,
+    "gpu_hours": 4.614499722222223,
+    "llm_total_calls": 4318,
+    "llm_unique_calls": 4318,
+    "online_env_steps": 81232,
+    "online_episodes": 265,
+    "peak_whole_card_mib": 22268,
+    "prompt_tokens": 1462742,
+    "reasoning_tokens": 0,
+    "total_tokens": 1564878
+  },
+  "accepted_sealed_unique_physical": 265,
+  "accounting": "Per-side cost includes shared rollouts. Actual sealed totals count each physical episode once. GPU hours are measured episode wall time on the reserved GPU, not billed server uptime. Developer time, initial downloads and V1–V7 engineering are outside this V8 lineage.",
+  "development_lineage_v8_to_final": {
+    "agent-rsi-v8": {
+      "development_attempt_status": {
+        "scored": 25
+      },
+      "provider_tokens": {
+        "completion_tokens": 48610,
+        "prompt_tokens": 28499,
+        "reasoning_tokens_included_in_completion": 41698,
+        "total_tokens": 77109
+      },
+      "recorded_simulation_cost": {
+        "completion_tokens": 4666,
+        "demo_count": 0,
+        "eval_wall_sec": 946.0718000000002,
+        "gpu_hours": 0.2627977222222222,
+        "llm_total_calls": 203,
+        "llm_unique_calls": 203,
+        "online_env_steps": 7745,
+        "online_episodes": 25,
+        "peak_whole_card_mib": 22016,
+        "prompt_tokens": 68437,
+        "reasoning_tokens": 0,
+        "total_tokens": 73103
+      },
+      "unique_new_api_responses": [
+        "model/rsi-01-object/completion.json",
+        "model/rsi-01-object/static-repair/completion.json",
+        "model/rsi-02-long/completion.json",
+        "model/rsi-02-long/static-repair/completion.json",
+        "model/rsi-03-goal/completion.json",
+        "model/seed/completion.json",
+        "model/seed-static-repair/completion.json"
+      ]
+    },
+    "agent-rsi-v8-1": {
+      "development_attempt_status": {
+        "scored": 30
+      },
+      "provider_tokens": {
+        "completion_tokens": 12381,
+        "prompt_tokens": 5631,
+        "reasoning_tokens_included_in_completion": 8964,
+        "total_tokens": 18012
+      },
+      "recorded_simulation_cost": {
+        "completion_tokens": 6847,
+        "demo_count": 0,
+        "eval_wall_sec": 1200.1721000000002,
+        "gpu_hours": 0.3333811388888888,
+        "llm_total_calls": 292,
+        "llm_unique_calls": 292,
+        "online_env_steps": 7033,
+        "online_episodes": 30,
+        "peak_whole_card_mib": 22016,
+        "prompt_tokens": 98672,
+        "reasoning_tokens": 0,
+        "total_tokens": 105519
+      },
+      "unique_new_api_responses": [
+        "model/seed/completion.json",
+        "model/seed-static-repair/completion.json"
+      ]
+    },
+    "agent-rsi-v8-1-rsi": {
+      "development_attempt_status": {
+        "scored": 55
+      },
+      "provider_tokens": {
+        "completion_tokens": 80056,
+        "prompt_tokens": 41774,
+        "reasoning_tokens_included_in_completion": 69155,
+        "total_tokens": 121830
+      },
+      "recorded_simulation_cost": {
+        "completion_tokens": 24281,
+        "demo_count": 0,
+        "eval_wall_sec": 3868.2381,
+        "gpu_hours": 1.0745105833333337,
+        "llm_total_calls": 1019,
+        "llm_unique_calls": 1019,
+        "online_env_steps": 24628,
+        "online_episodes": 55,
+        "peak_whole_card_mib": 22016,
+        "prompt_tokens": 344533,
+        "reasoning_tokens": 0,
+        "total_tokens": 368814
+      },
+      "unique_new_api_responses": [
+        "model/outcome-readback/completion.json",
+        "model/rsi-01-long/completion.json",
+        "model/rsi-02-long/completion.json",
+        "model/rsi-03-goal/completion.json",
+        "model/rsi-03-goal/static-repair/completion.json",
+        "model/rsi-04-goal/completion.json"
+      ]
+    },
+    "agent-rsi-v8-2": {
+      "development_attempt_status": {
+        "scored": 5,
+        "started": 1
+      },
+      "provider_tokens": {},
+      "recorded_simulation_cost": {
+        "completion_tokens": 0,
+        "demo_count": 0,
+        "eval_wall_sec": 72.66850000000001,
+        "gpu_hours": 0.020185694444444447,
+        "llm_total_calls": 0,
+        "llm_unique_calls": 0,
+        "online_env_steps": 1881,
+        "online_episodes": 5,
+        "peak_whole_card_mib": 7902,
+        "prompt_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0
+      },
+      "unique_new_api_responses": []
+    },
+    "agent-rsi-v8-2-final": {
+      "development_attempt_status": {
+        "scored": 25,
+        "started": 1
+      },
+      "provider_tokens": {
+        "completion_tokens": 39579,
+        "prompt_tokens": 15133,
+        "reasoning_tokens_included_in_completion": 36473,
+        "total_tokens": 54712
+      },
+      "recorded_simulation_cost": {
+        "completion_tokens": 0,
+        "demo_count": 0,
+        "eval_wall_sec": 337.1682,
+        "gpu_hours": 0.09365783333333334,
+        "llm_total_calls": 0,
+        "llm_unique_calls": 0,
+        "online_env_steps": 7623,
+        "online_episodes": 25,
+        "peak_whole_card_mib": 7902,
+        "prompt_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0
+      },
+      "unique_new_api_responses": [
+        "model/rsi-05-goal/completion.json",
+        "model/rsi-06-goal/completion.json"
+      ]
+    }
+  },
+  "recorded_completed_provider_requests": 17,
+  "withdrawn_sealed_cost": {
+    "completion_tokens": 0,
+    "demo_count": 0,
+    "eval_wall_sec": 162.74379999999996,
+    "gpu_hours": 0.045206611111111114,
+    "llm_total_calls": 0,
+    "llm_unique_calls": 0,
+    "online_env_steps": 2310,
+    "online_episodes": 14,
+    "peak_whole_card_mib": 7922,
+    "prompt_tokens": 0,
+    "reasoning_tokens": 0,
+    "total_tokens": 0
+  },
+  "withdrawn_sealed_recorded_attempts": 14
+}

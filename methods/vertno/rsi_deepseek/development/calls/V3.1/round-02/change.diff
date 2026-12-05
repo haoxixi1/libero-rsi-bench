@@ -1,0 +1,33 @@
+--- a/task_spatial.py
++++ b/task_spatial.py
+@@ -1,14 +1,23 @@
+ def run(api, skills, task_meta):
+-    plate_id = skills.locate('plate')
+-    ramekin_id = skills.locate('ramekin')
+-    if plate_id == None or ramekin_id == None:
+-        return False
+-    bowl_id = skills.locate('black bowl', between=(plate_id, ramekin_id))
++    bowl_id = skills.locate('black bowl')
++    if bowl_id == None:
++        cands = skills.candidates('black bowl')
++        if cands != None and len(cands) > 0:
++            bowl_id = cands[0]['id']
+     if bowl_id == None:
+         return False
+-    picked = skills.pick(bowl_id, 'rim', approach_m=0.055, lift_m=0.032, grasp_rank=0)
++    plate_id = skills.locate('plate')
++    if plate_id == None:
++        plate_id = skills.locate('plate', exclude=(bowl_id,))
++    if plate_id == None:
++        cands = skills.candidates('plate')
++        if cands != None and len(cands) > 0:
++            plate_id = cands[0]['id']
++    if plate_id == None:
++        return False
++    picked = skills.pick(bowl_id, 'rim', approach_m=0.05, lift_m=0.03, grasp_rank=1)
+     if not picked:
+-        picked = skills.pick(bowl_id, 'rim', approach_m=0.05, lift_m=0.03, grasp_rank=1)
++        picked = skills.pick(bowl_id, 'rim', approach_m=0.075, lift_m=0.05, grasp_rank=2)
+     if not picked:
+         return False
+     placed = skills.place(bowl_id, plate_id, clearance_m=0.032, drop_gap_m=0.016)

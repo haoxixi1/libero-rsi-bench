@@ -1,0 +1,14 @@
+{
+  "attempt": 1,
+  "checked_utc": "2026-12-03T14:49:16.194854+00:00",
+  "faults": [
+    "sood_014 agent zero macros without an executable public decision",
+    "sood_016 agent zero macros without an executable public decision",
+    "sood_018 agent zero macros without an executable public decision"
+  ],
+  "paired_rows": 28,
+  "physical_runs": 14,
+  "round": 6,
+  "snapshot_sha": "ef75720bb5e46d982f1fb9ee7e96a5fc60197d6648162520b22a5e165ea22a8f",
+  "zero_macro_review": []
+}

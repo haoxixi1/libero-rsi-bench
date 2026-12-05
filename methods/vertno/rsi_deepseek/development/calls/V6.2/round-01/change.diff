@@ -1,0 +1,22 @@
+--- a/task_object.py
++++ b/task_object.py
+@@ -16,14 +16,16 @@
+         picked = skills.pick(aid, 'can', lift_m=0.05, grasp_rank=1)
+         saved = skills.last_status()
+     if picked == True:
+-        placed = skills.place(aid, bid, clearance_m=0.04, drop_gap_m=0.016)
++        skills.observe_container(bid, side='center')
++        saved = skills.last_status()
++        placed = skills.place(aid, bid, clearance_m=0.025, drop_gap_m=0.01)
+         saved = skills.last_status()
+         rem = 0
+         if 'macros_remaining' in saved:
+             if saved['macros_remaining'] != None:
+                 rem = saved['macros_remaining']
+-        if placed == False and rem > 5:
+-            placed = skills.place(aid, bid, clearance_m=0.055, drop_gap_m=0.02)
++        if placed == False and rem > 3:
++            placed = skills.place(aid, bid, clearance_m=0.032, drop_gap_m=0.012)
+             saved = skills.last_status()
+         if placed == True:
+             ok = skills.in_container(aid, bid)

@@ -1,0 +1,58 @@
+Author the shared zero-demonstration seed for Agent and Agent+RSI. Each module must attempt the instructed physical task using the public interface. No example policies, demonstrations, episode outcomes, or start IDs are supplied.
+
+Tasks and budgets
+goal {"extended_steps":450,"instruction":"open the middle drawer of the cabinet","max_macro_turns":15,"standard_steps":300}
+long {"extended_steps":750,"instruction":"put both the alphabet soup and the tomato sauce in the basket","max_macro_turns":25,"standard_steps":520}
+object {"extended_steps":450,"instruction":"pick up the alphabet soup and place it in the basket","max_macro_turns":15,"standard_steps":280}
+spatial {"extended_steps":450,"instruction":"pick up the black bowl between the plate and the ramekin and place it on the plate","max_macro_turns":15,"standard_steps":220}
+
+Native success at the standard cutoff is primary. The extended cutoff is reported separately. Matched physical progress counts targets reaching S5, S4, then S3 per start. Stages are consecutive verified checks. Native success can interrupt a running skill before a receipt or S5 verification. Each arm/jaw command costs one macro and advances simulation. Passive queries cost zero. Active wrist observations may move the arm. Only the simulator awards native success.
+
+Stage checks
+{"S1":"Ground the named instance, spatial relation or ranked handle.","S2":"Reach measured contact pose on a checked path.","S3":"Confirm grip and measured object lift with the hand, or attached handle motion on a test pull.","S4":"Measure destination support, clearance and safe pre-open view, or continued handle extension relative to cabinet.","S5":"Verify opened jaws, withdrawn hand and settled object in two observations, or post-release extended handle."}
+
+Progress semantics
+"The evaluator counts each target's consecutive measured prefix starting with S1. A missing observation is UNKNOWN and breaks the prefix. The simulator's success flag is separate. A policy cannot read, write or promote a stage or an official score."
+
+If used, shared_helper uses def run(api, skills, task_meta); only public skills, real costs, no recursion. Initially identical binding for all four tasks.
+
+Shared robot interface
+Save the receipt immediately: holding(), grasp_options() and container_report() each replace it. last_status() itself reads a copy. Example immediately after the relevant action:
+    saved = skills.last_status()
+    if "macros_used" in saved:
+        used = saved["macros_used"]
+In the reports, op/macros/search describe prior trials. In code use operation/macros_used/placement. Absent or null is unknown. The arm controller has a 12 mm position tolerance. Requested motion and measured hand/object displacement may differ.
+candidates(query) : Read visible detections without moving. A list may be empty. Records may have id, label, score, camera, source_step, bbox, center_xyz_m, visible_words and OCR. A detection alone does not register a target.
+carry_segment(track_id, container_id, segment='over', clearance_m=0.05) : Guarded motion with a confirmed grasp. Select lift or over. Rechecks the route and grip. Does not open the jaws. A blocked motion can leave the payload held.
+container_report(container_id, track_id=None) : Passive dict. seen_floor, radius_m and counts["feasible"] are available only as measured. one_site checks one payload; two_equal_sites assumes equal radii; measured_pairs[peer_id]["two_sites"] uses a measured second item. next_survey_side may be absent. A visible floor alone cannot verify release.
+grasp_options(track_id, kind, approach_m=.055) : Passive list for a registered object and available hand. Rank is local to source_step; empty may be unavailable or no checked path. pre_xyz/contact_xyz are planned world positions in meters (+z up), not measured contact. Rim options may include rim_azimuth_deg, rim_contact_height_from_lip_m (negative = pad below nearby visible lip).
+helper(action, track_id=None, container_id=None) : Run the bound helper with helper_action/helper_target/helper_destination in task_meta. Its public motions consume the same budget. Return value is defined by the helper source.
+holding(track_id=None) : Read only. True confirms the current grip or the specified ID. False includes an uncertain closed hand.
+in_container(track_id, container_id) : Read only. True confirms the registered release of that same object in that container after withdrawal. False also covers an unobserved relation.
+inspect_instance(candidate_id, query, side='auto') : Move an available empty hand to check candidate_id from auto/left/right. Returns dict with status, candidate_id, query, reason. corroborated adds visual evidence without registering a pickable ID; unconfirmed/unavailable leave it unresolved. Does not verify printed identity.
+last_status() : Copy the last recorded skill receipt: operation, status, reason, start_step, end_step, macros_used, macros_remaining, result, last_motion. place may add placement (single_sites, two_slot_found, transport_started) and site_searches. Check keys before access.
+locate(query, between=(), exclude=()) : Read the fixed camera. Returns one grounded opaque ID or None if missing/ambiguous. between uses two grounded reference IDs; exclude uses IDs. Query strings and detection boxes are not handles.
+look_closer(query, exclude=(), side='auto') : Read a named package with an available hand. auto/left/right may move the wrist and spend turns. Returns an ID only when printed identity is verified, otherwise None.
+observe_container(container_id, side='center') : Actively move the wrist above the basket (center/near/far/left/right); this changes the arm pose and later views, including label visibility. Returns whether floor was measured. An empty or confirmed loaded hand needs a checked route. Refusal may cost zero.
+open_drawer(approach_m=.052, trial_m=.016, travel_m=.180, pull_steps=None) : Approach the middle handle, pull, release, withdraw and remeasure. travel_m is total extension from the initial reference; trial_m is the first pull. pull_steps is optional. True needs observed post-release extension. False can leave partial extension or an unsafe grip.
+pick(track_id, kind, approach_m=.055, lift_m=.032, grasp_rank=0) : Move to a registered ID, rim (bowl) or can (package). approach_m sets standoff, lift_m the test lift, grasp_rank 0..2 a checked pose. Bowl rim verification requires at least 15 mm of hand and measured object rise plus contact and support checks. True confirms grip. False may follow closure; can recovery is internal when safe.
+place(track_id, container_id, avoid=(), reserve_slot=False, clearance_m=.032, drop_gap_m=.016) : Move a confirmed payload to a grounded container. avoid lists placed IDs. reserve_slot requests space for a later item; false for a single or last item. It may resurvey. A pre-open failure can leave a held object; after opening, detachment may be unknown. True confirms release, retreat and support.
+rank_between(target_query, first_query, second_query) : Read only. Jointly rank three distinct objects. Only status accepted registers target_id, first_id and second_id. ambiguous/unavailable means unresolved. candidates and margin describe hypotheses.
+recover_grasp(track_id) : Black bowl only. A different object returns False with zero motion. True means the grip was safely cleared. May spend turns. Possible unsupported suspension keeps the jaws guarded and returns False.
+
+Permitted Python
+Use the following values for each named argument, including when using a local variable.
+locate(query): 'black bowl', 'plate', 'ramekin', 'alphabet soup', 'tomato sauce', 'basket'.
+look_closer(query): 'alphabet soup', 'tomato sauce'. Only these labeled packages accept active printed-name verification.
+candidates(query): 'black bowl', 'plate', 'ramekin', 'alphabet soup', 'tomato sauce', 'basket', 'drawer handle', 'middle drawer handle', 'cabinet', 'can', 'carton'. Returns candidate evidence, not a registered target ID.
+rank_between(target_query, first_query, second_query): three distinct names among 'black bowl', 'plate', 'bowl', 'ramekin'.
+inspect_instance(candidate_id, query): direct query names accepted by both validator and camera: 'black bowl', 'plate', 'ramekin', 'basket'.
+look_closer/inspect_instance side: 'auto', 'left', 'right'. observe_container side: 'center', 'near', 'far', 'left', 'right'.
+pick/grasp_options kind: 'rim', 'can'. carry_segment segment: 'lift', 'over'.
+open_drawer takes no target name or ID. It locates the middle handle internally. All four optional parameters are numeric.
+Loops accept literal tuples/lists or range with integer literals. For a returned list, use a bounded literal such as range(3) and check each index against len(the_list) before indexing. A runtime list or range(len(the_list)) is invalid.
+{"builtins":["abs","bool","float","int","len","max","min","range","round"],"candidate_queries":["black bowl","plate","ramekin","alphabet soup","tomato sauce","basket","drawer handle","middle drawer handle","cabinet","can","carton"],"numeric_ranges_inclusive":{"carry_segment":{"clearance_m":[0.025,0.08]},"grasp_options":{"approach_m":[0.035,0.085]},"open_drawer":{"approach_m":[0.035,0.075],"pull_steps":[3,6],"travel_m":[0.09,0.2],"trial_m":[0.012,0.025]},"pick":{"approach_m":[0.035,0.085],"grasp_rank":[0,2],"lift_m":[0.025,0.055]},"place":{"clearance_m":[0.025,0.08],"drop_gap_m":[0.01,0.024]}},"queries":["black bowl","plate","ramekin","alphabet soup","tomato sauce","basket"],"signature":"def run(api, skills, task_meta)","syntax":"One unannotated run function. Direct skills.method calls, local assignments, literal task_meta keys, subscripts, numbers, strings, bool/None, lists/tuples/dicts, if/elif/else, comparisons, and/or/not, + - * /. At most 3 nonnested for loops (literal sequence or range of integer literals, max 12 iterations); break/continue allowed. A top-level numeric literal counter may +=/-= a numeric literal. Forbidden: imports, access to api, aliases, arbitrary attributes, .get/.append/.items, comprehensions, unpacking, exceptions, while, nested functions, files, network. Only direct skills.method calls and listed builtins.","task_meta_keys":["control_mode","extended_steps","instruction","max_macro_turns","standard_steps"]}
+
+Return one JSON object shaped like the example. Replace each modules value with its complete Python source. diagnosis (text) and shared_helper (Python source) are optional top-level fields. Limit each source to 24576 UTF-8 bytes. Do not add required, optional, limits, max_source_bytes or type.
+Example JSON output:
+{"diagnosis":"<optional text>","modules":{"goal":"<complete Python source>","long":"<complete Python source>","object":"<complete Python source>","spatial":"<complete Python source>"}}

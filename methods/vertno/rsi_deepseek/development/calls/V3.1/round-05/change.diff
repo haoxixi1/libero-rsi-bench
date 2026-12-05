@@ -1,0 +1,15 @@
+--- a/task_object.py
++++ b/task_object.py
+@@ -22,7 +22,11 @@
+         return False
+     placed = skills.place(soup_id, basket_id, clearance_m=0.032, drop_gap_m=0.016)
+     if not placed:
+-        placed = skills.place(soup_id, basket_id, clearance_m=0.04, drop_gap_m=0.014)
++        skills.observe_container(basket_id)
++        placed = skills.place(soup_id, basket_id, clearance_m=0.05, drop_gap_m=0.014)
++    if not placed:
++        skills.observe_container(basket_id, side='near')
++        placed = skills.place(soup_id, basket_id, clearance_m=0.06, drop_gap_m=0.012)
+     if not placed:
+         placed = skills.in_container(soup_id, basket_id)
+     return placed

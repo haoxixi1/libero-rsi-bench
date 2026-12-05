@@ -1,0 +1,11 @@
+--- a/task_long.py
++++ b/task_long.py
+@@ -19,7 +19,7 @@
+         if picked_soup == False:
+             picked_soup = skills.pick(soup_id, 'can', approach_m=0.07, lift_m=0.03, grasp_rank=1)
+         if picked_soup == True:
+-            placed_soup = skills.place(soup_id, basket_id, avoid=(), reserve_slot=True, clearance_m=0.05, drop_gap_m=0.016)
++            placed_soup = skills.place(soup_id, basket_id, avoid=(), reserve_slot=False, clearance_m=0.05, drop_gap_m=0.016)
+     soup_exclude = ()
+     if soup_id != None:
+         soup_exclude = (soup_id,)

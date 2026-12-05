@@ -1,0 +1,17 @@
+{
+  "task": "long",
+  "parent_sha256": "48466d8faec169bbd9c65c5b352cf2bc7bcf8ffb568a968b3944a7dcf5460d44",
+  "hypothesis": "Measured: when skills.look_closer() fails to confirm a package, the parent falls back to skills.candidates(...)[0]['id']. In every probe where that fallback fired, the following pick() was refused instantly (0 macros) with 'grasp kind does not match a grounded target' (P02 step 321 for a2, P03 step 126 for a2, P06 steps 66/96 for a1/a3, P07 step 155 for a2), so the remaining macro budget was spent on nothing and the target stayed at S1 UNKNOWN. skills.locate() is a zero-macro, read-only call that returns a grounded instance ID for the exact public query string, i.e. a handle that pick() accepts. Adding a locate() fallback between the look_closer() miss and the candidates() fallback keeps the confirmed path identical when look_closer succeeds, and otherwise converts an ungrounded candidate handle into a grounded one so a real pick can be attempted with the turns already reserved.",
+  "expected_stage": "S1",
+  "diagnosis": "Measured: soup S1 passes 7/8 but tomato sauce S1 is UNKNOWN in 5/8; in P02/P06/P07 every package grab tried through a candidates() id was rejected at zero macro cost as 'grasp kind does not match a grounded target', and those probes ended with 6-10 of 25 macros used after a failed look_closer. Inferred: those ids are detector candidates, not grounded handles; locate() supplies a grounded handle without arm motion, so the second target can be grounded and picked in the turns left unused.",
+  "edits": [
+    {
+      "old": "    soup_id = skills.look_closer('alphabet soup')\n    if soup_id == None:\n        soup_cands = skills.candidates('alphabet soup')",
+      "new": "    soup_id = skills.look_closer('alphabet soup')\n    if soup_id == None:\n        soup_id = skills.locate('alphabet soup')\n    if soup_id == None:\n        soup_cands = skills.candidates('alphabet soup')"
+    },
+    {
+      "old": "    sauce_id = skills.look_closer('tomato sauce', exclude=soup_exclude)\n    if sauce_id == None:\n        sauce_cands = skills.candidates('tomato sauce')",
+      "new": "    sauce_id = skills.look_closer('tomato sauce', exclude=soup_exclude)\n    if sauce_id == None:\n        sauce_id = skills.locate('tomato sauce')\n    if sauce_id == None:\n        sauce_cands = skills.candidates('tomato sauce')"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "depth": {
+    "agentview": [
+      256,
+      256,
+      1
+    ],
+    "wrist": [
+      256,
+      256,
+      1
+    ]
+  },
+  "extrinsics": {
+    "agentview": [
+      4,
+      4
+    ],
+    "robot0_eye_in_hand": [
+      4,
+      4
+    ]
+  },
+  "images": {
+    "agentview": [
+      256,
+      256,
+      3
+    ],
+    "wrist": [
+      256,
+      256,
+      3
+    ]
+  },
+  "instruction": "hey there when you get a chance could you open the middle cabinet drawer",
+  "intrinsics": {
+    "agentview": [
+      3,
+      3
+    ],
+    "robot0_eye_in_hand": [
+      3,
+      3
+    ]
+  }
+}

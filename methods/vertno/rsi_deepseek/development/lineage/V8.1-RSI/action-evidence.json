@@ -1,0 +1,7426 @@
+{
+  "diagnostic-r03-goal": {
+    "dev_052": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 140,
+          "known_name_at_entry": null,
+          "macro_after": 8,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 17.31,
+          "phase": "drawer_approach",
+          "status": "residual",
+          "step": 40
+        },
+        {
+          "call": 1,
+          "error_mm": 11.15,
+          "phase": "drawer_approach_continue",
+          "status": "arrived",
+          "step": 59
+        },
+        {
+          "call": 1,
+          "error_mm": 9.3,
+          "phase": "drawer_contact",
+          "status": "arrived",
+          "step": 70
+        },
+        {
+          "call": 1,
+          "error_mm": 5.9,
+          "phase": "drawer_close",
+          "status": "arrived",
+          "step": 78
+        },
+        {
+          "call": 1,
+          "error_mm": 11.85,
+          "phase": "drawer_pull",
+          "status": "arrived",
+          "step": 97
+        },
+        {
+          "call": 1,
+          "error_mm": 10.28,
+          "phase": "drawer_pull",
+          "status": "arrived",
+          "step": 120
+        },
+        {
+          "call": 1,
+          "error_mm": 11.46,
+          "phase": "drawer_withdraw",
+          "status": "arrived",
+          "step": 140
+        }
+      ],
+      "official": false,
+      "passive_detections": [],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    },
+    "dev_054": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 160,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "approach_m": 0.05,
+            "pull_steps": 3
+          },
+          "call": 6,
+          "end_step": 160,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 4,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "status": "unconfirmed",
+          "step": 160
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 47.41,
+          "phase": "drawer_approach",
+          "status": "residual",
+          "step": 40
+        },
+        {
+          "call": 1,
+          "error_mm": 39.36,
+          "phase": "drawer_approach_continue",
+          "status": "residual",
+          "step": 80
+        },
+        {
+          "call": 1,
+          "error_mm": 42.49,
+          "phase": "drawer_clear_failed_contact",
+          "status": "residual",
+          "step": 120
+        },
+        {
+          "call": 1,
+          "error_mm": 41.44,
+          "phase": "drawer_clear_failed_contact_continue",
+          "status": "residual",
+          "step": 160
+        }
+      ],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 3,
+          "observed": [
+            {
+              "id": "a2",
+              "label": "drawer handle",
+              "score": 0.8604103922843933,
+              "verified_product": null
+            },
+            {
+              "id": "a1",
+              "label": "drawer handle",
+              "score": 0.8528723120689392,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "drawer handle",
+              "score": 0.841192364692688,
+              "verified_product": null
+            },
+            {
+              "id": "a12",
+              "label": "drawer handle",
+              "score": 0.4045812487602234,
+              "verified_product": null
+            },
+            {
+              "id": "a10",
+              "label": "drawer handle",
+              "score": 0.3697383403778076,
+              "verified_product": null
+            },
+            {
+              "id": "a13",
+              "label": "drawer handle",
+              "score": 0.3355587124824524,
+              "verified_product": null
+            }
+          ],
+          "step": 160
+        }
+      ],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    },
+    "dev_056": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 194,
+          "known_name_at_entry": null,
+          "macro_after": 10,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 0
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 9.73,
+          "phase": "drawer_approach",
+          "status": "arrived",
+          "step": 34
+        },
+        {
+          "call": 1,
+          "error_mm": 28.81,
+          "phase": "drawer_contact",
+          "status": "residual",
+          "step": 74
+        },
+        {
+          "call": 1,
+          "error_mm": 25.2,
+          "phase": "drawer_contact_continue",
+          "status": "residual",
+          "step": 114
+        },
+        {
+          "call": 1,
+          "error_mm": 11.64,
+          "phase": "drawer_clear_failed_contact",
+          "status": "arrived",
+          "step": 127
+        },
+        {
+          "call": 1,
+          "error_mm": 11.3,
+          "phase": "drawer_stage_above",
+          "status": "arrived",
+          "step": 138
+        },
+        {
+          "call": 1,
+          "error_mm": 11.28,
+          "phase": "drawer_approach",
+          "status": "arrived",
+          "step": 148
+        },
+        {
+          "call": 1,
+          "error_mm": 11.67,
+          "phase": "drawer_contact",
+          "status": "arrived",
+          "step": 161
+        },
+        {
+          "call": 1,
+          "error_mm": 3.12,
+          "phase": "drawer_close",
+          "status": "arrived",
+          "step": 169
+        },
+        {
+          "call": 1,
+          "error_mm": 11.19,
+          "phase": "drawer_pull",
+          "status": "arrived",
+          "step": 185
+        }
+      ],
+      "official": true,
+      "passive_detections": [],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    },
+    "dev_061": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 160,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "approach_m": 0.05,
+            "pull_steps": 3
+          },
+          "call": 6,
+          "end_step": 160,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 4,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "status": "unconfirmed",
+          "step": 160
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 41.04,
+          "phase": "drawer_approach",
+          "status": "residual",
+          "step": 40
+        },
+        {
+          "call": 1,
+          "error_mm": 33.83,
+          "phase": "drawer_approach_continue",
+          "status": "residual",
+          "step": 80
+        },
+        {
+          "call": 1,
+          "error_mm": 38.35,
+          "phase": "drawer_clear_failed_contact",
+          "status": "residual",
+          "step": 120
+        },
+        {
+          "call": 1,
+          "error_mm": 36.78,
+          "phase": "drawer_clear_failed_contact_continue",
+          "status": "residual",
+          "step": 160
+        }
+      ],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 3,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "drawer handle",
+              "score": 0.7922253608703613,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "drawer handle",
+              "score": 0.7838086485862732,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "drawer handle",
+              "score": 0.7087844014167786,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "drawer handle",
+              "score": 0.48163971304893494,
+              "verified_product": null
+            },
+            {
+              "id": "a13",
+              "label": "drawer handle",
+              "score": 0.3056381940841675,
+              "verified_product": null
+            },
+            {
+              "id": "a14",
+              "label": "drawer handle",
+              "score": 0.3053947687149048,
+              "verified_product": null
+            }
+          ],
+          "step": 160
+        }
+      ],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    },
+    "dev_062": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 78,
+          "known_name_at_entry": null,
+          "macro_after": 5,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 0
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 11.87,
+          "phase": "drawer_approach",
+          "status": "arrived",
+          "step": 31
+        },
+        {
+          "call": 1,
+          "error_mm": 11.17,
+          "phase": "drawer_contact",
+          "status": "arrived",
+          "step": 49
+        },
+        {
+          "call": 1,
+          "error_mm": 1.72,
+          "phase": "drawer_close",
+          "status": "arrived",
+          "step": 57
+        },
+        {
+          "call": 1,
+          "error_mm": 11.93,
+          "phase": "drawer_pull",
+          "status": "arrived",
+          "step": 71
+        }
+      ],
+      "official": true,
+      "passive_detections": [],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    },
+    "dev_069": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 160,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "handle_xyz": [
+              0.05376124316316622,
+              -0.1402536561304086,
+              1.0239903602493325
+            ],
+            "pull_dir_xy": [
+              0.013821343564939654,
+              0.9999044806690586
+            ],
+            "steps": 2
+          },
+          "call": 5,
+          "end_step": 240,
+          "known_name_at_entry": null,
+          "macro_after": 6,
+          "macro_before": 4,
+          "operation": "pull_linear",
+          "reason": null,
+          "status": "ok",
+          "step": 160
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 18.82,
+          "phase": "drawer_approach",
+          "status": "residual",
+          "step": 40
+        },
+        {
+          "call": 1,
+          "error_mm": 26.65,
+          "phase": "drawer_approach_continue",
+          "status": "residual",
+          "step": 80
+        },
+        {
+          "call": 1,
+          "error_mm": 22.26,
+          "phase": "drawer_clear_failed_contact",
+          "status": "residual",
+          "step": 120
+        },
+        {
+          "call": 1,
+          "error_mm": 18.41,
+          "phase": "drawer_clear_failed_contact_continue",
+          "status": "residual",
+          "step": 160
+        },
+        {
+          "call": 5,
+          "error_mm": 28.99,
+          "phase": "drawer_approach",
+          "status": "residual",
+          "step": 200
+        },
+        {
+          "call": 5,
+          "error_mm": 27.5,
+          "phase": "drawer_approach_continue",
+          "status": "residual",
+          "step": 240
+        }
+      ],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 3,
+          "observed": [
+            {
+              "front_normal_xy": [
+                0.013821343564939654,
+                0.9999044806690586
+              ],
+              "id": "a1",
+              "label": "drawer handle",
+              "middle_handle": false,
+              "score": 0.8806811571121216,
+              "verified_product": null
+            },
+            {
+              "front_normal_xy": [
+                0.013821343564939654,
+                0.9999044806690586
+              ],
+              "id": "a2",
+              "label": "drawer handle",
+              "middle_handle": false,
+              "score": 0.8469789028167725,
+              "verified_product": null
+            },
+            {
+              "front_normal_xy": [
+                0.013821343564939654,
+                0.9999044806690586
+              ],
+              "id": "a3",
+              "label": "drawer handle",
+              "middle_handle": true,
+              "score": 0.8436779975891113,
+              "verified_product": null
+            },
+            {
+              "front_normal_xy": [
+                0.013821343564939654,
+                0.9999044806690586
+              ],
+              "id": "a6",
+              "label": "drawer handle",
+              "middle_handle": false,
+              "score": 0.41920244693756104,
+              "verified_product": null
+            }
+          ],
+          "step": 160
+        }
+      ],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    }
+  },
+  "gate-goal": {
+    "dev_052": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 140,
+          "known_name_at_entry": null,
+          "macro_after": 8,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 17.31,
+          "phase": "drawer_approach",
+          "status": "residual",
+          "step": 40
+        },
+        {
+          "call": 1,
+          "error_mm": 11.15,
+          "phase": "drawer_approach_continue",
+          "status": "arrived",
+          "step": 59
+        },
+        {
+          "call": 1,
+          "error_mm": 9.3,
+          "phase": "drawer_contact",
+          "status": "arrived",
+          "step": 70
+        },
+        {
+          "call": 1,
+          "error_mm": 5.9,
+          "phase": "drawer_close",
+          "status": "arrived",
+          "step": 78
+        },
+        {
+          "call": 1,
+          "error_mm": 11.85,
+          "phase": "drawer_pull",
+          "status": "arrived",
+          "step": 97
+        },
+        {
+          "call": 1,
+          "error_mm": 10.28,
+          "phase": "drawer_pull",
+          "status": "arrived",
+          "step": 120
+        },
+        {
+          "call": 1,
+          "error_mm": 11.46,
+          "phase": "drawer_withdraw",
+          "status": "arrived",
+          "step": 140
+        }
+      ],
+      "official": false,
+      "passive_detections": [],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    },
+    "dev_069": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 160,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 0
+        },
+        {
+          "arguments": {},
+          "call": 2,
+          "end_step": 335,
+          "known_name_at_entry": null,
+          "macro_after": 13,
+          "macro_before": 4,
+          "operation": "open_drawer",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 160
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 18.82,
+          "phase": "drawer_approach",
+          "status": "residual",
+          "step": 40
+        },
+        {
+          "call": 1,
+          "error_mm": 26.65,
+          "phase": "drawer_approach_continue",
+          "status": "residual",
+          "step": 80
+        },
+        {
+          "call": 1,
+          "error_mm": 22.26,
+          "phase": "drawer_clear_failed_contact",
+          "status": "residual",
+          "step": 120
+        },
+        {
+          "call": 1,
+          "error_mm": 18.41,
+          "phase": "drawer_clear_failed_contact_continue",
+          "status": "residual",
+          "step": 160
+        },
+        {
+          "call": 2,
+          "error_mm": 28.99,
+          "phase": "drawer_approach",
+          "status": "residual",
+          "step": 200
+        },
+        {
+          "call": 2,
+          "error_mm": 27.5,
+          "phase": "drawer_approach_continue",
+          "status": "residual",
+          "step": 240
+        },
+        {
+          "call": 2,
+          "error_mm": 10.66,
+          "phase": "drawer_clear_failed_contact",
+          "status": "arrived",
+          "step": 252
+        },
+        {
+          "call": 2,
+          "error_mm": 11.42,
+          "phase": "drawer_stage_above",
+          "status": "arrived",
+          "step": 273
+        },
+        {
+          "call": 2,
+          "error_mm": 10.92,
+          "phase": "drawer_approach",
+          "status": "arrived",
+          "step": 290
+        },
+        {
+          "call": 2,
+          "error_mm": 10.95,
+          "phase": "drawer_contact",
+          "status": "arrived",
+          "step": 303
+        },
+        {
+          "call": 2,
+          "error_mm": 1.11,
+          "phase": "drawer_close",
+          "status": "arrived",
+          "step": 311
+        },
+        {
+          "call": 2,
+          "error_mm": 11.9,
+          "phase": "drawer_pull",
+          "status": "arrived",
+          "step": 326
+        }
+      ],
+      "official": false,
+      "passive_detections": [],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    }
+  },
+  "gate-long": {
+    "dev_084": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup"
+          },
+          "call": 2,
+          "end_step": 80,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "query": "tomato sauce"
+          },
+          "call": 4,
+          "end_step": 113,
+          "known_name_at_entry": null,
+          "macro_after": 5,
+          "macro_before": 4,
+          "operation": "look_closer",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "status": "unreadable_product",
+          "step": 80
+        }
+      ],
+      "motion_checks": [],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 5,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.9445950984954834,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.902854323387146,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "can",
+              "score": 0.8675380945205688,
+              "verified_product": "alphabet soup"
+            },
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.8483445048332214,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.7865177392959595,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.7752108573913574,
+              "verified_product": null
+            },
+            {
+              "id": "a10",
+              "label": "can",
+              "score": 0.43986523151397705,
+              "verified_product": null
+            }
+          ],
+          "step": 113
+        }
+      ],
+      "verified_products_at_end": {
+        "a5": "alphabet soup"
+      },
+      "wrist_outcomes": [
+        {
+          "call_id": 4,
+          "matched_views": 1,
+          "moved_views": 1,
+          "query": "tomato sauce",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 113
+        },
+        {
+          "call_id": 11,
+          "matched_views": 0,
+          "moved_views": 1,
+          "query": "tomato sauce",
+          "reason": "The wrist view could not be uniquely associated with a measured fixed-view package",
+          "requested_side": "auto",
+          "status": "ambiguous_wrist_match",
+          "step": 146
+        }
+      ]
+    },
+    "dev_099": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup"
+          },
+          "call": 2,
+          "end_step": 66,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a5"
+          },
+          "call": 5,
+          "end_step": 113,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 8,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 66
+        },
+        {
+          "arguments": {
+            "container_id": "a2",
+            "reserve_slot": true,
+            "track_id": "a5"
+          },
+          "call": 6,
+          "end_step": 193,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 13,
+          "macro_before": 8,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 113
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 7,
+          "end_step": 248,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 17,
+          "macro_before": 13,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 193
+        },
+        {
+          "arguments": {
+            "avoid": [
+              "a5"
+            ],
+            "container_id": "a2",
+            "track_id": "a1"
+          },
+          "call": 8,
+          "end_step": 308,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 22,
+          "macro_before": 17,
+          "operation": "place",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 248
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 5,
+          "error_mm": 8.76,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 98
+        },
+        {
+          "call": 5,
+          "error_mm": 9.36,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 113
+        },
+        {
+          "call": 6,
+          "error_mm": 1.65,
+          "phase": "release",
+          "status": "arrived",
+          "step": 181
+        },
+        {
+          "call": 7,
+          "error_mm": 4.85,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 234
+        },
+        {
+          "call": 7,
+          "error_mm": 10.42,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 248
+        },
+        {
+          "call": 8,
+          "error_mm": 3.81,
+          "phase": "release",
+          "status": "arrived",
+          "step": 304
+        }
+      ],
+      "official": true,
+      "passive_detections": [],
+      "verified_products_at_end": {
+        "a1": "tomato sauce",
+        "a5": "alphabet soup"
+      },
+      "wrist_outcomes": []
+    }
+  },
+  "holdout-agent-goal": {
+    "dev_055": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 87,
+          "known_name_at_entry": null,
+          "macro_after": 5,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 0
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 10.09,
+          "phase": "drawer_approach",
+          "status": "arrived",
+          "step": 32
+        },
+        {
+          "call": 1,
+          "error_mm": 10.2,
+          "phase": "drawer_contact",
+          "status": "arrived",
+          "step": 55
+        },
+        {
+          "call": 1,
+          "error_mm": 3.02,
+          "phase": "drawer_close",
+          "status": "arrived",
+          "step": 63
+        },
+        {
+          "call": 1,
+          "error_mm": 11.44,
+          "phase": "drawer_pull",
+          "status": "arrived",
+          "step": 80
+        }
+      ],
+      "official": true,
+      "passive_detections": [],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    },
+    "dev_057": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 80,
+          "known_name_at_entry": null,
+          "macro_after": 5,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 0
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 9.37,
+          "phase": "drawer_approach",
+          "status": "arrived",
+          "step": 32
+        },
+        {
+          "call": 1,
+          "error_mm": 10.84,
+          "phase": "drawer_contact",
+          "status": "arrived",
+          "step": 50
+        },
+        {
+          "call": 1,
+          "error_mm": 2.04,
+          "phase": "drawer_close",
+          "status": "arrived",
+          "step": 58
+        },
+        {
+          "call": 1,
+          "error_mm": 11.73,
+          "phase": "drawer_pull",
+          "status": "arrived",
+          "step": 73
+        }
+      ],
+      "official": true,
+      "passive_detections": [],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    },
+    "dev_059": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 229,
+          "known_name_at_entry": null,
+          "macro_after": 11,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 0
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 13.07,
+          "phase": "drawer_approach",
+          "status": "residual",
+          "step": 40
+        },
+        {
+          "call": 1,
+          "error_mm": 11.74,
+          "phase": "drawer_approach_continue",
+          "status": "arrived",
+          "step": 72
+        },
+        {
+          "call": 1,
+          "error_mm": 21.65,
+          "phase": "drawer_contact",
+          "status": "residual",
+          "step": 112
+        },
+        {
+          "call": 1,
+          "error_mm": 21.6,
+          "phase": "drawer_contact_continue",
+          "status": "residual",
+          "step": 152
+        },
+        {
+          "call": 1,
+          "error_mm": 11.91,
+          "phase": "drawer_clear_failed_contact",
+          "status": "arrived",
+          "step": 164
+        },
+        {
+          "call": 1,
+          "error_mm": 10.58,
+          "phase": "drawer_stage_above",
+          "status": "arrived",
+          "step": 175
+        },
+        {
+          "call": 1,
+          "error_mm": 11.78,
+          "phase": "drawer_approach",
+          "status": "arrived",
+          "step": 185
+        },
+        {
+          "call": 1,
+          "error_mm": 10.84,
+          "phase": "drawer_contact",
+          "status": "arrived",
+          "step": 197
+        },
+        {
+          "call": 1,
+          "error_mm": 2.84,
+          "phase": "drawer_close",
+          "status": "arrived",
+          "step": 205
+        },
+        {
+          "call": 1,
+          "error_mm": 11.35,
+          "phase": "drawer_pull",
+          "status": "arrived",
+          "step": 220
+        }
+      ],
+      "official": true,
+      "passive_detections": [],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    },
+    "dev_066": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 138,
+          "known_name_at_entry": null,
+          "macro_after": 5,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 0
+        },
+        {
+          "arguments": {},
+          "call": 2,
+          "end_step": 138,
+          "known_name_at_entry": null,
+          "macro_after": 5,
+          "macro_before": 5,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "status": "unconfirmed",
+          "step": 138
+        },
+        {
+          "arguments": {},
+          "call": 3,
+          "end_step": 138,
+          "known_name_at_entry": null,
+          "macro_after": 5,
+          "macro_before": 5,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "status": "unconfirmed",
+          "step": 138
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 10.27,
+          "phase": "drawer_approach",
+          "status": "arrived",
+          "step": 32
+        },
+        {
+          "call": 1,
+          "error_mm": 10.2,
+          "phase": "drawer_contact",
+          "status": "arrived",
+          "step": 50
+        },
+        {
+          "call": 1,
+          "error_mm": 2.93,
+          "phase": "drawer_close",
+          "status": "arrived",
+          "step": 58
+        },
+        {
+          "call": 1,
+          "error_mm": 26.19,
+          "phase": "drawer_pull",
+          "status": "residual",
+          "step": 98
+        },
+        {
+          "call": 1,
+          "error_mm": 22.18,
+          "phase": "drawer_pull_continue",
+          "status": "residual",
+          "step": 138
+        }
+      ],
+      "official": false,
+      "passive_detections": [],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    },
+    "dev_070": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 160,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 0
+        },
+        {
+          "arguments": {},
+          "call": 2,
+          "end_step": 160,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 4,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "status": "unconfirmed",
+          "step": 160
+        },
+        {
+          "arguments": {},
+          "call": 3,
+          "end_step": 160,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 4,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "status": "unconfirmed",
+          "step": 160
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 28.04,
+          "phase": "drawer_approach",
+          "status": "residual",
+          "step": 40
+        },
+        {
+          "call": 1,
+          "error_mm": 31.22,
+          "phase": "drawer_approach_continue",
+          "status": "residual",
+          "step": 80
+        },
+        {
+          "call": 1,
+          "error_mm": 27.09,
+          "phase": "drawer_clear_failed_contact",
+          "status": "residual",
+          "step": 120
+        },
+        {
+          "call": 1,
+          "error_mm": 26.27,
+          "phase": "drawer_clear_failed_contact_continue",
+          "status": "residual",
+          "step": 160
+        }
+      ],
+      "official": false,
+      "passive_detections": [],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    }
+  },
+  "holdout-agent-long": {
+    "dev_082": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup"
+          },
+          "call": 2,
+          "end_step": 129,
+          "known_name_at_entry": null,
+          "macro_after": 5,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "status": "unreadable_product",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "query": "tomato sauce"
+          },
+          "call": 11,
+          "end_step": 218,
+          "known_name_at_entry": null,
+          "macro_after": 10,
+          "macro_before": 7,
+          "operation": "look_closer",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "status": "unreadable_product",
+          "step": 167
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 2,
+          "error_mm": 18.57,
+          "phase": "move",
+          "status": "correcting",
+          "step": 40
+        },
+        {
+          "call": 2,
+          "error_mm": 16.29,
+          "phase": "move",
+          "status": "failed",
+          "step": 80
+        },
+        {
+          "call": 18,
+          "error_mm": 16.47,
+          "phase": "move",
+          "status": "correcting",
+          "step": 286
+        }
+      ],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 3,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "carton",
+              "score": 0.9495726823806763,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "carton",
+              "score": 0.9398623704910278,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "can",
+              "score": 0.9207553863525391,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.9055280685424805,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8629279732704163,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "can",
+              "score": 0.7952668070793152,
+              "verified_product": null
+            }
+          ],
+          "step": 129
+        },
+        {
+          "call": 12,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "carton",
+              "score": 0.9451634883880615,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "carton",
+              "score": 0.9389581680297852,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "can",
+              "score": 0.9073951840400696,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.9047583937644958,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8338912725448608,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "can",
+              "score": 0.7383808493614197,
+              "verified_product": null
+            },
+            {
+              "id": "a9",
+              "label": "can",
+              "score": 0.27087685465812683,
+              "verified_product": null
+            }
+          ],
+          "step": 218
+        }
+      ],
+      "verified_products_at_end": {},
+      "wrist_outcomes": [
+        {
+          "call_id": 2,
+          "matched_views": 3,
+          "moved_views": 3,
+          "query": "alphabet soup",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 129
+        },
+        {
+          "call_id": 9,
+          "matched_views": 2,
+          "moved_views": 2,
+          "query": "alphabet soup",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 167
+        },
+        {
+          "call_id": 11,
+          "matched_views": 3,
+          "moved_views": 3,
+          "query": "tomato sauce",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 218
+        },
+        {
+          "call_id": 18,
+          "matched_views": 1,
+          "moved_views": 2,
+          "query": "tomato sauce",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 289
+        }
+      ]
+    },
+    "dev_088": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup"
+          },
+          "call": 2,
+          "end_step": 83,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "query": "tomato sauce"
+          },
+          "call": 4,
+          "end_step": 117,
+          "known_name_at_entry": null,
+          "macro_after": 5,
+          "macro_before": 4,
+          "operation": "look_closer",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "status": "unreadable_product",
+          "step": 83
+        }
+      ],
+      "motion_checks": [],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 5,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.9574915170669556,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "can",
+              "score": 0.9302996397018433,
+              "verified_product": "alphabet soup"
+            },
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.9277546405792236,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.9255658388137817,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8139089345932007,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.7814634442329407,
+              "verified_product": null
+            }
+          ],
+          "step": 117
+        }
+      ],
+      "verified_products_at_end": {
+        "a3": "alphabet soup"
+      },
+      "wrist_outcomes": [
+        {
+          "call_id": 4,
+          "matched_views": 1,
+          "moved_views": 1,
+          "query": "tomato sauce",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 117
+        },
+        {
+          "call_id": 11,
+          "matched_views": 0,
+          "moved_views": 0,
+          "query": "tomato sauce",
+          "reason": "No new supported and reachable camera view was completed within the available actions",
+          "requested_side": "auto",
+          "status": "no_reachable_new_view",
+          "step": 117
+        }
+      ]
+    },
+    "dev_090": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup"
+          },
+          "call": 2,
+          "end_step": 82,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "query": "tomato sauce"
+          },
+          "call": 4,
+          "end_step": 118,
+          "known_name_at_entry": null,
+          "macro_after": 8,
+          "macro_before": 4,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 82
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a2"
+          },
+          "call": 6,
+          "end_step": 180,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 12,
+          "macro_before": 8,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 118
+        },
+        {
+          "arguments": {
+            "container_id": "a5",
+            "reserve_slot": true,
+            "track_id": "a2"
+          },
+          "call": 7,
+          "end_step": 261,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 17,
+          "macro_before": 12,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 180
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 8,
+          "end_step": 317,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 21,
+          "macro_before": 17,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 261
+        },
+        {
+          "arguments": {
+            "avoid": [
+              "a2"
+            ],
+            "container_id": "a5",
+            "track_id": "a1"
+          },
+          "call": 9,
+          "end_step": 382,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 25,
+          "macro_before": 21,
+          "operation": "place",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 317
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 6,
+          "error_mm": 4.92,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 165
+        },
+        {
+          "call": 6,
+          "error_mm": 9.82,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 180
+        },
+        {
+          "call": 7,
+          "error_mm": 1.65,
+          "phase": "release",
+          "status": "arrived",
+          "step": 249
+        },
+        {
+          "call": 8,
+          "error_mm": 4.59,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 303
+        },
+        {
+          "call": 8,
+          "error_mm": 10.0,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 317
+        }
+      ],
+      "official": true,
+      "passive_detections": [],
+      "verified_products_at_end": {
+        "a1": "tomato sauce",
+        "a2": "alphabet soup"
+      },
+      "wrist_outcomes": []
+    },
+    "dev_091": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup"
+          },
+          "call": 2,
+          "end_step": 70,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "query": "tomato sauce"
+          },
+          "call": 4,
+          "end_step": 125,
+          "known_name_at_entry": null,
+          "macro_after": 7,
+          "macro_before": 4,
+          "operation": "look_closer",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "status": "unreadable_product",
+          "step": 70
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 11,
+          "error_mm": 17.06,
+          "phase": "move",
+          "status": "correcting",
+          "step": 165
+        }
+      ],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 5,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.9589514136314392,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "can",
+              "score": 0.9503106474876404,
+              "verified_product": "alphabet soup"
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9444318413734436,
+              "verified_product": null
+            },
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.9394638538360596,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.854391872882843,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "can",
+              "score": 0.771321177482605,
+              "verified_product": null
+            }
+          ],
+          "step": 125
+        }
+      ],
+      "verified_products_at_end": {
+        "a2": "alphabet soup"
+      },
+      "wrist_outcomes": [
+        {
+          "call_id": 4,
+          "matched_views": 3,
+          "moved_views": 3,
+          "query": "tomato sauce",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 125
+        },
+        {
+          "call_id": 11,
+          "matched_views": 1,
+          "moved_views": 3,
+          "query": "tomato sauce",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 214
+        }
+      ]
+    },
+    "dev_094": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup"
+          },
+          "call": 2,
+          "end_step": 83,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "query": "tomato sauce"
+          },
+          "call": 4,
+          "end_step": 110,
+          "known_name_at_entry": null,
+          "macro_after": 6,
+          "macro_before": 4,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 83
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a2"
+          },
+          "call": 6,
+          "end_step": 160,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 10,
+          "macro_before": 6,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 110
+        },
+        {
+          "arguments": {
+            "container_id": "a5",
+            "reserve_slot": true,
+            "track_id": "a2"
+          },
+          "call": 7,
+          "end_step": 243,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 15,
+          "macro_before": 10,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 160
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a9"
+          },
+          "call": 8,
+          "end_step": 350,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 18,
+          "macro_before": 15,
+          "operation": "pick",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 243
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a9"
+          },
+          "call": 9,
+          "end_step": 456,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 21,
+          "macro_before": 18,
+          "operation": "pick",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 350
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 6,
+          "error_mm": 9.94,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 146
+        },
+        {
+          "call": 6,
+          "error_mm": 10.98,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 160
+        },
+        {
+          "call": 7,
+          "error_mm": 1.66,
+          "phase": "release",
+          "status": "arrived",
+          "step": 231
+        },
+        {
+          "call": 8,
+          "error_mm": 24.1,
+          "phase": "contact",
+          "status": "residual",
+          "step": 310
+        },
+        {
+          "call": 8,
+          "error_mm": 23.64,
+          "phase": "contact_continue",
+          "status": "residual",
+          "step": 350
+        },
+        {
+          "call": 9,
+          "error_mm": 49.26,
+          "phase": "contact",
+          "status": "residual",
+          "step": 416
+        },
+        {
+          "call": 9,
+          "error_mm": 47.61,
+          "phase": "contact_continue",
+          "status": "residual",
+          "step": 456
+        }
+      ],
+      "official": false,
+      "passive_detections": [],
+      "verified_products_at_end": {
+        "a2": "alphabet soup",
+        "a9": "tomato sauce"
+      },
+      "wrist_outcomes": []
+    }
+  },
+  "holdout-rsi-long": {
+    "dev_082": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 129,
+          "known_name_at_entry": null,
+          "macro_after": 5,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "status": "unreadable_product",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a3"
+          },
+          "call": 10,
+          "end_step": 180,
+          "known_name_at_entry": null,
+          "macro_after": 9,
+          "macro_before": 5,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 129
+        },
+        {
+          "arguments": {
+            "container_id": "a4",
+            "reserve_slot": true,
+            "track_id": "a3"
+          },
+          "call": 11,
+          "end_step": 244,
+          "known_name_at_entry": null,
+          "macro_after": 14,
+          "macro_before": 9,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 180
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a7"
+          },
+          "call": 12,
+          "end_step": 311,
+          "known_name_at_entry": null,
+          "macro_after": 18,
+          "macro_before": 14,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 244
+        },
+        {
+          "arguments": {
+            "avoid": [
+              "a3"
+            ],
+            "container_id": "a4",
+            "track_id": "a7"
+          },
+          "call": 13,
+          "end_step": 381,
+          "known_name_at_entry": null,
+          "macro_after": 23,
+          "macro_before": 18,
+          "operation": "place",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 311
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 3,
+          "error_mm": 18.57,
+          "phase": "move",
+          "status": "correcting",
+          "step": 40
+        },
+        {
+          "call": 3,
+          "error_mm": 16.29,
+          "phase": "move",
+          "status": "failed",
+          "step": 80
+        },
+        {
+          "call": 10,
+          "error_mm": 6.23,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 166
+        },
+        {
+          "call": 10,
+          "error_mm": 10.14,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 180
+        },
+        {
+          "call": 11,
+          "error_mm": 1.87,
+          "phase": "release",
+          "status": "arrived",
+          "step": 232
+        },
+        {
+          "call": 12,
+          "error_mm": 5.7,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 296
+        },
+        {
+          "call": 12,
+          "error_mm": 10.56,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 311
+        },
+        {
+          "call": 13,
+          "error_mm": 4.17,
+          "phase": "release",
+          "status": "arrived",
+          "step": 377
+        }
+      ],
+      "official": true,
+      "passive_detections": [
+        {
+          "call": 8,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "carton",
+              "score": 0.9495726823806763,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "carton",
+              "score": 0.9398623704910278,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "can",
+              "score": 0.9207553863525391,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.9055280685424805,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8629279732704163,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "can",
+              "score": 0.7952668070793152,
+              "verified_product": null
+            }
+          ],
+          "step": 129
+        },
+        {
+          "call": 9,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "carton",
+              "score": 0.9495726823806763,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "carton",
+              "score": 0.9398623704910278,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "can",
+              "score": 0.9207553863525391,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.9055280685424805,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8629279732704163,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "can",
+              "score": 0.7952668070793152,
+              "verified_product": null
+            }
+          ],
+          "step": 129
+        }
+      ],
+      "verified_products_at_end": {},
+      "wrist_outcomes": [
+        {
+          "call_id": 3,
+          "matched_views": 3,
+          "moved_views": 3,
+          "query": "alphabet soup",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 129
+        }
+      ]
+    },
+    "dev_088": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 83,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a3"
+          },
+          "call": 8,
+          "end_step": 130,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 8,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 83
+        },
+        {
+          "arguments": {
+            "container_id": "a2",
+            "reserve_slot": true,
+            "track_id": "a3"
+          },
+          "call": 9,
+          "end_step": 211,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 13,
+          "macro_before": 8,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 130
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 10,
+          "end_step": 265,
+          "known_name_at_entry": null,
+          "macro_after": 17,
+          "macro_before": 13,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 211
+        },
+        {
+          "arguments": {
+            "avoid": [
+              "a3"
+            ],
+            "container_id": "a2",
+            "track_id": "a1"
+          },
+          "call": 11,
+          "end_step": 324,
+          "known_name_at_entry": null,
+          "macro_after": 22,
+          "macro_before": 17,
+          "operation": "place",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 265
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 8,
+          "error_mm": 9.95,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 115
+        },
+        {
+          "call": 8,
+          "error_mm": 9.51,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 130
+        },
+        {
+          "call": 9,
+          "error_mm": 1.65,
+          "phase": "release",
+          "status": "arrived",
+          "step": 199
+        },
+        {
+          "call": 10,
+          "error_mm": 4.95,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 251
+        },
+        {
+          "call": 10,
+          "error_mm": 10.58,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 265
+        },
+        {
+          "call": 11,
+          "error_mm": 3.65,
+          "phase": "release",
+          "status": "arrived",
+          "step": 320
+        }
+      ],
+      "official": true,
+      "passive_detections": [
+        {
+          "call": 7,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.9562456011772156,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "can",
+              "score": 0.9296043515205383,
+              "verified_product": "alphabet soup"
+            },
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.9207335114479065,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.9118250608444214,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.7923541069030762,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.7410457730293274,
+              "verified_product": null
+            }
+          ],
+          "step": 83
+        }
+      ],
+      "verified_products_at_end": {
+        "a3": "alphabet soup"
+      },
+      "wrist_outcomes": []
+    },
+    "dev_090": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 82,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a2"
+          },
+          "call": 8,
+          "end_step": 129,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 8,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 82
+        },
+        {
+          "arguments": {
+            "container_id": "a5",
+            "reserve_slot": true,
+            "track_id": "a2"
+          },
+          "call": 9,
+          "end_step": 210,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 13,
+          "macro_before": 8,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 129
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 10,
+          "end_step": 266,
+          "known_name_at_entry": null,
+          "macro_after": 17,
+          "macro_before": 13,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 210
+        },
+        {
+          "arguments": {
+            "avoid": [
+              "a2"
+            ],
+            "container_id": "a5",
+            "track_id": "a1"
+          },
+          "call": 11,
+          "end_step": 326,
+          "known_name_at_entry": null,
+          "macro_after": 22,
+          "macro_before": 17,
+          "operation": "place",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 266
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 8,
+          "error_mm": 9.28,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 114
+        },
+        {
+          "call": 8,
+          "error_mm": 9.61,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 129
+        },
+        {
+          "call": 9,
+          "error_mm": 1.65,
+          "phase": "release",
+          "status": "arrived",
+          "step": 198
+        },
+        {
+          "call": 10,
+          "error_mm": 4.59,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 252
+        },
+        {
+          "call": 10,
+          "error_mm": 10.0,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 266
+        },
+        {
+          "call": 11,
+          "error_mm": 3.56,
+          "phase": "release",
+          "status": "arrived",
+          "step": 322
+        }
+      ],
+      "official": true,
+      "passive_detections": [
+        {
+          "call": 7,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.9550541639328003,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "can",
+              "score": 0.9291625618934631,
+              "verified_product": "alphabet soup"
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9233030676841736,
+              "verified_product": null
+            },
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.9204117655754089,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8241318464279175,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.7898427248001099,
+              "verified_product": null
+            }
+          ],
+          "step": 82
+        }
+      ],
+      "verified_products_at_end": {
+        "a2": "alphabet soup"
+      },
+      "wrist_outcomes": []
+    },
+    "dev_091": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 70,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a2"
+          },
+          "call": 8,
+          "end_step": 117,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 8,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 70
+        },
+        {
+          "arguments": {
+            "container_id": "a5",
+            "reserve_slot": true,
+            "track_id": "a2"
+          },
+          "call": 9,
+          "end_step": 198,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 13,
+          "macro_before": 8,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 117
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 10,
+          "end_step": 254,
+          "known_name_at_entry": null,
+          "macro_after": 17,
+          "macro_before": 13,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 198
+        },
+        {
+          "arguments": {
+            "avoid": [
+              "a2"
+            ],
+            "container_id": "a5",
+            "track_id": "a1"
+          },
+          "call": 11,
+          "end_step": 314,
+          "known_name_at_entry": null,
+          "macro_after": 22,
+          "macro_before": 17,
+          "operation": "place",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 254
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 8,
+          "error_mm": 10.66,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 102
+        },
+        {
+          "call": 8,
+          "error_mm": 10.67,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 117
+        },
+        {
+          "call": 9,
+          "error_mm": 1.64,
+          "phase": "release",
+          "status": "arrived",
+          "step": 186
+        },
+        {
+          "call": 10,
+          "error_mm": 4.6,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 240
+        },
+        {
+          "call": 10,
+          "error_mm": 10.04,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 254
+        },
+        {
+          "call": 11,
+          "error_mm": 3.64,
+          "phase": "release",
+          "status": "arrived",
+          "step": 310
+        }
+      ],
+      "official": true,
+      "passive_detections": [
+        {
+          "call": 7,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.9611914753913879,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "can",
+              "score": 0.9545269012451172,
+              "verified_product": "alphabet soup"
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9428791999816895,
+              "verified_product": null
+            },
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.9364479780197144,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8456124067306519,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "can",
+              "score": 0.7546468377113342,
+              "verified_product": null
+            }
+          ],
+          "step": 70
+        }
+      ],
+      "verified_products_at_end": {
+        "a2": "alphabet soup"
+      },
+      "wrist_outcomes": []
+    },
+    "dev_094": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 83,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a2"
+          },
+          "call": 8,
+          "end_step": 129,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 8,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 83
+        },
+        {
+          "arguments": {
+            "container_id": "a5",
+            "reserve_slot": true,
+            "track_id": "a2"
+          },
+          "call": 9,
+          "end_step": 212,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 13,
+          "macro_before": 8,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 129
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a9"
+          },
+          "call": 10,
+          "end_step": 319,
+          "known_name_at_entry": null,
+          "macro_after": 16,
+          "macro_before": 13,
+          "operation": "pick",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 212
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 8,
+          "error_mm": 8.95,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 115
+        },
+        {
+          "call": 8,
+          "error_mm": 11.2,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 129
+        },
+        {
+          "call": 9,
+          "error_mm": 1.66,
+          "phase": "release",
+          "status": "arrived",
+          "step": 200
+        },
+        {
+          "call": 10,
+          "error_mm": 24.08,
+          "phase": "contact",
+          "status": "residual",
+          "step": 279
+        },
+        {
+          "call": 10,
+          "error_mm": 23.63,
+          "phase": "contact_continue",
+          "status": "residual",
+          "step": 319
+        }
+      ],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 7,
+          "observed": [
+            {
+              "id": "a2",
+              "label": "can",
+              "score": 0.9540767669677734,
+              "verified_product": "alphabet soup"
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9479430913925171,
+              "verified_product": null
+            },
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.9447469115257263,
+              "verified_product": null
+            },
+            {
+              "id": "a9",
+              "label": "can",
+              "score": 0.942820131778717,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.8591403365135193,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8473144173622131,
+              "verified_product": null
+            },
+            {
+              "id": "a8",
+              "label": "can",
+              "score": 0.6904234886169434,
+              "verified_product": null
+            }
+          ],
+          "step": 83
+        }
+      ],
+      "verified_products_at_end": {
+        "a2": "alphabet soup"
+      },
+      "wrist_outcomes": []
+    }
+  },
+  "replay-long": {
+    "dev_085": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 75,
+          "known_name_at_entry": null,
+          "macro_after": 3,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "status": "unreadable_product",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "left"
+          },
+          "call": 5,
+          "end_step": 230,
+          "known_name_at_entry": null,
+          "macro_after": 8,
+          "macro_before": 3,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 75
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a2"
+          },
+          "call": 8,
+          "end_step": 333,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 11,
+          "macro_before": 8,
+          "operation": "pick",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 230
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a2"
+          },
+          "call": 10,
+          "end_step": 399,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 13,
+          "macro_before": 11,
+          "operation": "pick",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 333
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 5,
+          "error_mm": 17.78,
+          "phase": "move",
+          "status": "correcting",
+          "step": 165
+        },
+        {
+          "call": 5,
+          "error_mm": 17.22,
+          "phase": "move",
+          "status": "failed",
+          "step": 205
+        },
+        {
+          "call": 8,
+          "error_mm": 20.92,
+          "phase": "contact",
+          "status": "residual",
+          "step": 293
+        },
+        {
+          "call": 8,
+          "error_mm": 20.85,
+          "phase": "contact_continue",
+          "status": "residual",
+          "step": 333
+        },
+        {
+          "call": 10,
+          "error_mm": 76.96,
+          "phase": "contact",
+          "status": "residual",
+          "step": 399
+        }
+      ],
+      "official": false,
+      "passive_detections": [],
+      "verified_products_at_end": {
+        "a1": "tomato sauce",
+        "a2": "alphabet soup"
+      },
+      "wrist_outcomes": [
+        {
+          "call_id": 3,
+          "matched_views": 2,
+          "moved_views": 3,
+          "query": "alphabet soup",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 75
+        }
+      ]
+    },
+    "dev_095": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 75,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 6,
+          "end_step": 128,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 8,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 75
+        },
+        {
+          "arguments": {
+            "container_id": "a5",
+            "reserve_slot": true,
+            "track_id": "a1"
+          },
+          "call": 7,
+          "end_step": 210,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 13,
+          "macro_before": 8,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 128
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a2"
+          },
+          "call": 8,
+          "end_step": 264,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 17,
+          "macro_before": 13,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 210
+        },
+        {
+          "arguments": {
+            "avoid": [
+              "a1"
+            ],
+            "container_id": "a5",
+            "track_id": "a2"
+          },
+          "call": 9,
+          "end_step": 323,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 22,
+          "macro_before": 17,
+          "operation": "place",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 264
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 6,
+          "error_mm": 4.98,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 114
+        },
+        {
+          "call": 6,
+          "error_mm": 11.61,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 128
+        },
+        {
+          "call": 7,
+          "error_mm": 1.66,
+          "phase": "release",
+          "status": "arrived",
+          "step": 198
+        },
+        {
+          "call": 8,
+          "error_mm": 4.63,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 250
+        },
+        {
+          "call": 8,
+          "error_mm": 9.93,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 264
+        },
+        {
+          "call": 9,
+          "error_mm": 3.59,
+          "phase": "release",
+          "status": "arrived",
+          "step": 319
+        }
+      ],
+      "official": true,
+      "passive_detections": [],
+      "verified_products_at_end": {
+        "a1": "alphabet soup",
+        "a2": "tomato sauce"
+      },
+      "wrist_outcomes": []
+    },
+    "dev_096": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 79,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 6,
+          "end_step": 132,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 8,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 79
+        },
+        {
+          "arguments": {
+            "container_id": "a3",
+            "reserve_slot": true,
+            "track_id": "a1"
+          },
+          "call": 7,
+          "end_step": 214,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 13,
+          "macro_before": 8,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 132
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a2"
+          },
+          "call": 8,
+          "end_step": 268,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 17,
+          "macro_before": 13,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 214
+        },
+        {
+          "arguments": {
+            "avoid": [
+              "a1"
+            ],
+            "container_id": "a3",
+            "track_id": "a2"
+          },
+          "call": 9,
+          "end_step": 327,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 22,
+          "macro_before": 17,
+          "operation": "place",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 268
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 6,
+          "error_mm": 4.9,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 118
+        },
+        {
+          "call": 6,
+          "error_mm": 11.39,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 132
+        },
+        {
+          "call": 7,
+          "error_mm": 1.65,
+          "phase": "release",
+          "status": "arrived",
+          "step": 202
+        },
+        {
+          "call": 8,
+          "error_mm": 5.26,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 254
+        },
+        {
+          "call": 8,
+          "error_mm": 11.13,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 268
+        },
+        {
+          "call": 9,
+          "error_mm": 3.5,
+          "phase": "release",
+          "status": "arrived",
+          "step": 323
+        }
+      ],
+      "official": true,
+      "passive_detections": [],
+      "verified_products_at_end": {
+        "a1": "alphabet soup",
+        "a2": "tomato sauce"
+      },
+      "wrist_outcomes": []
+    },
+    "dev_097": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 87,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a5"
+          },
+          "call": 8,
+          "end_step": 133,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 8,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 87
+        },
+        {
+          "arguments": {
+            "container_id": "a4",
+            "reserve_slot": true,
+            "track_id": "a5"
+          },
+          "call": 9,
+          "end_step": 214,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 13,
+          "macro_before": 8,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 133
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 10,
+          "end_step": 268,
+          "known_name_at_entry": null,
+          "macro_after": 17,
+          "macro_before": 13,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 214
+        },
+        {
+          "arguments": {
+            "avoid": [
+              "a5"
+            ],
+            "container_id": "a4",
+            "track_id": "a1"
+          },
+          "call": 11,
+          "end_step": 327,
+          "known_name_at_entry": null,
+          "macro_after": 22,
+          "macro_before": 17,
+          "operation": "place",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 268
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 8,
+          "error_mm": 7.67,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 119
+        },
+        {
+          "call": 8,
+          "error_mm": 10.57,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 133
+        },
+        {
+          "call": 9,
+          "error_mm": 1.66,
+          "phase": "release",
+          "status": "arrived",
+          "step": 202
+        },
+        {
+          "call": 10,
+          "error_mm": 4.94,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 254
+        },
+        {
+          "call": 10,
+          "error_mm": 10.52,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 268
+        },
+        {
+          "call": 11,
+          "error_mm": 3.69,
+          "phase": "release",
+          "status": "arrived",
+          "step": 323
+        }
+      ],
+      "official": true,
+      "passive_detections": [
+        {
+          "call": 7,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.951698362827301,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "carton",
+              "score": 0.9327297806739807,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9265490174293518,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "can",
+              "score": 0.905483067035675,
+              "verified_product": "alphabet soup"
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8622727394104004,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.8469085693359375,
+              "verified_product": null
+            }
+          ],
+          "step": 87
+        }
+      ],
+      "verified_products_at_end": {
+        "a5": "alphabet soup"
+      },
+      "wrist_outcomes": []
+    }
+  },
+  "rsi-01-long": {
+    "dev_077": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 33,
+          "known_name_at_entry": null,
+          "macro_after": 2,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "exclude": [
+              "a4"
+            ],
+            "query": "tomato sauce",
+            "side": "auto"
+          },
+          "call": 6,
+          "end_step": 79,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 2,
+          "operation": "look_closer",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "status": "unreadable_product",
+          "step": 33
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a4"
+          },
+          "call": 10,
+          "end_step": 79,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 4,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": "no measurable grasp geometry",
+          "status": "observation_gap",
+          "step": 79
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a4"
+          },
+          "call": 12,
+          "end_step": 79,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 4,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": "no measurable grasp geometry",
+          "status": "observation_gap",
+          "step": 79
+        }
+      ],
+      "motion_checks": [],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 9,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.935351550579071,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "carton",
+              "score": 0.9254639744758606,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9179384708404541,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.8450079560279846,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.8298882842063904,
+              "verified_product": null
+            },
+            {
+              "id": "a8",
+              "label": "can",
+              "score": 0.6459335088729858,
+              "verified_product": null
+            },
+            {
+              "id": "a9",
+              "label": "can",
+              "score": 0.5996302962303162,
+              "verified_product": null
+            }
+          ],
+          "step": 79
+        }
+      ],
+      "verified_products_at_end": {
+        "a4": "alphabet soup"
+      },
+      "wrist_outcomes": [
+        {
+          "call_id": 6,
+          "matched_views": 2,
+          "moved_views": 2,
+          "query": "tomato sauce",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 79
+        }
+      ]
+    },
+    "dev_084": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 80,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a5"
+          },
+          "call": 8,
+          "end_step": 127,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 8,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 80
+        },
+        {
+          "arguments": {
+            "container_id": "a2",
+            "reserve_slot": true,
+            "track_id": "a5"
+          },
+          "call": 9,
+          "end_step": 207,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 13,
+          "macro_before": 8,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 127
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 10,
+          "end_step": 261,
+          "known_name_at_entry": null,
+          "macro_after": 17,
+          "macro_before": 13,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 207
+        },
+        {
+          "arguments": {
+            "avoid": [
+              "a5"
+            ],
+            "container_id": "a2",
+            "track_id": "a1"
+          },
+          "call": 11,
+          "end_step": 321,
+          "known_name_at_entry": null,
+          "macro_after": 22,
+          "macro_before": 17,
+          "operation": "place",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 261
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 8,
+          "error_mm": 10.99,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 112
+        },
+        {
+          "call": 8,
+          "error_mm": 9.43,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 127
+        },
+        {
+          "call": 9,
+          "error_mm": 1.64,
+          "phase": "release",
+          "status": "arrived",
+          "step": 195
+        },
+        {
+          "call": 10,
+          "error_mm": 5.08,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 247
+        },
+        {
+          "call": 10,
+          "error_mm": 10.81,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 261
+        },
+        {
+          "call": 11,
+          "error_mm": 3.93,
+          "phase": "release",
+          "status": "arrived",
+          "step": 317
+        }
+      ],
+      "official": true,
+      "passive_detections": [
+        {
+          "call": 7,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.9504094123840332,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9059002995491028,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "can",
+              "score": 0.8855665922164917,
+              "verified_product": "alphabet soup"
+            },
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.8797940611839294,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.815702497959137,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.7977356314659119,
+              "verified_product": null
+            }
+          ],
+          "step": 80
+        }
+      ],
+      "verified_products_at_end": {
+        "a5": "alphabet soup"
+      },
+      "wrist_outcomes": []
+    },
+    "dev_087": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 32,
+          "known_name_at_entry": null,
+          "macro_after": 2,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "exclude": [
+              "a1"
+            ],
+            "query": "tomato sauce",
+            "side": "auto"
+          },
+          "call": 6,
+          "end_step": 153,
+          "known_name_at_entry": null,
+          "macro_after": 6,
+          "macro_before": 2,
+          "operation": "look_closer",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "status": "unreadable_product",
+          "step": 32
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 10,
+          "end_step": 153,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 6,
+          "macro_before": 6,
+          "operation": "pick",
+          "reason": "no measurable grasp geometry",
+          "status": "observation_gap",
+          "step": 153
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 12,
+          "end_step": 153,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 6,
+          "macro_before": 6,
+          "operation": "pick",
+          "reason": "no measurable grasp geometry",
+          "status": "observation_gap",
+          "step": 153
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 6,
+          "error_mm": 26.1,
+          "phase": "move",
+          "status": "correcting",
+          "step": 105
+        }
+      ],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 9,
+          "observed": [
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.9342828989028931,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9286037087440491,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "can",
+              "score": 0.8844079971313477,
+              "verified_product": null
+            },
+            {
+              "id": "a10",
+              "label": "can",
+              "score": 0.7776988744735718,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.7709107995033264,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.6564319133758545,
+              "verified_product": null
+            },
+            {
+              "id": "a11",
+              "label": "can",
+              "score": 0.5075731873512268,
+              "verified_product": null
+            },
+            {
+              "id": "a12",
+              "label": "can",
+              "score": 0.2768404483795166,
+              "verified_product": null
+            }
+          ],
+          "step": 153
+        }
+      ],
+      "verified_products_at_end": {
+        "a1": "alphabet soup"
+      },
+      "wrist_outcomes": [
+        {
+          "call_id": 6,
+          "matched_views": 2,
+          "moved_views": 3,
+          "query": "tomato sauce",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 153
+        }
+      ]
+    },
+    "dev_089": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 66,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "status": "unreadable_product",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 10,
+          "end_step": 116,
+          "known_name_at_entry": null,
+          "macro_after": 8,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 66
+        },
+        {
+          "arguments": {
+            "container_id": "a4",
+            "reserve_slot": true,
+            "track_id": "a1"
+          },
+          "call": 11,
+          "end_step": 197,
+          "known_name_at_entry": null,
+          "macro_after": 13,
+          "macro_before": 8,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 116
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a2"
+          },
+          "call": 12,
+          "end_step": 295,
+          "known_name_at_entry": null,
+          "macro_after": 16,
+          "macro_before": 13,
+          "operation": "pick",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 197
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 10,
+          "error_mm": 4.65,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 102
+        },
+        {
+          "call": 10,
+          "error_mm": 10.81,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 116
+        },
+        {
+          "call": 11,
+          "error_mm": 1.66,
+          "phase": "release",
+          "status": "arrived",
+          "step": 185
+        },
+        {
+          "call": 12,
+          "error_mm": 21.23,
+          "phase": "contact",
+          "status": "residual",
+          "step": 255
+        },
+        {
+          "call": 12,
+          "error_mm": 20.5,
+          "phase": "contact_continue",
+          "status": "residual",
+          "step": 295
+        }
+      ],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 8,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.9504024386405945,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "can",
+              "score": 0.9450082778930664,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.9306153059005737,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9293501973152161,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8370410799980164,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.7907399535179138,
+              "verified_product": null
+            }
+          ],
+          "step": 66
+        },
+        {
+          "call": 9,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.9504024386405945,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "can",
+              "score": 0.9450082778930664,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.9306153059005737,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9293501973152161,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8370410799980164,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.7907399535179138,
+              "verified_product": null
+            }
+          ],
+          "step": 66
+        }
+      ],
+      "verified_products_at_end": {},
+      "wrist_outcomes": [
+        {
+          "call_id": 3,
+          "matched_views": 3,
+          "moved_views": 4,
+          "query": "alphabet soup",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 66
+        }
+      ]
+    },
+    "dev_092": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 68,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 6,
+          "end_step": 114,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 8,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 68
+        },
+        {
+          "arguments": {
+            "container_id": "a5",
+            "reserve_slot": true,
+            "track_id": "a1"
+          },
+          "call": 7,
+          "end_step": 195,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 13,
+          "macro_before": 8,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 114
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a2"
+          },
+          "call": 8,
+          "end_step": 251,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 17,
+          "macro_before": 13,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 195
+        },
+        {
+          "arguments": {
+            "avoid": [
+              "a1"
+            ],
+            "container_id": "a5",
+            "track_id": "a2"
+          },
+          "call": 9,
+          "end_step": 311,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 22,
+          "macro_before": 17,
+          "operation": "place",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 251
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 6,
+          "error_mm": 9.39,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 100
+        },
+        {
+          "call": 6,
+          "error_mm": 11.8,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 114
+        },
+        {
+          "call": 7,
+          "error_mm": 1.66,
+          "phase": "release",
+          "status": "arrived",
+          "step": 183
+        },
+        {
+          "call": 8,
+          "error_mm": 4.71,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 237
+        },
+        {
+          "call": 8,
+          "error_mm": 10.23,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 251
+        },
+        {
+          "call": 9,
+          "error_mm": 3.67,
+          "phase": "release",
+          "status": "arrived",
+          "step": 307
+        }
+      ],
+      "official": true,
+      "passive_detections": [],
+      "verified_products_at_end": {
+        "a1": "alphabet soup",
+        "a2": "tomato sauce"
+      },
+      "wrist_outcomes": []
+    },
+    "dev_099": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 66,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a5"
+          },
+          "call": 6,
+          "end_step": 113,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 8,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 66
+        },
+        {
+          "arguments": {
+            "container_id": "a2",
+            "reserve_slot": true,
+            "track_id": "a5"
+          },
+          "call": 7,
+          "end_step": 193,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 13,
+          "macro_before": 8,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 113
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 8,
+          "end_step": 248,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 17,
+          "macro_before": 13,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 193
+        },
+        {
+          "arguments": {
+            "avoid": [
+              "a5"
+            ],
+            "container_id": "a2",
+            "track_id": "a1"
+          },
+          "call": 9,
+          "end_step": 308,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 22,
+          "macro_before": 17,
+          "operation": "place",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 248
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 6,
+          "error_mm": 8.76,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 98
+        },
+        {
+          "call": 6,
+          "error_mm": 9.36,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 113
+        },
+        {
+          "call": 7,
+          "error_mm": 1.65,
+          "phase": "release",
+          "status": "arrived",
+          "step": 181
+        },
+        {
+          "call": 8,
+          "error_mm": 4.85,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 234
+        },
+        {
+          "call": 8,
+          "error_mm": 10.42,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 248
+        },
+        {
+          "call": 9,
+          "error_mm": 3.81,
+          "phase": "release",
+          "status": "arrived",
+          "step": 304
+        }
+      ],
+      "official": true,
+      "passive_detections": [],
+      "verified_products_at_end": {
+        "a1": "tomato sauce",
+        "a5": "alphabet soup"
+      },
+      "wrist_outcomes": []
+    }
+  },
+  "rsi-02-long": {
+    "dev_077": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 33,
+          "known_name_at_entry": null,
+          "macro_after": 2,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "exclude": [
+              "a4"
+            ],
+            "query": "tomato sauce",
+            "side": "auto"
+          },
+          "call": 6,
+          "end_step": 79,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 2,
+          "operation": "look_closer",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "status": "unreadable_product",
+          "step": 33
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 11,
+          "end_step": 176,
+          "known_name_at_entry": null,
+          "macro_after": 7,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 79
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a8"
+          },
+          "call": 13,
+          "end_step": 176,
+          "known_name_at_entry": null,
+          "macro_after": 7,
+          "macro_before": 7,
+          "operation": "pick",
+          "reason": "no measurable grasp geometry",
+          "status": "observation_gap",
+          "step": 176
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a4"
+          },
+          "call": 15,
+          "end_step": 176,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 7,
+          "macro_before": 7,
+          "operation": "pick",
+          "reason": "no measurable grasp geometry",
+          "status": "observation_gap",
+          "step": 176
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a9"
+          },
+          "call": 17,
+          "end_step": 274,
+          "known_name_at_entry": null,
+          "macro_after": 10,
+          "macro_before": 7,
+          "operation": "pick",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 176
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 11,
+          "error_mm": 18.84,
+          "phase": "contact",
+          "status": "residual",
+          "step": 136
+        },
+        {
+          "call": 11,
+          "error_mm": 16.74,
+          "phase": "contact_continue",
+          "status": "residual",
+          "step": 176
+        },
+        {
+          "call": 17,
+          "error_mm": 61.44,
+          "phase": "contact",
+          "status": "residual",
+          "step": 234
+        },
+        {
+          "call": 17,
+          "error_mm": 60.24,
+          "phase": "contact_continue",
+          "status": "residual",
+          "step": 274
+        }
+      ],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 9,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.935351550579071,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "carton",
+              "score": 0.9254639744758606,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9179384708404541,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.8450079560279846,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.8298882842063904,
+              "verified_product": null
+            },
+            {
+              "id": "a8",
+              "label": "can",
+              "score": 0.6459335088729858,
+              "verified_product": null
+            },
+            {
+              "id": "a9",
+              "label": "can",
+              "score": 0.5996302962303162,
+              "verified_product": null
+            }
+          ],
+          "step": 79
+        },
+        {
+          "call": 10,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.935351550579071,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "carton",
+              "score": 0.9254639744758606,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9179384708404541,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.8450079560279846,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.8298882842063904,
+              "verified_product": null
+            },
+            {
+              "id": "a8",
+              "label": "can",
+              "score": 0.6459335088729858,
+              "verified_product": null
+            },
+            {
+              "id": "a9",
+              "label": "can",
+              "score": 0.5996302962303162,
+              "verified_product": null
+            }
+          ],
+          "step": 79
+        },
+        {
+          "call": 14,
+          "observed": [
+            {
+              "id": "a2",
+              "label": "carton",
+              "score": 0.9262697100639343,
+              "verified_product": null
+            },
+            {
+              "id": "a9",
+              "label": "can",
+              "score": 0.9244985580444336,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9206121563911438,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.847848117351532,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.8439810872077942,
+              "verified_product": null
+            },
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.8360700011253357,
+              "verified_product": null
+            }
+          ],
+          "step": 176
+        }
+      ],
+      "verified_products_at_end": {
+        "a4": "alphabet soup"
+      },
+      "wrist_outcomes": [
+        {
+          "call_id": 6,
+          "matched_views": 2,
+          "moved_views": 2,
+          "query": "tomato sauce",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 79
+        }
+      ]
+    },
+    "dev_084": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 80,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 9,
+          "end_step": 130,
+          "known_name_at_entry": null,
+          "macro_after": 8,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 80
+        },
+        {
+          "arguments": {
+            "container_id": "a2",
+            "reserve_slot": true,
+            "track_id": "a1"
+          },
+          "call": 10,
+          "end_step": 195,
+          "known_name_at_entry": null,
+          "macro_after": 13,
+          "macro_before": 8,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 130
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a5"
+          },
+          "call": 12,
+          "end_step": 264,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 17,
+          "macro_before": 13,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 195
+        },
+        {
+          "arguments": {
+            "avoid": [
+              "a1"
+            ],
+            "container_id": "a2",
+            "track_id": "a5"
+          },
+          "call": 13,
+          "end_step": 336,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 22,
+          "macro_before": 17,
+          "operation": "place",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 264
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 9,
+          "error_mm": 9.35,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 116
+        },
+        {
+          "call": 9,
+          "error_mm": 10.55,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 130
+        },
+        {
+          "call": 10,
+          "error_mm": 2.18,
+          "phase": "release",
+          "status": "arrived",
+          "step": 183
+        },
+        {
+          "call": 12,
+          "error_mm": 5.47,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 249
+        },
+        {
+          "call": 12,
+          "error_mm": 9.74,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 264
+        },
+        {
+          "call": 13,
+          "error_mm": 4.53,
+          "phase": "release",
+          "status": "arrived",
+          "step": 332
+        }
+      ],
+      "official": true,
+      "passive_detections": [
+        {
+          "call": 7,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.9504094123840332,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9059002995491028,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "can",
+              "score": 0.8855665922164917,
+              "verified_product": "alphabet soup"
+            },
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.8797940611839294,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.815702497959137,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.7977356314659119,
+              "verified_product": null
+            }
+          ],
+          "step": 80
+        },
+        {
+          "call": 8,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.9504094123840332,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9059002995491028,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "can",
+              "score": 0.8855665922164917,
+              "verified_product": "alphabet soup"
+            },
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.8797940611839294,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.815702497959137,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.7977356314659119,
+              "verified_product": null
+            }
+          ],
+          "step": 80
+        },
+        {
+          "call": 11,
+          "observed": [
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9326016306877136,
+              "verified_product": null
+            },
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.8983598351478577,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.8746880292892456,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8412049412727356,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "can",
+              "score": 0.8032001256942749,
+              "verified_product": "alphabet soup"
+            },
+            {
+              "id": "a11",
+              "label": "can",
+              "score": 0.2974301278591156,
+              "verified_product": null
+            }
+          ],
+          "step": 195
+        }
+      ],
+      "verified_products_at_end": {
+        "a5": "alphabet soup"
+      },
+      "wrist_outcomes": []
+    },
+    "dev_087": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 32,
+          "known_name_at_entry": null,
+          "macro_after": 2,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "exclude": [
+              "a1"
+            ],
+            "query": "tomato sauce",
+            "side": "auto"
+          },
+          "call": 6,
+          "end_step": 153,
+          "known_name_at_entry": null,
+          "macro_after": 6,
+          "macro_before": 2,
+          "operation": "look_closer",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "status": "unreadable_product",
+          "step": 32
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a2"
+          },
+          "call": 11,
+          "end_step": 251,
+          "known_name_at_entry": null,
+          "macro_after": 9,
+          "macro_before": 6,
+          "operation": "pick",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 153
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a10"
+          },
+          "call": 13,
+          "end_step": 355,
+          "known_name_at_entry": null,
+          "macro_after": 12,
+          "macro_before": 9,
+          "operation": "pick",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 251
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 15,
+          "end_step": 355,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 12,
+          "macro_before": 12,
+          "operation": "pick",
+          "reason": "no measurable grasp geometry",
+          "status": "observation_gap",
+          "step": 355
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 6,
+          "error_mm": 26.1,
+          "phase": "move",
+          "status": "correcting",
+          "step": 105
+        },
+        {
+          "call": 11,
+          "error_mm": 17.21,
+          "phase": "contact",
+          "status": "residual",
+          "step": 211
+        },
+        {
+          "call": 11,
+          "error_mm": 15.33,
+          "phase": "contact_continue",
+          "status": "residual",
+          "step": 251
+        },
+        {
+          "call": 13,
+          "error_mm": 47.97,
+          "phase": "contact",
+          "status": "residual",
+          "step": 315
+        },
+        {
+          "call": 13,
+          "error_mm": 48.49,
+          "phase": "contact_continue",
+          "status": "residual",
+          "step": 355
+        }
+      ],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 9,
+          "observed": [
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.9342828989028931,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9286037087440491,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "can",
+              "score": 0.8844079971313477,
+              "verified_product": null
+            },
+            {
+              "id": "a10",
+              "label": "can",
+              "score": 0.7776988744735718,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.7709107995033264,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.6564319133758545,
+              "verified_product": null
+            },
+            {
+              "id": "a11",
+              "label": "can",
+              "score": 0.5075731873512268,
+              "verified_product": null
+            },
+            {
+              "id": "a12",
+              "label": "can",
+              "score": 0.2768404483795166,
+              "verified_product": null
+            }
+          ],
+          "step": 153
+        },
+        {
+          "call": 10,
+          "observed": [
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.9342828989028931,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9286037087440491,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "can",
+              "score": 0.8844079971313477,
+              "verified_product": null
+            },
+            {
+              "id": "a10",
+              "label": "can",
+              "score": 0.7776988744735718,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.7709107995033264,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.6564319133758545,
+              "verified_product": null
+            },
+            {
+              "id": "a11",
+              "label": "can",
+              "score": 0.5075731873512268,
+              "verified_product": null
+            },
+            {
+              "id": "a12",
+              "label": "can",
+              "score": 0.2768404483795166,
+              "verified_product": null
+            }
+          ],
+          "step": 153
+        },
+        {
+          "call": 14,
+          "observed": [
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.9237380623817444,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.894863486289978,
+              "verified_product": null
+            },
+            {
+              "id": "a13",
+              "label": "carton",
+              "score": 0.8005014061927795,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.7987461090087891,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.7725011706352234,
+              "verified_product": null
+            },
+            {
+              "id": "a10",
+              "label": "carton",
+              "score": 0.6999373435974121,
+              "verified_product": null
+            },
+            {
+              "id": "a14",
+              "label": "carton",
+              "score": 0.3394066095352173,
+              "verified_product": null
+            }
+          ],
+          "step": 355
+        }
+      ],
+      "verified_products_at_end": {
+        "a1": "alphabet soup"
+      },
+      "wrist_outcomes": [
+        {
+          "call_id": 6,
+          "matched_views": 2,
+          "moved_views": 3,
+          "query": "tomato sauce",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 153
+        }
+      ]
+    },
+    "dev_089": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 66,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "status": "unreadable_product",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 11,
+          "end_step": 116,
+          "known_name_at_entry": null,
+          "macro_after": 8,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 66
+        },
+        {
+          "arguments": {
+            "container_id": "a4",
+            "reserve_slot": true,
+            "track_id": "a1"
+          },
+          "call": 12,
+          "end_step": 197,
+          "known_name_at_entry": null,
+          "macro_after": 13,
+          "macro_before": 8,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 116
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a2"
+          },
+          "call": 14,
+          "end_step": 295,
+          "known_name_at_entry": null,
+          "macro_after": 16,
+          "macro_before": 13,
+          "operation": "pick",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 197
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 11,
+          "error_mm": 4.65,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 102
+        },
+        {
+          "call": 11,
+          "error_mm": 10.81,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 116
+        },
+        {
+          "call": 12,
+          "error_mm": 1.66,
+          "phase": "release",
+          "status": "arrived",
+          "step": 185
+        },
+        {
+          "call": 14,
+          "error_mm": 21.23,
+          "phase": "contact",
+          "status": "residual",
+          "step": 255
+        },
+        {
+          "call": 14,
+          "error_mm": 20.5,
+          "phase": "contact_continue",
+          "status": "residual",
+          "step": 295
+        }
+      ],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 8,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.9504024386405945,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "can",
+              "score": 0.9450082778930664,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.9306153059005737,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9293501973152161,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8370410799980164,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.7907399535179138,
+              "verified_product": null
+            }
+          ],
+          "step": 66
+        },
+        {
+          "call": 9,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.9504024386405945,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "can",
+              "score": 0.9450082778930664,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.9306153059005737,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9293501973152161,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8370410799980164,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.7907399535179138,
+              "verified_product": null
+            }
+          ],
+          "step": 66
+        },
+        {
+          "call": 10,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.9504024386405945,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "can",
+              "score": 0.9450082778930664,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.9306153059005737,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9293501973152161,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8370410799980164,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.7907399535179138,
+              "verified_product": null
+            }
+          ],
+          "step": 66
+        },
+        {
+          "call": 13,
+          "observed": [
+            {
+              "id": "a2",
+              "label": "can",
+              "score": 0.9473084807395935,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9300878643989563,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.9237756729125977,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.868416965007782,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.8194274306297302,
+              "verified_product": null
+            },
+            {
+              "id": "a10",
+              "label": "can",
+              "score": 0.7144007682800293,
+              "verified_product": null
+            }
+          ],
+          "step": 197
+        }
+      ],
+      "verified_products_at_end": {},
+      "wrist_outcomes": [
+        {
+          "call_id": 3,
+          "matched_views": 3,
+          "moved_views": 4,
+          "query": "alphabet soup",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 66
+        }
+      ]
+    },
+    "dev_092": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 68,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 7,
+          "end_step": 114,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 8,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 68
+        },
+        {
+          "arguments": {
+            "container_id": "a5",
+            "reserve_slot": true,
+            "track_id": "a1"
+          },
+          "call": 8,
+          "end_step": 195,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 13,
+          "macro_before": 8,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 114
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a2"
+          },
+          "call": 10,
+          "end_step": 251,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 17,
+          "macro_before": 13,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 195
+        },
+        {
+          "arguments": {
+            "avoid": [
+              "a1"
+            ],
+            "container_id": "a5",
+            "track_id": "a2"
+          },
+          "call": 11,
+          "end_step": 311,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 22,
+          "macro_before": 17,
+          "operation": "place",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 251
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 7,
+          "error_mm": 9.39,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 100
+        },
+        {
+          "call": 7,
+          "error_mm": 11.8,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 114
+        },
+        {
+          "call": 8,
+          "error_mm": 1.66,
+          "phase": "release",
+          "status": "arrived",
+          "step": 183
+        },
+        {
+          "call": 10,
+          "error_mm": 4.71,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 237
+        },
+        {
+          "call": 10,
+          "error_mm": 10.23,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 251
+        },
+        {
+          "call": 11,
+          "error_mm": 3.67,
+          "phase": "release",
+          "status": "arrived",
+          "step": 307
+        }
+      ],
+      "official": true,
+      "passive_detections": [
+        {
+          "call": 6,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.955306887626648,
+              "verified_product": "alphabet soup"
+            },
+            {
+              "id": "a2",
+              "label": "can",
+              "score": 0.9498262405395508,
+              "verified_product": "tomato sauce"
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.942410945892334,
+              "verified_product": null
+            },
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.9356131553649902,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8865392208099365,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.8312661647796631,
+              "verified_product": null
+            }
+          ],
+          "step": 68
+        },
+        {
+          "call": 9,
+          "observed": [
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9496728777885437,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "can",
+              "score": 0.9426574110984802,
+              "verified_product": "tomato sauce"
+            },
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.9401116967201233,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8938639163970947,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.8261358737945557,
+              "verified_product": null
+            },
+            {
+              "id": "a11",
+              "label": "can",
+              "score": 0.35496729612350464,
+              "verified_product": null
+            }
+          ],
+          "step": 195
+        }
+      ],
+      "verified_products_at_end": {
+        "a1": "alphabet soup",
+        "a2": "tomato sauce"
+      },
+      "wrist_outcomes": []
+    },
+    "dev_099": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup",
+            "side": "auto"
+          },
+          "call": 3,
+          "end_step": 66,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 7,
+          "end_step": 116,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 8,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 66
+        },
+        {
+          "arguments": {
+            "container_id": "a2",
+            "reserve_slot": true,
+            "track_id": "a1"
+          },
+          "call": 8,
+          "end_step": 182,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 13,
+          "macro_before": 8,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 116
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a5"
+          },
+          "call": 10,
+          "end_step": 250,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 17,
+          "macro_before": 13,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 182
+        },
+        {
+          "arguments": {
+            "avoid": [
+              "a1"
+            ],
+            "container_id": "a2",
+            "track_id": "a5"
+          },
+          "call": 11,
+          "end_step": 321,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 22,
+          "macro_before": 17,
+          "operation": "place",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 250
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 7,
+          "error_mm": 8.68,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 102
+        },
+        {
+          "call": 7,
+          "error_mm": 10.17,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 116
+        },
+        {
+          "call": 8,
+          "error_mm": 2.09,
+          "phase": "release",
+          "status": "arrived",
+          "step": 170
+        },
+        {
+          "call": 10,
+          "error_mm": 5.36,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 235
+        },
+        {
+          "call": 10,
+          "error_mm": 9.48,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 250
+        },
+        {
+          "call": 11,
+          "error_mm": 4.55,
+          "phase": "release",
+          "status": "arrived",
+          "step": 317
+        }
+      ],
+      "official": true,
+      "passive_detections": [
+        {
+          "call": 6,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.9421719312667847,
+              "verified_product": "tomato sauce"
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9331315159797668,
+              "verified_product": null
+            },
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.9232341647148132,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "can",
+              "score": 0.8855625987052917,
+              "verified_product": "alphabet soup"
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.856212317943573,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.8204442858695984,
+              "verified_product": null
+            }
+          ],
+          "step": 66
+        },
+        {
+          "call": 9,
+          "observed": [
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9443103075027466,
+              "verified_product": null
+            },
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.9354122877120972,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8806912899017334,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.8312217593193054,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "can",
+              "score": 0.7887914180755615,
+              "verified_product": "alphabet soup"
+            },
+            {
+              "id": "a9",
+              "label": "can",
+              "score": 0.4683334231376648,
+              "verified_product": null
+            }
+          ],
+          "step": 182
+        }
+      ],
+      "verified_products_at_end": {
+        "a1": "tomato sauce",
+        "a5": "alphabet soup"
+      },
+      "wrist_outcomes": []
+    }
+  },
+  "rsi-04-goal": {
+    "dev_052": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 140,
+          "known_name_at_entry": null,
+          "macro_after": 8,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 17.31,
+          "phase": "drawer_approach",
+          "status": "residual",
+          "step": 40
+        },
+        {
+          "call": 1,
+          "error_mm": 11.15,
+          "phase": "drawer_approach_continue",
+          "status": "arrived",
+          "step": 59
+        },
+        {
+          "call": 1,
+          "error_mm": 9.3,
+          "phase": "drawer_contact",
+          "status": "arrived",
+          "step": 70
+        },
+        {
+          "call": 1,
+          "error_mm": 5.9,
+          "phase": "drawer_close",
+          "status": "arrived",
+          "step": 78
+        },
+        {
+          "call": 1,
+          "error_mm": 11.85,
+          "phase": "drawer_pull",
+          "status": "arrived",
+          "step": 97
+        },
+        {
+          "call": 1,
+          "error_mm": 10.28,
+          "phase": "drawer_pull",
+          "status": "arrived",
+          "step": 120
+        },
+        {
+          "call": 1,
+          "error_mm": 11.46,
+          "phase": "drawer_withdraw",
+          "status": "arrived",
+          "step": 140
+        }
+      ],
+      "official": false,
+      "passive_detections": [],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    },
+    "dev_054": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 160,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 0
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 47.41,
+          "phase": "drawer_approach",
+          "status": "residual",
+          "step": 40
+        },
+        {
+          "call": 1,
+          "error_mm": 39.36,
+          "phase": "drawer_approach_continue",
+          "status": "residual",
+          "step": 80
+        },
+        {
+          "call": 1,
+          "error_mm": 42.49,
+          "phase": "drawer_clear_failed_contact",
+          "status": "residual",
+          "step": 120
+        },
+        {
+          "call": 1,
+          "error_mm": 41.44,
+          "phase": "drawer_clear_failed_contact_continue",
+          "status": "residual",
+          "step": 160
+        }
+      ],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 3,
+          "observed": [
+            {
+              "id": "a2",
+              "label": "drawer handle",
+              "score": 0.8604103922843933,
+              "verified_product": null
+            },
+            {
+              "id": "a1",
+              "label": "drawer handle",
+              "score": 0.8528723120689392,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "drawer handle",
+              "score": 0.841192364692688,
+              "verified_product": null
+            },
+            {
+              "id": "a12",
+              "label": "drawer handle",
+              "score": 0.4045812487602234,
+              "verified_product": null
+            },
+            {
+              "id": "a10",
+              "label": "drawer handle",
+              "score": 0.3697383403778076,
+              "verified_product": null
+            },
+            {
+              "id": "a13",
+              "label": "drawer handle",
+              "score": 0.3355587124824524,
+              "verified_product": null
+            }
+          ],
+          "step": 160
+        }
+      ],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    },
+    "dev_056": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 194,
+          "known_name_at_entry": null,
+          "macro_after": 10,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 0
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 9.73,
+          "phase": "drawer_approach",
+          "status": "arrived",
+          "step": 34
+        },
+        {
+          "call": 1,
+          "error_mm": 28.81,
+          "phase": "drawer_contact",
+          "status": "residual",
+          "step": 74
+        },
+        {
+          "call": 1,
+          "error_mm": 25.2,
+          "phase": "drawer_contact_continue",
+          "status": "residual",
+          "step": 114
+        },
+        {
+          "call": 1,
+          "error_mm": 11.64,
+          "phase": "drawer_clear_failed_contact",
+          "status": "arrived",
+          "step": 127
+        },
+        {
+          "call": 1,
+          "error_mm": 11.3,
+          "phase": "drawer_stage_above",
+          "status": "arrived",
+          "step": 138
+        },
+        {
+          "call": 1,
+          "error_mm": 11.28,
+          "phase": "drawer_approach",
+          "status": "arrived",
+          "step": 148
+        },
+        {
+          "call": 1,
+          "error_mm": 11.67,
+          "phase": "drawer_contact",
+          "status": "arrived",
+          "step": 161
+        },
+        {
+          "call": 1,
+          "error_mm": 3.12,
+          "phase": "drawer_close",
+          "status": "arrived",
+          "step": 169
+        },
+        {
+          "call": 1,
+          "error_mm": 11.19,
+          "phase": "drawer_pull",
+          "status": "arrived",
+          "step": 185
+        }
+      ],
+      "official": true,
+      "passive_detections": [],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    },
+    "dev_061": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 160,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 0
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 41.04,
+          "phase": "drawer_approach",
+          "status": "residual",
+          "step": 40
+        },
+        {
+          "call": 1,
+          "error_mm": 33.83,
+          "phase": "drawer_approach_continue",
+          "status": "residual",
+          "step": 80
+        },
+        {
+          "call": 1,
+          "error_mm": 38.35,
+          "phase": "drawer_clear_failed_contact",
+          "status": "residual",
+          "step": 120
+        },
+        {
+          "call": 1,
+          "error_mm": 36.78,
+          "phase": "drawer_clear_failed_contact_continue",
+          "status": "residual",
+          "step": 160
+        }
+      ],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 3,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "drawer handle",
+              "score": 0.7922253608703613,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "drawer handle",
+              "score": 0.7838086485862732,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "drawer handle",
+              "score": 0.7087844014167786,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "drawer handle",
+              "score": 0.48163971304893494,
+              "verified_product": null
+            },
+            {
+              "id": "a13",
+              "label": "drawer handle",
+              "score": 0.3056381940841675,
+              "verified_product": null
+            },
+            {
+              "id": "a14",
+              "label": "drawer handle",
+              "score": 0.3053947687149048,
+              "verified_product": null
+            }
+          ],
+          "step": 160
+        }
+      ],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    },
+    "dev_062": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 78,
+          "known_name_at_entry": null,
+          "macro_after": 5,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 0
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 11.87,
+          "phase": "drawer_approach",
+          "status": "arrived",
+          "step": 31
+        },
+        {
+          "call": 1,
+          "error_mm": 11.17,
+          "phase": "drawer_contact",
+          "status": "arrived",
+          "step": 49
+        },
+        {
+          "call": 1,
+          "error_mm": 1.72,
+          "phase": "drawer_close",
+          "status": "arrived",
+          "step": 57
+        },
+        {
+          "call": 1,
+          "error_mm": 11.93,
+          "phase": "drawer_pull",
+          "status": "arrived",
+          "step": 71
+        }
+      ],
+      "official": true,
+      "passive_detections": [],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    },
+    "dev_069": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 160,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "handle_xyz": [
+              0.05376124316316622,
+              -0.1402536561304086,
+              1.0239903602493325
+            ],
+            "pull_dir_xy": [
+              0.013821343564939654,
+              0.9999044806690586
+            ],
+            "pull_dist": 0.19,
+            "rot_aa": [
+              1.5707690652637603,
+              -0.0108555879153421,
+              -0.0108555879153421
+            ],
+            "steps": 2
+          },
+          "call": 5,
+          "end_step": 240,
+          "known_name_at_entry": null,
+          "macro_after": 6,
+          "macro_before": 4,
+          "operation": "pull_linear",
+          "reason": null,
+          "status": "ok",
+          "step": 160
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 18.82,
+          "phase": "drawer_approach",
+          "status": "residual",
+          "step": 40
+        },
+        {
+          "call": 1,
+          "error_mm": 26.65,
+          "phase": "drawer_approach_continue",
+          "status": "residual",
+          "step": 80
+        },
+        {
+          "call": 1,
+          "error_mm": 22.26,
+          "phase": "drawer_clear_failed_contact",
+          "status": "residual",
+          "step": 120
+        },
+        {
+          "call": 1,
+          "error_mm": 18.41,
+          "phase": "drawer_clear_failed_contact_continue",
+          "status": "residual",
+          "step": 160
+        },
+        {
+          "call": 5,
+          "error_mm": 28.99,
+          "phase": "drawer_approach",
+          "status": "residual",
+          "step": 200
+        },
+        {
+          "call": 5,
+          "error_mm": 27.5,
+          "phase": "drawer_approach_continue",
+          "status": "residual",
+          "step": 240
+        }
+      ],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 3,
+          "observed": [
+            {
+              "front_normal_xy": [
+                0.013821343564939654,
+                0.9999044806690586
+              ],
+              "id": "a1",
+              "label": "drawer handle",
+              "middle_handle": false,
+              "score": 0.8806811571121216,
+              "verified_product": null
+            },
+            {
+              "front_normal_xy": [
+                0.013821343564939654,
+                0.9999044806690586
+              ],
+              "id": "a2",
+              "label": "drawer handle",
+              "middle_handle": false,
+              "score": 0.8469789028167725,
+              "verified_product": null
+            },
+            {
+              "front_normal_xy": [
+                0.013821343564939654,
+                0.9999044806690586
+              ],
+              "id": "a3",
+              "label": "drawer handle",
+              "middle_handle": true,
+              "score": 0.8436779975891113,
+              "verified_product": null
+            },
+            {
+              "front_normal_xy": [
+                0.013821343564939654,
+                0.9999044806690586
+              ],
+              "id": "a6",
+              "label": "drawer handle",
+              "middle_handle": false,
+              "score": 0.41920244693756104,
+              "verified_product": null
+            }
+          ],
+          "step": 160
+        }
+      ],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    }
+  },
+  "screen-goal": {
+    "dev_054": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 160,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 0
+        },
+        {
+          "arguments": {},
+          "call": 2,
+          "end_step": 160,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 4,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "status": "unconfirmed",
+          "step": 160
+        },
+        {
+          "arguments": {},
+          "call": 3,
+          "end_step": 160,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 4,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "status": "unconfirmed",
+          "step": 160
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 47.41,
+          "phase": "drawer_approach",
+          "status": "residual",
+          "step": 40
+        },
+        {
+          "call": 1,
+          "error_mm": 39.36,
+          "phase": "drawer_approach_continue",
+          "status": "residual",
+          "step": 80
+        },
+        {
+          "call": 1,
+          "error_mm": 42.49,
+          "phase": "drawer_clear_failed_contact",
+          "status": "residual",
+          "step": 120
+        },
+        {
+          "call": 1,
+          "error_mm": 41.44,
+          "phase": "drawer_clear_failed_contact_continue",
+          "status": "residual",
+          "step": 160
+        }
+      ],
+      "official": false,
+      "passive_detections": [],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    },
+    "dev_056": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 194,
+          "known_name_at_entry": null,
+          "macro_after": 10,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 0
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 9.73,
+          "phase": "drawer_approach",
+          "status": "arrived",
+          "step": 34
+        },
+        {
+          "call": 1,
+          "error_mm": 28.81,
+          "phase": "drawer_contact",
+          "status": "residual",
+          "step": 74
+        },
+        {
+          "call": 1,
+          "error_mm": 25.2,
+          "phase": "drawer_contact_continue",
+          "status": "residual",
+          "step": 114
+        },
+        {
+          "call": 1,
+          "error_mm": 11.64,
+          "phase": "drawer_clear_failed_contact",
+          "status": "arrived",
+          "step": 127
+        },
+        {
+          "call": 1,
+          "error_mm": 11.3,
+          "phase": "drawer_stage_above",
+          "status": "arrived",
+          "step": 138
+        },
+        {
+          "call": 1,
+          "error_mm": 11.28,
+          "phase": "drawer_approach",
+          "status": "arrived",
+          "step": 148
+        },
+        {
+          "call": 1,
+          "error_mm": 11.67,
+          "phase": "drawer_contact",
+          "status": "arrived",
+          "step": 161
+        },
+        {
+          "call": 1,
+          "error_mm": 3.12,
+          "phase": "drawer_close",
+          "status": "arrived",
+          "step": 169
+        },
+        {
+          "call": 1,
+          "error_mm": 11.19,
+          "phase": "drawer_pull",
+          "status": "arrived",
+          "step": 185
+        }
+      ],
+      "official": true,
+      "passive_detections": [],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    },
+    "dev_061": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 160,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": "course servo endpoint measured",
+          "status": "residual",
+          "step": 0
+        },
+        {
+          "arguments": {},
+          "call": 2,
+          "end_step": 160,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 4,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "status": "unconfirmed",
+          "step": 160
+        },
+        {
+          "arguments": {},
+          "call": 3,
+          "end_step": 160,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 4,
+          "operation": "open_drawer",
+          "reason": "The skill returned without confirming its requested outcome",
+          "status": "unconfirmed",
+          "step": 160
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 41.04,
+          "phase": "drawer_approach",
+          "status": "residual",
+          "step": 40
+        },
+        {
+          "call": 1,
+          "error_mm": 33.83,
+          "phase": "drawer_approach_continue",
+          "status": "residual",
+          "step": 80
+        },
+        {
+          "call": 1,
+          "error_mm": 38.35,
+          "phase": "drawer_clear_failed_contact",
+          "status": "residual",
+          "step": 120
+        },
+        {
+          "call": 1,
+          "error_mm": 36.78,
+          "phase": "drawer_clear_failed_contact_continue",
+          "status": "residual",
+          "step": 160
+        }
+      ],
+      "official": false,
+      "passive_detections": [],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    },
+    "dev_062": {
+      "actions": [
+        {
+          "arguments": {},
+          "call": 1,
+          "end_step": 78,
+          "known_name_at_entry": null,
+          "macro_after": 5,
+          "macro_before": 0,
+          "operation": "open_drawer",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 0
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 1,
+          "error_mm": 11.87,
+          "phase": "drawer_approach",
+          "status": "arrived",
+          "step": 31
+        },
+        {
+          "call": 1,
+          "error_mm": 11.17,
+          "phase": "drawer_contact",
+          "status": "arrived",
+          "step": 49
+        },
+        {
+          "call": 1,
+          "error_mm": 1.72,
+          "phase": "drawer_close",
+          "status": "arrived",
+          "step": 57
+        },
+        {
+          "call": 1,
+          "error_mm": 11.93,
+          "phase": "drawer_pull",
+          "status": "arrived",
+          "step": 71
+        }
+      ],
+      "official": true,
+      "passive_detections": [],
+      "verified_products_at_end": {},
+      "wrist_outcomes": []
+    }
+  },
+  "screen-long": {
+    "dev_077": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup"
+          },
+          "call": 2,
+          "end_step": 33,
+          "known_name_at_entry": null,
+          "macro_after": 2,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "query": "tomato sauce"
+          },
+          "call": 4,
+          "end_step": 79,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 2,
+          "operation": "look_closer",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "status": "unreadable_product",
+          "step": 33
+        }
+      ],
+      "motion_checks": [],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 5,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.935351550579071,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "carton",
+              "score": 0.9254639744758606,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9179384708404541,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.8450079560279846,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.8298882842063904,
+              "verified_product": null
+            },
+            {
+              "id": "a8",
+              "label": "can",
+              "score": 0.6459335088729858,
+              "verified_product": null
+            },
+            {
+              "id": "a9",
+              "label": "can",
+              "score": 0.5996302962303162,
+              "verified_product": null
+            }
+          ],
+          "step": 79
+        }
+      ],
+      "verified_products_at_end": {
+        "a4": "alphabet soup"
+      },
+      "wrist_outcomes": [
+        {
+          "call_id": 4,
+          "matched_views": 2,
+          "moved_views": 2,
+          "query": "tomato sauce",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 79
+        },
+        {
+          "call_id": 11,
+          "matched_views": 0,
+          "moved_views": 1,
+          "query": "tomato sauce",
+          "reason": "The wrist view could not be uniquely associated with a measured fixed-view package",
+          "requested_side": "auto",
+          "status": "ambiguous_wrist_match",
+          "step": 102
+        }
+      ]
+    },
+    "dev_087": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup"
+          },
+          "call": 2,
+          "end_step": 32,
+          "known_name_at_entry": null,
+          "macro_after": 2,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "query": "tomato sauce"
+          },
+          "call": 4,
+          "end_step": 153,
+          "known_name_at_entry": null,
+          "macro_after": 6,
+          "macro_before": 2,
+          "operation": "look_closer",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "status": "unreadable_product",
+          "step": 32
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 4,
+          "error_mm": 26.1,
+          "phase": "move",
+          "status": "correcting",
+          "step": 105
+        },
+        {
+          "call": 11,
+          "error_mm": 22.56,
+          "phase": "move",
+          "status": "correcting",
+          "step": 193
+        }
+      ],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 5,
+          "observed": [
+            {
+              "id": "a4",
+              "label": "carton",
+              "score": 0.9342828989028931,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9286037087440491,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "can",
+              "score": 0.8844079971313477,
+              "verified_product": null
+            },
+            {
+              "id": "a10",
+              "label": "can",
+              "score": 0.7776988744735718,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.7709107995033264,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.6564319133758545,
+              "verified_product": null
+            },
+            {
+              "id": "a11",
+              "label": "can",
+              "score": 0.5075731873512268,
+              "verified_product": null
+            },
+            {
+              "id": "a12",
+              "label": "can",
+              "score": 0.2768404483795166,
+              "verified_product": null
+            }
+          ],
+          "step": 153
+        }
+      ],
+      "verified_products_at_end": {
+        "a1": "alphabet soup"
+      },
+      "wrist_outcomes": [
+        {
+          "call_id": 4,
+          "matched_views": 2,
+          "moved_views": 3,
+          "query": "tomato sauce",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 153
+        },
+        {
+          "call_id": 11,
+          "matched_views": 2,
+          "moved_views": 3,
+          "query": "tomato sauce",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 247
+        }
+      ]
+    },
+    "dev_089": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup"
+          },
+          "call": 2,
+          "end_step": 66,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "status": "unreadable_product",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "query": "tomato sauce"
+          },
+          "call": 11,
+          "end_step": 298,
+          "known_name_at_entry": null,
+          "macro_after": 12,
+          "macro_before": 8,
+          "operation": "look_closer",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "status": "unreadable_product",
+          "step": 189
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 9,
+          "error_mm": 104.18,
+          "phase": "move",
+          "status": "correcting",
+          "step": 118
+        },
+        {
+          "call": 9,
+          "error_mm": 86.45,
+          "phase": "move",
+          "status": "failed",
+          "step": 158
+        },
+        {
+          "call": 11,
+          "error_mm": 14.73,
+          "phase": "move",
+          "status": "correcting",
+          "step": 230
+        },
+        {
+          "call": 11,
+          "error_mm": 12.58,
+          "phase": "move",
+          "status": "failed",
+          "step": 270
+        }
+      ],
+      "official": false,
+      "passive_detections": [
+        {
+          "call": 3,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.9504024386405945,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "can",
+              "score": 0.9450082778930664,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.9306153059005737,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9293501973152161,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8370410799980164,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.7907399535179138,
+              "verified_product": null
+            }
+          ],
+          "step": 66
+        },
+        {
+          "call": 12,
+          "observed": [
+            {
+              "id": "a1",
+              "label": "can",
+              "score": 0.9497973918914795,
+              "verified_product": null
+            },
+            {
+              "id": "a2",
+              "label": "can",
+              "score": 0.942053496837616,
+              "verified_product": null
+            },
+            {
+              "id": "a3",
+              "label": "carton",
+              "score": 0.9065940380096436,
+              "verified_product": null
+            },
+            {
+              "id": "a5",
+              "label": "carton",
+              "score": 0.902293860912323,
+              "verified_product": null
+            },
+            {
+              "id": "a6",
+              "label": "carton",
+              "score": 0.8062962889671326,
+              "verified_product": null
+            },
+            {
+              "id": "a7",
+              "label": "carton",
+              "score": 0.7638276815414429,
+              "verified_product": null
+            },
+            {
+              "id": "a11",
+              "label": "can",
+              "score": 0.5028954744338989,
+              "verified_product": null
+            }
+          ],
+          "step": 298
+        }
+      ],
+      "verified_products_at_end": {},
+      "wrist_outcomes": [
+        {
+          "call_id": 2,
+          "matched_views": 3,
+          "moved_views": 4,
+          "query": "alphabet soup",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 66
+        },
+        {
+          "call_id": 9,
+          "matched_views": 2,
+          "moved_views": 2,
+          "query": "alphabet soup",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 189
+        },
+        {
+          "call_id": 11,
+          "matched_views": 2,
+          "moved_views": 2,
+          "query": "tomato sauce",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 298
+        },
+        {
+          "call_id": 18,
+          "matched_views": 2,
+          "moved_views": 3,
+          "query": "tomato sauce",
+          "reason": "The wrist and fixed camera matched the package, but the observed printing did not establish its identity",
+          "requested_side": "auto",
+          "status": "unreadable_product",
+          "step": 364
+        }
+      ]
+    },
+    "dev_092": {
+      "actions": [
+        {
+          "arguments": {
+            "query": "alphabet soup"
+          },
+          "call": 2,
+          "end_step": 68,
+          "known_name_at_entry": null,
+          "macro_after": 4,
+          "macro_before": 0,
+          "operation": "look_closer",
+          "reason": null,
+          "status": "ok",
+          "step": 0
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a1"
+          },
+          "call": 5,
+          "end_step": 114,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 8,
+          "macro_before": 4,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 68
+        },
+        {
+          "arguments": {
+            "container_id": "a5",
+            "reserve_slot": true,
+            "track_id": "a1"
+          },
+          "call": 6,
+          "end_step": 195,
+          "known_name_at_entry": "alphabet soup",
+          "macro_after": 13,
+          "macro_before": 8,
+          "operation": "place",
+          "reason": null,
+          "status": "ok",
+          "step": 114
+        },
+        {
+          "arguments": {
+            "kind": "can",
+            "track_id": "a2"
+          },
+          "call": 7,
+          "end_step": 251,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 17,
+          "macro_before": 13,
+          "operation": "pick",
+          "reason": null,
+          "status": "ok",
+          "step": 195
+        },
+        {
+          "arguments": {
+            "avoid": [
+              "a1"
+            ],
+            "container_id": "a5",
+            "track_id": "a2"
+          },
+          "call": 8,
+          "end_step": 311,
+          "known_name_at_entry": "tomato sauce",
+          "macro_after": 22,
+          "macro_before": 17,
+          "operation": "place",
+          "reason": null,
+          "status": "environment_ended_before_tool_return",
+          "step": 251
+        }
+      ],
+      "motion_checks": [
+        {
+          "call": 5,
+          "error_mm": 9.39,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 100
+        },
+        {
+          "call": 5,
+          "error_mm": 11.8,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 114
+        },
+        {
+          "call": 6,
+          "error_mm": 1.66,
+          "phase": "release",
+          "status": "arrived",
+          "step": 183
+        },
+        {
+          "call": 7,
+          "error_mm": 4.71,
+          "phase": "close_on_target",
+          "status": "arrived",
+          "step": 237
+        },
+        {
+          "call": 7,
+          "error_mm": 10.23,
+          "phase": "test_lift",
+          "status": "arrived",
+          "step": 251
+        },
+        {
+          "call": 8,
+          "error_mm": 3.67,
+          "phase": "release",
+          "status": "arrived",
+          "step": 307
+        }
+      ],
+      "official": true,
+      "passive_detections": [],
+      "verified_products_at_end": {
+        "a1": "alphabet soup",
+        "a2": "tomato sauce"
+      },
+      "wrist_outcomes": []
+    }
+  }
+}

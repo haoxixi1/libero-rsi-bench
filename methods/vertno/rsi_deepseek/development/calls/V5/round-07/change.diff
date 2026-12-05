@@ -1,0 +1,15 @@
+--- a/task_goal.py
++++ b/task_goal.py
+@@ -1,2 +1,11 @@
+ def run(api, skills, task_meta):
+-    return skills.open_drawer(approach_m=0.052, trial_m=0.016, travel_m=0.18, pull_steps=5)
++    for a in (0.052, 0.060, 0.045):
++        ok = skills.open_drawer(approach_m=a, trial_m=0.016, travel_m=0.18, pull_steps=5)
++        if ok:
++            return True
++        st = skills.last_status()
++        if "status" not in st:
++            return False
++        if st["status"] != "rejected":
++            return False
++    return False

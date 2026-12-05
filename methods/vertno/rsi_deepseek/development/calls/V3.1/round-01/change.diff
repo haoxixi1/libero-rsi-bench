@@ -1,0 +1,30 @@
+--- a/task_object.py
++++ b/task_object.py
+@@ -6,6 +6,9 @@
+             basket_id = basket_candidates[0]['id']
+     if basket_id == None:
+         return False
++    floor_seen = skills.observe_container(basket_id)
++    if not floor_seen:
++        floor_seen = skills.observe_container(basket_id, side='near')
+     soup_id = skills.look_closer('alphabet soup')
+     if soup_id == None:
+         soup_id = skills.locate('alphabet soup')
+@@ -15,14 +18,12 @@
+             soup_id = soup_candidates[0]['id']
+     if soup_id == None:
+         return False
+-    picked = skills.pick(soup_id, 'can', approach_m=0.055, lift_m=0.032, grasp_rank=0)
+-    if not picked:
+-        picked = skills.pick(soup_id, 'can', approach_m=0.05, lift_m=0.03, grasp_rank=1)
++    picked = skills.pick(soup_id, 'can', approach_m=0.055, lift_m=0.025, grasp_rank=0)
+     if not picked:
+         return False
+-    placed = skills.place(soup_id, basket_id, clearance_m=0.032, drop_gap_m=0.016)
++    placed = skills.place(soup_id, basket_id, reserve_slot=True, clearance_m=0.05, drop_gap_m=0.018)
+     if not placed:
+-        placed = skills.place(soup_id, basket_id, clearance_m=0.04, drop_gap_m=0.014)
++        placed = skills.place(soup_id, basket_id, reserve_slot=True, clearance_m=0.04, drop_gap_m=0.014)
+     if not placed:
+         placed = skills.in_container(soup_id, basket_id)
+     return placed

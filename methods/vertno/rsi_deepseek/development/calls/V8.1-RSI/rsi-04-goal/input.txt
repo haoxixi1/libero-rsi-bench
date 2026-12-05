@@ -1,0 +1,218 @@
+# Improve one simulated robot policy, revision 4
+Open the middle drawer of the cabinet.
+Write one generally applicable replacement using only the documented public tools. Only the task program can change. No episode IDs, fixed world targets, hidden state, demonstrations, or changes to scoring. Both candidate and fixed policy share the same robot.
+## Training examples (anonymous, same four starts across revisions)
+case | standard/extended wins | simulator steps | macros used/allowed | last tool step | observed evidence
+T1 | 1/1 | 78 | 5/15 | 78 | close reached True; pulls reached 1; no failed servo receipt
+T2 | 0/0 | 450 | 4/15 | 160 | close reached False; pulls reached 0; drawer_clear_failed_contact_continue error 41.44 mm
+T3 | 1/1 | 194 | 10/15 | 194 | close reached True; pulls reached 1; drawer_contact_continue error 25.2 mm
+T4 | 0/0 | 450 | 4/15 | 160 | close reached False; pulls reached 0; drawer_clear_failed_contact_continue error 36.78 mm
+## Interpret the observations
+Native standard success is decisive. A trial may idle to the extended horizon after code returned; last tool step and used macros reveal that. Receipt status describes tool transport or physical motion; verification, contact, release and official task success are distinct. Positions are world metres, servo residuals millimetres, orientations axis-angle radians. An empty argument object uses documented defaults. A native success may end a skill before it returns.
+## Current executable program
+```python
+def run(api, skills, task_meta):
+    ok = skills.open_drawer()
+    if not ok:
+        ok = skills.open_drawer()
+    if not ok:
+        ok = skills.open_drawer()
+    return ok
+
+```
+## Public evidence near the decisive calls
+### T2 (failure)
+Paired fixed/wrist photographs at actual step 160, call 1, recorded event {"call_id":1,"kind":"skill_receipt","operation":"open_drawer","query":"middle drawer handle","status":"residual"}.
+First fixed-camera candidate list (object class only): {"step":0,"observed":[{"id":"a1","label":"drawer handle","score":0.8945,"bbox":[171,142,186,169]},{"id":"a2","label":"drawer handle","score":0.8906,"bbox":[169,160,183,186]},{"id":"a3","label":"drawer handle","score":0.8789,"bbox":[173,122,190,149]},{"id":"a4","label":"cabinet","score":0.7513,"bbox":[170,95,256,213]},{"id":"a5","label":"drawer front","score":0.4198,"bbox":[184,158,256,213]},{"id":"a6","label":"drawer front","score":0.3477,"bbox":[179,163,194,205]},{"id":"a7","label":"drawer front","score":0.3318,"bbox":[175,104,196,202]},{"id":"a8","label":"drawer front","score":0.326,"bbox":[178,102,196,165]}]}
+Verified identity evidence: []
+Registered wrist OCR/visible text attempts: []
+- call 1 step 0→160, macros 0→4: open_drawer({}) => residual; returned false; course servo endpoint measured; physical phase/step/status [["drawer_approach",40,"residual"],["drawer_approach_continue",80,"residual"],["drawer_clear_failed_contact",120,"residual"],["drawer_clear_failed_contact_continue",160,"residual"]]
+  · {"phase":"drawer_approach","step":40,"target_world_m":[0.0812,-0.0647,1.0236],"actual_world_m":[0.0412,-0.0795,1.0443],"position_error_mm":47.41,"rotation_error_rad":0.1204,"jaw_opening_mm":78.9}
+  · {"phase":"drawer_approach_continue","step":80,"target_world_m":[0.0812,-0.0647,1.0236],"actual_world_m":[0.0461,-0.0814,1.0301],"position_error_mm":39.36,"rotation_error_rad":0.101,"jaw_opening_mm":78.95}
+  · {"phase":"drawer_clear_failed_contact","step":120,"target_world_m":[0.0734,-0.0115,1.0301],"actual_world_m":[0.0371,-0.0324,1.0374],"position_error_mm":42.49,"rotation_error_rad":0.1117,"jaw_opening_mm":78.96}
+  · {"phase":"drawer_clear_failed_contact_continue","step":160,"target_world_m":[0.0734,-0.0115,1.0301],"actual_world_m":[0.0391,-0.0342,1.0355],"position_error_mm":41.44,"rotation_error_rad":0.107,"jaw_opening_mm":78.96}
+- call 2 step 160→160, macros 4→4: open_drawer({}) => unconfirmed; returned false; The skill returned without confirming its requested outcome
+- call 3 step 160→160, macros 4→4: open_drawer({}) => unconfirmed; returned false; The skill returned without confirming its requested outcome
+### T4 (failure)
+Paired fixed/wrist photographs at actual step 160, call 1, recorded event {"call_id":1,"kind":"skill_receipt","operation":"open_drawer","query":"middle drawer handle","status":"residual"}.
+First fixed-camera candidate list (object class only): {"step":0,"observed":[{"id":"a1","label":"drawer handle","score":0.8815,"bbox":[172,159,187,185]},{"id":"a2","label":"drawer handle","score":0.8602,"bbox":[174,142,190,168]},{"id":"a3","label":"drawer handle","score":0.798,"bbox":[177,122,194,149]},{"id":"a4","label":"cabinet","score":0.7609,"bbox":[181,94,256,213]},{"id":"a5","label":"drawer handle","score":0.4888,"bbox":[183,125,190,129]},{"id":"a6","label":"drawer front","score":0.4476,"bbox":[182,145,200,203]},{"id":"a7","label":"drawer front","score":0.4005,"bbox":[189,157,256,213]},{"id":"a8","label":"drawer front","score":0.3903,"bbox":[182,101,195,140]}]}
+Verified identity evidence: []
+Registered wrist OCR/visible text attempts: []
+- call 1 step 0→160, macros 0→4: open_drawer({}) => residual; returned false; course servo endpoint measured; physical phase/step/status [["drawer_approach",40,"residual"],["drawer_approach_continue",80,"residual"],["drawer_clear_failed_contact",120,"residual"],["drawer_clear_failed_contact_continue",160,"residual"]]
+  · {"phase":"drawer_approach","step":40,"target_world_m":[0.0796,-0.0747,1.0233],"actual_world_m":[0.0461,-0.0877,1.0432],"position_error_mm":41.04,"rotation_error_rad":0.1034,"jaw_opening_mm":78.89}
+  · {"phase":"drawer_approach_continue","step":80,"target_world_m":[0.0796,-0.0747,1.0233],"actual_world_m":[0.0504,-0.0901,1.0307],"position_error_mm":33.83,"rotation_error_rad":0.0812,"jaw_opening_mm":78.95}
+  · {"phase":"drawer_clear_failed_contact","step":120,"target_world_m":[0.0754,-0.0194,1.0307],"actual_world_m":[0.0428,-0.0383,1.0374],"position_error_mm":38.35,"rotation_error_rad":0.1002,"jaw_opening_mm":78.96}
+  · {"phase":"drawer_clear_failed_contact_continue","step":160,"target_world_m":[0.0754,-0.0194,1.0307],"actual_world_m":[0.0446,-0.0387,1.036],"position_error_mm":36.78,"rotation_error_rad":0.0955,"jaw_opening_mm":78.96}
+- call 2 step 160→160, macros 4→4: open_drawer({}) => unconfirmed; returned false; The skill returned without confirming its requested outcome
+- call 3 step 160→160, macros 4→4: open_drawer({}) => unconfirmed; returned false; The skill returned without confirming its requested outcome
+### T1 (success control)
+Paired fixed/wrist photographs at actual step 78, call 1, recorded event {"call_id":1,"kind":"v7_terminal_close","operation":"open_drawer","status":"environment_ended_before_tool_return"}.
+First fixed-camera candidate list (object class only): {"step":0,"observed":[{"id":"a1","label":"drawer handle","score":0.9134,"bbox":[173,140,189,166]},{"id":"a2","label":"drawer handle","score":0.9128,"bbox":[171,157,186,183]},{"id":"a3","label":"drawer handle","score":0.8653,"bbox":[176,119,192,146]},{"id":"a4","label":"cabinet","score":0.7585,"bbox":[173,93,256,210]},{"id":"a5","label":"drawer handle","score":0.6012,"bbox":[182,122,189,127]},{"id":"a6","label":"drawer front","score":0.492,"bbox":[177,102,198,202]},{"id":"a7","label":"drawer front","score":0.4881,"bbox":[188,155,256,210]},{"id":"a8","label":"drawer front","score":0.455,"bbox":[181,143,198,203]}]}
+Verified identity evidence: []
+Registered wrist OCR/visible text attempts: []
+- call 1 step 0→78, macros 0→5: open_drawer({}) => environment_ended_before_tool_return; physical phase/step/status [["drawer_approach",31,"arrived"],["drawer_contact",49,"arrived"],["drawer_close",57,"arrived"],["drawer_pull",71,"arrived"]]
+## Previous change on this task, round 3
+Working parent selection: Not adopted: candidate never ran; static validation: Only named functions at module level; math is provided
+Original hypothesis and prediction: {"diagnosis":"In the two failing trials the only real attempt is call 1, skills.open_drawer({}), which returns false with a 'residual' receipt: the hand settles ~41 mm (T2) / ~37 mm (T4) from the commanded middle-bar contact while the jaw is still ~79 mm open, then the skill clears as drawer_clear_failed_contact and closes on air. Calls 2 and 3 add nothing (macros 4->4, 'unconfirmed', step stays 160), so the program's only recovery is a repeated no-op. The single demonstrated success path (T1, T3) is open_drawer itself, so that call must stay, but its depth-fitted middle handle is evidently not converted into a verified hand contact when the arm starts in the T2/T4 configuration.","hypothesis":"The failure is a physical approach/contact miss on the middle handle bar, not a lack of budget: +-20 mm of lateral offset plus ~40 mm of servo shortfall leaves the fingers beside the bar. A measured handle contact pose from propose_grasps(kind='handle') on the candidate flagged middle_handle, executed by pull_linear (which approaches, closes and pulls on its own from an explicit desired contact point), gives the skill a different, geometry-derived contact target; and because the last receipt records target-vs-measured eef positions, the systematic shortfall can be fed forward into a second contact point.","prediction":"On a T2/T4-like start, after open_drawer returns false near step 160 the run will no longer idle: macros_used will climb above 4 and a pull_linear receipt will appear with approach/close/pull subphases instead of two instant 'unconfirmed' returns. If the measured handle pose is correct, the middle drawer front will translate outward (jaw opening collapses onto the bar, drawer motion visible), ending the episode on a native close; if not, the second attempt's reported position residual will differ from the ~41 mm / ~37 mm of the open_drawer attempt and the contact point will be visibly shifted toward the bar rather than unchanged."}
+The diff below was actually run unless explicitly marked static rejection. Compare what changed on each disclosed training case before proposing anything further.
+```diff
+--- parent.py
++++ candidate.py
+@@ -1,7 +1,117 @@
++import math
++
++
++def clamp(v, lim):
++    if v > lim:
++        return lim
++    if v < -lim:
++        return -lim
++    return v
++
++
++def find_middle_handle(skills):
++    cands = skills.detect_3d('drawer handle')
++    if not cands:
++        return None
++    marked = []
++    rest = []
++    for c in cands:
++        if c.get('middle_handle') is True:
++            marked.append(c)
++        else:
++            rest.append(c)
++    pool = marked
++    if len(pool) == 0:
++        pool = rest
++    if len(pool) == 0:
++        return None
++    pool.sort(key=lambda c: -float(c.get('score') or 0.0))
++    return pool[0]
++
++
++def outward_of(cand):
++    n = cand.get('front_normal_xy')
++    if n is None:
++        return None
++    nx = float(n[0])
++    ny = float(n[1])
++    d = math.hypot(nx, ny)
++    if d < 0.0001:
++        return None
++    return [nx / d, ny / d]
++
++
++def grasp_pose(skills, cand):
++    hid = cand.get('id')
++    options = []
++    if hid is not None:
++        options = skills.propose_grasps(hid, kind='handle')
++    if not options:
++        c = cand.get('center_xyz')
++        if c is not None:
++            options = skills.propose_grasps(c, kind='handle')
++    if not options:
++        return None
++    g = options[0]
++    xyz = g.get('grasp_xyz')
++    out = g.get('outward_xy')
++    if out is None:
++        out = outward_of(cand)
++    if xyz is None or out is None:
++        return None
++    return [list(xyz), list(out)]
++
++
++def servo_gap(skills):
++    st = skills.last_status()
++    if st is None:
++        return None
++    res = st.get('motion_residuals')
++    if not res:
++        return None
++    last = res[len(res) - 1]
++    if last is None:
++        return None
++    tgt = last.get('target')
++    if tgt is None:
++        tgt = last.get('target_world_m')
++    act = last.get('measured')
++    if act is None:
++        act = last.get('measured_world_m')
++    if act is None:
++        act = last.get('actual_world_m')
++    if tgt is None or act is None:
++        return None
++    if len(tgt) < 3 or len(act) < 3:
++        return None
++    return [float(tgt[0]) - float(act[0]), float(tgt[1]) - float(act[1]), float(tgt[2]) - float(act[2])]
++
++
+ def run(api, skills, task_meta):
+     ok = skills.open_drawer()
+-    if not ok:
+-        ok = skills.open_drawer()
+-    if not ok:
+-        ok = skills.open_drawer()
+-    return ok
++    if ok:
++        return True
++    st = skills.robot_state()
++    left = int(st.get('macros_remaining') or 0)
++    cand = find_middle_handle(skills)
++    pose = None
++    if cand is not None:
++        pose = grasp_pose(skills, cand)
++    if pose is not None and left >= 5:
++        xyz = pose[0]
++        out = pose[1]
++        if skills.pull_linear(xyz, out, steps=2):
++            return True
++        gap = servo_gap(skills)
++        st = skills.robot_state()
++        left = int(st.get('macros_remaining') or 0)
++        if gap is not None and left >= 5:
++            dx = clamp(gap[0], 0.045)
++            dy = clamp(gap[1], 0.03)
++            dz = clamp(gap[2], 0.02)
++            skills.move_delta((dx, dy, dz))
++            xyz2 = [xyz[0] + dx, xyz[1] + dy, xyz[2] + dz]
++            if skills.pull_linear(xyz2, out, steps=2):
++                return True
++    ok = skills.open_drawer(approach_m=0.05, pull_steps=3)
++    return bool(ok)
+
+```
+## Real tool manual
+### convention
+All positions and displacements use world coordinates in metres (+z up); rot_aa is an absolute 3D axis-angle vector in radians. All perception comes from the robot's calibrated RGB-D cameras and finger/arm encoders. Object IDs are local to one episode. A visible object's center is an estimate from points, not privileged simulator state.
+### program
+Each module defines def run(api, skills, task_meta). Call skills only. Public input task_meta contains instruction, max_macro_turns, standard_steps and extended_steps. Booleans report tool outcomes; the official environment can stop a successful episode mid-action.
+### budget
+Motion and jaws each cost one macro regardless of motor steps. Single-object and drawer tasks allow 15; two-object tasks 25. High-level actions charge every movement, including continuing at a reached-nearby waypoint after the servo's step cap. Passive reads are free. Wrist inspections can move the arm. Use a measured pose and named objects; do not hardcode task/world coordinates, episode IDs or seeds.
+### observations
+- detect_3d(query,camera='agentview') — Passive. List of visible candidates with id,label,score,center_xyz,min_xyz,max_xyz,size_xyz,top_z,surface_z,rim_points_xyz,source_step. Fixed camera also caches static container geometry. camera may be wrist. Product category candidates can be unverified: check verified_product. Drawer/cabinet candidates can include front_normal_xy and middle_handle. On fitted fixed-view handle/cabinet detections middle_handle is a boolean. The marked handle row's center_xyz is the 3-D point, front_normal_xy the outward 2-D direction. Missing fit means these fields can be absent.
+- locate(query,between=(),exclude=()) — Passive. A grounded id or None. Product names require observed identity evidence; 'can' alone doesn't identify a product.
+- rank_between(target_query,first_query,second_query) — Passive joint geometric grounding. If status=='accepted', target_id,first_id,second_id are corresponding grounded IDs.
+- read_package(cand_id=None,query=None,side='auto') — Returns verified,id,matched_query,ocr_text,macros_used. With a specified cand_id and named product the frozen implementation can confirm an already identified product, but its per-candidate inspection rejects named products before moving; left/right cannot force the camera along this path. Without a cand_id it falls back to look_closer(query) in AUTO mode. status=ok on any read means the function returned, not that a label was read; use verified. Text may be null even for a known identity.
+- propose_grasps(obj_or_xyz,kind='auto') — Passive. Provide an ID or a unique 3-D center. Returns zero to six alternatives with grasp_xyz, pre_xyz, rot_aa, approach_dir, min_opening_m and source. kind may be rim, can or handle. The alternatives include depth geometry and available GraspGen approaches; different named sources are not guarantees. For the measured middle handle, kind='handle' can return grasp_xyz, rot_aa and outward_xy. It returns [] if the part or unique cabinet fit is missing. pull_linear expects desired hand contact position and outward direction; it will approach, close and pull on its own.
+- robot_state() — Passive. eef_xyz,eef_quat (xyzw),eef_aa,opening_m,step,macros_used,macros_remaining.
+- hand_state() — Adds state empty/held/uncertain and track_id for high-level grasps. Raw-coordinate grasps do not automatically register semantic ownership.
+- last_status() — Passive most recent tool receipt, including entry arguments, start/end step, macros used and motion_residuals. Each residual gives subphase, measured and target position (world metres), position_error_mm, rotation_error_rad and jaw_opening_mm. If the environment ends mid-call, its terminal receipt preserves arguments and the native outcome.
+- look_closer(query,exclude=(),side='auto') — Actual active wrist OCR for named products. side is auto, left or right; explicit sides alter the first viewing direction (+45 or -45 degrees) and any further available viewpoints. exclude is a sequence of prior object IDs. Empty hand required. A remembered identity may return without motion. Unreachable/ambiguous observations return None. A new side does not guarantee a reading. Check remaining macros and robot state.
+### motion
+- move_to(xyz,rot_aa=None,yaw=None,orientation='top_down') — One macro to xyz holding the current jaw command. orientation may be top_down or keep; front takes a world yaw. Explicit rot_aa overrides both. Returns dict ok,issued,actual eef_xyz,eef_aa,opening_m,step,macros_remaining and, on motion, residual_m,angle_rad. ok means within 12 mm and 0.08 radians. Targets must be within the observed tabletop workspace.
+- move_delta(dxyz,drpy=None) — One macro world displacement from the measured hand, keep rotation or apply relative world Euler xyz rotation.
+- open_gripper() / close_gripper() — One macro each, returns measured opening_before_m/opening_after_m and pose.
+### composed
+- pick(track_id,kind,approach_m=.085,lift_m=.115,grasp_rank=None) — Boolean. Depth-derived grip: kind rim or can. Reach an overhead pregrasp, descend, close then lift. Checks measured finger opening after lift, a usable contact signal but not proof of object identity. Records apparent ownership for place. After failure, a new pick tries the next geometric option unless a rank is supplied. recover_grasp(track_id) reopens an unverified hand.
+- place(track_id,container_id,avoid=(),reserve_slot=False,clearance_m=.09,drop_gap_m=.04) — Boolean. Requires a high-level grasp. Uses earlier observed container center and rim; moves overhead with the measured grasp offset, descends, opens, then withdraws. Avoid accepts already deposited ids. reserve_slot reserves room for another item. No repeat sight of the basket floor is required while the hand blocks the view. Its release opens the hand and clears carried ownership. Another object can then be observed or picked if budget remains. A tool's successful release does not certify official basket placement.
+- open_drawer(approach_m=.075,trial_m=.016,travel_m=.18,pull_steps=2) — Boolean. Identifies a middle bar and cabinet normal from depth. Approaches, closes, pulls in the measured direction using pull_steps segments (1..5), then opens and withdraws. A missed approach/contact can retract and try another measured bar patch. trial_m is a legacy compatibility argument, not a distinct pull.
+- pick_at(grasp_xyz,approach_dz=.085,lift_dz=.115,rot_aa=None,yaw=None,min_opening_m=.003) — Raw grasp. Returns dict ok, reached_lift, observed_closed_m, observed_lifted_m, reason. For raw grasps use place_at or direct movements; inspect actual opening and object motion where visible.
+- place_at(target_xyz,transit_z=None,drop_dz=.04,retreat_dz=.095,rot_aa=None,yaw=None) — Raw action for an explicitly chosen hand location. Absolute release hand height is target_xyz[2]+drop_dz. Applies no implicit horizontal object offset. Optional rise, transfer, descent, open, withdraw.
+- pull_linear(handle_xyz,pull_dir_xy,approach_dist=.075,pull_dist=.18,steps=2,rot_aa=None) — Raw horizontal pull; handle_xyz is a desired hand contact pose and pull_dir_xy points outward.
+### python
+Named functions, if/for, tuple unpacking including _, subscripts, dict.get, local list append/sort/reassignment, and arithmetic. String methods lower, upper, strip, split, startswith, endswith; math is available (sin,cos,atan2,sqrt,hypot,radians,degrees,pi). Builtins: abs,all,any,bool,dict,enumerate,float,int,isinstance,len,list,max,min,next,range,reversed,round,sorted,str,sum,tuple,zip. Bounded comprehensions and simple pure sorting keys are supported. No imports, external IO, simulation internals or while. Read user-facing records through fields rather than attributes. Keep search bounded by the real macro budget. Put helper def statements only at module top level, outside run. No nested def, no while, no set literals, no list.extend, no str.format. Use only allowed methods; helper names must not start with a double underscore.
+## Response
+Diagnose the first unsupported assumption or physical failure using case/call evidence. Preserve behaviors that already succeed. Choose a change possible with the listed perception, high-level actions and low-level motion; account for the macro budget and uncertain measurements. State a falsifiable prediction: what observable outcome or motion will differ if your change works? A routine repeated call without a new observation or action may have no effect. All strategy choices are yours.
+Return one JSON object with diagnosis, hypothesis, prediction, and source. source must be a complete Python module defining run(api, skills, task_meta). No markdown around the returned JSON.

@@ -1,0 +1,20 @@
+--- a/task_long.py
++++ b/task_long.py
+@@ -13,7 +13,7 @@
+             soup_id = soup_cands[0]['id']
+     if soup_id == None:
+         return False
+-    picked_soup = skills.pick(soup_id, 'can', approach_m=0.055, lift_m=0.035, grasp_rank=0)
++    picked_soup = skills.pick(soup_id, 'can', approach_m=0.08, lift_m=0.035, grasp_rank=0)
+     if picked_soup == False:
+         picked_soup = skills.pick(soup_id, 'can', approach_m=0.07, lift_m=0.03, grasp_rank=1)
+     if picked_soup == False:
+@@ -28,7 +28,7 @@
+             sauce_id = sauce_cands[0]['id']
+     if sauce_id == None:
+         return False
+-    picked_sauce = skills.pick(sauce_id, 'can', approach_m=0.055, lift_m=0.035, grasp_rank=0)
++    picked_sauce = skills.pick(sauce_id, 'can', approach_m=0.08, lift_m=0.035, grasp_rank=0)
+     if picked_sauce == False:
+         picked_sauce = skills.pick(sauce_id, 'can', approach_m=0.07, lift_m=0.03, grasp_rank=1)
+     if picked_sauce == False:

@@ -1,0 +1,335 @@
+# Task and budget
+
+Revise one executable task policy. Preserve existing official completions. Use the public evidence and the shared interfaces to choose a measurable improvement.
+
+{"extended_steps":450,"instruction":"pick up the black bowl between the plate and the ramekin and place it on the plate","key":"spatial","max_macro_turns":15,"standard_steps":220}
+
+# Parent program
+
+SHA-256 8cbcb16b77408f416eff5a6062d94b549f13cd9a5281b1f21a0c0637acea79f4
+
+```python
+def run(api, skills, task_meta):
+    res = skills.rank_between('black bowl', 'plate', 'ramekin')
+    bowl = None
+    plate = None
+    if res is not None and 'status' in res and res['status'] == 'accepted':
+        bowl = res['target_id']
+        plate = res['first_id']
+    if bowl is None:
+        plate = skills.locate('plate')
+        ramekin = skills.locate('ramekin')
+        if plate is not None and ramekin is not None:
+            bowl = skills.locate('black bowl', between=(plate, ramekin))
+    if bowl is None:
+        bowl = skills.locate('black bowl')
+    if plate is None:
+        plate = skills.locate('plate')
+    if bowl is None or plate is None:
+        return False
+    if not skills.pick(bowl, 'rim'):
+        if not skills.recover_grasp(bowl):
+            return False
+        if not skills.pick(bowl, 'rim'):
+            return False
+    return skills.place(bowl, plate)
+```
+
+Helper 6cd7b9520654272ca3c036b3c5f344495364cd633d09b5c32606cd1fd5cee3ff
+
+```python
+def run(api, skills, task_meta):
+    return False
+```
+
+# Reading the evidence
+
+Public starts are examples. Keep case identifiers out of the code. Distinguish unobserved from failed, motion from a requested plan, and hand distance from object distance. Each target has its own confirmed stages. No validation examples are available.
+
+Official completion comes directly from the simulator. The last independently confirmed physical stage can be lower, including when simulation ends mid-tool. Distances for a hand and for an object measure different things.
+
+{"S1":"Ground the named instance, spatial relation or ranked handle.","S2":"Reach measured contact pose on a checked path.","S3":"Confirm grip and measured object lift with the hand, or attached handle motion on a test pull.","S4":"Measure destination support, clearance and safe pre-open view, or continued handle extension relative to cabinet.","S5":"Verify opened jaws, withdrawn hand and settled object in two observations, or post-release extended handle."}
+
+## Public start P01
+
+{"arrived_survey_steps":[],"extended":true,"max_handle_mm":null,"object_test_lifts":{"black bowl":[{"contact_verified":true,"hand_rise_mm":20.2,"object_rise_mm":15.5,"same_id":true,"step":44,"wrist_between":true}]},"place_hand_xy_mm":[125.5],"policy_error":null,"prefix":{"black bowl":3},"source_recovery":[],"standard":true}
+
+Action history (one call per line)
+
+{"args":{"first_query":"plate","second_query":"ramekin","target_query":"black bowl"},"call_id":1,"command_issued":false,"end_step":0,"evidence":[],"macro_after":0,"macro_before":0,"macros_remaining":15,"macros_used":0,"op":"rank_between","return":{"first_id":"a4","second_id":"a3","status":"accepted","target_id":"a2"},"start":0,"status":"accepted","step":0}
+{"args":{"kind":"rim","track_id":"a2"},"call_id":2,"command_issued":true,"end_step":44,"evidence":[],"macro_after":4,"macro_before":0,"macros_remaining":11,"macros_used":4,"op":"pick","return":true,"start":0,"status":"ok","step":44}
+{"args":{"container_id":"a4","track_id":"a2"},"call_id":3,"ended_by_simulator":true,"evidence":[{"counts":{"feasible":5,"occupied":0},"event":"placement_trace","phase":"landing_sites","reached":["container_geometry","reserve_slot"],"reason":"checked observed payload footprint","step":44,"unread":["clearance_m","drop_gap_m"]}],"macro_after":7,"macro_before":4,"op":"place","return":null,"start":44,"status":"environment_ended_before_tool_return","step":77}
+
+## Public start P05
+
+{"arrived_survey_steps":[],"extended":false,"max_handle_mm":null,"object_test_lifts":{"black bowl":[{"contact_verified":true,"hand_rise_mm":20.3,"object_rise_mm":14.3,"same_id":true,"step":45,"wrist_between":true}]},"place_hand_xy_mm":[],"policy_error":null,"prefix":{"black bowl":2},"source_recovery":[{"call_id":3,"hand_lift_m":0.020262250626935985,"kind":"supported_return","object_lift_m":0.014281409999999939,"reason":"checked same-source descent requested","source_floor_m":0.902097665135432,"status":"eligible","step":45,"target_z_m":0.9228041743402524},{"call_id":3,"kind":"supported_return","reason":"observed obstacle in swept hand or payload volume","status":"blocked","step":45}],"standard":false}
+
+Action history (one call per line)
+
+{"args":{"first_query":"plate","second_query":"ramekin","target_query":"black bowl"},"call_id":1,"command_issued":false,"end_step":0,"evidence":[],"macro_after":0,"macro_before":0,"macros_remaining":15,"macros_used":0,"op":"rank_between","return":{"first_id":"a4","second_id":"a2","status":"accepted","target_id":"a1"},"start":0,"status":"accepted","step":0}
+{"args":{"kind":"rim","track_id":"a1"},"call_id":2,"command_issued":true,"end_step":45,"evidence":[{"event":"observation_gap","reason":"no confirmed hanging height after the short lift","step":45},{"event":"grip_recovery","reason":"the jaws may carry an unsupported object","safe_to_open":false,"step":45}],"macro_after":4,"macro_before":0,"macros_remaining":11,"macros_used":4,"op":"pick","reason":"the jaws may carry an unsupported object","return":false,"start":0,"status":"unsafe_to_release","step":45}
+{"args":{"track_id":"a1"},"call_id":3,"command_issued":false,"end_step":45,"evidence":[{"event":"grip_recovery","reason":"the jaws may carry an unsupported object","safe_to_open":false,"step":45},{"event":"motion_check","phase":"supported_descent","reason":"observed obstacle in swept hand or payload volume","status":"rejected","step":45}],"macro_after":4,"macro_before":4,"macros_remaining":11,"macros_used":0,"op":"recover_grasp","reason":"observed obstacle in swept hand or payload volume","return":false,"start":45,"status":"rejected","step":45}
+
+## Public start P06
+
+{"arrived_survey_steps":[],"extended":false,"max_handle_mm":null,"object_test_lifts":{"black bowl":[{"contact_verified":true,"hand_rise_mm":20.2,"object_rise_mm":13.5,"same_id":true,"step":45}]},"place_hand_xy_mm":[],"policy_error":null,"prefix":{"black bowl":2},"source_recovery":[{"call_id":3,"kind":"supported_return","reason":"target identity or grip association is uncertain","status":"rejected","step":45}],"standard":false}
+
+Action history (one call per line)
+
+{"args":{"first_query":"plate","second_query":"ramekin","target_query":"black bowl"},"call_id":1,"command_issued":false,"end_step":0,"evidence":[],"macro_after":0,"macro_before":0,"macros_remaining":15,"macros_used":0,"op":"rank_between","return":{"first_id":"a4","second_id":"a3","status":"accepted","target_id":"a1"},"start":0,"status":"accepted","step":0}
+{"args":{"kind":"rim","track_id":"a1"},"call_id":2,"command_issued":true,"end_step":45,"evidence":[{"event":"observation_gap","reason":"no confirmed hanging height after the short lift","step":45},{"event":"grip_recovery","reason":"the jaws may carry an unsupported object","safe_to_open":false,"step":45}],"macro_after":4,"macro_before":0,"macros_remaining":11,"macros_used":4,"op":"pick","reason":"the jaws may carry an unsupported object","return":false,"start":0,"status":"unsafe_to_release","step":45}
+{"args":{"track_id":"a1"},"call_id":3,"command_issued":false,"end_step":45,"evidence":[{"event":"grip_recovery","reason":"the jaws may carry an unsupported object","safe_to_open":false,"step":45}],"macro_after":4,"macro_before":4,"macros_remaining":11,"macros_used":0,"op":"recover_grasp","reason":"the jaws may carry an unsupported object","return":false,"start":45,"status":"unsafe_to_release","step":45}
+
+## Previous public experiment
+
+On the P05 and P06 starts the first pick now returns true by step 45 with contact verified and an object rise of at least 20 mm (above the ~15 mm hanging-height band that rejected the 14.3 mm and 13.5 mm rises), because the grasp is taken from the checked grasp_options choice and the commanded lift is 0.05 m; place is then reached instead of recover_grasp returning unsafe_to_release.
+
+```diff
+--- a/task_spatial.py
++++ b/task_spatial.py
+@@ -16,9 +16,18 @@
+         plate = skills.locate('plate')
+     if bowl is None or plate is None:
+         return False
+-    if not skills.pick(bowl, 'rim'):
+-        if not skills.recover_grasp(bowl):
++    choice = None
++    for option in skills.grasp_options(bowl, 'rim'):
++        choice = option['choice']
++        break
++    lifted = False
++    if choice is None:
++        lifted = skills.pick(bowl, 'rim', lift_m=0.05)
++    else:
++        lifted = skills.pick(bowl, 'rim', lift_m=0.05, choice=choice)
++    if not lifted:
++        if not skills.recover_payload(bowl):
+             return False
+-        if not skills.pick(bowl, 'rim'):
++        if not skills.pick(bowl, 'rim', lift_m=0.05):
+             return False
+     return skills.place(bowl, plate)
+```
+
+{"declines":[{"measure":"standard","new":0,"old":1},{"measure":"extended","new":0,"old":1}],"gains":[],"slot":"P01"}
+{"declines":[],"gains":[{"measure":"black bowl stage","new":3,"old":2}],"slot":"P05"}
+{"declines":[],"gains":[],"slot":"P06"}
+
+What actually happened in the previous candidate
+
+{"actions":[{"args":{"container_id":"a4","track_id":"a2"},"call_id":4,"command_issued":true,"end_step":65,"evidence":[{"counts":{"feasible":5,"occupied":0},"event":"placement_trace","phase":"landing_sites","reached":["container_geometry","reserve_slot"],"reason":"checked observed payload footprint","step":47,"unread":["clearance_m","drop_gap_m"]},{"event":"observation_gap","reason":"payload or container no longer observed after horizontal carry","step":65}],"macro_after":6,"macro_before":4,"macros_remaining":9,"macros_used":2,"op":"place","reason":"payload or container no longer observed after horizontal carry","return":false,"start":47,"status":"observation_gap","step":65,"support_search":{"reserve_slot":false,"single_sites":5,"transport_started":true}}],"lift":{"black bowl":[{"contact_verified":true,"hand_rise_mm":39.8,"object_rise_mm":32.7,"same_id":true,"step":47,"wrist_between":true}]},"slot":"P01"}
+{"actions":[{"args":{"container_id":"a4","track_id":"a1"},"call_id":4,"command_issued":false,"end_step":48,"evidence":[{"counts":{"feasible":3,"occupied":0},"event":"placement_trace","phase":"landing_sites","reached":["container_geometry","reserve_slot"],"reason":"checked observed payload footprint","step":48,"unread":["clearance_m","drop_gap_m"]},{"event":"carry_obstacle_witness","fraction":0.3333333333333333,"pixels":"raw fixed camera; transmitted upright u = width - 1 - raw u","points":[{"part":"payload","pixel_uv":[72,140]},{"part":"payload","pixel_uv":[74,140]},{"part":"hand","pixel_uv":[76,140]},{"part":"hand","pixel_uv":[76,142]}],"step":48},{"event":"motion_check","phase":"carry_up","reason":"observed obstacle in swept hand or payload volume","status":"rejected","step":48}],"macro_after":4,"macro_before":4,"macros_remaining":11,"macros_used":0,"op":"place","reason":"observed obstacle in swept hand or payload volume","return":false,"start":48,"status":"rejected","step":48,"support_search":{"reserve_slot":false,"single_sites":3,"transport_started":false}}],"lift":{"black bowl":[{"contact_verified":true,"hand_rise_mm":39.9,"object_rise_mm":29.4,"same_id":true,"step":48,"wrist_between":true}]},"slot":"P05"}
+{"actions":[{"args":{"choice":"grasp-0-0-b318c396ab56","kind":"rim","lift_m":0.05,"track_id":"a1"},"call_id":3,"command_issued":true,"end_step":48,"evidence":[{"event":"observation_gap","reason":"no confirmed hanging height after the short lift","step":48},{"event":"grip_recovery","reason":"the jaws may carry an unsupported object","safe_to_open":false,"step":48}],"macro_after":4,"macro_before":0,"macros_remaining":11,"macros_used":4,"op":"pick","reason":"the jaws may carry an unsupported object","return":false,"start":0,"status":"unsafe_to_release","step":48},{"args":{"track_id":"a1"},"call_id":4,"command_issued":false,"end_step":48,"evidence":[{"event":"grip_recovery","reason":"the jaws may carry an unsupported object","safe_to_open":false,"step":48}],"macro_after":4,"macro_before":4,"macros_remaining":11,"macros_used":0,"op":"recover_payload","reason":"the jaws may carry an unsupported object","return":false,"start":48,"status":"unsafe_to_release","step":48}],"lift":{"black bowl":[{"contact_verified":true,"hand_rise_mm":39.9,"object_rise_mm":24.5,"same_id":true,"step":48,"wrist_between":false}]},"slot":"P06"}
+
+## Previous public experiment
+
+On P05 the first pick now returns true by step 45 with verified contact and an object lift above the ~15 mm hanging band, and the following place no longer stops at the carry_up obstacle because transit clearance is raised; P05 therefore reaches S5 while P01's already completed pick/place remains S5.
+
+```diff
+--- a/task_spatial.py
++++ b/task_spatial.py
+@@ -16,9 +16,18 @@
+         plate = skills.locate('plate')
+     if bowl is None or plate is None:
+         return False
+-    if not skills.pick(bowl, 'rim'):
++    if not skills.pick(bowl, 'rim', lift_m=0.05):
+         if not skills.recover_grasp(bowl):
+             return False
+-        if not skills.pick(bowl, 'rim'):
++        if not skills.pick(bowl, 'rim', lift_m=0.05):
+             return False
+-    return skills.place(bowl, plate)
++    if skills.place(bowl, plate, clearance_m=0.08):
++        return True
++    if skills.holding(bowl):
++        for option in skills.place_options(bowl, plate, clearance_m=0.08):
++            if skills.place(bowl, plate, clearance_m=0.08, choice=option['choice']):
++                return True
++            status = skills.last_status()
++            if status is not None and 'command_issued' in status and status['command_issued']:
++                break
++    return False
+```
+
+{"declines":[{"measure":"standard","new":0,"old":1},{"measure":"extended","new":0,"old":1}],"gains":[],"slot":"P01"}
+{"declines":[],"gains":[{"measure":"black bowl stage","new":3,"old":2}],"slot":"P05"}
+{"declines":[],"gains":[],"slot":"P06"}
+
+What actually happened in the previous candidate
+
+{"actions":[{"args":{"clearance_m":0.08,"container_id":"a4","track_id":"a2"},"call_id":3,"command_issued":true,"end_step":57,"evidence":[{"counts":{"feasible":5,"occupied":0},"event":"placement_trace","phase":"landing_sites","reached":["container_geometry","reserve_slot"],"reason":"checked observed payload footprint","step":47,"unread":["clearance_m","drop_gap_m"]},{"event":"carry_obstacle_witness","fraction":0.09090909090909091,"pixels":"raw fixed camera; transmitted upright u = width - 1 - raw u","points":[{"part":"payload","pixel_uv":[44,132]},{"part":"hand","pixel_uv":[78,126]},{"part":"hand","pixel_uv":[78,128]}],"step":57},{"event":"motion_check","phase":"carry_detour","reason":"no fully checked detour around the measured corridor obstacle","status":"rejected","step":57},{"event":"placement_trace","phase":"carry_route","reached":["route_search"],"reason":"no collision-free complete route","step":57,"unread":[]},{"event":"observation_gap","reason":"all checked carrying routes blocked","step":57}],"evidence_omitted":1,"macro_after":5,"macro_before":4,"macros_remaining":10,"macros_used":1,"op":"place","reason":"all checked carrying routes blocked","return":false,"start":47,"status":"observation_gap","step":57,"support_search":{"reserve_slot":false,"single_sites":5,"transport_started":true}},{"args":{"choice":"site-57-0-6c4bad8025fa","clearance_m":0.08,"container_id":"a4","track_id":"a2"},"call_id":6,"command_issued":false,"end_step":57,"evidence":[{"counts":{"feasible":5,"occupied":0},"event":"placement_trace","phase":"landing_sites","reached":["container_geometry","reserve_slot"],"reason":"checked observed payload footprint","step":57,"unread":["clearance_m","drop_gap_m"]},{"event":"motion_check","phase":"carry","reason":"observed obstacle in swept hand or payload volume","status":"rejected","step":57},{"event":"motion_check","phase":"carry_detour","reason":"no fully checked detour around the measured corridor obstacle","status":"rejected","step":57},{"event":"placement_trace","phase":"carry_route","reached":["route_search"],"reason":"no collision-free complete route","step":57,"unread":[]},{"event":"observation_gap","reason":"all checked carrying routes blocked","step":57}],"macro_after":5,"macro_before":5,"macros_remaining":10,"macros_used":0,"op":"place","reason":"all checked carrying routes blocked","return":false,"start":57,"status":"observation_gap","step":57,"support_search":{"reserve_slot":false,"single_sites":5}}],"lift":{"black bowl":[{"contact_verified":true,"hand_rise_mm":39.8,"object_rise_mm":32.7,"same_id":true,"step":47,"wrist_between":true}]},"slot":"P01"}
+{"actions":[{"args":{"clearance_m":0.08,"container_id":"a4","track_id":"a1"},"call_id":3,"command_issued":false,"end_step":48,"evidence":[{"counts":{"feasible":3,"occupied":0},"event":"placement_trace","phase":"landing_sites","reached":["container_geometry","reserve_slot"],"reason":"checked observed payload footprint","step":48,"unread":["clearance_m","drop_gap_m"]},{"event":"carry_obstacle_witness","fraction":0.14285714285714285,"pixels":"raw fixed camera; transmitted upright u = width - 1 - raw u","points":[{"part":"payload","pixel_uv":[72,140]},{"part":"payload","pixel_uv":[74,140]},{"part":"hand","pixel_uv":[76,140]},{"part":"hand","pixel_uv":[76,142]}],"step":48},{"event":"motion_check","phase":"carry_up","reason":"observed obstacle in swept hand or payload volume","status":"rejected","step":48}],"macro_after":4,"macro_before":4,"macros_remaining":11,"macros_used":0,"op":"place","reason":"observed obstacle in swept hand or payload volume","return":false,"start":48,"status":"rejected","step":48,"support_search":{"reserve_slot":false,"single_sites":3,"transport_started":false}},{"args":{"choice":"site-48-0-0019f4de7576","clearance_m":0.08,"container_id":"a4","track_id":"a1"},"call_id":6,"command_issued":false,"end_step":48,"evidence":[{"counts":{"feasible":3,"occupied":0},"event":"placement_trace","phase":"landing_sites","reached":["container_geometry","reserve_slot"],"reason":"checked observed payload footprint","step":48,"unread":["clearance_m","drop_gap_m"]},{"event":"motion_check","phase":"carry_up","reason":"observed obstacle in swept hand or payload volume","status":"rejected","step":48}],"macro_after":4,"macro_before":4,"macros_remaining":11,"macros_used":0,"op":"place","reason":"observed obstacle in swept hand or payload volume","return":false,"start":48,"status":"rejected","step":48,"support_search":{"reserve_slot":false,"single_sites":3}}],"lift":{"black bowl":[{"contact_verified":true,"hand_rise_mm":39.9,"object_rise_mm":29.4,"same_id":true,"step":48,"wrist_between":true}]},"slot":"P05"}
+{"actions":[{"args":{"kind":"rim","lift_m":0.05,"track_id":"a1"},"call_id":2,"command_issued":true,"end_step":48,"evidence":[{"event":"observation_gap","reason":"no confirmed hanging height after the short lift","step":48},{"event":"grip_recovery","reason":"the jaws may carry an unsupported object","safe_to_open":false,"step":48}],"macro_after":4,"macro_before":0,"macros_remaining":11,"macros_used":4,"op":"pick","reason":"the jaws may carry an unsupported object","return":false,"start":0,"status":"unsafe_to_release","step":48}],"lift":{"black bowl":[{"contact_verified":true,"hand_rise_mm":39.9,"object_rise_mm":24.5,"same_id":true,"step":48,"wrist_between":false}]},"slot":"P06"}
+
+# Attachment index
+
+{"file":"P01-agentview.png","height":256,"origins":[{"call_id":3,"camera":"agentview","delta_steps":0,"event_kind":"native_terminal","event_step":77,"frame_selection":"after","image_step":77,"policy":"parent","slot":"P01","step":77}],"rgb_sha256":"ecd462a0d19c285b40e87951879fee5240ad535552bc9976fc3480095614bdbc","sha256":"c614e248d8c94ce3f07bba69920ca2ea545b2c5e6409b41b423404792d126982","source_sha256":"0043abf9f09344aa46829d14be79db8c8d8a1fb19eca2b2d99da39c769502ebe","width":256}
+{"file":"P01-wrist.png","height":256,"origins":[{"call_id":3,"camera":"wrist","delta_steps":0,"event_kind":"native_terminal","event_step":77,"frame_selection":"after","image_step":77,"policy":"parent","slot":"P01","step":77}],"rgb_sha256":"5cf513b12e39890e991ccb510ee2e3a1d14f73832843f6bc931586c83fda6797","sha256":"9d24adaf7e6488e9bf49116aceb098fe4caf192b2230ab2b2d14673fd4ceeb9c","source_sha256":"b06ba4d59d587f085f07d70b607e1d82a6a82f7f545963f2d442f65801d12563","width":256}
+{"file":"P05-agentview.png","height":256,"origins":[{"call_id":2,"camera":"agentview","delta_steps":0,"event_kind":"tool_return","event_step":45,"frame_selection":"event-motion_check","image_step":45,"policy":"parent","slot":"P05","step":45}],"rgb_sha256":"1fa8197c95fb1ca69751ceb55b9ff44e22c60682508fc02cda3a625be57609ee","sha256":"78232554a3d36038fcc44a5bfa4619211a611048fca3f5ea43e7f96a9bb1ddab","source_sha256":"648f5dca7bac862510ab3ef8c52ebdb4c51b958fd72264d01e4c46137c28b44d","width":256}
+{"file":"P05-wrist.png","height":256,"origins":[{"call_id":2,"camera":"wrist","delta_steps":0,"event_kind":"tool_return","event_step":45,"frame_selection":"event-motion_check","image_step":45,"policy":"parent","slot":"P05","step":45}],"rgb_sha256":"46397351610f0b7dea5846d164bc9a30e6364fa493a167e62b05fed1b683e7cd","sha256":"b060c90d4c330933b84e28964522a2d29bfdd4cceb86fa1b7a28dfb7b755c29e","source_sha256":"788886f36e811fd4e36401bfd28d3bcf641ff11e87d81fe6a7ef0ab283a0b778","width":256}
+
+# Shared robot tool manual
+
+- `candidates(query)` — Read visible detections without moving. A list may be empty. Records may have id, label, score, camera, source_step, bbox, center_xyz_m, visible_words and OCR. A detection alone does not register a target.
+
+- `carry_segment(track_id, container_id, segment='over', clearance_m=0.05)` — Guarded motion with a confirmed grasp. Select lift or over. Rechecks the route and grip. Does not open the jaws. A blocked motion can leave the payload held.
+
+- `container_report(container_id, track_id=None)` — Passive dict. seen_floor, radius_m and counts["feasible"] are available only as measured. one_site checks one payload; two_equal_sites assumes equal radii; measured_pairs[peer_id]["two_sites"] uses a measured second item. next_survey_side may be absent. A visible floor alone cannot verify release.
+
+- `helper(action, track_id=None, container_id=None)` — Run the bound helper with helper_action/helper_target/helper_destination in task_meta. Its public motions consume the same budget. Return value is defined by the helper source.
+
+- `holding(track_id=None)` — Read only. True confirms the current grip or the specified ID. False includes an uncertain closed hand.
+
+- `in_container(track_id, container_id)` — Read only. True confirms the registered release of that same object in that container after withdrawal. False also covers an unobserved relation.
+
+- `inspect_instance(candidate_id, query, side='auto')` — Move an available empty hand to check candidate_id from auto/left/right. Returns dict with status, candidate_id, query, reason. corroborated adds visual evidence without registering a pickable ID; unconfirmed/unavailable leave it unresolved. Does not verify printed identity.
+
+- `locate(query, between=(), exclude=())` — Read the fixed camera. Returns one grounded opaque ID or None if missing/ambiguous. between uses two grounded reference IDs; exclude uses IDs. Query strings and detection boxes are not handles.
+
+- `look_closer(query, exclude=(), side='auto')` — Read a named package with an available hand. auto/left/right may move the wrist and spend turns. Returns an ID only when printed identity is verified, otherwise None.
+
+- `observe_container(container_id, side='center')` — Actively move the wrist above the basket (center/near/far/left/right); this changes the arm pose and later views, including label visibility. Returns whether floor was measured. An empty or confirmed loaded hand needs a checked route. Refusal may cost zero.
+
+- `rank_between(target_query, first_query, second_query)` — Read only. Jointly rank three distinct objects. Only status accepted registers target_id, first_id and second_id. ambiguous/unavailable means unresolved. candidates and margin describe hypotheses.
+
+- `recover_grasp(track_id)` — Black bowl only. A different object returns False with zero motion. True means the grip was safely cleared. May spend turns. Possible unsupported suspension keeps the jaws guarded and returns False. A short unconfirmed trial lift may also be returned to the original visible support, with closed fingers. Fresh depth, identity, wrist and vertical path are required. Release is followed by a checked withdrawal. A failed check can leave the jaws closed.
+
+- `grasp_options(track_id, kind, approach_m=.055)` — Passive, 0 macros. Up to 3 actually checked grasps with choice, rank, pre_xyz, contact_xyz, width_m. Rim may show azimuth. Re-read options after any motion.
+
+- `pick(track_id, kind, approach_m=.055, lift_m=.032, grasp_rank=0, choice=None)` — Execute checked grasp and test lift. Provide choice from grasp_options on the current frame with the same track, kind and approach, or use rank 0..2. A false return can leave a closed uncertain hand. Check hand_state and saved action receipt.
+
+- `place_options(track_id, container_id, avoid=(), reserve_slot=False, clearance_m=.032)` — Passive; requires that same held payload. Up to three distinct measured landing centers at least 24 mm apart with endpoint IK and current support. Returns choice, landing_xy_m, can_resume, route and transit_z_m. An empty list means no offered alternative. The physical sweep, descent and opening are checked again during place.
+
+- `place(track_id, container_id, avoid=(), reserve_slot=False, clearance_m=.032, drop_gap_m=.016, choice=None, resume=False)` — Transport, lower, confirm release, withdraw. choice is an optional current place_options handle; avoid, reserve_slot, clearance_m must match that read. resume revalidates a previous completed transit at the current measured pose and site. Optional choice omitted uses default site search. A failed placement can leave the object held. reserve_slot requests another footprint of equal size when placing first. Include the first deposited ID in avoid when handling a second item. drop_gap_m is the lowest tested release gap; the tool also checks larger gaps up to 24 mm.
+
+- `hand_state()` — Read only. Dict state is empty, held, uncertain, drawer_attached, release_pending, or unknown, plus track_id, source_step, opening_m, macros_remaining. An uncertain closed grip is not available for another object.
+
+- `recover_payload(track_id)` — Active guarded recovery of a pending grip; only for that exact object and measured support or verified empty grip. Does not release a verified held object. False means stop or gather legally available evidence. A short unconfirmed trial lift may also be returned to the original visible support, with closed fingers. Fresh depth, identity, wrist and vertical path are required. Release is followed by a checked withdrawal. A failed check can leave the jaws closed.
+
+- `drawer_options(approach_m=.052)` — Passive. Up to two checked pre/contact poses on the measured middle bar, with choice and offset_on_bar_m. Optional. open_drawer() performs its own registration and checks at execution.
+
+- `open_drawer(approach_m=.052, trial_m=.016, travel_m=.180, pull_steps=None, choice=None, mode='complete')` — Complete tool approaches the middle handle, tries grip, pulls against cabinet references, checks release, opens and withdraws. Default complete. mode='trial' returns True after one verified coupled trial, leaving drawer_attached; explicitly call advance_drawer() to continue. Optional choice must match this frame and approach_m. travel_m is total extension. pull_steps includes the trial.
+
+- `advance_drawer()` — Continue only a verified paused drawer trial on the same frame. Passive reads can intervene. Rechecks the same moving handle, anchors, opening and release; no rollback.
+
+- `last_status()` — Immediately save a receipt after the relevant call. Fields operation, call_id, start_step, end_step, macros_used/remaining, command_issued, reason, tool_return, evidence. evidence may include the transport fraction, points and affected hand/payload volume, or survey movement, new registered view, and support. Passive calls also replace the last receipt. A task can terminate mid-call before Python regains control.
+
+Use the following values for each named argument, including when using a local variable.
+locate(query): 'black bowl', 'plate', 'ramekin', 'alphabet soup', 'tomato sauce', 'basket'.
+look_closer(query): 'alphabet soup', 'tomato sauce'. Only these labeled packages accept active printed-name verification.
+candidates(query): 'black bowl', 'plate', 'ramekin', 'alphabet soup', 'tomato sauce', 'basket', 'drawer handle', 'middle drawer handle', 'cabinet', 'can', 'carton'. Returns candidate evidence, not a registered target ID.
+rank_between(target_query, first_query, second_query): three distinct names among 'black bowl', 'plate', 'bowl', 'ramekin'.
+inspect_instance(candidate_id, query): direct query names accepted by both validator and camera: 'black bowl', 'plate', 'ramekin', 'basket'.
+look_closer/inspect_instance side: 'auto', 'left', 'right'. observe_container side: 'center', 'near', 'far', 'left', 'right'.
+pick/grasp_options kind: 'rim', 'can'. carry_segment segment: 'lift', 'over'.
+
+
+{
+  "signature": "def run(api, skills, task_meta)",
+  "queries": [
+    "black bowl",
+    "plate",
+    "ramekin",
+    "alphabet soup",
+    "tomato sauce",
+    "basket"
+  ],
+  "candidate_queries": [
+    "black bowl",
+    "plate",
+    "ramekin",
+    "alphabet soup",
+    "tomato sauce",
+    "basket",
+    "drawer handle",
+    "middle drawer handle",
+    "cabinet",
+    "can",
+    "carton"
+  ],
+  "numeric_ranges_inclusive": {
+    "pick": {
+      "approach_m": [
+        0.035,
+        0.085
+      ],
+      "lift_m": [
+        0.025,
+        0.055
+      ],
+      "grasp_rank": [
+        0,
+        2
+      ]
+    },
+    "grasp_options": {
+      "approach_m": [
+        0.035,
+        0.085
+      ]
+    },
+    "place": {
+      "clearance_m": [
+        0.025,
+        0.08
+      ],
+      "drop_gap_m": [
+        0.01,
+        0.024
+      ]
+    },
+    "carry_segment": {
+      "clearance_m": [
+        0.025,
+        0.08
+      ]
+    },
+    "open_drawer": {
+      "approach_m": [
+        0.035,
+        0.075
+      ],
+      "trial_m": [
+        0.012,
+        0.025
+      ],
+      "travel_m": [
+        0.09,
+        0.2
+      ],
+      "pull_steps": [
+        3,
+        6
+      ]
+    }
+  },
+  "syntax": "One unannotated run function. Direct skills.method calls, local assignments, literal task_meta keys, subscripts, numbers, strings, bool/None, lists/tuples/dicts, if/elif/else, comparisons, and/or/not, + - * /. At most 3 nonnested for loops (literal sequence or range of integer literals, max 12 iterations); break/continue allowed. A top-level numeric literal counter may +=/-= a numeric literal. No attributes except direct skill calls, imports, api calls, aliases, comprehensions, unpacking, exceptions, while, nested functions, string/dict methods, files or network.",
+  "builtins": [
+    "abs",
+    "bool",
+    "float",
+    "int",
+    "len",
+    "max",
+    "min",
+    "range",
+    "round"
+  ],
+  "task_meta_keys": [
+    "control_mode",
+    "extended_steps",
+    "instruction",
+    "max_macro_turns",
+    "standard_steps"
+  ],
+  "bounded_option_loop": "for option in skills.place_options(obj, dest): then option['choice']; likewise grasp_options and drawer_options; direct method calls only. General returned-list variables are not valid for loops. Membership and subscripting are allowed. Never call dict.get(), use 'key' in record."
+}
+
+Native success at the standard cutoff is primary. The extended cutoff is reported separately. Matched physical progress counts targets reaching S5, S4, then S3 per start. Stages are consecutive verified checks. Native success can interrupt a running skill before a receipt or S5 verification. Each arm/jaw command costs one macro and advances simulation. Passive queries cost zero. Active wrist observations may move the arm. Only the simulator awards native success.
+
+Meters in world axes, +z up. Reads from the same step do not create a new view. >=12 mm differences can matter to the group position controller. A recognition or target pose is not physically completed motion.
+
+# Required flat JSON response
+
+Return one flat JSON object. Its five required top-level fields are task, parent_sha256, expected_stage, hypothesis and edits. Copy the parent hash and task. expected_stage is S1, S2, S3, S4 or S5. Give a public, falsifiable hypothesis. edits is a list of {old, new} pairs; each old string must occur once in the parent. Optional top-level fields are diagnosis (text), reflection (object with alternative and falsifier), and helper (base_sha256 + source, or use_sha256 for an offered binding). If edits is empty a genuine helper change is required. At most 4 edits, 48 changed task lines, 24576 source bytes. A helper replacement has a 64-line diff limit. Return the task object directly, without a wrapper.

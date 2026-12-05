@@ -1,0 +1,16 @@
+{
+  "task": "goal",
+  "parent_sha256": "7bbb325cf3f6476b2cbd6d0d6ba69dd2cebd66d9fe9908c85392135d4574e2a3",
+  "hypothesis": "Stage-4/stage-3 gaps in P02/P07/P08 come from too few measured outward pull samples, and the two zero-macro IK rejections (P03/P05) come from a fixed standoff pose rather than from any cabinet state, so a finer pull schedule plus a zero-cost grounding locate and a zero-cost retry at a different standoff should convert those slots without disturbing the working P01 schedule.",
+  "expected_stage": "S5",
+  "reflection": {
+    "alternative": "The drawer is already partially extended in the failing starts and the rejected pull in case1/P06 is a genuine collision with the cabinet body at the current standoff, so no parameter change to pull sampling can help.",
+    "falsifier": "On the next practice starts the retry still reports 'inverse kinematics rejected endpoint' at the new standoff, or pull_steps=6 fails to raise the measured drawer_motion count above one, which would show the failure is geometric contact, not sampling."
+  },
+  "edits": [
+    {
+      "old": "    opened = skills.open_drawer(approach_m=0.052, trial_m=0.016, travel_m=0.180, pull_steps=5)\n    if opened:\n        return True\n    return False",
+      "new": "    skills.locate(\"middle drawer handle\")\n    opened = skills.open_drawer(approach_m=0.052, trial_m=0.016, travel_m=0.185, pull_steps=6)\n    if opened:\n        return True\n    status = skills.last_status()\n    used = 15\n    if 'macros_used' in status:\n        used = status['macros_used']\n    if used == 0:\n        opened = skills.open_drawer(approach_m=0.068, trial_m=0.020, travel_m=0.185, pull_steps=5)\n        if opened:\n            return True\n    if used < 8:\n        opened = skills.open_drawer(approach_m=0.052, trial_m=0.013, travel_m=0.185, pull_steps=4)\n        if opened:\n            return True\n    return False"
+    }
+  ]
+}

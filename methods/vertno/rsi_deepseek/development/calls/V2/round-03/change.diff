@@ -1,0 +1,32 @@
+--- a/task_spatial.py
++++ b/task_spatial.py
+@@ -1,6 +1,16 @@
+ def run(api, skills, task_meta):
+     plate_id = skills.locate('plate')
++    if plate_id == None:
++        plate_cands = skills.candidates('plate')
++        if len(plate_cands) > 1 and 'id' in plate_cands[1]:
++            plate_id = skills.locate('plate', exclude=(plate_cands[1]['id'],))
++        if plate_id == None and len(plate_cands) > 2 and 'id' in plate_cands[2]:
++            plate_id = skills.locate('plate', exclude=(plate_cands[1]['id'], plate_cands[2]['id']))
+     ramekin_id = skills.locate('ramekin')
++    if ramekin_id == None:
++        ramekin_cands = skills.candidates('ramekin')
++        if len(ramekin_cands) > 1 and 'id' in ramekin_cands[1]:
++            ramekin_id = skills.locate('ramekin', exclude=(ramekin_cands[1]['id'],))
+     bowl_id = None
+     if plate_id != None and ramekin_id != None:
+         bowl_id = skills.locate('black bowl', between=(plate_id, ramekin_id), exclude=(plate_id, ramekin_id))
+@@ -8,7 +18,11 @@
+         bowl_id = skills.locate('black bowl')
+     if bowl_id == None:
+         bowl_cands = skills.candidates('black bowl')
+-        if len(bowl_cands) > 0 and 'id' in bowl_cands[0]:
++        if len(bowl_cands) > 1 and 'id' in bowl_cands[1]:
++            bowl_id = skills.locate('black bowl', exclude=(bowl_cands[1]['id'],))
++        if bowl_id == None and len(bowl_cands) > 2 and 'id' in bowl_cands[2]:
++            bowl_id = skills.locate('black bowl', exclude=(bowl_cands[1]['id'], bowl_cands[2]['id']))
++        if bowl_id == None and len(bowl_cands) > 0 and 'id' in bowl_cands[0]:
+             bowl_id = bowl_cands[0]['id']
+     if plate_id == None:
+         plate_cands = skills.candidates('plate')

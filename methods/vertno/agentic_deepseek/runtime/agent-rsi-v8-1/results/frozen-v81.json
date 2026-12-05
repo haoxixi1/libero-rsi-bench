@@ -1,0 +1,19 @@
+{
+  "files": {
+    "compare.py": "4562681cdc047b983283ec0e3f3d317d6bdd6c94ef6302914e7662226c711928",
+    "feedback.py": "a7e438ba0172a7aceec2d2363c7109f6a097a407cc41ab004796ce7336001d8b",
+    "model.py": "d87036328fd559b6730e2848cf9f86e3d3ffa68be46ca627d059b2ed4678b6cc",
+    "policy_language.py": "70ef834b94a8a6ff55ac1430a866c067428d96952d91695b11b04d2d86a9eb00",
+    "precommit.py": "554520a85e331291f9727259711667c9bc1d013d1f3dd8100dcdd698f36ab4e4",
+    "preflight.py": "43f60db9eb49f32ae9feae3a9240f180051c759778522310966809e749b0bc32",
+    "robot.py": "ade31a6d6fad99b7259c214d3b28bb6d16cc0428b156ddf2700c42511ab7c60e",
+    "run_v8.py": "35aba8aaa7d060d5905c27f7eb2b9754a9c55d586fa44a011c9da3c0816027df",
+    "scene.py": "ba90da4315183f0277386c0169a293d0ea3ec58e5fc0b2d04c2dc22979d50bd0",
+    "small_rsi.py": "2bc5023b3b1c574d16ce5afaf3543266f6f8003e97c6807d706b19e13c74b301"
+  },
+  "max_tokens": 32768,
+  "model": "deepseek-flash",
+  "old_release": "8b9c6b3e7664",
+  "reasoning_effort": "high",
+  "roster": "c89cf47185fa4d05fe5e3ddb1b682b0d0d93e315b39cd38e40ff127a723724a2"
+}

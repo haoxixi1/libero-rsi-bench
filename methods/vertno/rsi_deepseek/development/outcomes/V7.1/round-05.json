@@ -1,0 +1,160 @@
+{
+  "holdout": {
+    "after": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lost_matched_physical_steps": 0,
+    "lost_native": false,
+    "noninferior": true,
+    "strict_gain": false
+  },
+  "metrics_order": [
+    "native_standard",
+    "native_extended",
+    "S5",
+    "S4",
+    "S3"
+  ],
+  "promoted": false,
+  "public": {
+    "after": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "before": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    "lost_matched_physical_steps": 0,
+    "lost_native": true,
+    "noninferior": false,
+    "strict_gain": false
+  },
+  "public_cases": {
+    "dev_001": {
+      "arrived_survey_steps": [],
+      "extended": false,
+      "max_handle_mm": null,
+      "object_test_lifts": {
+        "black bowl": [
+          {
+            "contact_verified": true,
+            "hand_rise_mm": 26.5,
+            "object_rise_mm": 22.1,
+            "same_id": true,
+            "step": 45,
+            "wrist_between": true
+          }
+        ]
+      },
+      "place_hand_xy_mm": [
+        0.0,
+        0.0
+      ],
+      "policy_error": null,
+      "prefix": {
+        "black bowl": 3
+      },
+      "standard": false
+    },
+    "dev_011": {
+      "arrived_survey_steps": [],
+      "extended": false,
+      "max_handle_mm": null,
+      "object_test_lifts": {
+        "black bowl": [
+          {
+            "contact_verified": true,
+            "hand_rise_mm": 26.6,
+            "object_rise_mm": 7.4,
+            "same_id": true,
+            "step": 46,
+            "wrist_between": true
+          }
+        ]
+      },
+      "place_hand_xy_mm": [],
+      "policy_error": null,
+      "prefix": {
+        "black bowl": 2
+      },
+      "standard": false
+    },
+    "dev_014": {
+      "arrived_survey_steps": [],
+      "extended": false,
+      "max_handle_mm": null,
+      "object_test_lifts": {
+        "black bowl": [
+          {
+            "contact_verified": true,
+            "hand_rise_mm": 26.6,
+            "object_rise_mm": 15.2,
+            "same_id": true,
+            "step": 46,
+            "wrist_between": false
+          }
+        ]
+      },
+      "place_hand_xy_mm": [],
+      "policy_error": null,
+      "prefix": {
+        "black bowl": 2
+      },
+      "standard": false
+    }
+  },
+  "public_learning": {
+    "hypothesis": "On the public starts where the default short lift left the bowl at 13.5-14.3 mm, just below the ~15 mm hanging-height confirmation band, commanding lift_m=0.038 will raise the measured object rise into the confirmed band without the ~33 mm object rise that broke P01's carry observation; P01's existing pick/place completion is preserved, and P05/P06 should at least reach confirmed grip-and-lift S3, with default placement attempted as before.",
+    "patch": "--- a/task_spatial.py\n+++ b/task_spatial.py\n@@ -16,9 +16,18 @@\n         plate = skills.locate('plate')\n     if bowl is None or plate is None:\n         return False\n-    if not skills.pick(bowl, 'rim'):\n-        if not skills.recover_grasp(bowl):\n+    if not skills.pick(bowl, 'rim', lift_m=0.038):\n+        if not skills.recover_payload(bowl):\n             return False\n-        if not skills.pick(bowl, 'rim'):\n+        if not skills.pick(bowl, 'rim', lift_m=0.038, grasp_rank=1):\n             return False\n-    return skills.place(bowl, plate)\n+    if skills.place(bowl, plate):\n+        return True\n+    if skills.holding(bowl):\n+        for option in skills.place_options(bowl, plate):\n+            if skills.place(bowl, plate, choice=option['choice']):\n+                return True\n+            status = skills.last_status()\n+            if status is not None and 'command_issued' in status and status['command_issued']:\n+                break\n+    return False\n",
+    "public_matched_changes": [
+      {
+        "declines": [
+          {
+            "measure": "standard",
+            "new": 0,
+            "old": 1
+          },
+          {
+            "measure": "extended",
+            "new": 0,
+            "old": 1
+          }
+        ],
+        "gains": [],
+        "slot": "P01"
+      },
+      {
+        "declines": [],
+        "gains": [],
+        "slot": "P05"
+      },
+      {
+        "declines": [],
+        "gains": [],
+        "slot": "P06"
+      }
+    ]
+  },
+  "round": 5,
+  "source_sha256": "338e382ce039028900c201c5ca2f1c4f33da168d3df35bcda35b979e899a1764",
+  "task": "spatial",
+  "wire_sha256": "6ada3952ced85bf7af9ba3054a47319019ba6723a76771dff2ae028941d997b1"
+}

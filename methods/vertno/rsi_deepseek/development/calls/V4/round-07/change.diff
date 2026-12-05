@@ -1,0 +1,12 @@
+--- a/task_goal.py
++++ b/task_goal.py
+@@ -2,4 +2,9 @@
+     opened = skills.open_drawer(approach_m=0.052, trial_m=0.016, travel_m=0.180, pull_steps=5)
+     if opened:
+         return True
++    status = skills.last_status()
++    if 'status' in status and status['status'] == 'rejected':
++        opened = skills.open_drawer(approach_m=0.070, trial_m=0.020, travel_m=0.160, pull_steps=4)
++        if opened:
++            return True
+     return False

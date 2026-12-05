@@ -1,0 +1,2046 @@
+{
+  "agent": [
+    {
+      "folder": "runs/test-12-a02-agent/trials/1",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "please make sure the basket contains both the alphabet soup and the tomato sauce",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_098",
+        "failure_cluster": "success",
+        "llm_calls": 49,
+        "macro_turns": 25,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 383,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 383,
+        "task_key": "long_t0",
+        "tokens": 18022
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "2d010048bd09cb54f26889ee10ad5a3413c3a1e1ff53f487ca23fd7a5cd2e9d5",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 164.7154
+    },
+    {
+      "folder": "runs/test-12-a02-agent/trials/2",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "place both the letter soup and the marinara in the hamper",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_099",
+        "failure_cluster": "approach_miss",
+        "llm_calls": 0,
+        "macro_turns": 0,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 750,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "long_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "497decd96cd810f667d3005ee9a57f10c75f39f445e16b08196f87a5f063a9b1",
+        "returned": null,
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 20.5136
+    },
+    {
+      "folder": "runs/test-12-a02-agent/trials/3",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "before we start cooking dont forget to put both the alphabet soup and the tomato sauce in the basket",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_100",
+        "failure_cluster": "success",
+        "llm_calls": 49,
+        "macro_turns": 25,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 383,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 383,
+        "task_key": "long_t0",
+        "tokens": 18022
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "0729be9e0a3a221c5bed4a6afdc68b328fbf01e55845b4ff078ccd87b1071058",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 165.0379
+    },
+    {
+      "folder": "runs/test-12-a02-agent/trials/4",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "the basket needs to contain both the alphabet soup and the tomato sauce could you handle that for me",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_101",
+        "failure_cluster": "success",
+        "llm_calls": 49,
+        "macro_turns": 25,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 383,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 383,
+        "task_key": "long_t0",
+        "tokens": 18022
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "adf6010bc940c388f6811a6e1721f46954efca6d6c712e6ceb8446f4cb018906",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 164.683
+    },
+    {
+      "folder": "runs/test-12-a02-agent/trials/5",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "the recipe calls for these ingredients please put both the alphabet soup and the tomato sauce in the basket",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_102",
+        "failure_cluster": "success",
+        "llm_calls": 49,
+        "macro_turns": 25,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 383,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 383,
+        "task_key": "long_t0",
+        "tokens": 18022
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "92c2686d6cb95d722839de8b3a5fca8127532e91e66c6845aa641cc2eca13028",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 162.9541
+    },
+    {
+      "folder": "runs/test-12-a02-agent/trials/6",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "make sure the basket has both the alphabet soup and the tomato sauce in it",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_103",
+        "failure_cluster": "success",
+        "llm_calls": 49,
+        "macro_turns": 25,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 383,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 383,
+        "task_key": "long_t0",
+        "tokens": 18022
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "937877e00e10bea9c783718a02c777ead187a341df6add1e0ffb5063bb130a5f",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 164.2881
+    },
+    {
+      "folder": "runs/test-12-a02-agent/trials/7",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "place both the letter soup and the marinara sauce into the hamper",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_104",
+        "failure_cluster": "approach_miss",
+        "llm_calls": 0,
+        "macro_turns": 0,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 750,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "long_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "7c850c29cfe28d014a511e6db02077d3f360ef2969e8432b07116c3e0dcd1ebd",
+        "returned": null,
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 21.0055
+    },
+    {
+      "folder": "runs/test-12-a02-agent/trials/8",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_105",
+        "failure_cluster": "success",
+        "llm_calls": 53,
+        "macro_turns": 25,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 381,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 381,
+        "task_key": "long_t0",
+        "tokens": 19477
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "8405398832a6d730162b72e7768751f45e16ade5b47cfd3bb37f37632087c1e0",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 171.3646
+    },
+    {
+      "folder": "runs/test-12-a02-agent/trials/9",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_106",
+        "failure_cluster": "success",
+        "llm_calls": 52,
+        "macro_turns": 25,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 381,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 381,
+        "task_key": "long_t0",
+        "tokens": 19021
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "8405398832a6d730162b72e7768751f45e16ade5b47cfd3bb37f37632087c1e0",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 167.9306
+    },
+    {
+      "folder": "runs/test-12-a02-agent/trials/10",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_107",
+        "failure_cluster": "success",
+        "llm_calls": 62,
+        "macro_turns": 25,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 398,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 398,
+        "task_key": "long_t0",
+        "tokens": 22779
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "8405398832a6d730162b72e7768751f45e16ade5b47cfd3bb37f37632087c1e0",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 192.8813
+    },
+    {
+      "folder": "runs/test-12-a02-agent/trials/11",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_108",
+        "failure_cluster": "success",
+        "llm_calls": 43,
+        "macro_turns": 25,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 367,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 367,
+        "task_key": "long_t0",
+        "tokens": 15812
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "8405398832a6d730162b72e7768751f45e16ade5b47cfd3bb37f37632087c1e0",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 147.927
+    },
+    {
+      "folder": "runs/test-12-a02-agent/trials/12",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_109",
+        "failure_cluster": "place_or_articulate_fail",
+        "llm_calls": 52,
+        "macro_turns": 10,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 750,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "long_t0",
+        "tokens": 18961
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "8405398832a6d730162b72e7768751f45e16ade5b47cfd3bb37f37632087c1e0",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 166.083
+    },
+    {
+      "folder": "runs/test-12-a02-agent/trials/13",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_110",
+        "failure_cluster": "place_or_articulate_fail",
+        "llm_calls": 51,
+        "macro_turns": 11,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 750,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "long_t0",
+        "tokens": 18533
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "8405398832a6d730162b72e7768751f45e16ade5b47cfd3bb37f37632087c1e0",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 165.025
+    },
+    {
+      "folder": "runs/test-12-a02-agent/trials/14",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_111",
+        "failure_cluster": "place_or_articulate_fail",
+        "llm_calls": 43,
+        "macro_turns": 12,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 750,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "long_t0",
+        "tokens": 15638
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "8405398832a6d730162b72e7768751f45e16ade5b47cfd3bb37f37632087c1e0",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 144.368
+    }
+  ],
+  "attempt": 2,
+  "frozen_sha": "de698c9aa5b7d0ac522887121224a80266848e7aabb7c01da64e6365b92b47a4",
+  "number": 12,
+  "official_specs_sha": "198a8a28c317c98a862be2ddc3a7ab78288324eb55a709aee62e1f6beff41b2f",
+  "pairing": "independent_paired_rollouts",
+  "rsi": [
+    {
+      "folder": "runs/test-12-a02-rsi/trials/1",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "please make sure the basket contains both the alphabet soup and the tomato sauce",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_098",
+        "failure_cluster": "success",
+        "llm_calls": 26,
+        "macro_turns": 22,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 321,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 321,
+        "task_key": "long_t0",
+        "tokens": 9461
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "2d010048bd09cb54f26889ee10ad5a3413c3a1e1ff53f487ca23fd7a5cd2e9d5",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 95.0328
+    },
+    {
+      "folder": "runs/test-12-a02-rsi/trials/2",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "place both the letter soup and the marinara in the hamper",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_099",
+        "failure_cluster": "approach_miss",
+        "llm_calls": 0,
+        "macro_turns": 0,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 750,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "long_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "497decd96cd810f667d3005ee9a57f10c75f39f445e16b08196f87a5f063a9b1",
+        "returned": null,
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 20.8666
+    },
+    {
+      "folder": "runs/test-12-a02-rsi/trials/3",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "before we start cooking dont forget to put both the alphabet soup and the tomato sauce in the basket",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_100",
+        "failure_cluster": "success",
+        "llm_calls": 26,
+        "macro_turns": 22,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 321,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 321,
+        "task_key": "long_t0",
+        "tokens": 9461
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "0729be9e0a3a221c5bed4a6afdc68b328fbf01e55845b4ff078ccd87b1071058",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 97.9514
+    },
+    {
+      "folder": "runs/test-12-a02-rsi/trials/4",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "the basket needs to contain both the alphabet soup and the tomato sauce could you handle that for me",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_101",
+        "failure_cluster": "success",
+        "llm_calls": 26,
+        "macro_turns": 22,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 321,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 321,
+        "task_key": "long_t0",
+        "tokens": 9461
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "adf6010bc940c388f6811a6e1721f46954efca6d6c712e6ceb8446f4cb018906",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 96.449
+    },
+    {
+      "folder": "runs/test-12-a02-rsi/trials/5",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "the recipe calls for these ingredients please put both the alphabet soup and the tomato sauce in the basket",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_102",
+        "failure_cluster": "success",
+        "llm_calls": 26,
+        "macro_turns": 22,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 321,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 321,
+        "task_key": "long_t0",
+        "tokens": 9461
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "92c2686d6cb95d722839de8b3a5fca8127532e91e66c6845aa641cc2eca13028",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 97.2773
+    },
+    {
+      "folder": "runs/test-12-a02-rsi/trials/6",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "make sure the basket has both the alphabet soup and the tomato sauce in it",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_103",
+        "failure_cluster": "success",
+        "llm_calls": 26,
+        "macro_turns": 22,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 321,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 321,
+        "task_key": "long_t0",
+        "tokens": 9461
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "937877e00e10bea9c783718a02c777ead187a341df6add1e0ffb5063bb130a5f",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 96.6718
+    },
+    {
+      "folder": "runs/test-12-a02-rsi/trials/7",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "place both the letter soup and the marinara sauce into the hamper",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_104",
+        "failure_cluster": "approach_miss",
+        "llm_calls": 0,
+        "macro_turns": 0,
+        "ood_axis": "language_instruction",
+        "split": "sealed_ood",
+        "steps_taken": 750,
+        "success_1_0x": false,
+        "success_1_5x": false,
+        "sustained_success_step": null,
+        "task_key": "long_t0",
+        "tokens": 0
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "7c850c29cfe28d014a511e6db02077d3f360ef2969e8432b07116c3e0dcd1ebd",
+        "returned": null,
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 19.9111
+    },
+    {
+      "folder": "runs/test-12-a02-rsi/trials/8",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_105",
+        "failure_cluster": "success",
+        "llm_calls": 26,
+        "macro_turns": 22,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 321,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 321,
+        "task_key": "long_t0",
+        "tokens": 9471
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "8405398832a6d730162b72e7768751f45e16ade5b47cfd3bb37f37632087c1e0",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 97.6111
+    },
+    {
+      "folder": "runs/test-12-a02-rsi/trials/9",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_106",
+        "failure_cluster": "success",
+        "llm_calls": 26,
+        "macro_turns": 22,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 321,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 321,
+        "task_key": "long_t0",
+        "tokens": 9437
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "8405398832a6d730162b72e7768751f45e16ade5b47cfd3bb37f37632087c1e0",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 98.4259
+    },
+    {
+      "folder": "runs/test-12-a02-rsi/trials/10",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_107",
+        "failure_cluster": "success",
+        "llm_calls": 28,
+        "macro_turns": 22,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 321,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 321,
+        "task_key": "long_t0",
+        "tokens": 10165
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "8405398832a6d730162b72e7768751f45e16ade5b47cfd3bb37f37632087c1e0",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 97.365
+    },
+    {
+      "folder": "runs/test-12-a02-rsi/trials/11",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_108",
+        "failure_cluster": "success",
+        "llm_calls": 26,
+        "macro_turns": 22,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 321,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 321,
+        "task_key": "long_t0",
+        "tokens": 9456
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "8405398832a6d730162b72e7768751f45e16ade5b47cfd3bb37f37632087c1e0",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 96.3429
+    },
+    {
+      "folder": "runs/test-12-a02-rsi/trials/12",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_109",
+        "failure_cluster": "success",
+        "llm_calls": 44,
+        "macro_turns": 25,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 402,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 402,
+        "task_key": "long_t0",
+        "tokens": 15768
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "8405398832a6d730162b72e7768751f45e16ade5b47cfd3bb37f37632087c1e0",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 136.5253
+    },
+    {
+      "folder": "runs/test-12-a02-rsi/trials/13",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_110",
+        "failure_cluster": "success",
+        "llm_calls": 36,
+        "macro_turns": 25,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 381,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 381,
+        "task_key": "long_t0",
+        "tokens": 13163
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "8405398832a6d730162b72e7768751f45e16ade5b47cfd3bb37f37632087c1e0",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 129.4979
+    },
+    {
+      "folder": "runs/test-12-a02-rsi/trials/14",
+      "input": {
+        "depth": {
+          "agentview": [
+            256,
+            256,
+            1
+          ],
+          "wrist": [
+            256,
+            256,
+            1
+          ]
+        },
+        "extrinsics": {
+          "agentview": [
+            4,
+            4
+          ],
+          "robot0_eye_in_hand": [
+            4,
+            4
+          ]
+        },
+        "images": {
+          "agentview": [
+            256,
+            256,
+            3
+          ],
+          "wrist": [
+            256,
+            256,
+            3
+          ]
+        },
+        "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+        "intrinsics": {
+          "agentview": [
+            3,
+            3
+          ],
+          "robot0_eye_in_hand": [
+            3,
+            3
+          ]
+        }
+      },
+      "native": {
+        "episode_id": "sood_111",
+        "failure_cluster": "success",
+        "llm_calls": 27,
+        "macro_turns": 22,
+        "ood_axis": "camera_visual",
+        "split": "sealed_ood",
+        "steps_taken": 321,
+        "success_1_0x": true,
+        "success_1_5x": true,
+        "sustained_success_step": 321,
+        "task_key": "long_t0",
+        "tokens": 9834
+      },
+      "policy_error": null,
+      "provider_errors": [],
+      "public_dispatch": {
+        "instruction_sha256": "8405398832a6d730162b72e7768751f45e16ade5b47cfd3bb37f37632087c1e0",
+        "returned": "long",
+        "source_sha256": "cd8083ecd14369513b1340197a5090b5427baa66bf0a529bbb6c86955c4f397f"
+      },
+      "wall_sec": 102.7211
+    }
+  ],
+  "runtime_sha": "c92e93c5937708a01d9342673cf422ff60de46fc075c2285224d885c805f9ba8",
+  "split": "sealed_ood",
+  "started_roster": [
+    "sood_098",
+    "sood_099",
+    "sood_100",
+    "sood_101",
+    "sood_102",
+    "sood_103",
+    "sood_104",
+    "sood_105",
+    "sood_106",
+    "sood_107",
+    "sood_108",
+    "sood_109",
+    "sood_110",
+    "sood_111"
+  ],
+  "task": "long"
+}

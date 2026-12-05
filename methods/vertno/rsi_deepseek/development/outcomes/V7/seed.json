@@ -1,0 +1,2464 @@
+{
+  "goal": [
+    {
+      "current": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "middle drawer handle": 4
+        },
+        "calls": [
+          {
+            "call_id": 1,
+            "macro_after": 8,
+            "macro_before": 0,
+            "operation": "open_drawer",
+            "start_step": 0,
+            "status": "environment_ended_before_tool_return",
+            "step": 100
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 8,
+        "extended": true,
+        "handle_travel": [
+          {
+            "relative_handle_mm": 18.8,
+            "step": 67
+          },
+          {
+            "relative_handle_mm": 54.2,
+            "step": 77
+          },
+          {
+            "relative_handle_mm": 94.2,
+            "step": 87
+          },
+          {
+            "relative_handle_mm": 132.3,
+            "step": 98
+          }
+        ],
+        "max_handle_mm": 132.3,
+        "object_test_lifts": {},
+        "obstacle": [],
+        "place_hand_xy_mm": [],
+        "policy_error": null,
+        "prefix": {
+          "middle drawer handle": 4
+        },
+        "standard": true,
+        "steps": 100
+      },
+      "declines": [],
+      "eid": "dev_051",
+      "gains": [],
+      "previous": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "middle drawer handle": 4
+        },
+        "calls": [],
+        "carry_measurements": [],
+        "cost_macros": 8,
+        "extended": true,
+        "handle_travel": [
+          {
+            "relative_handle_mm": 18.8,
+            "step": 67
+          },
+          {
+            "relative_handle_mm": 54.2,
+            "step": 77
+          },
+          {
+            "relative_handle_mm": 94.2,
+            "step": 87
+          },
+          {
+            "relative_handle_mm": 132.3,
+            "step": 98
+          }
+        ],
+        "max_handle_mm": 132.3,
+        "object_test_lifts": {},
+        "obstacle": [],
+        "place_hand_xy_mm": [],
+        "policy_error": null,
+        "prefix": {
+          "middle drawer handle": 4
+        },
+        "standard": true,
+        "steps": 100
+      }
+    },
+    {
+      "current": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "middle drawer handle": 0
+        },
+        "calls": [
+          {
+            "arguments": {},
+            "call_id": 1,
+            "command_issued": true,
+            "end_step": 98,
+            "macro_after": 7,
+            "macro_before": 0,
+            "macros_used": 7,
+            "operation": "open_drawer",
+            "reason": "opening already requested or the cabinet attachment cannot be re-observed",
+            "start_step": 0,
+            "status": "unsafe_to_release",
+            "step": 98
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 7,
+        "extended": false,
+        "handle_travel": [
+          {
+            "relative_handle_mm": 18.6,
+            "step": 69
+          },
+          {
+            "relative_handle_mm": 53.4,
+            "step": 78
+          },
+          {
+            "relative_handle_mm": 93.4,
+            "step": 88
+          }
+        ],
+        "max_handle_mm": 93.4,
+        "object_test_lifts": {},
+        "obstacle": [],
+        "place_hand_xy_mm": [],
+        "policy_error": null,
+        "prefix": {
+          "middle drawer handle": 0
+        },
+        "standard": false,
+        "steps": 450
+      },
+      "declines": [],
+      "eid": "dev_058",
+      "gains": [],
+      "previous": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "middle drawer handle": 0
+        },
+        "calls": [
+          {
+            "arguments": {},
+            "end_step": 98,
+            "macro_after": 7,
+            "macro_before": 0,
+            "macros_used": 7,
+            "operation": "open_drawer",
+            "reason": "opening already requested or the cabinet attachment cannot be re-observed",
+            "start_step": 0,
+            "status": "unsafe_to_release",
+            "step": 98
+          },
+          {
+            "arguments": {
+              "approach_m": 0.06,
+              "pull_steps": 6,
+              "travel_m": 0.19,
+              "trial_m": 0.022
+            },
+            "end_step": 98,
+            "macro_after": 7,
+            "macro_before": 7,
+            "macros_used": 0,
+            "operation": "open_drawer",
+            "reason": "opening already requested or the cabinet attachment cannot be re-observed",
+            "start_step": 98,
+            "status": "unsafe_to_release",
+            "step": 98
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 7,
+        "extended": false,
+        "handle_travel": [
+          {
+            "relative_handle_mm": 18.6,
+            "step": 69
+          },
+          {
+            "relative_handle_mm": 53.4,
+            "step": 78
+          },
+          {
+            "relative_handle_mm": 93.4,
+            "step": 88
+          }
+        ],
+        "max_handle_mm": 93.4,
+        "object_test_lifts": {},
+        "obstacle": [],
+        "place_hand_xy_mm": [],
+        "policy_error": null,
+        "prefix": {
+          "middle drawer handle": 0
+        },
+        "standard": false,
+        "steps": 450
+      }
+    },
+    {
+      "current": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "middle drawer handle": 0
+        },
+        "calls": [
+          {
+            "arguments": {},
+            "call_id": 1,
+            "command_issued": true,
+            "end_step": 37,
+            "macro_after": 1,
+            "macro_before": 0,
+            "macros_used": 1,
+            "operation": "open_drawer",
+            "reason": "observed obstacle in swept hand or payload volume",
+            "start_step": 0,
+            "status": "rejected",
+            "step": 37
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 1,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {},
+        "obstacle": [],
+        "place_hand_xy_mm": [],
+        "policy_error": null,
+        "prefix": {
+          "middle drawer handle": 0
+        },
+        "standard": false,
+        "steps": 450
+      },
+      "declines": [],
+      "eid": "dev_064",
+      "gains": [],
+      "previous": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "middle drawer handle": 0
+        },
+        "calls": [
+          {
+            "arguments": {},
+            "end_step": 37,
+            "macro_after": 1,
+            "macro_before": 0,
+            "macros_used": 1,
+            "operation": "open_drawer",
+            "reason": "observed obstacle in swept hand or payload volume",
+            "start_step": 0,
+            "status": "rejected",
+            "step": 37
+          },
+          {
+            "arguments": {
+              "approach_m": 0.06,
+              "pull_steps": 6,
+              "travel_m": 0.19,
+              "trial_m": 0.022
+            },
+            "end_step": 38,
+            "macro_after": 2,
+            "macro_before": 1,
+            "macros_used": 1,
+            "operation": "open_drawer",
+            "reason": "observed obstacle in swept hand or payload volume",
+            "start_step": 37,
+            "status": "rejected",
+            "step": 38
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 2,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {},
+        "obstacle": [],
+        "place_hand_xy_mm": [],
+        "policy_error": null,
+        "prefix": {
+          "middle drawer handle": 0
+        },
+        "standard": false,
+        "steps": 450
+      }
+    }
+  ],
+  "long": [
+    {
+      "current": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "alphabet soup": 3,
+          "tomato sauce": 1
+        },
+        "calls": [
+          {
+            "arguments": {
+              "query": "basket"
+            },
+            "call_id": 1,
+            "command_issued": false,
+            "end_step": 0,
+            "macro_after": 0,
+            "macro_before": 0,
+            "macros_used": 0,
+            "operation": "locate",
+            "start_step": 0,
+            "status": "ok",
+            "step": 0
+          },
+          {
+            "arguments": {
+              "query": "alphabet soup"
+            },
+            "call_id": 2,
+            "command_issued": true,
+            "end_step": 68,
+            "macro_after": 4,
+            "macro_before": 0,
+            "macros_used": 4,
+            "operation": "look_closer",
+            "start_step": 0,
+            "status": "ok",
+            "step": 68
+          },
+          {
+            "arguments": {
+              "query": "tomato sauce"
+            },
+            "call_id": 3,
+            "command_issued": false,
+            "end_step": 68,
+            "macro_after": 4,
+            "macro_before": 4,
+            "macros_used": 0,
+            "operation": "look_closer",
+            "start_step": 68,
+            "status": "ok",
+            "step": 68
+          },
+          {
+            "arguments": {
+              "kind": "can",
+              "track_id": "a2"
+            },
+            "call_id": 4,
+            "command_issued": true,
+            "end_step": 127,
+            "macro_after": 10,
+            "macro_before": 4,
+            "macros_used": 6,
+            "operation": "pick",
+            "start_step": 68,
+            "status": "ok",
+            "step": 127
+          },
+          {
+            "arguments": {
+              "container_id": "a5",
+              "track_id": "a2"
+            },
+            "call_id": 5,
+            "command_issued": false,
+            "end_step": 127,
+            "macro_after": 10,
+            "macro_before": 10,
+            "macros_used": 0,
+            "operation": "place",
+            "reason": "container geometry unavailable",
+            "start_step": 127,
+            "status": "observation_gap",
+            "step": 127
+          },
+          {
+            "arguments": {},
+            "call_id": 6,
+            "command_issued": false,
+            "end_step": 127,
+            "macro_after": 10,
+            "macro_before": 10,
+            "macros_used": 0,
+            "operation": "hand_state",
+            "start_step": 127,
+            "status": "ok",
+            "step": 127
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 10,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {
+          "alphabet soup": [
+            {
+              "contact_verified": true,
+              "hand_rise_mm": 20.3,
+              "object_rise_mm": 19.5,
+              "same_id": true,
+              "step": 127,
+              "wrist_between": true
+            }
+          ]
+        },
+        "obstacle": [],
+        "place_hand_xy_mm": [
+          0.0
+        ],
+        "policy_error": null,
+        "prefix": {
+          "alphabet soup": 3,
+          "tomato sauce": 1
+        },
+        "standard": false,
+        "steps": 750
+      },
+      "declines": [],
+      "eid": "dev_086",
+      "gains": [],
+      "previous": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "alphabet soup": 3,
+          "tomato sauce": 1
+        },
+        "calls": [
+          {
+            "arguments": {
+              "query": "alphabet soup"
+            },
+            "end_step": 0,
+            "macro_after": 0,
+            "macro_before": 0,
+            "macros_used": 0,
+            "operation": "locate",
+            "reason": "no unique grounded selection",
+            "start_step": 0,
+            "status": "observation_gap",
+            "step": 0
+          },
+          {
+            "arguments": {
+              "query": "alphabet soup"
+            },
+            "end_step": 68,
+            "macro_after": 4,
+            "macro_before": 0,
+            "macros_used": 4,
+            "operation": "look_closer",
+            "start_step": 0,
+            "status": "ok",
+            "step": 68
+          },
+          {
+            "arguments": {
+              "query": "tomato sauce"
+            },
+            "end_step": 68,
+            "macro_after": 4,
+            "macro_before": 4,
+            "macros_used": 0,
+            "operation": "locate",
+            "start_step": 68,
+            "status": "ok",
+            "step": 68
+          },
+          {
+            "arguments": {
+              "query": "basket"
+            },
+            "end_step": 68,
+            "macro_after": 4,
+            "macro_before": 4,
+            "macros_used": 0,
+            "operation": "locate",
+            "start_step": 68,
+            "status": "ok",
+            "step": 68
+          },
+          {
+            "arguments": {
+              "kind": "can",
+              "lift_m": 0.04,
+              "track_id": "a2"
+            },
+            "end_step": 128,
+            "macro_after": 10,
+            "macro_before": 4,
+            "macros_used": 6,
+            "operation": "pick",
+            "start_step": 68,
+            "status": "ok",
+            "step": 128
+          },
+          {
+            "arguments": {
+              "clearance_m": 0.04,
+              "container_id": "a5",
+              "reserve_slot": true,
+              "track_id": "a2"
+            },
+            "end_step": 128,
+            "macro_after": 10,
+            "macro_before": 10,
+            "macros_used": 0,
+            "operation": "place",
+            "reason": "container geometry unavailable",
+            "start_step": 128,
+            "status": "observation_gap",
+            "step": 128
+          },
+          {
+            "arguments": {
+              "clearance_m": 0.055,
+              "container_id": "a5",
+              "reserve_slot": true,
+              "track_id": "a2"
+            },
+            "end_step": 128,
+            "macro_after": 10,
+            "macro_before": 10,
+            "macros_used": 0,
+            "operation": "place",
+            "reason": "container geometry unavailable",
+            "start_step": 128,
+            "status": "observation_gap",
+            "step": 128
+          },
+          {
+            "arguments": {
+              "kind": "can",
+              "lift_m": 0.04,
+              "track_id": "a1"
+            },
+            "end_step": 128,
+            "macro_after": 10,
+            "macro_before": 10,
+            "macros_used": 0,
+            "operation": "pick",
+            "reason": "previous payload or release is still active",
+            "start_step": 128,
+            "status": "rejected",
+            "step": 128
+          },
+          {
+            "arguments": {
+              "grasp_rank": 1,
+              "kind": "can",
+              "lift_m": 0.05,
+              "track_id": "a1"
+            },
+            "end_step": 128,
+            "macro_after": 10,
+            "macro_before": 10,
+            "macros_used": 0,
+            "operation": "pick",
+            "reason": "previous payload or release is still active",
+            "start_step": 128,
+            "status": "rejected",
+            "step": 128
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 10,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {
+          "alphabet soup": [
+            {
+              "contact_verified": true,
+              "hand_rise_mm": 28.2,
+              "object_rise_mm": 27.9,
+              "same_id": true,
+              "step": 128,
+              "wrist_between": true
+            }
+          ]
+        },
+        "obstacle": [],
+        "place_hand_xy_mm": [
+          0.0,
+          0.0
+        ],
+        "policy_error": null,
+        "prefix": {
+          "alphabet soup": 3,
+          "tomato sauce": 1
+        },
+        "standard": false,
+        "steps": 750
+      }
+    },
+    {
+      "current": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "alphabet soup": 2,
+          "tomato sauce": 1
+        },
+        "calls": [
+          {
+            "arguments": {
+              "query": "basket"
+            },
+            "call_id": 1,
+            "command_issued": false,
+            "end_step": 0,
+            "macro_after": 0,
+            "macro_before": 0,
+            "macros_used": 0,
+            "operation": "locate",
+            "start_step": 0,
+            "status": "ok",
+            "step": 0
+          },
+          {
+            "arguments": {
+              "query": "alphabet soup"
+            },
+            "call_id": 2,
+            "command_issued": true,
+            "end_step": 71,
+            "macro_after": 4,
+            "macro_before": 0,
+            "macros_used": 4,
+            "operation": "look_closer",
+            "start_step": 0,
+            "status": "ok",
+            "step": 71
+          },
+          {
+            "arguments": {
+              "query": "tomato sauce"
+            },
+            "call_id": 3,
+            "command_issued": false,
+            "end_step": 71,
+            "macro_after": 4,
+            "macro_before": 4,
+            "macros_used": 0,
+            "operation": "look_closer",
+            "start_step": 71,
+            "status": "ok",
+            "step": 71
+          },
+          {
+            "arguments": {
+              "kind": "can",
+              "track_id": "a1"
+            },
+            "call_id": 4,
+            "command_issued": true,
+            "end_step": 147,
+            "macro_after": 9,
+            "macro_before": 4,
+            "macros_used": 5,
+            "operation": "pick",
+            "reason": "the jaws may carry an unsupported object",
+            "start_step": 71,
+            "status": "unsafe_to_release",
+            "step": 147
+          },
+          {
+            "arguments": {},
+            "call_id": 5,
+            "command_issued": false,
+            "end_step": 147,
+            "macro_after": 9,
+            "macro_before": 9,
+            "macros_used": 0,
+            "operation": "hand_state",
+            "start_step": 147,
+            "status": "ok",
+            "step": 147
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 9,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {},
+        "obstacle": [],
+        "place_hand_xy_mm": [],
+        "policy_error": null,
+        "prefix": {
+          "alphabet soup": 2,
+          "tomato sauce": 1
+        },
+        "standard": false,
+        "steps": 750
+      },
+      "declines": [],
+      "eid": "dev_079",
+      "gains": [],
+      "previous": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "alphabet soup": 2,
+          "tomato sauce": 1
+        },
+        "calls": [
+          {
+            "arguments": {
+              "query": "alphabet soup"
+            },
+            "end_step": 0,
+            "macro_after": 0,
+            "macro_before": 0,
+            "macros_used": 0,
+            "operation": "locate",
+            "reason": "no unique grounded selection",
+            "start_step": 0,
+            "status": "observation_gap",
+            "step": 0
+          },
+          {
+            "arguments": {
+              "query": "alphabet soup"
+            },
+            "end_step": 71,
+            "macro_after": 4,
+            "macro_before": 0,
+            "macros_used": 4,
+            "operation": "look_closer",
+            "start_step": 0,
+            "status": "ok",
+            "step": 71
+          },
+          {
+            "arguments": {
+              "query": "tomato sauce"
+            },
+            "end_step": 71,
+            "macro_after": 4,
+            "macro_before": 4,
+            "macros_used": 0,
+            "operation": "locate",
+            "start_step": 71,
+            "status": "ok",
+            "step": 71
+          },
+          {
+            "arguments": {
+              "query": "basket"
+            },
+            "end_step": 71,
+            "macro_after": 4,
+            "macro_before": 4,
+            "macros_used": 0,
+            "operation": "locate",
+            "start_step": 71,
+            "status": "ok",
+            "step": 71
+          },
+          {
+            "arguments": {
+              "kind": "can",
+              "lift_m": 0.04,
+              "track_id": "a1"
+            },
+            "end_step": 147,
+            "macro_after": 9,
+            "macro_before": 4,
+            "macros_used": 5,
+            "operation": "pick",
+            "reason": "the jaws may carry an unsupported object",
+            "start_step": 71,
+            "status": "unsafe_to_release",
+            "step": 147
+          },
+          {
+            "arguments": {
+              "grasp_rank": 1,
+              "kind": "can",
+              "lift_m": 0.05,
+              "track_id": "a1"
+            },
+            "end_step": 147,
+            "macro_after": 9,
+            "macro_before": 9,
+            "macros_used": 0,
+            "operation": "pick",
+            "reason": "previous closure cannot be safely recovered",
+            "start_step": 147,
+            "status": "rejected",
+            "step": 147
+          },
+          {
+            "arguments": {
+              "kind": "can",
+              "lift_m": 0.04,
+              "track_id": "a2"
+            },
+            "end_step": 147,
+            "macro_after": 9,
+            "macro_before": 9,
+            "macros_used": 0,
+            "operation": "pick",
+            "reason": "previous closure cannot be safely recovered",
+            "start_step": 147,
+            "status": "rejected",
+            "step": 147
+          },
+          {
+            "arguments": {
+              "grasp_rank": 1,
+              "kind": "can",
+              "lift_m": 0.05,
+              "track_id": "a2"
+            },
+            "end_step": 147,
+            "macro_after": 9,
+            "macro_before": 9,
+            "macros_used": 0,
+            "operation": "pick",
+            "reason": "previous closure cannot be safely recovered",
+            "start_step": 147,
+            "status": "rejected",
+            "step": 147
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 9,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {},
+        "obstacle": [],
+        "place_hand_xy_mm": [],
+        "policy_error": null,
+        "prefix": {
+          "alphabet soup": 2,
+          "tomato sauce": 1
+        },
+        "standard": false,
+        "steps": 750
+      }
+    },
+    {
+      "current": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "alphabet soup": 2,
+          "tomato sauce": 2
+        },
+        "calls": [
+          {
+            "arguments": {
+              "query": "basket"
+            },
+            "call_id": 1,
+            "command_issued": false,
+            "end_step": 0,
+            "macro_after": 0,
+            "macro_before": 0,
+            "macros_used": 0,
+            "operation": "locate",
+            "start_step": 0,
+            "status": "ok",
+            "step": 0
+          },
+          {
+            "arguments": {
+              "query": "alphabet soup"
+            },
+            "call_id": 2,
+            "command_issued": true,
+            "end_step": 82,
+            "macro_after": 4,
+            "macro_before": 0,
+            "macros_used": 4,
+            "operation": "look_closer",
+            "start_step": 0,
+            "status": "ok",
+            "step": 82
+          },
+          {
+            "arguments": {
+              "query": "tomato sauce"
+            },
+            "call_id": 3,
+            "command_issued": true,
+            "end_step": 119,
+            "macro_after": 8,
+            "macro_before": 4,
+            "macros_used": 4,
+            "operation": "look_closer",
+            "start_step": 82,
+            "status": "ok",
+            "step": 119
+          },
+          {
+            "arguments": {
+              "kind": "can",
+              "track_id": "a3"
+            },
+            "call_id": 4,
+            "command_issued": true,
+            "end_step": 170,
+            "macro_after": 12,
+            "macro_before": 8,
+            "macros_used": 4,
+            "operation": "pick",
+            "reason": "fixed target lost or changed position on final approach",
+            "start_step": 119,
+            "status": "observation_gap",
+            "step": 170
+          },
+          {
+            "arguments": {},
+            "call_id": 5,
+            "command_issued": false,
+            "end_step": 170,
+            "macro_after": 12,
+            "macro_before": 12,
+            "macros_used": 0,
+            "operation": "hand_state",
+            "start_step": 170,
+            "status": "ok",
+            "step": 170
+          },
+          {
+            "arguments": {
+              "kind": "can",
+              "track_id": "a1"
+            },
+            "call_id": 6,
+            "command_issued": true,
+            "end_step": 197,
+            "macro_after": 14,
+            "macro_before": 12,
+            "macros_used": 2,
+            "operation": "pick",
+            "reason": "wrist cannot confirm target in the open finger gap",
+            "start_step": 170,
+            "status": "observation_gap",
+            "step": 197
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 14,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {},
+        "obstacle": [],
+        "place_hand_xy_mm": [],
+        "policy_error": null,
+        "prefix": {
+          "alphabet soup": 2,
+          "tomato sauce": 2
+        },
+        "standard": false,
+        "steps": 750
+      },
+      "declines": [],
+      "eid": "dev_076",
+      "gains": [],
+      "previous": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "alphabet soup": 2,
+          "tomato sauce": 2
+        },
+        "calls": [
+          {
+            "arguments": {
+              "query": "alphabet soup"
+            },
+            "end_step": 0,
+            "macro_after": 0,
+            "macro_before": 0,
+            "macros_used": 0,
+            "operation": "locate",
+            "reason": "no unique grounded selection",
+            "start_step": 0,
+            "status": "observation_gap",
+            "step": 0
+          },
+          {
+            "arguments": {
+              "query": "alphabet soup"
+            },
+            "end_step": 82,
+            "macro_after": 4,
+            "macro_before": 0,
+            "macros_used": 4,
+            "operation": "look_closer",
+            "start_step": 0,
+            "status": "ok",
+            "step": 82
+          },
+          {
+            "arguments": {
+              "query": "tomato sauce"
+            },
+            "end_step": 82,
+            "macro_after": 4,
+            "macro_before": 4,
+            "macros_used": 0,
+            "operation": "locate",
+            "reason": "no unique grounded selection",
+            "start_step": 82,
+            "status": "observation_gap",
+            "step": 82
+          },
+          {
+            "arguments": {
+              "query": "tomato sauce"
+            },
+            "end_step": 119,
+            "macro_after": 8,
+            "macro_before": 4,
+            "macros_used": 4,
+            "operation": "look_closer",
+            "start_step": 82,
+            "status": "ok",
+            "step": 119
+          },
+          {
+            "arguments": {
+              "query": "basket"
+            },
+            "end_step": 119,
+            "macro_after": 8,
+            "macro_before": 8,
+            "macros_used": 0,
+            "operation": "locate",
+            "start_step": 119,
+            "status": "ok",
+            "step": 119
+          },
+          {
+            "arguments": {
+              "kind": "can",
+              "lift_m": 0.04,
+              "track_id": "a3"
+            },
+            "end_step": 170,
+            "macro_after": 12,
+            "macro_before": 8,
+            "macros_used": 4,
+            "operation": "pick",
+            "reason": "fixed target lost or changed position on final approach",
+            "start_step": 119,
+            "status": "observation_gap",
+            "step": 170
+          },
+          {
+            "arguments": {
+              "grasp_rank": 1,
+              "kind": "can",
+              "lift_m": 0.05,
+              "track_id": "a3"
+            },
+            "end_step": 170,
+            "macro_after": 12,
+            "macro_before": 12,
+            "macros_used": 0,
+            "operation": "pick",
+            "reason": "selected fixed-view object lost",
+            "start_step": 170,
+            "status": "observation_gap",
+            "step": 170
+          },
+          {
+            "arguments": {
+              "kind": "can",
+              "lift_m": 0.04,
+              "track_id": "a1"
+            },
+            "end_step": 197,
+            "macro_after": 14,
+            "macro_before": 12,
+            "macros_used": 2,
+            "operation": "pick",
+            "reason": "wrist cannot confirm target in the open finger gap",
+            "start_step": 170,
+            "status": "observation_gap",
+            "step": 197
+          },
+          {
+            "arguments": {
+              "grasp_rank": 1,
+              "kind": "can",
+              "lift_m": 0.05,
+              "track_id": "a1"
+            },
+            "end_step": 223,
+            "macro_after": 15,
+            "macro_before": 14,
+            "macros_used": 1,
+            "operation": "pick",
+            "reason": "target intersects the hand outside permitted distal pad contact",
+            "start_step": 197,
+            "status": "rejected",
+            "step": 223
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 15,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {},
+        "obstacle": [],
+        "place_hand_xy_mm": [],
+        "policy_error": null,
+        "prefix": {
+          "alphabet soup": 2,
+          "tomato sauce": 2
+        },
+        "standard": false,
+        "steps": 750
+      }
+    }
+  ],
+  "object": [
+    {
+      "current": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "alphabet soup": 3
+        },
+        "calls": [
+          {
+            "arguments": {
+              "query": "basket"
+            },
+            "call_id": 1,
+            "command_issued": false,
+            "end_step": 0,
+            "macro_after": 0,
+            "macro_before": 0,
+            "macros_used": 0,
+            "operation": "locate",
+            "start_step": 0,
+            "status": "ok",
+            "step": 0
+          },
+          {
+            "arguments": {
+              "query": "alphabet soup"
+            },
+            "call_id": 2,
+            "command_issued": true,
+            "end_step": 25,
+            "macro_after": 1,
+            "macro_before": 0,
+            "macros_used": 1,
+            "operation": "look_closer",
+            "start_step": 0,
+            "status": "ok",
+            "step": 25
+          },
+          {
+            "arguments": {
+              "kind": "can",
+              "track_id": "a2"
+            },
+            "call_id": 3,
+            "command_issued": true,
+            "end_step": 128,
+            "macro_after": 8,
+            "macro_before": 1,
+            "macros_used": 7,
+            "operation": "pick",
+            "start_step": 25,
+            "status": "ok",
+            "step": 128
+          },
+          {
+            "arguments": {
+              "container_id": "a3",
+              "track_id": "a2"
+            },
+            "call_id": 4,
+            "command_issued": false,
+            "end_step": 128,
+            "macro_after": 8,
+            "macro_before": 8,
+            "macros_used": 0,
+            "operation": "place",
+            "reason": "no single payload site in the measured support",
+            "start_step": 128,
+            "status": "observation_gap",
+            "step": 128
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 8,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {
+          "alphabet soup": [
+            {
+              "contact_verified": true,
+              "hand_rise_mm": 22.1,
+              "object_rise_mm": 16.5,
+              "same_id": true,
+              "step": 128,
+              "wrist_between": true
+            }
+          ]
+        },
+        "obstacle": [],
+        "place_hand_xy_mm": [
+          0.0
+        ],
+        "policy_error": null,
+        "prefix": {
+          "alphabet soup": 3
+        },
+        "standard": false,
+        "steps": 450
+      },
+      "declines": [],
+      "eid": "dev_028",
+      "gains": [],
+      "previous": {
+        "arrived_survey_steps": [
+          149,
+          187
+        ],
+        "best_observed": {
+          "alphabet soup": 3
+        },
+        "calls": [
+          {
+            "arguments": {
+              "query": "alphabet soup"
+            },
+            "end_step": 0,
+            "macro_after": 0,
+            "macro_before": 0,
+            "macros_used": 0,
+            "operation": "locate",
+            "reason": "no unique grounded selection",
+            "start_step": 0,
+            "status": "observation_gap",
+            "step": 0
+          },
+          {
+            "arguments": {
+              "query": "alphabet soup"
+            },
+            "end_step": 25,
+            "macro_after": 1,
+            "macro_before": 0,
+            "macros_used": 1,
+            "operation": "look_closer",
+            "start_step": 0,
+            "status": "ok",
+            "step": 25
+          },
+          {
+            "arguments": {
+              "query": "basket"
+            },
+            "end_step": 25,
+            "macro_after": 1,
+            "macro_before": 1,
+            "macros_used": 0,
+            "operation": "locate",
+            "start_step": 25,
+            "status": "ok",
+            "step": 25
+          },
+          {
+            "arguments": {
+              "kind": "can",
+              "lift_m": 0.04,
+              "track_id": "a2"
+            },
+            "end_step": 129,
+            "macro_after": 8,
+            "macro_before": 1,
+            "macros_used": 7,
+            "operation": "pick",
+            "start_step": 25,
+            "status": "ok",
+            "step": 129
+          },
+          {
+            "arguments": {
+              "clearance_m": 0.04,
+              "container_id": "a3",
+              "drop_gap_m": 0.016,
+              "track_id": "a2"
+            },
+            "end_step": 187,
+            "macro_after": 10,
+            "macro_before": 8,
+            "macros_used": 2,
+            "operation": "place",
+            "reason": "no single payload site in the measured support",
+            "start_step": 129,
+            "status": "observation_gap",
+            "step": 187
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 10,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {
+          "alphabet soup": [
+            {
+              "contact_verified": true,
+              "hand_rise_mm": 29.8,
+              "object_rise_mm": 24.4,
+              "same_id": true,
+              "step": 129,
+              "wrist_between": true
+            }
+          ]
+        },
+        "obstacle": [],
+        "place_hand_xy_mm": [
+          443.3
+        ],
+        "policy_error": null,
+        "prefix": {
+          "alphabet soup": 3
+        },
+        "standard": false,
+        "steps": 450
+      }
+    },
+    {
+      "current": {
+        "arrived_survey_steps": [
+          115,
+          154
+        ],
+        "best_observed": {
+          "alphabet soup": 3
+        },
+        "calls": [
+          {
+            "arguments": {
+              "query": "basket"
+            },
+            "call_id": 1,
+            "command_issued": false,
+            "end_step": 0,
+            "macro_after": 0,
+            "macro_before": 0,
+            "macros_used": 0,
+            "operation": "locate",
+            "start_step": 0,
+            "status": "ok",
+            "step": 0
+          },
+          {
+            "arguments": {
+              "query": "alphabet soup"
+            },
+            "call_id": 2,
+            "command_issued": true,
+            "end_step": 25,
+            "macro_after": 1,
+            "macro_before": 0,
+            "macros_used": 1,
+            "operation": "look_closer",
+            "start_step": 0,
+            "status": "ok",
+            "step": 25
+          },
+          {
+            "arguments": {
+              "kind": "can",
+              "track_id": "a2"
+            },
+            "call_id": 3,
+            "command_issued": true,
+            "end_step": 94,
+            "macro_after": 7,
+            "macro_before": 1,
+            "macros_used": 6,
+            "operation": "pick",
+            "start_step": 25,
+            "status": "ok",
+            "step": 94
+          },
+          {
+            "arguments": {
+              "container_id": "a3",
+              "track_id": "a2"
+            },
+            "call_id": 4,
+            "command_issued": true,
+            "end_step": 154,
+            "macro_after": 9,
+            "macro_before": 7,
+            "macros_used": 2,
+            "operation": "place",
+            "reason": "no single payload site in the measured support",
+            "start_step": 94,
+            "status": "observation_gap",
+            "step": 154
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 9,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {
+          "alphabet soup": [
+            {
+              "contact_verified": true,
+              "hand_rise_mm": 21.1,
+              "object_rise_mm": 16.4,
+              "same_id": true,
+              "step": 94,
+              "wrist_between": true
+            }
+          ]
+        },
+        "obstacle": [],
+        "place_hand_xy_mm": [
+          457.4
+        ],
+        "policy_error": null,
+        "prefix": {
+          "alphabet soup": 3
+        },
+        "standard": false,
+        "steps": 450
+      },
+      "declines": [],
+      "eid": "dev_039",
+      "gains": [],
+      "previous": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "alphabet soup": 3
+        },
+        "calls": [
+          {
+            "arguments": {
+              "query": "alphabet soup"
+            },
+            "end_step": 0,
+            "macro_after": 0,
+            "macro_before": 0,
+            "macros_used": 0,
+            "operation": "locate",
+            "reason": "no unique grounded selection",
+            "start_step": 0,
+            "status": "observation_gap",
+            "step": 0
+          },
+          {
+            "arguments": {
+              "query": "alphabet soup"
+            },
+            "end_step": 25,
+            "macro_after": 1,
+            "macro_before": 0,
+            "macros_used": 1,
+            "operation": "look_closer",
+            "start_step": 0,
+            "status": "ok",
+            "step": 25
+          },
+          {
+            "arguments": {
+              "query": "basket"
+            },
+            "end_step": 25,
+            "macro_after": 1,
+            "macro_before": 1,
+            "macros_used": 0,
+            "operation": "locate",
+            "start_step": 25,
+            "status": "ok",
+            "step": 25
+          },
+          {
+            "arguments": {
+              "kind": "can",
+              "lift_m": 0.04,
+              "track_id": "a2"
+            },
+            "end_step": 95,
+            "macro_after": 7,
+            "macro_before": 1,
+            "macros_used": 6,
+            "operation": "pick",
+            "start_step": 25,
+            "status": "ok",
+            "step": 95
+          },
+          {
+            "arguments": {
+              "clearance_m": 0.04,
+              "container_id": "a3",
+              "drop_gap_m": 0.016,
+              "track_id": "a2"
+            },
+            "end_step": 95,
+            "macro_after": 7,
+            "macro_before": 7,
+            "macros_used": 0,
+            "operation": "place",
+            "reason": "no single payload site in the measured support",
+            "start_step": 95,
+            "status": "observation_gap",
+            "step": 95
+          },
+          {
+            "arguments": {
+              "clearance_m": 0.055,
+              "container_id": "a3",
+              "drop_gap_m": 0.02,
+              "track_id": "a2"
+            },
+            "end_step": 95,
+            "macro_after": 7,
+            "macro_before": 7,
+            "macros_used": 0,
+            "operation": "place",
+            "reason": "no single payload site in the measured support",
+            "start_step": 95,
+            "status": "observation_gap",
+            "step": 95
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 7,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {
+          "alphabet soup": [
+            {
+              "contact_verified": true,
+              "hand_rise_mm": 28.9,
+              "object_rise_mm": 23.7,
+              "same_id": true,
+              "step": 95,
+              "wrist_between": true
+            }
+          ]
+        },
+        "obstacle": [],
+        "place_hand_xy_mm": [
+          0.0,
+          0.0
+        ],
+        "policy_error": null,
+        "prefix": {
+          "alphabet soup": 3
+        },
+        "standard": false,
+        "steps": 450
+      }
+    },
+    {
+      "current": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "alphabet soup": 1
+        },
+        "calls": [
+          {
+            "arguments": {
+              "query": "basket"
+            },
+            "call_id": 1,
+            "command_issued": false,
+            "end_step": 0,
+            "macro_after": 0,
+            "macro_before": 0,
+            "macros_used": 0,
+            "operation": "locate",
+            "start_step": 0,
+            "status": "ok",
+            "step": 0
+          },
+          {
+            "arguments": {
+              "query": "alphabet soup"
+            },
+            "call_id": 2,
+            "command_issued": true,
+            "end_step": 25,
+            "macro_after": 1,
+            "macro_before": 0,
+            "macros_used": 1,
+            "operation": "look_closer",
+            "start_step": 0,
+            "status": "ok",
+            "step": 25
+          },
+          {
+            "arguments": {
+              "kind": "can",
+              "track_id": "a3"
+            },
+            "call_id": 3,
+            "command_issued": true,
+            "end_step": 110,
+            "macro_after": 5,
+            "macro_before": 1,
+            "macros_used": 4,
+            "operation": "pick",
+            "reason": "target intersects the hand outside permitted distal pad contact",
+            "start_step": 25,
+            "status": "rejected",
+            "step": 110
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 5,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {},
+        "obstacle": [],
+        "place_hand_xy_mm": [],
+        "policy_error": null,
+        "prefix": {
+          "alphabet soup": 1
+        },
+        "standard": false,
+        "steps": 450
+      },
+      "declines": [],
+      "eid": "dev_029",
+      "gains": [],
+      "previous": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "alphabet soup": 1
+        },
+        "calls": [
+          {
+            "arguments": {
+              "query": "alphabet soup"
+            },
+            "end_step": 0,
+            "macro_after": 0,
+            "macro_before": 0,
+            "macros_used": 0,
+            "operation": "locate",
+            "reason": "no unique grounded selection",
+            "start_step": 0,
+            "status": "observation_gap",
+            "step": 0
+          },
+          {
+            "arguments": {
+              "query": "alphabet soup"
+            },
+            "end_step": 25,
+            "macro_after": 1,
+            "macro_before": 0,
+            "macros_used": 1,
+            "operation": "look_closer",
+            "start_step": 0,
+            "status": "ok",
+            "step": 25
+          },
+          {
+            "arguments": {
+              "query": "basket"
+            },
+            "end_step": 25,
+            "macro_after": 1,
+            "macro_before": 1,
+            "macros_used": 0,
+            "operation": "locate",
+            "start_step": 25,
+            "status": "ok",
+            "step": 25
+          },
+          {
+            "arguments": {
+              "kind": "can",
+              "lift_m": 0.04,
+              "track_id": "a3"
+            },
+            "end_step": 110,
+            "macro_after": 5,
+            "macro_before": 1,
+            "macros_used": 4,
+            "operation": "pick",
+            "reason": "target intersects the hand outside permitted distal pad contact",
+            "start_step": 25,
+            "status": "rejected",
+            "step": 110
+          },
+          {
+            "arguments": {
+              "grasp_rank": 1,
+              "kind": "can",
+              "lift_m": 0.05,
+              "track_id": "a3"
+            },
+            "end_step": 134,
+            "macro_after": 6,
+            "macro_before": 5,
+            "macros_used": 1,
+            "operation": "pick",
+            "reason": "target lost or displaced after pregrasp",
+            "start_step": 110,
+            "status": "observation_gap",
+            "step": 134
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 6,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {},
+        "obstacle": [],
+        "place_hand_xy_mm": [],
+        "policy_error": null,
+        "prefix": {
+          "alphabet soup": 1
+        },
+        "standard": false,
+        "steps": 450
+      }
+    }
+  ],
+  "spatial": [
+    {
+      "current": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "black bowl": 3
+        },
+        "calls": [
+          {
+            "arguments": {
+              "first_query": "plate",
+              "second_query": "ramekin",
+              "target_query": "black bowl"
+            },
+            "call_id": 1,
+            "command_issued": false,
+            "end_step": 0,
+            "macro_after": 0,
+            "macro_before": 0,
+            "macros_used": 0,
+            "operation": "rank_between",
+            "start_step": 0,
+            "status": "accepted",
+            "step": 0
+          },
+          {
+            "arguments": {
+              "kind": "rim",
+              "track_id": "a2"
+            },
+            "call_id": 2,
+            "command_issued": true,
+            "end_step": 44,
+            "macro_after": 4,
+            "macro_before": 0,
+            "macros_used": 4,
+            "operation": "pick",
+            "start_step": 0,
+            "status": "ok",
+            "step": 44
+          },
+          {
+            "call_id": 3,
+            "macro_after": 7,
+            "macro_before": 4,
+            "operation": "place",
+            "start_step": 44,
+            "status": "environment_ended_before_tool_return",
+            "step": 77
+          }
+        ],
+        "carry_measurements": [
+          {
+            "eef_xyz": [
+              -0.06604162072184017,
+              0.14950286001827848,
+              0.971122909165522
+            ],
+            "path_clear": true,
+            "phase": "carry_up",
+            "residual_m": 0.010978665172562662,
+            "status": "arrived",
+            "step": 51
+          },
+          {
+            "eef_xyz": [
+              0.04219388857514167,
+              0.14374083083381375,
+              0.9825634518087993
+            ],
+            "path_clear": true,
+            "phase": "carry",
+            "residual_m": 0.0099774889359666,
+            "status": "arrived",
+            "step": 65
+          }
+        ],
+        "cost_macros": 7,
+        "extended": true,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {
+          "black bowl": [
+            {
+              "contact_verified": true,
+              "hand_rise_mm": 20.2,
+              "object_rise_mm": 15.5,
+              "same_id": true,
+              "step": 44,
+              "wrist_between": true
+            }
+          ]
+        },
+        "obstacle": [],
+        "place_hand_xy_mm": [
+          125.5
+        ],
+        "policy_error": null,
+        "prefix": {
+          "black bowl": 3
+        },
+        "standard": true,
+        "steps": 77
+      },
+      "declines": [],
+      "eid": "dev_001",
+      "gains": [
+        {
+          "measure": "standard",
+          "new": 1,
+          "old": 0
+        },
+        {
+          "measure": "extended",
+          "new": 1,
+          "old": 0
+        }
+      ],
+      "previous": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "black bowl": 3
+        },
+        "calls": [
+          {
+            "arguments": {
+              "first_query": "plate",
+              "second_query": "ramekin",
+              "target_query": "black bowl"
+            },
+            "end_step": 0,
+            "macro_after": 0,
+            "macro_before": 0,
+            "macros_used": 0,
+            "operation": "rank_between",
+            "start_step": 0,
+            "status": "accepted",
+            "step": 0
+          },
+          {
+            "arguments": {
+              "kind": "rim",
+              "lift_m": 0.045,
+              "track_id": "a2"
+            },
+            "end_step": 46,
+            "macro_after": 4,
+            "macro_before": 0,
+            "macros_used": 4,
+            "operation": "pick",
+            "start_step": 0,
+            "status": "ok",
+            "step": 46
+          },
+          {
+            "arguments": {
+              "clearance_m": 0.04,
+              "container_id": "a4",
+              "drop_gap_m": 0.012,
+              "track_id": "a2"
+            },
+            "end_step": 46,
+            "macro_after": 4,
+            "macro_before": 4,
+            "macros_used": 0,
+            "operation": "place",
+            "reason": "observed obstacle in swept hand or payload volume",
+            "start_step": 46,
+            "status": "rejected",
+            "step": 46
+          },
+          {
+            "arguments": {
+              "clearance_m": 0.06,
+              "container_id": "a4",
+              "drop_gap_m": 0.018,
+              "track_id": "a2"
+            },
+            "end_step": 46,
+            "macro_after": 4,
+            "macro_before": 4,
+            "macros_used": 0,
+            "operation": "place",
+            "reason": "observed obstacle in swept hand or payload volume",
+            "start_step": 46,
+            "status": "rejected",
+            "step": 46
+          }
+        ],
+        "carry_measurements": [
+          {
+            "eef_xyz": [
+              -0.06580553038894421,
+              0.14927263752292405,
+              0.9570162376897324
+            ],
+            "path_clear": false,
+            "phase": "carry_up",
+            "residual_m": 0.034714545699943256,
+            "status": "rejected",
+            "step": 46
+          },
+          {
+            "eef_xyz": [
+              -0.06580553038894421,
+              0.14927263752292405,
+              0.9570162376897324
+            ],
+            "path_clear": false,
+            "phase": "carry_up",
+            "residual_m": 0.05471454569994316,
+            "status": "rejected",
+            "step": 46
+          }
+        ],
+        "cost_macros": 4,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {
+          "black bowl": [
+            {
+              "contact_verified": true,
+              "hand_rise_mm": 33.9,
+              "object_rise_mm": 27.6,
+              "same_id": true,
+              "step": 46,
+              "wrist_between": true
+            }
+          ]
+        },
+        "obstacle": [
+          {
+            "fraction": 0.3333333333333333,
+            "goal_xyz": [
+              -0.06580553038894421,
+              0.14927263752292405,
+              0.9917307833896757
+            ],
+            "points": [
+              {
+                "part": "hand",
+                "pixel_uv": [
+                  80,
+                  142
+                ],
+                "xyz": [
+                  -0.057310879489905986,
+                  0.14528469207376185,
+                  0.9765170882570988
+                ]
+              },
+              {
+                "part": "hand",
+                "pixel_uv": [
+                  80,
+                  144
+                ],
+                "xyz": [
+                  -0.05867264496697855,
+                  0.1463551929840919,
+                  0.9670015824825482
+                ]
+              }
+            ],
+            "start_xyz": [
+              -0.06580553038894421,
+              0.14927263752292405,
+              0.9570162376897324
+            ],
+            "step": 46
+          }
+        ],
+        "place_hand_xy_mm": [
+          0.0,
+          0.0
+        ],
+        "policy_error": null,
+        "prefix": {
+          "black bowl": 3
+        },
+        "standard": false,
+        "steps": 450
+      }
+    },
+    {
+      "current": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "black bowl": 2
+        },
+        "calls": [
+          {
+            "arguments": {
+              "first_query": "plate",
+              "second_query": "ramekin",
+              "target_query": "black bowl"
+            },
+            "call_id": 1,
+            "command_issued": false,
+            "end_step": 0,
+            "macro_after": 0,
+            "macro_before": 0,
+            "macros_used": 0,
+            "operation": "rank_between",
+            "start_step": 0,
+            "status": "accepted",
+            "step": 0
+          },
+          {
+            "arguments": {
+              "kind": "rim",
+              "track_id": "a1"
+            },
+            "call_id": 2,
+            "command_issued": true,
+            "end_step": 45,
+            "macro_after": 4,
+            "macro_before": 0,
+            "macros_used": 4,
+            "operation": "pick",
+            "reason": "the jaws may carry an unsupported object",
+            "start_step": 0,
+            "status": "unsafe_to_release",
+            "step": 45
+          },
+          {
+            "arguments": {
+              "track_id": "a1"
+            },
+            "call_id": 3,
+            "command_issued": false,
+            "end_step": 45,
+            "macro_after": 4,
+            "macro_before": 4,
+            "macros_used": 0,
+            "operation": "recover_grasp",
+            "reason": "the jaws may carry an unsupported object",
+            "start_step": 45,
+            "status": "unsafe_to_release",
+            "step": 45
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 4,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {
+          "black bowl": [
+            {
+              "contact_verified": true,
+              "hand_rise_mm": 20.3,
+              "object_rise_mm": 14.3,
+              "same_id": true,
+              "step": 45,
+              "wrist_between": true
+            }
+          ]
+        },
+        "obstacle": [],
+        "place_hand_xy_mm": [],
+        "policy_error": null,
+        "prefix": {
+          "black bowl": 2
+        },
+        "standard": false,
+        "steps": 450
+      },
+      "declines": [
+        {
+          "measure": "black bowl stage",
+          "new": 2,
+          "old": 3
+        }
+      ],
+      "eid": "dev_011",
+      "gains": [],
+      "previous": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "black bowl": 3
+        },
+        "calls": [
+          {
+            "arguments": {
+              "first_query": "plate",
+              "second_query": "ramekin",
+              "target_query": "black bowl"
+            },
+            "end_step": 0,
+            "macro_after": 0,
+            "macro_before": 0,
+            "macros_used": 0,
+            "operation": "rank_between",
+            "start_step": 0,
+            "status": "accepted",
+            "step": 0
+          },
+          {
+            "arguments": {
+              "kind": "rim",
+              "lift_m": 0.045,
+              "track_id": "a1"
+            },
+            "end_step": 47,
+            "macro_after": 4,
+            "macro_before": 0,
+            "macros_used": 4,
+            "operation": "pick",
+            "start_step": 0,
+            "status": "ok",
+            "step": 47
+          },
+          {
+            "arguments": {
+              "clearance_m": 0.04,
+              "container_id": "a4",
+              "drop_gap_m": 0.012,
+              "track_id": "a1"
+            },
+            "end_step": 68,
+            "macro_after": 6,
+            "macro_before": 4,
+            "macros_used": 2,
+            "operation": "place",
+            "reason": "no measured collision-free descent and jaw sweep in the allowed release interval",
+            "start_step": 47,
+            "status": "observation_gap",
+            "step": 68
+          },
+          {
+            "arguments": {
+              "clearance_m": 0.06,
+              "container_id": "a4",
+              "drop_gap_m": 0.018,
+              "track_id": "a1"
+            },
+            "end_step": 68,
+            "macro_after": 6,
+            "macro_before": 6,
+            "macros_used": 0,
+            "operation": "place",
+            "reason": "observed obstacle in swept hand or payload volume",
+            "start_step": 68,
+            "status": "rejected",
+            "step": 68
+          }
+        ],
+        "carry_measurements": [
+          {
+            "eef_xyz": [
+              -0.05964705246786406,
+              0.16284396821426148,
+              0.9826875289550764
+            ],
+            "path_clear": true,
+            "phase": "carry_up",
+            "residual_m": 0.010259330533331843,
+            "status": "arrived",
+            "step": 54
+          },
+          {
+            "eef_xyz": [
+              0.04738168791487311,
+              0.15650044500651797,
+              0.9931789350927078
+            ],
+            "path_clear": true,
+            "phase": "carry",
+            "residual_m": 0.01012927759901255,
+            "status": "arrived",
+            "step": 68
+          },
+          {
+            "eef_xyz": [
+              0.04738168791487311,
+              0.15650044500651797,
+              0.9931789350927078
+            ],
+            "path_clear": false,
+            "phase": "carry_up",
+            "residual_m": 0.01976093826731229,
+            "status": "rejected",
+            "step": 68
+          }
+        ],
+        "cost_macros": 6,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {
+          "black bowl": [
+            {
+              "contact_verified": true,
+              "hand_rise_mm": 33.9,
+              "object_rise_mm": 25.9,
+              "same_id": true,
+              "step": 47,
+              "wrist_between": true
+            }
+          ]
+        },
+        "obstacle": [
+          {
+            "fraction": 0.5,
+            "goal_xyz": [
+              0.04738168791487311,
+              0.15650044500651797,
+              1.0129398733600201
+            ],
+            "points": [
+              {
+                "part": "hand",
+                "pixel_uv": [
+                  72,
+                  158
+                ],
+                "xyz": [
+                  0.04757022144947587,
+                  0.1516917580521519,
+                  1.010501051077143
+                ]
+              }
+            ],
+            "start_xyz": [
+              0.04738168791487311,
+              0.15650044500651797,
+              0.9931789350927078
+            ],
+            "step": 68
+          }
+        ],
+        "place_hand_xy_mm": [
+          106.8,
+          0.0
+        ],
+        "policy_error": null,
+        "prefix": {
+          "black bowl": 3
+        },
+        "standard": false,
+        "steps": 450
+      }
+    },
+    {
+      "current": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "black bowl": 2
+        },
+        "calls": [
+          {
+            "arguments": {
+              "first_query": "plate",
+              "second_query": "ramekin",
+              "target_query": "black bowl"
+            },
+            "call_id": 1,
+            "command_issued": false,
+            "end_step": 0,
+            "macro_after": 0,
+            "macro_before": 0,
+            "macros_used": 0,
+            "operation": "rank_between",
+            "start_step": 0,
+            "status": "accepted",
+            "step": 0
+          },
+          {
+            "arguments": {
+              "kind": "rim",
+              "track_id": "a1"
+            },
+            "call_id": 2,
+            "command_issued": true,
+            "end_step": 45,
+            "macro_after": 4,
+            "macro_before": 0,
+            "macros_used": 4,
+            "operation": "pick",
+            "reason": "the jaws may carry an unsupported object",
+            "start_step": 0,
+            "status": "unsafe_to_release",
+            "step": 45
+          },
+          {
+            "arguments": {
+              "track_id": "a1"
+            },
+            "call_id": 3,
+            "command_issued": false,
+            "end_step": 45,
+            "macro_after": 4,
+            "macro_before": 4,
+            "macros_used": 0,
+            "operation": "recover_grasp",
+            "reason": "the jaws may carry an unsupported object",
+            "start_step": 45,
+            "status": "unsafe_to_release",
+            "step": 45
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 4,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {
+          "black bowl": [
+            {
+              "contact_verified": true,
+              "hand_rise_mm": 20.2,
+              "object_rise_mm": 13.5,
+              "same_id": true,
+              "step": 45
+            }
+          ]
+        },
+        "obstacle": [],
+        "place_hand_xy_mm": [],
+        "policy_error": null,
+        "prefix": {
+          "black bowl": 2
+        },
+        "standard": false,
+        "steps": 450
+      },
+      "declines": [],
+      "eid": "dev_014",
+      "gains": [],
+      "previous": {
+        "arrived_survey_steps": [],
+        "best_observed": {
+          "black bowl": 2
+        },
+        "calls": [
+          {
+            "arguments": {
+              "first_query": "plate",
+              "second_query": "ramekin",
+              "target_query": "black bowl"
+            },
+            "end_step": 0,
+            "macro_after": 0,
+            "macro_before": 0,
+            "macros_used": 0,
+            "operation": "rank_between",
+            "start_step": 0,
+            "status": "accepted",
+            "step": 0
+          },
+          {
+            "arguments": {
+              "kind": "rim",
+              "lift_m": 0.045,
+              "track_id": "a1"
+            },
+            "end_step": 47,
+            "macro_after": 4,
+            "macro_before": 0,
+            "macros_used": 4,
+            "operation": "pick",
+            "reason": "the jaws may carry an unsupported object",
+            "start_step": 0,
+            "status": "unsafe_to_release",
+            "step": 47
+          },
+          {
+            "arguments": {
+              "track_id": "a1"
+            },
+            "end_step": 47,
+            "macro_after": 4,
+            "macro_before": 4,
+            "macros_used": 0,
+            "operation": "recover_grasp",
+            "reason": "the jaws may carry an unsupported object",
+            "start_step": 47,
+            "status": "unsafe_to_release",
+            "step": 47
+          }
+        ],
+        "carry_measurements": [],
+        "cost_macros": 4,
+        "extended": false,
+        "handle_travel": [],
+        "max_handle_mm": null,
+        "object_test_lifts": {
+          "black bowl": [
+            {
+              "contact_verified": true,
+              "hand_rise_mm": 33.9,
+              "object_rise_mm": 21.3,
+              "same_id": true,
+              "step": 47,
+              "wrist_between": false
+            }
+          ]
+        },
+        "obstacle": [],
+        "place_hand_xy_mm": [],
+        "policy_error": null,
+        "prefix": {
+          "black bowl": 2
+        },
+        "standard": false,
+        "steps": 450
+      }
+    }
+  ]
+}

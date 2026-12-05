@@ -1,0 +1,18 @@
+{
+  "by_start": {},
+  "candidate_evidence": {},
+  "error": "line 103: unsupported policy expression Attribute",
+  "executed_episodes": 0,
+  "first_sha256": "4edc0d7eee5d88bd9de51049f0921e97b1c9ac8febf9242b4530abd902896aa2",
+  "healthy": false,
+  "hypothesis": "Both episodes already show the parent's failure mode: locate('alphabet soup') returned no grounded id (observation_gap), so it fell back to the highest-scoring raw 'can' detection (a1=0.958 vs a2=0.935, near-tie) and grasped it without any identity evidence (readable_product_evidence is empty and no read_package/look_closer call was made). The grasp itself worked (observed_closed≈observed_lifted≈0.062 m, reached_lift=true) and place returned true, yet official_standard/extended stayed false with official_success_step null. That pattern is consistent with depositing an unverified can (likely the wrong soup can) rather than the requested alphabet soup. Predictable test: adding a verified identity step (locate -> detect-level verified_product -> read_package(query) -> look_closer) and then picking the verified can will produce readable product evidence and flip official success, while falling back to score-ordered candidates if verification cannot be afforded leaves the same failure.",
+  "label": "rsi-01-object",
+  "not_shown_to_model": [],
+  "promoted": false,
+  "public_feedback": [],
+  "robot_calls_preserved": true,
+  "round": 1,
+  "second_sha256": "a13b2a6048dbaa5743d942dffc69ef3f90406e550f5910fa40d9d664a1ad97d0",
+  "status": "static_rejected",
+  "task": "object"
+}

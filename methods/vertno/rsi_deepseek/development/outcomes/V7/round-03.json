@@ -1,0 +1,135 @@
+{
+  "holdout": {
+    "after": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "lost_matched_physical_steps": 1,
+    "lost_native": false,
+    "noninferior": false,
+    "strict_gain": false
+  },
+  "metrics_order": [
+    "native_standard",
+    "native_extended",
+    "S5",
+    "S4",
+    "S3"
+  ],
+  "promoted": false,
+  "public": {
+    "after": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "lost_matched_physical_steps": 0,
+    "lost_native": false,
+    "noninferior": true,
+    "strict_gain": false
+  },
+  "public_cases": {
+    "dev_076": {
+      "arrived_survey_steps": [],
+      "extended": false,
+      "max_handle_mm": null,
+      "object_test_lifts": {},
+      "place_hand_xy_mm": [],
+      "policy_error": null,
+      "prefix": {
+        "alphabet soup": 2,
+        "tomato sauce": 2
+      },
+      "standard": false
+    },
+    "dev_079": {
+      "arrived_survey_steps": [],
+      "extended": false,
+      "max_handle_mm": null,
+      "object_test_lifts": {},
+      "place_hand_xy_mm": [],
+      "policy_error": null,
+      "prefix": {
+        "alphabet soup": 2,
+        "tomato sauce": 0
+      },
+      "standard": false
+    },
+    "dev_086": {
+      "arrived_survey_steps": [],
+      "extended": false,
+      "max_handle_mm": null,
+      "object_test_lifts": {
+        "alphabet soup": [
+          {
+            "contact_verified": true,
+            "hand_rise_mm": 20.4,
+            "object_rise_mm": 19.3,
+            "same_id": true,
+            "step": 134,
+            "wrist_between": true
+          }
+        ]
+      },
+      "place_hand_xy_mm": [
+        392.3
+      ],
+      "policy_error": null,
+      "prefix": {
+        "alphabet soup": 3,
+        "tomato sauce": 1
+      },
+      "standard": false
+    }
+  },
+  "public_learning": {
+    "hypothesis": "On the P05 public case, the next place call after observe_container(basket) will not return observation_gap with reason 'container geometry unavailable'; it will release the held alphabet soup, hand_state will become empty, and the soup will be registered in the basket (S5).",
+    "patch": "--- a/task_long.py\n+++ b/task_long.py\n@@ -2,6 +2,7 @@\n     basket = skills.locate('basket')\n     if basket is None:\n         return False\n+    skills.observe_container(basket)\n     soup = skills.look_closer('alphabet soup')\n     if soup is None:\n         soup = skills.locate('alphabet soup')\n@@ -11,10 +12,16 @@\n     soup_done = False\n     sauce_done = False\n     if soup is not None:\n+        soup_now = skills.locate('alphabet soup')\n+        if soup_now is not None:\n+            soup = soup_now\n         if skills.pick(soup, 'can'):\n             soup_done = skills.place(soup, basket)\n     hs = skills.hand_state()\n     if sauce is not None and 'state' in hs and hs['state'] == 'empty':\n+        sauce_now = skills.locate('tomato sauce')\n+        if sauce_now is not None:\n+            sauce = sauce_now\n         if skills.pick(sauce, 'can'):\n             if soup_done:\n                 sauce_done = skills.place(sauce, basket, avoid=(soup,))\n",
+    "public_matched_changes": [
+      {
+        "declines": [],
+        "gains": [],
+        "slot": "P05"
+      },
+      {
+        "declines": [
+          {
+            "measure": "tomato sauce stage",
+            "new": 0,
+            "old": 1
+          }
+        ],
+        "gains": [],
+        "slot": "P03"
+      },
+      {
+        "declines": [],
+        "gains": [],
+        "slot": "P01"
+      }
+    ]
+  },
+  "round": 3,
+  "source_sha256": "6d3362ab7114f789f834cb22d4cfb0a93642175efb45e233f6063dc75f2a72dd",
+  "task": "long",
+  "wire_sha256": "dcc226b689c5456d342ed2b508f27ea969b7892ce1db34e5e364be2d74c8f211"
+}

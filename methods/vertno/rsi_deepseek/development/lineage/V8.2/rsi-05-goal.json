@@ -1,0 +1,401 @@
+{
+  "candidate_sha256": "4bc4efd1b1780b6c904273df63ebf26f14b5481dc267a71e8d551ef4d5a1617d",
+  "decision": "not_adopted",
+  "gate": {
+    "dev_052": {
+      "after": {
+        "extended": false,
+        "last_call_step": 93,
+        "macros": 5,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      },
+      "before": {
+        "extended": false,
+        "last_call_step": 124,
+        "macros": 8,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      }
+    },
+    "dev_061": {
+      "after": {
+        "extended": true,
+        "last_call_step": 73,
+        "macros": 4,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 73
+      },
+      "before": {
+        "extended": true,
+        "last_call_step": 79,
+        "macros": 5,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 79
+      }
+    },
+    "dev_069": {
+      "after": {
+        "extended": false,
+        "last_call_step": 96,
+        "macros": 5,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      },
+      "before": {
+        "extended": false,
+        "last_call_step": 126,
+        "macros": 8,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      }
+    }
+  },
+  "history": {
+    "decision": "Not adopted. Visible training results: 0 new standard wins, 0 cases lost a native metric. The selection rule also protects private checks; their contents are withheld.",
+    "diff": "--- parent.py\n+++ candidate.py\n@@ -1,7 +1,49 @@\n+def pick_handle_id(skills):\n+    dets = skills.detect_3d('middle drawer handle')\n+    mid = None\n+    first = None\n+    if dets:\n+        for d in dets:\n+            if first is None:\n+                first = d.get('id')\n+            if d.get('middle_handle'):\n+                mid = d.get('id')\n+                break\n+    if mid is not None:\n+        return mid\n+    return first\n+\n+\n def run(api, skills, task_meta):\n-    ok = skills.open_drawer()\n-    if not ok:\n-        ok = skills.open_drawer()\n-    if not ok:\n-        ok = skills.open_drawer()\n-    return ok\n+    ok = skills.open_drawer(choice='center', pull_steps=1)\n+    if ok:\n+        return True\n+    hid = pick_handle_id(skills)\n+    alt = None\n+    if hid is not None:\n+        props = skills.propose_grasps(hid, kind='handle')\n+        for p in props:\n+            c = p.get('choice')\n+            if c == 'bar_25' or c == 'bar_75':\n+                alt = c\n+                break\n+    if alt is not None:\n+        ok = skills.open_drawer(choice=alt, pull_steps=1)\n+        if ok:\n+            return True\n+    st = skills.robot_state()\n+    if st.get('macros_remaining', 0) < 6:\n+        return False\n+    hid2 = pick_handle_id(skills)\n+    if hid2 is None:\n+        return False\n+    props2 = skills.propose_grasps(hid2, kind='handle')\n+    if not props2:\n+        return False\n+    for p in props2:\n+        g = p.get('grasp_xyz')\n+        out = p.get('outward_xy')\n+        if g is not None and out is not None:\n+            res = skills.pull_linear(g, out, approach_dist=0.075, pull_dist=0.15, steps=1, rot_aa=p.get('rot_aa'))\n+            return bool(res.get('ok'))\n+    return False\n",
+    "prediction": {
+      "diagnosis": "The failing program assumes each open_drawer() call re-attempts the full drawer action. It does not: in T1 and T2 calls 2 and 3 cost one macro each and return immediately in phase 'drawer_reacquire' (steps 102-114 and 92-103) with no new pull, so those retries are pure repetition with no new observation or motion. The only real pull, call 1, used the default two-segment pull: segment 1 ended with a ~17 mm contact gap, then segment 2 ended with reason 'fingers closed during pull' and opening_m 0.0024 m (jaws shut, handle lost), after which the drawer front could no longer be registered. The successful controls T3/T4 used only 5 macros and a single 'drawer_pull' phase before the environment ended, i.e. one pull segment, not two. So the first unsupported assumption is that repeating the same zero-argument call produces a new attempt; the first physical failure is losing the handle on the second pull segment.",
+      "hypothesis": "Requesting a single pull segment (pull_steps=1) keeps the measured handle contact through the pull and matches the receipt pattern of the successful T3/T4 trials, avoiding the second segment where the jaws closed on empty space. If one segment still does not complete the opening, the correct recovery is a newly specified measured bar patch from propose_grasps(handle_id,'handle') (choice 'bar_25'/'bar_75') rather than another no-argument call, so the next receipt contains a full approach/contact/close/pull sequence instead of a one-macro 'drawer_reacquire'. Only if both patch choices fail, and only with enough macros left, use a raw pull_linear from the measured handle pose and outward normal.",
+      "prediction": "In T1/T2 the first open_drawer receipt will show exactly one 'drawer_pull' phase and its drawer reason will not be 'fingers closed during pull'; any retry receipt will show a full multi-phase approach/contact/pull with a specific choice (bar_25 or bar_75), not the 1-macro 'drawer_reacquire' return. The episode will therefore end before the 450-step idle with a native opening instead of status 'unconfirmed'. Falsified if T1/T2 again show a two-segment pull with jaw closing, a repeat of a one-macro reacquire receipt, or the drawer opening measurement after the action still indicating a closed/undisplaced handle."
+    },
+    "round": 5,
+    "training": {
+      "T1": {
+        "after": {
+          "active_calls": [
+            [
+              "open_drawer",
+              4,
+              "unconfirmed"
+            ]
+          ],
+          "confirmed": [],
+          "drawer_close_reached": true,
+          "drawer_pull_segments_reached": 1,
+          "extended": false,
+          "last_call_step": 83,
+          "last_residual": null,
+          "macros": 4,
+          "newly_observed_words": [],
+          "pick_calls": 0,
+          "policy_error": null,
+          "positive_place_returns": 0,
+          "reading_counts": {},
+          "release_commands": 0,
+          "service_errors": [],
+          "standard": false,
+          "steps": 450
+        },
+        "before": {
+          "active_calls": [
+            [
+              "open_drawer",
+              5,
+              "unconfirmed"
+            ],
+            [
+              "open_drawer",
+              1,
+              "unconfirmed"
+            ],
+            [
+              "open_drawer",
+              1,
+              "unconfirmed"
+            ]
+          ],
+          "confirmed": [],
+          "drawer_close_reached": true,
+          "drawer_pull_segments_reached": 2,
+          "extended": false,
+          "last_call_step": 114,
+          "last_residual": null,
+          "macros": 7,
+          "newly_observed_words": [],
+          "pick_calls": 0,
+          "policy_error": null,
+          "positive_place_returns": 0,
+          "reading_counts": {},
+          "release_commands": 0,
+          "service_errors": [],
+          "standard": false,
+          "steps": 450
+        }
+      },
+      "T2": {
+        "after": {
+          "active_calls": [
+            [
+              "open_drawer",
+              4,
+              "unconfirmed"
+            ]
+          ],
+          "confirmed": [],
+          "drawer_close_reached": true,
+          "drawer_pull_segments_reached": 1,
+          "extended": false,
+          "last_call_step": 75,
+          "last_residual": null,
+          "macros": 4,
+          "newly_observed_words": [],
+          "pick_calls": 0,
+          "policy_error": null,
+          "positive_place_returns": 0,
+          "reading_counts": {},
+          "release_commands": 0,
+          "service_errors": [],
+          "standard": false,
+          "steps": 450
+        },
+        "before": {
+          "active_calls": [
+            [
+              "open_drawer",
+              5,
+              "unconfirmed"
+            ],
+            [
+              "open_drawer",
+              1,
+              "unconfirmed"
+            ],
+            [
+              "open_drawer",
+              1,
+              "unconfirmed"
+            ]
+          ],
+          "confirmed": [],
+          "drawer_close_reached": true,
+          "drawer_pull_segments_reached": 2,
+          "extended": false,
+          "last_call_step": 103,
+          "last_residual": null,
+          "macros": 7,
+          "newly_observed_words": [],
+          "pick_calls": 0,
+          "policy_error": null,
+          "positive_place_returns": 0,
+          "reading_counts": {},
+          "release_commands": 0,
+          "service_errors": [],
+          "standard": false,
+          "steps": 450
+        }
+      },
+      "T3": {
+        "after": {
+          "active_calls": [
+            [
+              "open_drawer",
+              4,
+              "environment_ended_before_tool_return"
+            ]
+          ],
+          "confirmed": [],
+          "drawer_close_reached": true,
+          "drawer_pull_segments_reached": 0,
+          "extended": true,
+          "last_call_step": 82,
+          "last_residual": null,
+          "macros": 4,
+          "newly_observed_words": [],
+          "pick_calls": 0,
+          "policy_error": null,
+          "positive_place_returns": 0,
+          "reading_counts": {},
+          "release_commands": 0,
+          "service_errors": [],
+          "standard": true,
+          "steps": 82
+        },
+        "before": {
+          "active_calls": [
+            [
+              "open_drawer",
+              5,
+              "environment_ended_before_tool_return"
+            ]
+          ],
+          "confirmed": [],
+          "drawer_close_reached": true,
+          "drawer_pull_segments_reached": 1,
+          "extended": true,
+          "last_call_step": 88,
+          "last_residual": null,
+          "macros": 5,
+          "newly_observed_words": [],
+          "pick_calls": 0,
+          "policy_error": null,
+          "positive_place_returns": 0,
+          "reading_counts": {},
+          "release_commands": 0,
+          "service_errors": [],
+          "standard": true,
+          "steps": 88
+        }
+      },
+      "T4": {
+        "after": {
+          "active_calls": [
+            [
+              "open_drawer",
+              4,
+              "environment_ended_before_tool_return"
+            ]
+          ],
+          "confirmed": [],
+          "drawer_close_reached": true,
+          "drawer_pull_segments_reached": 0,
+          "extended": true,
+          "last_call_step": 72,
+          "last_residual": null,
+          "macros": 4,
+          "newly_observed_words": [],
+          "pick_calls": 0,
+          "policy_error": null,
+          "positive_place_returns": 0,
+          "reading_counts": {},
+          "release_commands": 0,
+          "service_errors": [],
+          "standard": true,
+          "steps": 72
+        },
+        "before": {
+          "active_calls": [
+            [
+              "open_drawer",
+              5,
+              "environment_ended_before_tool_return"
+            ]
+          ],
+          "confirmed": [],
+          "drawer_close_reached": true,
+          "drawer_pull_segments_reached": 1,
+          "extended": true,
+          "last_call_step": 78,
+          "last_residual": null,
+          "macros": 5,
+          "newly_observed_words": [],
+          "pick_calls": 0,
+          "policy_error": null,
+          "positive_place_returns": 0,
+          "reading_counts": {},
+          "release_commands": 0,
+          "service_errors": [],
+          "standard": true,
+          "steps": 78
+        }
+      }
+    }
+  },
+  "native_gains": [],
+  "native_losses": [],
+  "parent_sha256": "21bd2c94c77dd99b9e4192f4871b7a68324a670ff1cb0587a2f8dc822ed07f20",
+  "prediction": {
+    "diagnosis": "The failing program assumes each open_drawer() call re-attempts the full drawer action. It does not: in T1 and T2 calls 2 and 3 cost one macro each and return immediately in phase 'drawer_reacquire' (steps 102-114 and 92-103) with no new pull, so those retries are pure repetition with no new observation or motion. The only real pull, call 1, used the default two-segment pull: segment 1 ended with a ~17 mm contact gap, then segment 2 ended with reason 'fingers closed during pull' and opening_m 0.0024 m (jaws shut, handle lost), after which the drawer front could no longer be registered. The successful controls T3/T4 used only 5 macros and a single 'drawer_pull' phase before the environment ended, i.e. one pull segment, not two. So the first unsupported assumption is that repeating the same zero-argument call produces a new attempt; the first physical failure is losing the handle on the second pull segment.",
+    "hypothesis": "Requesting a single pull segment (pull_steps=1) keeps the measured handle contact through the pull and matches the receipt pattern of the successful T3/T4 trials, avoiding the second segment where the jaws closed on empty space. If one segment still does not complete the opening, the correct recovery is a newly specified measured bar patch from propose_grasps(handle_id,'handle') (choice 'bar_25'/'bar_75') rather than another no-argument call, so the next receipt contains a full approach/contact/close/pull sequence instead of a one-macro 'drawer_reacquire'. Only if both patch choices fail, and only with enough macros left, use a raw pull_linear from the measured handle pose and outward normal.",
+    "prediction": "In T1/T2 the first open_drawer receipt will show exactly one 'drawer_pull' phase and its drawer reason will not be 'fingers closed during pull'; any retry receipt will show a full multi-phase approach/contact/pull with a specific choice (bar_25 or bar_75), not the 1-macro 'drawer_reacquire' return. The episode will therefore end before the 450-step idle with a native opening instead of status 'unconfirmed'. Falsified if T1/T2 again show a two-segment pull with jaw closing, a repeat of a one-macro reacquire receipt, or the drawer opening measurement after the action still indicating a closed/undisplaced handle."
+  },
+  "promoted": false,
+  "round": 5,
+  "runtime_clean": true,
+  "simulation_count": 7,
+  "task": "goal",
+  "training": {
+    "dev_051": {
+      "after": {
+        "extended": true,
+        "last_call_step": 72,
+        "macros": 4,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 72
+      },
+      "before": {
+        "extended": true,
+        "last_call_step": 78,
+        "macros": 5,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 78
+      }
+    },
+    "dev_054": {
+      "after": {
+        "extended": true,
+        "last_call_step": 82,
+        "macros": 4,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 82
+      },
+      "before": {
+        "extended": true,
+        "last_call_step": 88,
+        "macros": 5,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": true,
+        "steps": 88
+      }
+    },
+    "dev_066": {
+      "after": {
+        "extended": false,
+        "last_call_step": 75,
+        "macros": 4,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      },
+      "before": {
+        "extended": false,
+        "last_call_step": 103,
+        "macros": 7,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      }
+    },
+    "dev_074": {
+      "after": {
+        "extended": false,
+        "last_call_step": 83,
+        "macros": 4,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      },
+      "before": {
+        "extended": false,
+        "last_call_step": 114,
+        "macros": 7,
+        "policy_error": null,
+        "service_errors": [],
+        "standard": false,
+        "steps": 450
+      }
+    }
+  }
+}

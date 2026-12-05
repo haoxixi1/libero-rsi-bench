@@ -1,0 +1,6 @@
+{
+  "active_round": 7,
+  "first_affected_round": 6,
+  "reason": "Earlier round failed verification; leaving current attempt intact",
+  "utc": "2026-12-03T14:49:16.305548+00:00"
+}

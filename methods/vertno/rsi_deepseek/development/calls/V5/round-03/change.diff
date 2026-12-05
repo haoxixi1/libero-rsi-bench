@@ -1,0 +1,18 @@
+--- a/task_goal.py
++++ b/task_goal.py
+@@ -1,2 +1,14 @@
+ def run(api, skills, task_meta):
+-    return skills.open_drawer(approach_m=0.052, trial_m=0.016, travel_m=0.18, pull_steps=5)
++    ok = skills.open_drawer(approach_m=0.045, trial_m=0.016, travel_m=0.14, pull_steps=5)
++    if ok:
++        return True
++    st = skills.last_status()
++    used = None
++    if bool(st):
++        if 'macros_used' in st:
++            used = st['macros_used']
++    if used == 0:
++        ok = skills.open_drawer(approach_m=0.068, trial_m=0.020, travel_m=0.14, pull_steps=4)
++        if ok:
++            return True
++    return False

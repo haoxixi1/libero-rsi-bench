@@ -1,0 +1,70 @@
+The static issue: "Extra data: line 1 column 5293" — meaning the JSON string previously was malformed. I need to return a valid JSON object with four keys, each being a Python source string.
+
+I must fix the syntax/interface error while preserving policy decisions. The error is "Extra data" - likely from the JSON parsing of my previous response. So I just need to produce clean valid JSON.
+
+Let me re-emit the same code but ensure JSON validity. I'll write the code strings carefully, escaping newlines as \n and quotes as \".
+
+Let me build each module.
+
+spatial:
+
+```python
+def _ground(skills, name):
+    oid = skills.locate(name)
+    if oid is not None:
+        return oid
+    cands = skills.detect_3d(name)
+    best = None
+    for c in cands:
+        sc = float(c.get('score', 0.0))
+        if best is None or sc > best[0]:
+            best = (sc, c.get('id'))
+    if best is not None:
+        return best[1]
+    return None
+
+
+def run(api, skills, task_meta):
+    tid = None
+    pid = None
+    r = skills.rank_between('black bowl', 'plate', 'ramekin')
+    if r is not None and r.get('status') == 'accepted':
+        tid = r.get('target_id')
+        pid = r.get('first_id')
+    if tid is None:
+        tid = _ground(skills, 'black bowl')
+    if pid is None:
+        pid = _ground(skills, 'plate')
+    if tid is None or pid is None:
+        return 'grounding-failed'
+    picked = False
+    for attempt in range(2):
+        if skills.pick(tid, 'rim'):
+            picked = True
+            break
+    if not picked:
+        if skills.pick(tid, 'can'):
+            picked = True
+    if not picked:
+        return 'pick-failed'
+    for cl in (0.09, 0.14):
+        if skills.place(tid, pid, clearance_m=cl):
+            return 'ok'
+        st = skills.hand_state()
+        if st is not None and st.get('state') == 'empty':
+            if skills.pick(tid, 'rim'):
+                continue
+            return 're-pick-failed'
+        return 'place-failed-held'
+    return 'place-failed'
+```
+
+Then object, goal, long same as before.
+
+The "Extra data" error probably came from my response having JSON followed by extra content. Now I'll output only the JSON object.
+
+Let me write the final JSON carefully.
+
+For the "long" module, careful with nested quotes.
+
+I'll now produce the JSON.

@@ -1,0 +1,25 @@
+{
+  "early_stop": "six or more standard wins including the isolated prior slip after promotion",
+  "gate": [
+    "dev_052",
+    "dev_069",
+    "dev_061"
+  ],
+  "maximum": 2,
+  "old_panel_excluded": [
+    "dev_052",
+    "dev_069",
+    "dev_061"
+  ],
+  "promotion": "strict aggregate native gain with no individual standard or extended loss",
+  "rounds": [
+    5,
+    6
+  ],
+  "training": [
+    "dev_074",
+    "dev_066",
+    "dev_054",
+    "dev_051"
+  ]
+}

@@ -1,0 +1,29 @@
+--- a/task_spatial.py
++++ b/task_spatial.py
+@@ -6,12 +6,25 @@
+         bowl = r["target_id"]
+         plate = r["first_id"]
+     else:
+-        bowl = skills.locate("black bowl")
+         plate = skills.locate("plate")
++        ramekin = skills.locate("ramekin")
++        if plate is not None and ramekin is not None:
++            bowl = skills.locate("black bowl", between=(plate, ramekin))
++        if bowl is None:
++            bowl = skills.locate("black bowl")
+     if bowl is None or plate is None:
+         return False
+     ok = skills.pick(bowl, "rim", approach_m=0.055, lift_m=0.032, grasp_rank=0)
+     if not ok:
++        ok = skills.recover_grasp(bowl)
++        if ok:
++            fresh = skills.locate("black bowl")
++            if fresh is not None:
++                bowl = fresh
++            ok = skills.pick(bowl, "rim", approach_m=0.045, lift_m=0.050, grasp_rank=1)
++    if not ok:
+         return False
+     ok = skills.place(bowl, plate, clearance_m=0.032, drop_gap_m=0.016)
++    if not ok and skills.holding(bowl):
++        ok = skills.place(bowl, plate, clearance_m=0.050, drop_gap_m=0.020)
+     return ok

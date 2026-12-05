@@ -1,0 +1,3594 @@
+{
+  "dev_001": {
+    "arrived_survey_steps": [],
+    "best_observed": {
+      "black bowl": 1
+    },
+    "calls": [
+      {
+        "arguments": {
+          "first_query": "plate",
+          "second_query": "ramekin",
+          "target_query": "black bowl"
+        },
+        "call_id": 1,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "rank_between",
+        "start_step": 0,
+        "status": "accepted",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "kind": "rim",
+          "track_id": "a2"
+        },
+        "call_id": 2,
+        "command_issued": true,
+        "end_step": 53,
+        "macro_after": 4,
+        "macro_before": 0,
+        "macros_used": 4,
+        "operation": "pick",
+        "start_step": 0,
+        "status": "ok",
+        "step": 53
+      },
+      {
+        "call_id": 3,
+        "macro_after": 8,
+        "macro_before": 4,
+        "operation": "place",
+        "start_step": 53,
+        "status": "environment_ended_before_tool_return",
+        "step": 89
+      }
+    ],
+    "carry_measurements": [
+      {
+        "eef_xyz": [
+          -0.0662396113813533,
+          0.14858857256471217,
+          1.0392497178101407
+        ],
+        "phase": "carry_up",
+        "residual_m": 0.010028111720621456,
+        "status": "arrived",
+        "step": 57
+      },
+      {
+        "eef_xyz": [
+          0.05134962772626264,
+          0.1453136849113688,
+          1.0504177937393122
+        ],
+        "phase": "carry_across",
+        "residual_m": 0.008657902526135245,
+        "status": "arrived",
+        "step": 72
+      }
+    ],
+    "commands": [
+      {
+        "goal_xyz": [
+          -0.06492758925762288,
+          0.14899799671403857,
+          1.009451
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 1,
+        "phase": "pregrasp",
+        "step": 0
+      },
+      {
+        "goal_xyz": [
+          -0.06492758925762288,
+          0.14899799671403857,
+          0.924451
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 2,
+        "phase": "contact",
+        "step": 19
+      },
+      {
+        "goal_xyz": [
+          -0.06492758925762288,
+          0.14899799671403857,
+          0.924451
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 3,
+        "phase": "close_on_target",
+        "step": 31
+      },
+      {
+        "goal_xyz": [
+          -0.06492758925762288,
+          0.14899799671403857,
+          1.0394510000000001
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 4,
+        "phase": "test_lift",
+        "step": 39
+      },
+      {
+        "after_xyz": [
+          -0.06447042,
+          0.19765558,
+          1.01072974
+        ],
+        "before_xyz": [
+          -0.064825275,
+          0.197476725,
+          0.9301776
+        ],
+        "kind": "v8_grip",
+        "result": {
+          "angle_rad": 0.0025663440936579502,
+          "eef_aa": [
+            -3.14034337967662,
+            0.002803996620536472,
+            -0.003522009664876226
+          ],
+          "eef_quat": [
+            0.999998778369934,
+            -0.0008928938195856273,
+            0.001121535111439313,
+            -0.0006230234829503412
+          ],
+          "eef_xyz": [
+            -0.06612279859828402,
+            0.14851931765441476,
+            1.029177651861541
+          ],
+          "issued": true,
+          "macros_remaining": 11,
+          "macros_used": 4,
+          "observed_closed_m": 0.021840881783020162,
+          "observed_lifted_m": 0.004160797388758337,
+          "ok": true,
+          "opening_after_m": 0.004160797388758337,
+          "opening_before_m": 0.021840881783020162,
+          "opening_m": 0.004160797388758337,
+          "reached_lift": true,
+          "reason": "loaded gap",
+          "residual_m": 0.010353711459380546,
+          "step": 53
+        },
+        "source": "opposed_rim",
+        "step": 53
+      },
+      {
+        "anchor_step": 0,
+        "container_id": "a4",
+        "container_xy": [
+          0.06001656999999994,
+          0.19414429499999997
+        ],
+        "kind": "v8_landing",
+        "step": 53
+      },
+      {
+        "goal_xyz": [
+          -0.06612279859828402,
+          0.14851931765441476,
+          1.0492769100000001
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 5,
+        "phase": "carry_up",
+        "step": 53
+      },
+      {
+        "goal_xyz": [
+          0.05993174074237707,
+          0.14538437171403856,
+          1.0492769100000001
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 6,
+        "phase": "carry_across",
+        "step": 57
+      },
+      {
+        "goal_xyz": [
+          0.05993174074237707,
+          0.14538437171403856,
+          0.95927691
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 7,
+        "phase": "place_descend",
+        "step": 72
+      },
+      {
+        "goal_xyz": [
+          0.05993174074237707,
+          0.14538437171403856,
+          0.95927691
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 8,
+        "phase": "release",
+        "step": 88
+      }
+    ],
+    "cost_macros": 8,
+    "extended": true,
+    "handle_travel": [],
+    "max_handle_mm": null,
+    "object_test_lifts": {},
+    "obstacle": [],
+    "place_hand_xy_mm": [
+      132.1
+    ],
+    "policy_error": null,
+    "prefix": {
+      "black bowl": 1
+    },
+    "provider_errors": [],
+    "standard": true,
+    "steps": 89,
+    "wall_seconds": 10.7964
+  },
+  "dev_011": {
+    "arrived_survey_steps": [],
+    "best_observed": {
+      "black bowl": 1
+    },
+    "calls": [
+      {
+        "arguments": {
+          "first_query": "plate",
+          "second_query": "ramekin",
+          "target_query": "black bowl"
+        },
+        "call_id": 1,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "rank_between",
+        "start_step": 0,
+        "status": "accepted",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "kind": "rim",
+          "track_id": "a1"
+        },
+        "call_id": 2,
+        "command_issued": true,
+        "end_step": 53,
+        "macro_after": 4,
+        "macro_before": 0,
+        "macros_used": 4,
+        "operation": "pick",
+        "start_step": 0,
+        "status": "ok",
+        "step": 53
+      },
+      {
+        "call_id": 3,
+        "macro_after": 8,
+        "macro_before": 4,
+        "operation": "place",
+        "start_step": 53,
+        "status": "environment_ended_before_tool_return",
+        "step": 90
+      }
+    ],
+    "carry_measurements": [
+      {
+        "eef_xyz": [
+          -0.05978643841681823,
+          0.16148125428759763,
+          1.0388152469346381
+        ],
+        "phase": "carry_up",
+        "residual_m": 0.010455973076567026,
+        "status": "arrived",
+        "step": 57
+      },
+      {
+        "eef_xyz": [
+          0.05582923781772297,
+          0.1580457687793593,
+          1.0502459097463388
+        ],
+        "phase": "carry_across",
+        "residual_m": 0.008523725364917748,
+        "status": "arrived",
+        "step": 72
+      }
+    ],
+    "commands": [
+      {
+        "goal_xyz": [
+          -0.058486225735899795,
+          0.1619019744599847,
+          1.008695
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 1,
+        "phase": "pregrasp",
+        "step": 0
+      },
+      {
+        "goal_xyz": [
+          -0.058486225735899795,
+          0.1619019744599847,
+          0.9236949999999999
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 2,
+        "phase": "contact",
+        "step": 19
+      },
+      {
+        "goal_xyz": [
+          -0.058486225735899795,
+          0.1619019744599847,
+          0.9236949999999999
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 3,
+        "phase": "close_on_target",
+        "step": 31
+      },
+      {
+        "goal_xyz": [
+          -0.058486225735899795,
+          0.1619019744599847,
+          1.038695
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 4,
+        "phase": "test_lift",
+        "step": 39
+      },
+      {
+        "after_xyz": [
+          -0.057985840000000004,
+          0.21102158,
+          1.00911118
+        ],
+        "before_xyz": [
+          -0.058487135,
+          0.21086682999999998,
+          0.929974125
+        ],
+        "kind": "v8_grip",
+        "result": {
+          "angle_rad": 0.002831385362972156,
+          "eef_aa": [
+            -3.140225129998659,
+            -0.002795883092812799,
+            -0.003894448608680301
+          ],
+          "eef_quat": [
+            0.9999986021048771,
+            0.0008903435482228159,
+            0.0012401796060562218,
+            -0.0006819319631683313
+          ],
+          "eef_xyz": [
+            -0.05963267663338636,
+            0.16141668906683188,
+            1.02843447548734
+          ],
+          "issued": true,
+          "macros_remaining": 11,
+          "macros_used": 4,
+          "observed_closed_m": 0.021840869907666146,
+          "observed_lifted_m": 0.004163430821588579,
+          "ok": true,
+          "opening_after_m": 0.004163430821588579,
+          "opening_before_m": 0.021840869907666146,
+          "opening_m": 0.004163430821588579,
+          "reached_lift": true,
+          "reason": "loaded gap",
+          "residual_m": 0.010335773548605352,
+          "step": 53
+        },
+        "source": "opposed_rim",
+        "step": 53
+      },
+      {
+        "anchor_step": 0,
+        "container_id": "a4",
+        "container_xy": [
+          0.06420475,
+          0.20704382
+        ],
+        "kind": "v8_landing",
+        "step": 53
+      },
+      {
+        "goal_xyz": [
+          -0.05963267663338636,
+          0.16141668906683188,
+          1.04926989
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 5,
+        "phase": "carry_up",
+        "step": 53
+      },
+      {
+        "goal_xyz": [
+          0.06429492426410022,
+          0.15822861445998468,
+          1.04926989
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 6,
+        "phase": "carry_across",
+        "step": 57
+      },
+      {
+        "goal_xyz": [
+          0.06429492426410022,
+          0.15822861445998468,
+          0.95926989
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 7,
+        "phase": "place_descend",
+        "step": 72
+      },
+      {
+        "goal_xyz": [
+          0.06429492426410022,
+          0.15822861445998468,
+          0.95926989
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 8,
+        "phase": "release",
+        "step": 89
+      }
+    ],
+    "cost_macros": 8,
+    "extended": true,
+    "handle_travel": [],
+    "max_handle_mm": null,
+    "object_test_lifts": {},
+    "obstacle": [],
+    "place_hand_xy_mm": [
+      130.3
+    ],
+    "policy_error": null,
+    "prefix": {
+      "black bowl": 1
+    },
+    "provider_errors": [],
+    "standard": true,
+    "steps": 90,
+    "wall_seconds": 9.3977
+  },
+  "dev_014": {
+    "arrived_survey_steps": [],
+    "best_observed": {
+      "black bowl": 1
+    },
+    "calls": [
+      {
+        "arguments": {
+          "first_query": "plate",
+          "second_query": "ramekin",
+          "target_query": "black bowl"
+        },
+        "call_id": 1,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "rank_between",
+        "start_step": 0,
+        "status": "accepted",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "kind": "rim",
+          "track_id": "a1"
+        },
+        "call_id": 2,
+        "command_issued": true,
+        "end_step": 53,
+        "macro_after": 4,
+        "macro_before": 0,
+        "macros_used": 4,
+        "operation": "pick",
+        "start_step": 0,
+        "status": "ok",
+        "step": 53
+      },
+      {
+        "call_id": 3,
+        "macro_after": 7,
+        "macro_before": 4,
+        "operation": "place",
+        "start_step": 53,
+        "status": "environment_ended_before_tool_return",
+        "step": 90
+      }
+    ],
+    "carry_measurements": [
+      {
+        "eef_xyz": [
+          -0.08307192851061793,
+          0.1494028103383793,
+          1.0392087986534453
+        ],
+        "phase": "carry_up",
+        "residual_m": 0.00996429557470127,
+        "status": "arrived",
+        "step": 57
+      },
+      {
+        "eef_xyz": [
+          0.06274453540901878,
+          0.15364590001089795,
+          1.0512770332061436
+        ],
+        "phase": "carry_across",
+        "residual_m": 0.009325195366529988,
+        "status": "arrived",
+        "step": 74
+      }
+    ],
+    "commands": [
+      {
+        "goal_xyz": [
+          -0.0817935134656246,
+          0.14991718442855656,
+          1.0093655
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 1,
+        "phase": "pregrasp",
+        "step": 0
+      },
+      {
+        "goal_xyz": [
+          -0.0817935134656246,
+          0.14991718442855656,
+          0.9243655
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 2,
+        "phase": "contact",
+        "step": 19
+      },
+      {
+        "goal_xyz": [
+          -0.0817935134656246,
+          0.14991718442855656,
+          0.9243655
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 3,
+        "phase": "close_on_target",
+        "step": 31
+      },
+      {
+        "goal_xyz": [
+          -0.0817935134656246,
+          0.14991718442855656,
+          1.0393655
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 4,
+        "phase": "test_lift",
+        "step": 39
+      },
+      {
+        "after_xyz": [
+          -0.083062795,
+          0.19892292,
+          1.0030867
+        ],
+        "before_xyz": [
+          -0.08156225,
+          0.19889247,
+          0.9300668599999999
+        ],
+        "kind": "v8_grip",
+        "result": {
+          "angle_rad": 0.0022587844425628685,
+          "eef_aa": [
+            -3.140244325361806,
+            0.0015791418264938062,
+            -0.0028445490972578377
+          ],
+          "eef_quat": [
+            0.9999992366092149,
+            -0.0005028718970169767,
+            0.0009058361805741124,
+            -0.0006733213623166492
+          ],
+          "eef_xyz": [
+            -0.08302104237431716,
+            0.14932242052665876,
+            1.0290915748742984
+          ],
+          "issued": true,
+          "macros_remaining": 11,
+          "macros_used": 4,
+          "observed_closed_m": 0.021840882007027145,
+          "observed_lifted_m": 0.003504940001834304,
+          "ok": true,
+          "opening_after_m": 0.003504940001834304,
+          "opening_before_m": 0.021840882007027145,
+          "opening_m": 0.003504940001834304,
+          "reached_lift": true,
+          "reason": "loaded gap",
+          "residual_m": 0.010364077807947932,
+          "step": 53
+        },
+        "source": "opposed_rim",
+        "step": 53
+      },
+      {
+        "anchor_step": 0,
+        "container_id": "a4",
+        "container_xy": [
+          0.07188243999999999,
+          0.20299364000000003
+        ],
+        "kind": "v8_landing",
+        "step": 53
+      },
+      {
+        "goal_xyz": [
+          -0.08302104237431716,
+          0.14932242052665876,
+          1.04917264
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 5,
+        "phase": "carry_up",
+        "step": 53
+      },
+      {
+        "goal_xyz": [
+          0.07182890653437539,
+          0.1537166044285566,
+          1.04917264
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 6,
+        "phase": "carry_across",
+        "step": 57
+      },
+      {
+        "goal_xyz": [
+          0.07182890653437539,
+          0.1537166044285566,
+          0.95917264
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 7,
+        "phase": "place_descend",
+        "step": 74
+      }
+    ],
+    "cost_macros": 7,
+    "extended": true,
+    "handle_travel": [],
+    "max_handle_mm": null,
+    "object_test_lifts": {},
+    "obstacle": [],
+    "place_hand_xy_mm": [
+      164.5
+    ],
+    "policy_error": null,
+    "prefix": {
+      "black bowl": 1
+    },
+    "provider_errors": [],
+    "standard": true,
+    "steps": 90,
+    "wall_seconds": 9.2648
+  },
+  "dev_028": {
+    "arrived_survey_steps": [],
+    "best_observed": {
+      "alphabet soup": 0
+    },
+    "calls": [
+      {
+        "arguments": {
+          "query": "basket"
+        },
+        "call_id": 1,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "locate",
+        "start_step": 0,
+        "status": "ok",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "query": "alphabet soup"
+        },
+        "call_id": 2,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "locate",
+        "reason": "no unique grounded selection",
+        "start_step": 0,
+        "status": "observation_gap",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "query": "alphabet soup"
+        },
+        "call_id": 3,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "detect_3d",
+        "start_step": 0,
+        "status": "ok",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "kind": "can",
+          "track_id": "a1"
+        },
+        "call_id": 4,
+        "command_issued": true,
+        "end_step": 70,
+        "macro_after": 4,
+        "macro_before": 0,
+        "macros_used": 4,
+        "operation": "pick",
+        "start_step": 0,
+        "status": "ok",
+        "step": 70
+      },
+      {
+        "arguments": {
+          "clearance_m": 0.09,
+          "container_id": "a3",
+          "track_id": "a1"
+        },
+        "call_id": 5,
+        "command_issued": true,
+        "end_step": 145,
+        "macro_after": 9,
+        "macro_before": 4,
+        "macros_used": 5,
+        "operation": "place",
+        "start_step": 70,
+        "status": "ok",
+        "step": 145
+      }
+    ],
+    "carry_measurements": [
+      {
+        "eef_xyz": [
+          0.14828860185707973,
+          0.0273409992502269,
+          0.26195588057944846
+        ],
+        "phase": "carry_up",
+        "residual_m": 0.010595309817505536,
+        "status": "arrived",
+        "step": 86
+      },
+      {
+        "eef_xyz": [
+          0.010507877260041359,
+          0.24218632460391154,
+          0.26459692424286724
+        ],
+        "phase": "carry_across",
+        "residual_m": 0.011897515708095432,
+        "status": "arrived",
+        "step": 113
+      }
+    ],
+    "commands": [
+      {
+        "goal_xyz": [
+          0.15131183487948505,
+          0.026809456129936043,
+          0.13079114333908923
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 1,
+        "phase": "pregrasp",
+        "step": 0
+      },
+      {
+        "goal_xyz": [
+          0.15131183487948505,
+          0.026809456129936043,
+          0.045791143339089214
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 2,
+        "phase": "contact",
+        "step": 29
+      },
+      {
+        "goal_xyz": [
+          0.15131183487948505,
+          0.026809456129936043,
+          0.045791143339089214
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 3,
+        "phase": "close_on_target",
+        "step": 49
+      },
+      {
+        "goal_xyz": [
+          0.15131183487948505,
+          0.026809456129936043,
+          0.16079114333908923
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 4,
+        "phase": "test_lift",
+        "step": 57
+      },
+      {
+        "after_xyz": null,
+        "before_xyz": [
+          0.15149600000000002,
+          0.026261674999999995,
+          0.042993300000000005
+        ],
+        "kind": "v8_grip",
+        "result": {
+          "angle_rad": 0.0019472095367240334,
+          "eef_aa": [
+            3.140909291097677,
+            0.0017589243298298742,
+            0.002679518898851507
+          ],
+          "eef_quat": [
+            0.9999994212114725,
+            0.0005600044919380487,
+            0.0008531024297872285,
+            0.0003408635117949628
+          ],
+          "eef_xyz": [
+            0.15165031562592055,
+            0.02722413883536487,
+            0.1498389454284096
+          ],
+          "issued": true,
+          "macros_remaining": 11,
+          "macros_used": 4,
+          "observed_closed_m": 0.062152784477751584,
+          "observed_lifted_m": 0.062151678037232636,
+          "ok": true,
+          "opening_after_m": 0.062151678037232636,
+          "opening_before_m": 0.062152784477751584,
+          "opening_m": 0.062151678037232636,
+          "reached_lift": true,
+          "reason": "loaded gap",
+          "residual_m": 0.010965271088148472,
+          "step": 70
+        },
+        "source": "upright_body",
+        "step": 70
+      },
+      {
+        "anchor_step": 0,
+        "container_id": "a3",
+        "container_xy": [
+          0.01749016,
+          0.24834649999999997
+        ],
+        "kind": "v8_landing",
+        "step": 70
+      },
+      {
+        "goal_xyz": [
+          0.15165031562592055,
+          0.02722413883536487,
+          0.27200305999999996
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 5,
+        "phase": "carry_up",
+        "step": 70
+      },
+      {
+        "goal_xyz": [
+          0.01749016,
+          0.24834649999999997,
+          0.27200305999999996
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 6,
+        "phase": "carry_across",
+        "step": 86
+      },
+      {
+        "goal_xyz": [
+          0.01749016,
+          0.24834649999999997,
+          0.18200306
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 7,
+        "phase": "place_descend",
+        "step": 113
+      },
+      {
+        "goal_xyz": [
+          0.01749016,
+          0.24834649999999997,
+          0.18200306
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 8,
+        "phase": "release",
+        "step": 125
+      },
+      {
+        "goal_xyz": [
+          0.01749016,
+          0.24834649999999997,
+          0.27200305999999996
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 9,
+        "phase": "withdraw",
+        "step": 133
+      }
+    ],
+    "cost_macros": 9,
+    "extended": false,
+    "handle_travel": [],
+    "max_handle_mm": null,
+    "object_test_lifts": {},
+    "obstacle": [],
+    "place_hand_xy_mm": [
+      258.8
+    ],
+    "policy_error": null,
+    "prefix": {
+      "alphabet soup": 0
+    },
+    "provider_errors": [],
+    "standard": false,
+    "steps": 450,
+    "wall_seconds": 28.5076
+  },
+  "dev_029": {
+    "arrived_survey_steps": [],
+    "best_observed": {
+      "alphabet soup": 0
+    },
+    "calls": [
+      {
+        "arguments": {
+          "query": "basket"
+        },
+        "call_id": 1,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "locate",
+        "start_step": 0,
+        "status": "ok",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "query": "alphabet soup"
+        },
+        "call_id": 2,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "locate",
+        "reason": "no unique grounded selection",
+        "start_step": 0,
+        "status": "observation_gap",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "query": "alphabet soup"
+        },
+        "call_id": 3,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "detect_3d",
+        "start_step": 0,
+        "status": "ok",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "kind": "can",
+          "track_id": "a1"
+        },
+        "call_id": 4,
+        "command_issued": true,
+        "end_step": 69,
+        "macro_after": 4,
+        "macro_before": 0,
+        "macros_used": 4,
+        "operation": "pick",
+        "start_step": 0,
+        "status": "ok",
+        "step": 69
+      },
+      {
+        "arguments": {
+          "clearance_m": 0.09,
+          "container_id": "a2",
+          "track_id": "a1"
+        },
+        "call_id": 5,
+        "command_issued": true,
+        "end_step": 145,
+        "macro_after": 9,
+        "macro_before": 4,
+        "macros_used": 5,
+        "operation": "place",
+        "start_step": 69,
+        "status": "ok",
+        "step": 145
+      }
+    ],
+    "carry_measurements": [
+      {
+        "eef_xyz": [
+          0.14839867588150982,
+          0.027340324339690206,
+          0.2621854877312073
+        ],
+        "phase": "carry_up",
+        "residual_m": 0.010639232565942692,
+        "status": "arrived",
+        "step": 85
+      },
+      {
+        "eef_xyz": [
+          -0.0085566932936385,
+          0.23968303211720668,
+          0.26505673510222416
+        ],
+        "phase": "carry_across",
+        "residual_m": 0.011270781172264488,
+        "status": "arrived",
+        "step": 113
+      }
+    ],
+    "commands": [
+      {
+        "goal_xyz": [
+          0.1514720273293595,
+          0.026814326978950673,
+          0.13079993783908922
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 1,
+        "phase": "pregrasp",
+        "step": 0
+      },
+      {
+        "goal_xyz": [
+          0.1514720273293595,
+          0.026814326978950673,
+          0.04579993783908921
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 2,
+        "phase": "contact",
+        "step": 28
+      },
+      {
+        "goal_xyz": [
+          0.1514720273293595,
+          0.026814326978950673,
+          0.04579993783908921
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 3,
+        "phase": "close_on_target",
+        "step": 48
+      },
+      {
+        "goal_xyz": [
+          0.1514720273293595,
+          0.026814326978950673,
+          0.16079993783908922
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 4,
+        "phase": "test_lift",
+        "step": 56
+      },
+      {
+        "after_xyz": null,
+        "before_xyz": [
+          0.1514969,
+          0.026259679999999997,
+          0.04300307999999999
+        ],
+        "kind": "v8_grip",
+        "result": {
+          "angle_rad": 0.002042817578247809,
+          "eef_aa": [
+            3.1409121219258296,
+            -0.00102753147894552,
+            0.0028497931543542392
+          ],
+          "eef_quat": [
+            0.9999994772372846,
+            -0.0003271441230773276,
+            0.0009073134025925247,
+            0.0003395353736440751
+          ],
+          "eef_xyz": [
+            0.1517748400987439,
+            0.027221656977651755,
+            0.14983697328963852
+          ],
+          "issued": true,
+          "macros_remaining": 11,
+          "macros_used": 4,
+          "observed_closed_m": 0.06219438197898996,
+          "observed_lifted_m": 0.06218927717983032,
+          "ok": true,
+          "opening_after_m": 0.06218927717983032,
+          "opening_before_m": 0.06219438197898996,
+          "opening_m": 0.06218927717983032,
+          "reached_lift": true,
+          "reason": "loaded gap",
+          "residual_m": 0.010974707513809051,
+          "step": 69
+        },
+        "source": "upright_body",
+        "step": 69
+      },
+      {
+        "anchor_step": 0,
+        "container_id": "a2",
+        "container_xy": [
+          -0.002052039999999998,
+          0.24539523000000002
+        ],
+        "kind": "v8_landing",
+        "step": 69
+      },
+      {
+        "goal_xyz": [
+          0.1517748400987439,
+          0.027221656977651755,
+          0.27227413
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 5,
+        "phase": "carry_up",
+        "step": 69
+      },
+      {
+        "goal_xyz": [
+          -0.002052039999999998,
+          0.24539523000000002,
+          0.27227413
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 6,
+        "phase": "carry_across",
+        "step": 85
+      },
+      {
+        "goal_xyz": [
+          -0.002052039999999998,
+          0.24539523000000002,
+          0.18227413
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 7,
+        "phase": "place_descend",
+        "step": 113
+      },
+      {
+        "goal_xyz": [
+          -0.002052039999999998,
+          0.24539523000000002,
+          0.18227413
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 8,
+        "phase": "release",
+        "step": 125
+      },
+      {
+        "goal_xyz": [
+          -0.002052039999999998,
+          0.24539523000000002,
+          0.27227413
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 9,
+        "phase": "withdraw",
+        "step": 133
+      }
+    ],
+    "cost_macros": 9,
+    "extended": false,
+    "handle_travel": [],
+    "max_handle_mm": null,
+    "object_test_lifts": {},
+    "obstacle": [],
+    "place_hand_xy_mm": [
+      267.2
+    ],
+    "policy_error": null,
+    "prefix": {
+      "alphabet soup": 0
+    },
+    "provider_errors": [],
+    "standard": false,
+    "steps": 450,
+    "wall_seconds": 27.8953
+  },
+  "dev_039": {
+    "arrived_survey_steps": [],
+    "best_observed": {
+      "alphabet soup": 0
+    },
+    "calls": [
+      {
+        "arguments": {
+          "query": "basket"
+        },
+        "call_id": 1,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "locate",
+        "start_step": 0,
+        "status": "ok",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "query": "alphabet soup"
+        },
+        "call_id": 2,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "locate",
+        "reason": "no unique grounded selection",
+        "start_step": 0,
+        "status": "observation_gap",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "query": "alphabet soup"
+        },
+        "call_id": 3,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "detect_3d",
+        "start_step": 0,
+        "status": "ok",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "kind": "can",
+          "track_id": "a1"
+        },
+        "call_id": 4,
+        "command_issued": true,
+        "end_step": 70,
+        "macro_after": 4,
+        "macro_before": 0,
+        "macros_used": 4,
+        "operation": "pick",
+        "start_step": 0,
+        "status": "ok",
+        "step": 70
+      },
+      {
+        "arguments": {
+          "clearance_m": 0.09,
+          "container_id": "a3",
+          "track_id": "a1"
+        },
+        "call_id": 5,
+        "command_issued": true,
+        "end_step": 146,
+        "macro_after": 9,
+        "macro_before": 4,
+        "macros_used": 5,
+        "operation": "place",
+        "start_step": 70,
+        "status": "ok",
+        "step": 146
+      }
+    ],
+    "carry_measurements": [
+      {
+        "eef_xyz": [
+          0.14830200959660572,
+          0.0273377911157932,
+          0.2621876261962239
+        ],
+        "phase": "carry_up",
+        "residual_m": 0.010623871086392905,
+        "status": "arrived",
+        "step": 86
+      },
+      {
+        "eef_xyz": [
+          -0.0020535178464003113,
+          0.24217378296237158,
+          0.26539447759464396
+        ],
+        "phase": "carry_across",
+        "residual_m": 0.01085324330424764,
+        "status": "arrived",
+        "step": 114
+      }
+    ],
+    "commands": [
+      {
+        "goal_xyz": [
+          0.15131183487948505,
+          0.026809456129936043,
+          0.13079114333908923
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 1,
+        "phase": "pregrasp",
+        "step": 0
+      },
+      {
+        "goal_xyz": [
+          0.15131183487948505,
+          0.026809456129936043,
+          0.045791143339089214
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 2,
+        "phase": "contact",
+        "step": 29
+      },
+      {
+        "goal_xyz": [
+          0.15131183487948505,
+          0.026809456129936043,
+          0.045791143339089214
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 3,
+        "phase": "close_on_target",
+        "step": 49
+      },
+      {
+        "goal_xyz": [
+          0.15131183487948505,
+          0.026809456129936043,
+          0.16079114333908923
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 4,
+        "phase": "test_lift",
+        "step": 57
+      },
+      {
+        "after_xyz": null,
+        "before_xyz": [
+          0.15149600000000002,
+          0.026261674999999995,
+          0.042993300000000005
+        ],
+        "kind": "v8_grip",
+        "result": {
+          "angle_rad": 0.0018848466682128329,
+          "eef_aa": [
+            3.140908809024386,
+            -0.0014981137954007987,
+            0.0025672520401058066
+          ],
+          "eef_quat": [
+            0.9999994939973715,
+            -0.00047696801417695955,
+            0.0008173592094407075,
+            0.0003412190460189802
+          ],
+          "eef_xyz": [
+            0.1516666241279365,
+            0.027220724821297365,
+            0.14984406353934548
+          ],
+          "issued": true,
+          "macros_remaining": 11,
+          "macros_used": 4,
+          "observed_closed_m": 0.062194310532378755,
+          "observed_lifted_m": 0.062189358986757676,
+          "ok": true,
+          "opening_after_m": 0.062189358986757676,
+          "opening_before_m": 0.062194310532378755,
+          "opening_m": 0.062189358986757676,
+          "reached_lift": true,
+          "reason": "loaded gap",
+          "residual_m": 0.010960546222213027,
+          "step": 70
+        },
+        "source": "upright_body",
+        "step": 70
+      },
+      {
+        "anchor_step": 0,
+        "container_id": "a3",
+        "container_xy": [
+          0.004230560000000008,
+          0.24775174
+        ],
+        "kind": "v8_landing",
+        "step": 70
+      },
+      {
+        "goal_xyz": [
+          0.1516666241279365,
+          0.027220724821297365,
+          0.27226395000000003
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 5,
+        "phase": "carry_up",
+        "step": 70
+      },
+      {
+        "goal_xyz": [
+          0.004230560000000008,
+          0.24775174,
+          0.27226395000000003
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 6,
+        "phase": "carry_across",
+        "step": 86
+      },
+      {
+        "goal_xyz": [
+          0.004230560000000008,
+          0.24775174,
+          0.18226395
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 7,
+        "phase": "place_descend",
+        "step": 114
+      },
+      {
+        "goal_xyz": [
+          0.004230560000000008,
+          0.24775174,
+          0.18226395
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 8,
+        "phase": "release",
+        "step": 126
+      },
+      {
+        "goal_xyz": [
+          0.004230560000000008,
+          0.24775174,
+          0.27226395000000003
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 9,
+        "phase": "withdraw",
+        "step": 134
+      }
+    ],
+    "cost_macros": 9,
+    "extended": false,
+    "handle_travel": [],
+    "max_handle_mm": null,
+    "object_test_lifts": {},
+    "obstacle": [],
+    "place_hand_xy_mm": [
+      265.5
+    ],
+    "policy_error": null,
+    "prefix": {
+      "alphabet soup": 0
+    },
+    "provider_errors": [],
+    "standard": false,
+    "steps": 450,
+    "wall_seconds": 27.4848
+  },
+  "dev_051": {
+    "arrived_survey_steps": [],
+    "best_observed": {
+      "middle drawer handle": 1
+    },
+    "calls": [
+      {
+        "call_id": 1,
+        "macro_after": 5,
+        "macro_before": 0,
+        "operation": "open_drawer",
+        "start_step": 0,
+        "status": "environment_ended_before_tool_return",
+        "step": 88
+      }
+    ],
+    "carry_measurements": [],
+    "commands": [
+      {
+        "goal_xyz": [
+          0.04394677387952708,
+          -0.0597024614083992,
+          1.0233628601786156
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 1,
+        "phase": "drawer_approach",
+        "step": 0
+      },
+      {
+        "goal_xyz": [
+          0.041685456779183505,
+          -0.1346683632903328,
+          1.0233628601786156
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 2,
+        "phase": "drawer_contact",
+        "step": 33
+      },
+      {
+        "goal_xyz": [
+          0.041685456779183505,
+          -0.1346683632903328,
+          1.0233628601786156
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 3,
+        "phase": "drawer_close",
+        "step": 51
+      },
+      {
+        "goal_xyz": [
+          0.043896522388408334,
+          -0.061368370339108844,
+          1.0233628601786156
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 4,
+        "phase": "drawer_pull",
+        "step": 59
+      },
+      {
+        "goal_xyz": [
+          0.04610758799763316,
+          0.011931622612115111,
+          1.0233628601786156
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 5,
+        "phase": "drawer_pull",
+        "step": 73
+      }
+    ],
+    "cost_macros": 5,
+    "extended": true,
+    "handle_travel": [],
+    "max_handle_mm": null,
+    "object_test_lifts": {},
+    "obstacle": [],
+    "place_hand_xy_mm": [],
+    "policy_error": null,
+    "prefix": {
+      "middle drawer handle": 1
+    },
+    "provider_errors": [],
+    "standard": true,
+    "steps": 88,
+    "wall_seconds": 8.1308
+  },
+  "dev_058": {
+    "arrived_survey_steps": [],
+    "best_observed": {
+      "middle drawer handle": 0
+    },
+    "calls": [
+      {
+        "arguments": {
+          "pull_steps": 3,
+          "travel_m": 0.22
+        },
+        "call_id": 1,
+        "command_issued": true,
+        "end_step": 112,
+        "macro_after": 3,
+        "macro_before": 0,
+        "macros_used": 3,
+        "operation": "open_drawer",
+        "reason": "course servo endpoint measured",
+        "start_step": 0,
+        "status": "residual",
+        "step": 112
+      },
+      {
+        "arguments": {
+          "pull_steps": 3,
+          "travel_m": 0.3
+        },
+        "call_id": 2,
+        "command_issued": false,
+        "end_step": 112,
+        "macro_after": 3,
+        "macro_before": 3,
+        "macros_used": 0,
+        "operation": "open_drawer",
+        "reason": "The skill returned without confirming its requested outcome",
+        "start_step": 112,
+        "status": "unconfirmed",
+        "step": 112
+      },
+      {
+        "arguments": {
+          "pull_steps": 2,
+          "travel_m": 0.26
+        },
+        "call_id": 3,
+        "command_issued": false,
+        "end_step": 112,
+        "macro_after": 3,
+        "macro_before": 3,
+        "macros_used": 0,
+        "operation": "open_drawer",
+        "reason": "The skill returned without confirming its requested outcome",
+        "start_step": 112,
+        "status": "unconfirmed",
+        "step": 112
+      }
+    ],
+    "carry_measurements": [],
+    "commands": [
+      {
+        "goal_xyz": [
+          0.05507854067377402,
+          -0.05805550877054387,
+          1.0234469986525287
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 1,
+        "phase": "drawer_approach",
+        "step": 0
+      },
+      {
+        "goal_xyz": [
+          0.05479540971392736,
+          -0.13305497434770366,
+          1.0234469986525287
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 2,
+        "phase": "drawer_contact",
+        "step": 32
+      },
+      {
+        "goal_xyz": [
+          0.05479540971392736,
+          -0.13305497434770366,
+          1.0234469986525287
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 3,
+        "phase": "drawer_contact_continue",
+        "step": 72
+      }
+    ],
+    "cost_macros": 3,
+    "extended": false,
+    "handle_travel": [],
+    "max_handle_mm": null,
+    "object_test_lifts": {},
+    "obstacle": [],
+    "place_hand_xy_mm": [],
+    "policy_error": null,
+    "prefix": {
+      "middle drawer handle": 0
+    },
+    "provider_errors": [],
+    "standard": false,
+    "steps": 450,
+    "wall_seconds": 14.6586
+  },
+  "dev_064": {
+    "arrived_survey_steps": [],
+    "best_observed": {
+      "middle drawer handle": 0
+    },
+    "calls": [
+      {
+        "arguments": {
+          "pull_steps": 3,
+          "travel_m": 0.22
+        },
+        "call_id": 1,
+        "command_issued": true,
+        "end_step": 114,
+        "macro_after": 3,
+        "macro_before": 0,
+        "macros_used": 3,
+        "operation": "open_drawer",
+        "reason": "course servo endpoint measured",
+        "start_step": 0,
+        "status": "residual",
+        "step": 114
+      },
+      {
+        "arguments": {
+          "pull_steps": 3,
+          "travel_m": 0.3
+        },
+        "call_id": 2,
+        "command_issued": true,
+        "end_step": 194,
+        "macro_after": 5,
+        "macro_before": 3,
+        "macros_used": 2,
+        "operation": "open_drawer",
+        "reason": "course servo endpoint measured",
+        "start_step": 114,
+        "status": "residual",
+        "step": 194
+      },
+      {
+        "arguments": {
+          "pull_steps": 2,
+          "travel_m": 0.26
+        },
+        "call_id": 3,
+        "command_issued": false,
+        "end_step": 194,
+        "macro_after": 5,
+        "macro_before": 5,
+        "macros_used": 0,
+        "operation": "open_drawer",
+        "reason": "The skill returned without confirming its requested outcome",
+        "start_step": 194,
+        "status": "unconfirmed",
+        "step": 194
+      }
+    ],
+    "carry_measurements": [],
+    "commands": [
+      {
+        "goal_xyz": [
+          0.060335271258545306,
+          -0.06530021066997506,
+          1.0233713036334426
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 1,
+        "phase": "drawer_approach",
+        "step": 0
+      },
+      {
+        "goal_xyz": [
+          0.057756730020577546,
+          -0.14025587173092563,
+          1.0233713036334426
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 2,
+        "phase": "drawer_contact",
+        "step": 34
+      },
+      {
+        "goal_xyz": [
+          0.057756730020577546,
+          -0.14025587173092563,
+          1.0233713036334426
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 3,
+        "phase": "drawer_contact_continue",
+        "step": 74
+      },
+      {
+        "goal_xyz": [
+          0.08100265106140284,
+          -0.06899549071891573,
+          1.0235039885888084
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 4,
+        "phase": "drawer_approach",
+        "step": 114
+      },
+      {
+        "goal_xyz": [
+          0.08100265106140284,
+          -0.06899549071891573,
+          1.0235039885888084
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 5,
+        "phase": "drawer_approach_continue",
+        "step": 154
+      }
+    ],
+    "cost_macros": 5,
+    "extended": false,
+    "handle_travel": [],
+    "max_handle_mm": null,
+    "object_test_lifts": {},
+    "obstacle": [],
+    "place_hand_xy_mm": [],
+    "policy_error": null,
+    "prefix": {
+      "middle drawer handle": 0
+    },
+    "provider_errors": [],
+    "standard": false,
+    "steps": 450,
+    "wall_seconds": 14.843
+  },
+  "dev_076": {
+    "arrived_survey_steps": [],
+    "best_observed": {
+      "alphabet soup": 0,
+      "tomato sauce": 0
+    },
+    "calls": [
+      {
+        "arguments": {
+          "query": "basket"
+        },
+        "call_id": 1,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "locate",
+        "start_step": 0,
+        "status": "ok",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "query": "alphabet soup"
+        },
+        "call_id": 2,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "locate",
+        "reason": "no unique grounded selection",
+        "start_step": 0,
+        "status": "observation_gap",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "query": "alphabet soup"
+        },
+        "call_id": 3,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "detect_3d",
+        "start_step": 0,
+        "status": "ok",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "kind": "can",
+          "track_id": "a1"
+        },
+        "call_id": 4,
+        "command_issued": true,
+        "end_step": 46,
+        "macro_after": 4,
+        "macro_before": 0,
+        "macros_used": 4,
+        "operation": "pick",
+        "start_step": 0,
+        "status": "ok",
+        "step": 46
+      },
+      {
+        "arguments": {
+          "avoid": [],
+          "clearance_m": 0.09,
+          "container_id": "a2",
+          "reserve_slot": true,
+          "track_id": "a1"
+        },
+        "call_id": 5,
+        "command_issued": true,
+        "end_step": 112,
+        "macro_after": 9,
+        "macro_before": 4,
+        "macros_used": 5,
+        "operation": "place",
+        "start_step": 46,
+        "status": "ok",
+        "step": 112
+      },
+      {
+        "arguments": {
+          "query": "tomato sauce"
+        },
+        "call_id": 6,
+        "command_issued": false,
+        "end_step": 112,
+        "macro_after": 9,
+        "macro_before": 9,
+        "macros_used": 0,
+        "operation": "locate",
+        "reason": "no unique grounded selection",
+        "start_step": 112,
+        "status": "observation_gap",
+        "step": 112
+      },
+      {
+        "arguments": {
+          "query": "tomato sauce"
+        },
+        "call_id": 7,
+        "command_issued": false,
+        "end_step": 112,
+        "macro_after": 9,
+        "macro_before": 9,
+        "macros_used": 0,
+        "operation": "detect_3d",
+        "start_step": 112,
+        "status": "ok",
+        "step": 112
+      },
+      {
+        "arguments": {
+          "kind": "can",
+          "track_id": "a4"
+        },
+        "call_id": 8,
+        "command_issued": true,
+        "end_step": 234,
+        "macro_after": 13,
+        "macro_before": 9,
+        "macros_used": 4,
+        "operation": "pick",
+        "reason": "course servo endpoint measured",
+        "start_step": 112,
+        "status": "residual",
+        "step": 234
+      },
+      {
+        "arguments": {
+          "kind": "rim",
+          "track_id": "a4"
+        },
+        "call_id": 9,
+        "command_issued": true,
+        "end_step": 322,
+        "macro_after": 18,
+        "macro_before": 13,
+        "macros_used": 5,
+        "operation": "pick",
+        "reason": "course servo endpoint measured",
+        "start_step": 234,
+        "status": "residual",
+        "step": 322
+      },
+      {
+        "arguments": {
+          "kind": "can",
+          "track_id": "a4"
+        },
+        "call_id": 10,
+        "command_issued": false,
+        "end_step": 322,
+        "macro_after": 18,
+        "macro_before": 18,
+        "macros_used": 0,
+        "operation": "pick",
+        "reason": "The skill returned without confirming its requested outcome",
+        "start_step": 322,
+        "status": "unconfirmed",
+        "step": 322
+      }
+    ],
+    "carry_measurements": [
+      {
+        "eef_xyz": [
+          -0.10542530656756487,
+          0.03969102430718128,
+          0.6976675522174837
+        ],
+        "phase": "carry_up",
+        "residual_m": 0.010354591094263142,
+        "status": "arrived",
+        "step": 61
+      },
+      {
+        "eef_xyz": [
+          -0.016008355841707747,
+          0.23380794379468084,
+          0.7115468443493429
+        ],
+        "phase": "carry_across",
+        "residual_m": 0.01016476538373584,
+        "status": "arrived",
+        "step": 80
+      }
+    ],
+    "commands": [
+      {
+        "goal_xyz": [
+          -0.10102983803996599,
+          0.039790898879473235,
+          0.561915802269108
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 1,
+        "phase": "pregrasp",
+        "step": 0
+      },
+      {
+        "goal_xyz": [
+          -0.10102983803996599,
+          0.039790898879473235,
+          0.47691580226910796
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 2,
+        "phase": "contact",
+        "step": 13
+      },
+      {
+        "goal_xyz": [
+          -0.10102983803996599,
+          0.039790898879473235,
+          0.47691580226910796
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 3,
+        "phase": "close_on_target",
+        "step": 24
+      },
+      {
+        "goal_xyz": [
+          -0.10102983803996599,
+          0.039790898879473235,
+          0.591915802269108
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 4,
+        "phase": "test_lift",
+        "step": 32
+      },
+      {
+        "after_xyz": null,
+        "before_xyz": [
+          -0.10010557,
+          0.038398745,
+          0.47944455500000005
+        ],
+        "kind": "v8_grip",
+        "result": {
+          "angle_rad": 0.0024039146000365053,
+          "eef_aa": [
+            -3.141320925507305,
+            -0.0030336320180658085,
+            0.0037463311087642726
+          ],
+          "eef_quat": [
+            0.9999988135716694,
+            0.0009657174452460391,
+            -0.001192595966108079,
+            -0.0001340146670551388
+          ],
+          "eef_xyz": [
+            -0.10329621027081208,
+            0.03964200328472614,
+            0.5821142544152738
+          ],
+          "issued": true,
+          "macros_remaining": 21,
+          "macros_used": 4,
+          "observed_closed_m": 0.06215158906954536,
+          "observed_lifted_m": 0.06204416787096341,
+          "ok": true,
+          "opening_after_m": 0.06204416787096341,
+          "opening_before_m": 0.06215158906954536,
+          "opening_m": 0.06204416787096341,
+          "reached_lift": true,
+          "reason": "loaded gap",
+          "residual_m": 0.010061260026352969,
+          "step": 46
+        },
+        "source": "upright_body",
+        "step": 46
+      },
+      {
+        "anchor_step": 0,
+        "container_id": "a2",
+        "container_xy": [
+          -0.017573418,
+          0.24312674
+        ],
+        "kind": "v8_landing",
+        "step": 46
+      },
+      {
+        "goal_xyz": [
+          -0.10329621027081208,
+          0.03964200328472614,
+          0.70780077
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 5,
+        "phase": "carry_up",
+        "step": 46
+      },
+      {
+        "goal_xyz": [
+          -0.017573418,
+          0.24312674,
+          0.70780077
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 6,
+        "phase": "carry_across",
+        "step": 61
+      },
+      {
+        "goal_xyz": [
+          -0.017573418,
+          0.24312674,
+          0.61780077
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 7,
+        "phase": "place_descend",
+        "step": 80
+      },
+      {
+        "goal_xyz": [
+          -0.017573418,
+          0.24312674,
+          0.61780077
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 8,
+        "phase": "release",
+        "step": 92
+      },
+      {
+        "goal_xyz": [
+          -0.017573418,
+          0.24312674,
+          0.70780077
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 9,
+        "phase": "withdraw",
+        "step": 100
+      },
+      {
+        "goal_xyz": [
+          -0.01443425,
+          -0.25358075,
+          0.5919910748736856
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 10,
+        "phase": "pregrasp",
+        "step": 112
+      },
+      {
+        "goal_xyz": [
+          -0.01443425,
+          -0.25358075,
+          0.5919910748736856
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 11,
+        "phase": "pregrasp_continue",
+        "step": 152
+      },
+      {
+        "goal_xyz": [
+          -0.01443425,
+          -0.25358075,
+          0.5069910748736857
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 12,
+        "phase": "contact",
+        "step": 154
+      },
+      {
+        "goal_xyz": [
+          -0.01443425,
+          -0.25358075,
+          0.5069910748736857
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 13,
+        "phase": "contact_continue",
+        "step": 194
+      },
+      {
+        "after_xyz": [
+          0.006787079999999991,
+          -0.25368442,
+          0.5005792
+        ],
+        "before_xyz": [
+          -0.01443425,
+          -0.25358075,
+          0.50920865
+        ],
+        "kind": "v8_grip",
+        "result": {
+          "angle_rad": 0.0016693125023173458,
+          "eef_aa": [
+            3.140223118978807,
+            0.001545137595536811,
+            -0.0007849776417810984
+          ],
+          "eef_quat": [
+            0.9999996134117249,
+            0.0004920468831868253,
+            -0.0002499750204288728,
+            0.0006845281257249121
+          ],
+          "eef_xyz": [
+            0.004312110122709115,
+            -0.2601431283553172,
+            0.536611595635782
+          ],
+          "issued": true,
+          "macros_remaining": 12,
+          "macros_used": 13,
+          "ok": false,
+          "opening_after_m": 0.07999046418036784,
+          "opening_before_m": 0.07994806018224239,
+          "opening_m": 0.07999046418036784,
+          "reason": "contact not reached",
+          "residual_m": 0.03566323145406783,
+          "step": 234
+        },
+        "source": "upright_body",
+        "step": 234
+      },
+      {
+        "goal_xyz": [
+          0.011387272527509885,
+          -0.23115401725610404,
+          0.615142
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 14,
+        "phase": "pregrasp",
+        "step": 234
+      },
+      {
+        "goal_xyz": [
+          0.011387272527509885,
+          -0.23115401725610404,
+          0.530142
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 15,
+        "phase": "contact",
+        "step": 245
+      },
+      {
+        "goal_xyz": [
+          0.011387272527509885,
+          -0.23115401725610404,
+          0.530142
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 16,
+        "phase": "contact_continue",
+        "step": 285
+      },
+      {
+        "goal_xyz": [
+          0.011387272527509885,
+          -0.23115401725610404,
+          0.530142
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 17,
+        "phase": "close_on_target",
+        "step": 300
+      },
+      {
+        "goal_xyz": [
+          0.011387272527509885,
+          -0.23115401725610404,
+          0.645142
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 18,
+        "phase": "test_lift",
+        "step": 308
+      },
+      {
+        "after_xyz": [
+          -0.01146961,
+          -0.256172295,
+          0.50918616
+        ],
+        "before_xyz": [
+          0.006787079999999991,
+          -0.25368442,
+          0.5005792
+        ],
+        "kind": "v8_grip",
+        "result": {
+          "angle_rad": 0.002875049722250506,
+          "eef_aa": [
+            3.139167701906215,
+            0.002129206747052145,
+            0.002327210563515938
+          ],
+          "eef_quat": [
+            0.9999987610893528,
+            0.0006782702650330874,
+            0.0007413454460864989,
+            0.0012116831833689683
+          ],
+          "eef_xyz": [
+            0.009980820356169585,
+            -0.2298445400268911,
+            0.6346648234382637
+          ],
+          "issued": true,
+          "macros_remaining": 7,
+          "macros_used": 18,
+          "observed_closed_m": 0.021888920048966542,
+          "observed_lifted_m": 0.0016846681076333127,
+          "ok": false,
+          "opening_after_m": 0.0016846681076333127,
+          "opening_before_m": 0.021888920048966542,
+          "opening_m": 0.0016846681076333127,
+          "reached_lift": true,
+          "reason": "empty gap or lift not reached",
+          "residual_m": 0.010651951324986966,
+          "step": 322
+        },
+        "source": "opposed_rim",
+        "step": 322
+      }
+    ],
+    "cost_macros": 18,
+    "extended": false,
+    "handle_travel": [],
+    "max_handle_mm": null,
+    "object_test_lifts": {},
+    "obstacle": [],
+    "place_hand_xy_mm": [
+      219.6
+    ],
+    "policy_error": null,
+    "prefix": {
+      "alphabet soup": 0,
+      "tomato sauce": 0
+    },
+    "provider_errors": [],
+    "standard": false,
+    "steps": 750,
+    "wall_seconds": 55.1664
+  },
+  "dev_079": {
+    "arrived_survey_steps": [],
+    "best_observed": {
+      "alphabet soup": 0,
+      "tomato sauce": 0
+    },
+    "calls": [
+      {
+        "arguments": {
+          "query": "basket"
+        },
+        "call_id": 1,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "locate",
+        "start_step": 0,
+        "status": "ok",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "query": "alphabet soup"
+        },
+        "call_id": 2,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "locate",
+        "reason": "no unique grounded selection",
+        "start_step": 0,
+        "status": "observation_gap",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "query": "alphabet soup"
+        },
+        "call_id": 3,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "detect_3d",
+        "start_step": 0,
+        "status": "ok",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "kind": "can",
+          "track_id": "a1"
+        },
+        "call_id": 4,
+        "command_issued": true,
+        "end_step": 52,
+        "macro_after": 4,
+        "macro_before": 0,
+        "macros_used": 4,
+        "operation": "pick",
+        "start_step": 0,
+        "status": "ok",
+        "step": 52
+      },
+      {
+        "arguments": {
+          "avoid": [],
+          "clearance_m": 0.09,
+          "container_id": "a4",
+          "reserve_slot": true,
+          "track_id": "a1"
+        },
+        "call_id": 5,
+        "command_issued": true,
+        "end_step": 135,
+        "macro_after": 9,
+        "macro_before": 4,
+        "macros_used": 5,
+        "operation": "place",
+        "start_step": 52,
+        "status": "ok",
+        "step": 135
+      },
+      {
+        "arguments": {
+          "query": "tomato sauce"
+        },
+        "call_id": 6,
+        "command_issued": false,
+        "end_step": 135,
+        "macro_after": 9,
+        "macro_before": 9,
+        "macros_used": 0,
+        "operation": "locate",
+        "reason": "no unique grounded selection",
+        "start_step": 135,
+        "status": "observation_gap",
+        "step": 135
+      },
+      {
+        "arguments": {
+          "query": "tomato sauce"
+        },
+        "call_id": 7,
+        "command_issued": false,
+        "end_step": 135,
+        "macro_after": 9,
+        "macro_before": 9,
+        "macros_used": 0,
+        "operation": "detect_3d",
+        "start_step": 135,
+        "status": "ok",
+        "step": 135
+      },
+      {
+        "arguments": {
+          "kind": "can",
+          "track_id": "a2"
+        },
+        "call_id": 8,
+        "command_issued": true,
+        "end_step": 191,
+        "macro_after": 13,
+        "macro_before": 9,
+        "macros_used": 4,
+        "operation": "pick",
+        "start_step": 135,
+        "status": "ok",
+        "step": 191
+      },
+      {
+        "call_id": 9,
+        "macro_after": 18,
+        "macro_before": 13,
+        "operation": "place",
+        "start_step": 191,
+        "status": "environment_ended_before_tool_return",
+        "step": 251
+      }
+    ],
+    "carry_measurements": [
+      {
+        "eef_xyz": [
+          -0.08641539490562541,
+          -0.1687947070350414,
+          0.6978322800310204
+        ],
+        "phase": "carry_up",
+        "residual_m": 0.010348105844917136,
+        "status": "arrived",
+        "step": 67
+      },
+      {
+        "eef_xyz": [
+          -0.03294192135062892,
+          0.24017475705635094,
+          0.708034060810507
+        ],
+        "phase": "carry_across",
+        "residual_m": 0.010088544245818804,
+        "status": "arrived",
+        "step": 103
+      },
+      {
+        "eef_xyz": [
+          -0.12060049672782258,
+          0.03587925961334264,
+          0.6976159235601116
+        ],
+        "phase": "carry_up",
+        "residual_m": 0.010651089185901214,
+        "status": "arrived",
+        "step": 206
+      },
+      {
+        "eef_xyz": [
+          0.032599506648435334,
+          0.24254994948580974,
+          0.7135865825959327
+        ],
+        "phase": "carry_across",
+        "residual_m": 0.009518692240997651,
+        "status": "arrived",
+        "step": 226
+      }
+    ],
+    "commands": [
+      {
+        "goal_xyz": [
+          -0.08170560006729008,
+          -0.17188577471025163,
+          0.5618630104301018
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 1,
+        "phase": "pregrasp",
+        "step": 0
+      },
+      {
+        "goal_xyz": [
+          -0.08170560006729008,
+          -0.17188577471025163,
+          0.4768630104301018
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 2,
+        "phase": "contact",
+        "step": 19
+      },
+      {
+        "goal_xyz": [
+          -0.08170560006729008,
+          -0.17188577471025163,
+          0.4768630104301018
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 3,
+        "phase": "close_on_target",
+        "step": 30
+      },
+      {
+        "goal_xyz": [
+          -0.08170560006729008,
+          -0.17188577471025163,
+          0.5918630104301018
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 4,
+        "phase": "test_lift",
+        "step": 38
+      },
+      {
+        "after_xyz": null,
+        "before_xyz": [
+          -0.081034845,
+          -0.17021730000000002,
+          0.47948676
+        ],
+        "kind": "v8_grip",
+        "result": {
+          "angle_rad": 0.003883900286910737,
+          "eef_aa": [
+            3.1381377234107695,
+            -0.001045608773930101,
+            -0.00028536083518549966
+          ],
+          "eef_quat": [
+            0.9999984484507535,
+            -0.0003331935191423496,
+            -9.093303659214779e-05,
+            0.0017273706456456175
+          ],
+          "eef_xyz": [
+            -0.0845896470004234,
+            -0.1695361503788081,
+            0.5814563821871861
+          ],
+          "issued": true,
+          "macros_remaining": 21,
+          "macros_used": 4,
+          "observed_closed_m": 0.06294321348064316,
+          "observed_lifted_m": 0.06293354030335269,
+          "ok": true,
+          "opening_after_m": 0.06293354030335269,
+          "opening_before_m": 0.06294321348064316,
+          "opening_m": 0.06293354030335269,
+          "reached_lift": true,
+          "reason": "loaded gap",
+          "residual_m": 0.011051532590445464,
+          "step": 52
+        },
+        "source": "upright_body",
+        "step": 52
+      },
+      {
+        "anchor_step": 0,
+        "container_id": "a4",
+        "container_xy": [
+          -0.032262644800000004,
+          0.250240315
+        ],
+        "kind": "v8_landing",
+        "step": 52
+      },
+      {
+        "goal_xyz": [
+          -0.0845896470004234,
+          -0.1695361503788081,
+          0.70799103
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 5,
+        "phase": "carry_up",
+        "step": 52
+      },
+      {
+        "goal_xyz": [
+          -0.032262644800000004,
+          0.250240315,
+          0.70799103
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 6,
+        "phase": "carry_across",
+        "step": 67
+      },
+      {
+        "goal_xyz": [
+          -0.032262644800000004,
+          0.250240315,
+          0.61799103
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 7,
+        "phase": "place_descend",
+        "step": 103
+      },
+      {
+        "goal_xyz": [
+          -0.032262644800000004,
+          0.250240315,
+          0.61799103
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 8,
+        "phase": "release",
+        "step": 115
+      },
+      {
+        "goal_xyz": [
+          -0.032262644800000004,
+          0.250240315,
+          0.70799103
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 9,
+        "phase": "withdraw",
+        "step": 123
+      },
+      {
+        "goal_xyz": [
+          -0.11570527357483297,
+          0.035861569931403964,
+          0.5619969488302006
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 10,
+        "phase": "pregrasp",
+        "step": 135
+      },
+      {
+        "goal_xyz": [
+          -0.11570527357483297,
+          0.035861569931403964,
+          0.4769969488302006
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 11,
+        "phase": "contact",
+        "step": 158
+      },
+      {
+        "goal_xyz": [
+          -0.11570527357483297,
+          0.035861569931403964,
+          0.4769969488302006
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 12,
+        "phase": "close_on_target",
+        "step": 169
+      },
+      {
+        "goal_xyz": [
+          -0.11570527357483297,
+          0.035861569931403964,
+          0.5919969488302006
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 13,
+        "phase": "test_lift",
+        "step": 177
+      },
+      {
+        "after_xyz": null,
+        "before_xyz": [
+          -0.11520087500000001,
+          0.03528745,
+          0.47967217500000003
+        ],
+        "kind": "v8_grip",
+        "result": {
+          "angle_rad": 0.0022511392773698533,
+          "eef_aa": [
+            -3.1411847094680967,
+            -0.0016920882475185012,
+            0.003477607264233059
+          ],
+          "eef_quat": [
+            0.9999992215176883,
+            0.0005386779469406799,
+            -0.0011070996705463355,
+            -0.00020278167186311776
+          ],
+          "eef_xyz": [
+            -0.11819164120404416,
+            0.03586245864400145,
+            0.581995106614709
+          ],
+          "issued": true,
+          "macros_remaining": 12,
+          "macros_used": 13,
+          "observed_closed_m": 0.06218943309848313,
+          "observed_lifted_m": 0.06215035300197663,
+          "ok": true,
+          "opening_after_m": 0.06215035300197663,
+          "opening_before_m": 0.06218943309848313,
+          "opening_m": 0.06215035300197663,
+          "reached_lift": true,
+          "reason": "loaded gap",
+          "residual_m": 0.010306254046984743,
+          "step": 191
+        },
+        "source": "upright_body",
+        "step": 191
+      },
+      {
+        "anchor_step": 0,
+        "container_id": "a4",
+        "container_xy": [
+          0.0322076248,
+          0.250240315
+        ],
+        "kind": "v8_landing",
+        "step": 191
+      },
+      {
+        "goal_xyz": [
+          -0.11819164120404416,
+          0.03586245864400145,
+          0.70799103
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 14,
+        "phase": "carry_up",
+        "step": 191
+      },
+      {
+        "goal_xyz": [
+          0.0322076248,
+          0.250240315,
+          0.70799103
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 15,
+        "phase": "carry_across",
+        "step": 206
+      },
+      {
+        "goal_xyz": [
+          0.0322076248,
+          0.250240315,
+          0.61799103
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 16,
+        "phase": "place_descend",
+        "step": 226
+      },
+      {
+        "goal_xyz": [
+          0.0322076248,
+          0.250240315,
+          0.61799103
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 17,
+        "phase": "release",
+        "step": 239
+      },
+      {
+        "goal_xyz": [
+          0.0322076248,
+          0.250240315,
+          0.70799103
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 18,
+        "phase": "withdraw",
+        "step": 247
+      }
+    ],
+    "cost_macros": 18,
+    "extended": true,
+    "handle_travel": [],
+    "max_handle_mm": null,
+    "object_test_lifts": {},
+    "obstacle": [],
+    "place_hand_xy_mm": [
+      422.0,
+      261.2
+    ],
+    "policy_error": null,
+    "prefix": {
+      "alphabet soup": 0,
+      "tomato sauce": 0
+    },
+    "provider_errors": [],
+    "standard": true,
+    "steps": 251,
+    "wall_seconds": 43.5313
+  },
+  "dev_086": {
+    "arrived_survey_steps": [],
+    "best_observed": {
+      "alphabet soup": 0,
+      "tomato sauce": 0
+    },
+    "calls": [
+      {
+        "arguments": {
+          "query": "basket"
+        },
+        "call_id": 1,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "locate",
+        "start_step": 0,
+        "status": "ok",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "query": "alphabet soup"
+        },
+        "call_id": 2,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "locate",
+        "reason": "no unique grounded selection",
+        "start_step": 0,
+        "status": "observation_gap",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "query": "alphabet soup"
+        },
+        "call_id": 3,
+        "command_issued": false,
+        "end_step": 0,
+        "macro_after": 0,
+        "macro_before": 0,
+        "macros_used": 0,
+        "operation": "detect_3d",
+        "start_step": 0,
+        "status": "ok",
+        "step": 0
+      },
+      {
+        "arguments": {
+          "kind": "can",
+          "track_id": "a1"
+        },
+        "call_id": 4,
+        "command_issued": true,
+        "end_step": 47,
+        "macro_after": 4,
+        "macro_before": 0,
+        "macros_used": 4,
+        "operation": "pick",
+        "start_step": 0,
+        "status": "ok",
+        "step": 47
+      },
+      {
+        "arguments": {
+          "avoid": [],
+          "clearance_m": 0.09,
+          "container_id": "a5",
+          "reserve_slot": true,
+          "track_id": "a1"
+        },
+        "call_id": 5,
+        "command_issued": true,
+        "end_step": 113,
+        "macro_after": 9,
+        "macro_before": 4,
+        "macros_used": 5,
+        "operation": "place",
+        "start_step": 47,
+        "status": "ok",
+        "step": 113
+      },
+      {
+        "arguments": {
+          "query": "tomato sauce"
+        },
+        "call_id": 6,
+        "command_issued": false,
+        "end_step": 113,
+        "macro_after": 9,
+        "macro_before": 9,
+        "macros_used": 0,
+        "operation": "locate",
+        "reason": "no unique grounded selection",
+        "start_step": 113,
+        "status": "observation_gap",
+        "step": 113
+      },
+      {
+        "arguments": {
+          "query": "tomato sauce"
+        },
+        "call_id": 7,
+        "command_issued": false,
+        "end_step": 113,
+        "macro_after": 9,
+        "macro_before": 9,
+        "macros_used": 0,
+        "operation": "detect_3d",
+        "start_step": 113,
+        "status": "ok",
+        "step": 113
+      },
+      {
+        "arguments": {
+          "kind": "can",
+          "track_id": "a4"
+        },
+        "call_id": 8,
+        "command_issued": true,
+        "end_step": 223,
+        "macro_after": 12,
+        "macro_before": 9,
+        "macros_used": 3,
+        "operation": "pick",
+        "reason": "course servo endpoint measured",
+        "start_step": 113,
+        "status": "residual",
+        "step": 223
+      },
+      {
+        "arguments": {
+          "kind": "rim",
+          "track_id": "a4"
+        },
+        "call_id": 9,
+        "command_issued": true,
+        "end_step": 314,
+        "macro_after": 15,
+        "macro_before": 12,
+        "macros_used": 3,
+        "operation": "pick",
+        "reason": "course servo endpoint measured",
+        "start_step": 223,
+        "status": "residual",
+        "step": 314
+      },
+      {
+        "arguments": {
+          "kind": "can",
+          "track_id": "a4"
+        },
+        "call_id": 10,
+        "command_issued": false,
+        "end_step": 314,
+        "macro_after": 15,
+        "macro_before": 15,
+        "macros_used": 0,
+        "operation": "pick",
+        "reason": "The skill returned without confirming its requested outcome",
+        "start_step": 314,
+        "status": "unconfirmed",
+        "step": 314
+      }
+    ],
+    "carry_measurements": [
+      {
+        "eef_xyz": [
+          -0.1089215714539187,
+          0.033938562447094506,
+          0.6975493198377938
+        ],
+        "phase": "carry_up",
+        "residual_m": 0.010393499970411368,
+        "status": "arrived",
+        "step": 62
+      },
+      {
+        "eef_xyz": [
+          -0.029874658894715852,
+          0.22908167147978115,
+          0.7108277345824593
+        ],
+        "phase": "carry_across",
+        "residual_m": 0.010571671110323713,
+        "status": "arrived",
+        "step": 81
+      }
+    ],
+    "commands": [
+      {
+        "goal_xyz": [
+          -0.10448386594525,
+          0.03393450302619218,
+          0.5619182547658897
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 1,
+        "phase": "pregrasp",
+        "step": 0
+      },
+      {
+        "goal_xyz": [
+          -0.10448386594525,
+          0.03393450302619218,
+          0.4769182547658898
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 2,
+        "phase": "contact",
+        "step": 14
+      },
+      {
+        "goal_xyz": [
+          -0.10448386594525,
+          0.03393450302619218,
+          0.4769182547658898
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 3,
+        "phase": "close_on_target",
+        "step": 25
+      },
+      {
+        "goal_xyz": [
+          -0.10448386594525,
+          0.03393450302619218,
+          0.5919182547658898
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 4,
+        "phase": "test_lift",
+        "step": 33
+      },
+      {
+        "after_xyz": null,
+        "before_xyz": [
+          -0.104107935,
+          0.032843265,
+          0.47936471
+        ],
+        "kind": "v8_grip",
+        "result": {
+          "angle_rad": 0.0025338443140372445,
+          "eef_aa": [
+            -3.1413967306906962,
+            -0.0015539149850812765,
+            0.0039676765238927
+          ],
+          "eef_quat": [
+            0.9999990753789414,
+            0.0004946568935777496,
+            -0.0012630282627253716,
+            -9.651646314078955e-05
+          ],
+          "eef_xyz": [
+            -0.10673561997101129,
+            0.033872270691032214,
+            0.582138418438099
+          ],
+          "issued": true,
+          "macros_remaining": 21,
+          "macros_used": 4,
+          "observed_closed_m": 0.06214164673535005,
+          "observed_lifted_m": 0.06203643617345592,
+          "ok": true,
+          "opening_after_m": 0.06203643617345592,
+          "opening_before_m": 0.06214164673535005,
+          "opening_m": 0.06203643617345592,
+          "reached_lift": true,
+          "reason": "loaded gap",
+          "residual_m": 0.010035908910230698,
+          "step": 47
+        },
+        "source": "upright_body",
+        "step": 47
+      },
+      {
+        "anchor_step": 0,
+        "container_id": "a5",
+        "container_xy": [
+          -0.0310281948,
+          0.239117115
+        ],
+        "kind": "v8_landing",
+        "step": 47
+      },
+      {
+        "goal_xyz": [
+          -0.10673561997101129,
+          0.033872270691032214,
+          0.70771013
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 5,
+        "phase": "carry_up",
+        "step": 47
+      },
+      {
+        "goal_xyz": [
+          -0.0310281948,
+          0.239117115,
+          0.70771013
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 6,
+        "phase": "carry_across",
+        "step": 62
+      },
+      {
+        "goal_xyz": [
+          -0.0310281948,
+          0.239117115,
+          0.6177101300000001
+        ],
+        "gripper": 1,
+        "kind": "v8_command",
+        "macro_number": 7,
+        "phase": "place_descend",
+        "step": 81
+      },
+      {
+        "goal_xyz": [
+          -0.0310281948,
+          0.239117115,
+          0.6177101300000001
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 8,
+        "phase": "release",
+        "step": 93
+      },
+      {
+        "goal_xyz": [
+          -0.0310281948,
+          0.239117115,
+          0.70771013
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 9,
+        "phase": "withdraw",
+        "step": 101
+      },
+      {
+        "goal_xyz": [
+          0.06991788,
+          -0.10013380999999999,
+          0.5913544403519464
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 10,
+        "phase": "pregrasp",
+        "step": 113
+      },
+      {
+        "goal_xyz": [
+          0.06991788,
+          -0.10013380999999999,
+          0.5063544403519464
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 11,
+        "phase": "contact",
+        "step": 143
+      },
+      {
+        "goal_xyz": [
+          0.06991788,
+          -0.10013380999999999,
+          0.5063544403519464
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 12,
+        "phase": "contact_continue",
+        "step": 183
+      },
+      {
+        "after_xyz": [
+          0.080215645,
+          -0.10143680499999999,
+          0.49077802000000004
+        ],
+        "before_xyz": [
+          0.06991788,
+          -0.10013380999999999,
+          0.50842857
+        ],
+        "kind": "v8_grip",
+        "result": {
+          "angle_rad": 0.004920270738895538,
+          "eef_aa": [
+            3.14139586261461,
+            0.001097312791933199,
+            -0.007713134014844185
+          ],
+          "eef_quat": [
+            0.9999969203295016,
+            0.00034930631495072584,
+            -0.0024553130513494796,
+            9.356511578153669e-05
+          ],
+          "eef_xyz": [
+            0.08371175917201168,
+            -0.10141695035607308,
+            0.5250691694267523
+          ],
+          "issued": true,
+          "macros_remaining": 13,
+          "macros_used": 12,
+          "ok": false,
+          "opening_after_m": 0.07998653984869433,
+          "opening_before_m": 0.0799222696976966,
+          "opening_m": 0.07998653984869433,
+          "reason": "contact not reached",
+          "residual_m": 0.023284300206981207,
+          "step": 223
+        },
+        "source": "upright_body",
+        "step": 223
+      },
+      {
+        "goal_xyz": [
+          0.08050294401792944,
+          -0.07866682954653725,
+          0.5969605
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 13,
+        "phase": "pregrasp",
+        "step": 223
+      },
+      {
+        "goal_xyz": [
+          0.08050294401792944,
+          -0.07866682954653725,
+          0.5119605
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 14,
+        "phase": "contact",
+        "step": 234
+      },
+      {
+        "goal_xyz": [
+          0.08050294401792944,
+          -0.07866682954653725,
+          0.5119605
+        ],
+        "gripper": -1,
+        "kind": "v8_command",
+        "macro_number": 15,
+        "phase": "contact_continue",
+        "step": 274
+      },
+      {
+        "after_xyz": [
+          0.0723538,
+          -0.10141707999999999,
+          0.48737836
+        ],
+        "before_xyz": [
+          0.080215645,
+          -0.10143680499999999,
+          0.49077802000000004
+        ],
+        "kind": "v8_grip",
+        "result": {
+          "angle_rad": 0.009946635615611077,
+          "eef_aa": [
+            -3.141281886899204,
+            -0.0010804925114621556,
+            0.01561174790747191
+          ],
+          "eef_quat": [
+            0.9999875820607943,
+            0.00034396120210605785,
+            -0.004969803603695639,
+            -0.0001358934816458831
+          ],
+          "eef_xyz": [
+            0.09401762035359157,
+            -0.08000528471942726,
+            0.5280554025505991
+          ],
+          "issued": true,
+          "macros_remaining": 10,
+          "macros_used": 15,
+          "ok": false,
+          "opening_after_m": 0.08000056330833027,
+          "opening_before_m": 0.08002348135869078,
+          "opening_m": 0.08000056330833027,
+          "reason": "contact not reached",
+          "residual_m": 0.021059055696322732,
+          "step": 314
+        },
+        "source": "opposed_rim",
+        "step": 314
+      }
+    ],
+    "cost_macros": 15,
+    "extended": false,
+    "handle_travel": [],
+    "max_handle_mm": null,
+    "object_test_lifts": {},
+    "obstacle": [],
+    "place_hand_xy_mm": [
+      217.6
+    ],
+    "policy_error": null,
+    "prefix": {
+      "alphabet soup": 0,
+      "tomato sauce": 0
+    },
+    "provider_errors": [],
+    "standard": false,
+    "steps": 750,
+    "wall_seconds": 54.4047
+  }
+}

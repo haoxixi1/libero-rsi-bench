@@ -1,0 +1,38 @@
+--- a/task_spatial.py
++++ b/task_spatial.py
+@@ -1,14 +1,27 @@
+ def run(api, skills, task_meta):
+-    plate = skills.locate('plate')
++    bowl = skills.locate('black bowl')
++    if bowl is None:
++        plate = skills.locate('plate')
++        ramekin = skills.locate('ramekin')
++        if plate is not None and ramekin is not None:
++            bowl = skills.locate('black bowl', between=(plate, ramekin))
++    if bowl is None:
++        return False
++    plate = skills.locate('plate', exclude=(bowl,))
++    if plate is None:
++        ramekin = skills.locate('ramekin')
++        if ramekin is not None:
++            plate = skills.locate('plate', exclude=(bowl, ramekin))
++    if plate is None:
++        plate = skills.locate('plate')
+     if plate is None:
+         return False
+-    ramekin = skills.locate('ramekin')
+-    if ramekin is None:
+-        return False
+-    bowl = skills.locate('black bowl', between=(plate, ramekin))
+-    if bowl is None:
+-        return False
+-    picked = skills.pick(bowl, 'rim', approach_m=0.055, lift_m=0.032, grasp_rank=0)
++    rank = 0
++    opts = skills.grasp_options(bowl, 'rim', approach_m=0.055)
++    if len(opts) > 1:
++        if 'rank' in opts[1]:
++            rank = opts[1]['rank']
++    picked = skills.pick(bowl, 'rim', approach_m=0.055, lift_m=0.028, grasp_rank=rank)
+     if not picked:
+         return False
+     placed = skills.place(bowl, plate, clearance_m=0.040, drop_gap_m=0.016)

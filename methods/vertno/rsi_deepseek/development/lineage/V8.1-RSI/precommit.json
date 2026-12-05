@@ -1,0 +1,160 @@
+{
+  "eligibility": "Screen 4 training cases. If all share one outcome screen at most two extra training starts in rank order. Include the first opposite case in fourth slot. If all win skip that task; if all fail keep first four and disclose missing win control.",
+  "extra": "Replay earlier V8.1 hard-task examples only after freezing, if changed; report separately.",
+  "freeze": "Freeze policy bytes before opening ten previously unshown dev holdout starts. Run both on the same starts; reuse only byte-identical modules.",
+  "historical_exposure": [
+    "dev_000",
+    "dev_001",
+    "dev_002",
+    "dev_003",
+    "dev_004",
+    "dev_005",
+    "dev_006",
+    "dev_008",
+    "dev_011",
+    "dev_012",
+    "dev_014",
+    "dev_017",
+    "dev_018",
+    "dev_023",
+    "dev_025",
+    "dev_026",
+    "dev_028",
+    "dev_029",
+    "dev_031",
+    "dev_033",
+    "dev_036",
+    "dev_037",
+    "dev_039",
+    "dev_042",
+    "dev_043",
+    "dev_048",
+    "dev_050",
+    "dev_051",
+    "dev_053",
+    "dev_054",
+    "dev_056",
+    "dev_058",
+    "dev_061",
+    "dev_062",
+    "dev_064",
+    "dev_067",
+    "dev_068",
+    "dev_073",
+    "dev_075",
+    "dev_076",
+    "dev_077",
+    "dev_078",
+    "dev_079",
+    "dev_080",
+    "dev_081",
+    "dev_083",
+    "dev_086",
+    "dev_087",
+    "dev_089",
+    "dev_092",
+    "dev_093",
+    "dev_098"
+  ],
+  "history": "Only training outcomes and decisions are provided to the policy writer. No identifiers, images, starting states or per-case outcomes from gate/holdout.",
+  "maximum_rounds": 4,
+  "old_panel_excluded": [
+    "dev_001",
+    "dev_009",
+    "dev_011",
+    "dev_013",
+    "dev_014",
+    "dev_016",
+    "dev_022",
+    "dev_028",
+    "dev_029",
+    "dev_030",
+    "dev_034",
+    "dev_039",
+    "dev_040",
+    "dev_045",
+    "dev_051",
+    "dev_058",
+    "dev_063",
+    "dev_064",
+    "dev_065",
+    "dev_071",
+    "dev_074",
+    "dev_076",
+    "dev_079",
+    "dev_085",
+    "dev_086",
+    "dev_095",
+    "dev_096",
+    "dev_097"
+  ],
+  "promotion": "No paired standard or extended loss on any of four training and two private gate starts, no runtime/provider errors, at least one new standard success.",
+  "runtime": {
+    "compare.py": "4562681cdc047b983283ec0e3f3d317d6bdd6c94ef6302914e7662226c711928",
+    "feedback.py": "a7e438ba0172a7aceec2d2363c7109f6a097a407cc41ab004796ce7336001d8b",
+    "model.py": "d87036328fd559b6730e2848cf9f86e3d3ffa68be46ca627d059b2ed4678b6cc",
+    "policy_language.py": "70ef834b94a8a6ff55ac1430a866c067428d96952d91695b11b04d2d86a9eb00",
+    "precommit.py": "554520a85e331291f9727259711667c9bc1d013d1f3dd8100dcdd698f36ab4e4",
+    "preflight.py": "43f60db9eb49f32ae9feae3a9240f180051c759778522310966809e749b0bc32",
+    "robot.py": "ade31a6d6fad99b7259c214d3b28bb6d16cc0428b156ddf2700c42511ab7c60e",
+    "run_v8.py": "35aba8aaa7d060d5905c27f7eb2b9754a9c55d586fa44a011c9da3c0816027df",
+    "scene.py": "ba90da4315183f0277386c0169a293d0ea3ec58e5fc0b2d04c2dc22979d50bd0",
+    "small_rsi.py": "2bc5023b3b1c574d16ce5afaf3543266f6f8003e97c6807d706b19e13c74b301"
+  },
+  "salt": "AIR5023-V8.1-RSI-wrong-answer-separated-20261203",
+  "seed_sha256": "813e3122efe728229798a6f413066e1e6b62e0e5e4346fc98e080bd3e614e69c",
+  "split": {
+    "goal": {
+      "gate": [
+        "dev_052",
+        "dev_069"
+      ],
+      "holdout": [
+        "dev_055",
+        "dev_070",
+        "dev_057",
+        "dev_066",
+        "dev_059"
+      ],
+      "reserve": [
+        "dev_067",
+        "dev_073"
+      ],
+      "screen": [
+        "dev_062",
+        "dev_054",
+        "dev_056",
+        "dev_061"
+      ]
+    },
+    "long": {
+      "gate": [
+        "dev_099",
+        "dev_084"
+      ],
+      "holdout": [
+        "dev_094",
+        "dev_091",
+        "dev_090",
+        "dev_082",
+        "dev_088"
+      ],
+      "reserve": [
+        "dev_075",
+        "dev_083"
+      ],
+      "screen": [
+        "dev_092",
+        "dev_087",
+        "dev_077",
+        "dev_089"
+      ]
+    }
+  },
+  "task_order": [
+    "long",
+    "long",
+    "goal",
+    "goal"
+  ]
+}

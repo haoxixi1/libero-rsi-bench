@@ -1,0 +1,43 @@
+--- a/task_long.py
++++ b/task_long.py
+@@ -2,24 +2,38 @@
+     basket = skills.locate("basket")
+     if basket is None:
+         return False
++    floor = skills.observe_container(basket, side="center")
++    if not floor:
++        skills.observe_container(basket, side="near")
+     first = skills.look_closer("alphabet soup")
+     if first is None:
+-        first = skills.locate("alphabet soup")
++        first = skills.look_closer("alphabet soup", side="left")
++    if first is None:
++        first = skills.look_closer("alphabet soup", side="right")
+     if first is None:
+         return False
+     ok = skills.pick(first, "can", approach_m=0.055, lift_m=0.032, grasp_rank=0)
++    if not ok:
++        skills.recover_grasp(first)
++        ok = skills.pick(first, "can", approach_m=0.070, lift_m=0.045, grasp_rank=1)
+     if not ok:
+         return False
+     ok = skills.place(first, basket, reserve_slot=True, clearance_m=0.032, drop_gap_m=0.016)
+     if not ok:
+         return False
++    skills.observe_container(basket, side="center")
+     second = skills.look_closer("tomato sauce")
+     if second is None:
+-        second = skills.locate("tomato sauce")
++        second = skills.look_closer("tomato sauce", side="left")
++    if second is None:
++        second = skills.look_closer("tomato sauce", side="right")
+     if second is None:
+         return False
+     ok = skills.pick(second, "can", approach_m=0.055, lift_m=0.032, grasp_rank=0)
+     if not ok:
++        skills.recover_grasp(second)
++        ok = skills.pick(second, "can", approach_m=0.070, lift_m=0.045, grasp_rank=1)
++    if not ok:
+         return False
+     ok = skills.place(second, basket, avoid=(first,), clearance_m=0.032, drop_gap_m=0.016)
+     return ok

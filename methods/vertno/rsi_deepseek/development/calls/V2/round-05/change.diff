@@ -1,0 +1,20 @@
+--- a/task_long.py
++++ b/task_long.py
+@@ -7,6 +7,8 @@
+     if basket_id == None:
+         return False
+     soup_id = skills.look_closer('alphabet soup')
++    if soup_id == None:
++        soup_id = skills.locate('alphabet soup')
+     if soup_id == None:
+         soup_cands = skills.candidates('alphabet soup')
+         if len(soup_cands) > 0 and 'id' in soup_cands[0]:
+@@ -22,6 +24,8 @@
+     if soup_id != None:
+         soup_exclude = (soup_id,)
+     sauce_id = skills.look_closer('tomato sauce', exclude=soup_exclude)
++    if sauce_id == None:
++        sauce_id = skills.locate('tomato sauce')
+     if sauce_id == None:
+         sauce_cands = skills.candidates('tomato sauce')
+         if len(sauce_cands) > 0 and 'id' in sauce_cands[0]:

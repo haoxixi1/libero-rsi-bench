@@ -1,0 +1,13 @@
+--- a/task_goal.py
++++ b/task_goal.py
+@@ -2,4 +2,10 @@
+     opened = skills.open_drawer(approach_m=0.052, trial_m=0.016, travel_m=0.180, pull_steps=5)
+     if opened:
+         return True
++    opened = skills.open_drawer(approach_m=0.064, trial_m=0.018, travel_m=0.185, pull_steps=5)
++    if opened:
++        return True
++    opened = skills.open_drawer(approach_m=0.072, trial_m=0.020, travel_m=0.190, pull_steps=6)
++    if opened:
++        return True
+     return False

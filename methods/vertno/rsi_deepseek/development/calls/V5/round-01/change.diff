@@ -1,0 +1,35 @@
+--- a/task_object.py
++++ b/task_object.py
+@@ -1,12 +1,31 @@
+ def run(api, skills, task_meta):
+     basket = skills.locate("basket")
++    if basket is None:
++        return False
++    skills.observe_container(basket, side="center")
+     target = skills.look_closer("alphabet soup")
+     if target is None:
+         target = skills.locate("alphabet soup")
+-    if target is None or basket is None:
++    if target is None:
+         return False
+     ok = skills.pick(target, "can", approach_m=0.055, lift_m=0.032, grasp_rank=0)
++    if not ok and not skills.holding():
++        retry_target = skills.locate("alphabet soup")
++        if retry_target is not None:
++            options = skills.grasp_options(retry_target, "can", approach_m=0.075)
++            rank = 0
++            if options is not None and len(options) > 1:
++                rank = 1
++            ok = skills.pick(retry_target, "can", approach_m=0.075, lift_m=0.045, grasp_rank=rank)
++            if ok or skills.holding(retry_target):
++                target = retry_target
++                ok = True
++    if not ok and skills.holding(target):
++        ok = True
+     if not ok:
+         return False
+     ok = skills.place(target, basket, clearance_m=0.032, drop_gap_m=0.016)
++    if not ok and skills.holding(target):
++        skills.observe_container(basket, side="near")
++        ok = skills.place(target, basket, clearance_m=0.032, drop_gap_m=0.016)
+     return ok

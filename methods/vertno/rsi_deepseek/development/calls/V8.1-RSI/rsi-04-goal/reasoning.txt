@@ -1,0 +1,620 @@
+We need diagnose. Previous candidate rejected? "Not adopted: candidate never ran; static validation: Only named functions at module level; math is provided". Hmm the diff was the candidate, but "Working parent selection: Not adopted: candidate never ran; static validation: Only named functions at module level; math is provided". So candidate had import math, which is not allowed (no imports). Need produce a program without imports. math is provided.
+
+Key evidence: T1 success: open_drawer phases approach 31 arrived, contact 49 arrived, close 57 arrived, pull 71 arrived, environment_ended_before_tool_return at step 78 (native success). T2/T4 failure: open_drawer phases: drawer_approach residual at 40, drawer_approach_continue residual at 80, drawer_clear_failed_contact at 120, drawer_clear_failed_contact_continue at 160. So the approach itself never arrives: position_error ~47 mm/41 mm, rotation error 0.12/0.10 rad ~ 6-7 deg above 0.08 tolerance? Actually ok requires within 12 mm and 0.08 rad. Approach target [0.0812,-0.0647,1.0236], actual [0.0412,-0.0795,1.0443] — error 47 mm. It's a servo shortfall, then "clear_failed_contact" — it tried to clear, failed contact, continued, still residual, returned false. Then calls 2&3 instant unconfirmed, no macros. So the open_drawer skill's approach fails to reach on T2/T4 because the arm starts in a different configuration (maybe blocked by the cabinet? actual is left/low of target... x target 0.0812 vs actual 0.0412: undershoot in +x, z actual 1.044 vs 1.0236: above by 20 mm).
+
+Wrist image T2: hand is right in front of the cabinet, drawer front visible, fingers open ~79 mm, handle bars visible. The hand is close to the drawer; seems positioned in front of the middle handle but a bit high and offset.
+
+The wrist images show the cabinet's three drawers? Actually the wrist image shows a large dark panel with three vertical bars? Hmm, that looks like drawer fronts of a cabinet with three vertical handle bars (left, middle, right). T1 wrist shows middle bar centered and close, drawer pulled out. T2/T4 wrist shows bars but hand above/beside.
+
+The real failure: open_drawer's approach doesn't converge because of a systematic servo shortfall (~40 mm) — the physical hand cannot reach commanded pose (maybe joint limits or collision). The success trial T1 had approach at 31 arrived, so its start config let it reach.
+
+Options: use move_to to an intermediate waypoint to re-position the arm before calling open_drawer again. But budget: each open_drawer call costs 4 macros and 160 steps; T2 total 15 macros allowed, 450 steps. open_drawer takes 4 macros and 160 steps... Wait macros: call 1 used macros 0→4, step 0→160. Remaining macros 11. But calls 2 and 3 returned instantly with macros unchanged and no step — because the skill detected... "unconfirmed, returned without confirming its requested outcome" at same step 160. Why instant? Probably open_drawer is blocked because hand state is uncertain/not empty? Or the environment... It returned without doing anything. Maybe because jaw is open 78.96 and hand empty? Hmm.
+
+The key: repeating open_drawer with no new observation does nothing (skill short-circuits). Need a new observation/action between calls.
+
+Round 3 candidate proposed pull_linear with propose_grasps, but it never ran (static rejection due to import math). We need to fix statically: remove `import math`, use provided math. Also only named functions at module level — we have helper defs at module level, allowed. No nested defs. No imports. Comprehension? "Bounded comprehensions and simple pure sorting keys are supported" — we used sort with lambda, allowed.
+
+But we should reconsider strategy given evidence. The candidate calls open_drawer first (4 macros, 160 steps, fails). Then it uses pull_linear on a measured grasp pose. Budget: 15 macros, 450 steps. After open_drawer: 11 macros, step 160, 290 steps remaining. pull_linear steps=2 probably costs how many macros? "pull_linear(handle_xyz,pull_dir_xy,approach_dist=.075,pull_dist=.18,steps=2)" — likely approach + close + pull segments: maybe 1+1+2 = 4 macros? Then maybe second attempt plus move_delta. Should be OK, but 450-step cap: each macro maybe 40 steps -> 40 steps per macro. 11 macros * 40 = 440 steps, so step cap could be hit at 450 before using all macros. T2 last step 160 at 4 macros => 40 steps per macro. 450/40 ≈ 11.25 macros. So only ~7 more macros after the first call. A pull_linear with steps=2 costs maybe approach (1) + close (1) + pull 2 segments (2) = 4 macros = 160 steps → total step 320, macros 8, remaining 7 macros / 130 steps → 3 macros. Then a second pull_linear could cost 4 macros > budget.
+
+Alternative: skip the failing open_drawer in T2/T4 and use pull_linear first from a measured grasp? But T1/T3 succeed with open_drawer; must preserve. A better policy: call open_drawer once; if it succeeds return. If it fails with residual, do a corrective move using the measured residual (servo shortfall feedforward) then retry open_drawer? But open_drawer call 2 returned instantly with no motion (unconfirmed). Why? Possibly because the skill's state machine detects no new observation and returns without action when hand is at a failed pose? Hmm "The skill returned without confirming its requested outcome" — maybe it did try but found no candidate bar? Actually macros unchanged and step unchanged means literally nothing happened. Perhaps open_drawer refuses when the gripper is open/state uncertain? Or maybe a duty-cycle: after residual, the skill requires a new observation (detect) to move again? Weird.
+
+Maybe the immediate no-op is because the skill had already marked failure and short-circuits. In any case, a different action (move_delta or pull_linear) is needed to change state.
+
+The measured shortfall: target - actual = [0.0812-0.0412, -0.0647-(-0.0795), 1.0236-1.0443] = [0.040, +0.0148, -0.0207] in T2. In T4: [0.0796-0.0461, -0.0747+0.0877, 1.0233-1.0432] = [0.0335, +0.013, -0.0199]. So the hand is consistently ~35-40 mm short in +x (toward cabinet? cabinet front normal maybe), ~14 mm in -y? Wait target - actual positive y means target is +y of actual, so hand is at lower y than commanded; and z: target is 20 mm below actual, i.e., the hand is 20 mm too high. So the arm cannot reach lower and further +x — likely because the target is below/inside the cabinet? No, cabinet front... The approach target is presumably a pre-contact point in front of the handle.
+
+But T1's open_drawer succeeded with phases approach 31 arrived → contact 49 arrived. So when the arm starts in a reachable configuration, open_drawer works. In T2/T4 the start configuration must differ (same four starts across revisions — different initial arm poses). Failure is a kinematic reach shortfall at the approach waypoint (top-down orientation with the cabinet in the way?).
+
+Fix approach: compensate the systematic shortfall by pre-offsetting the hand: move_delta toward the residual direction before commanding open_drawer, so the skill's commander doesn't need to move as far. But the shortfall suggests the arm physically cannot reach: it's 47 mm short with rotation error 0.12 rad — maybe it's colliding with the cabinet/drawer front? In the wrist photo the hand is right in front, close. If a collision blocks it, moving the hand with move_delta toward the target might also be blocked. Hmm, but the shortfall direction is +x and -z toward the handle. If there's collision because the fingers are already touching the drawer front (hand too close?), then it's blocked.
+
+Actually look at the wrist image: the camera is on the wrist, and the view shows the drawer fronts at the bottom of the image; the hand fingers may be below/over the top of the drawer? The image shows the cabinet panel occupying the middle, with the gripper's bottom edge at the image bottom. Hard to tell.
+
+The T1 wrist image shows the drawer partially open, with the middle bar centered and the gripper right at it. So T1 pulled it.
+
+Consider: T2/T4 wrist shows hand at z=1.044 (20 mm too high) and x 40 mm short of contact pre-point, jaw open 79 mm. The handle bars are vertical cylinders? In the image, handles are vertical grey bars on drawer fronts. The open_drawer skill approaches the middle bar and closes the jaw. Jaw opening 79 mm is wide; the bar is thin (~10 mm). The skill closes on it.
+
+The failure mode "drawer_clear_failed_contact": after failing to arrive, it tried to clear (retract?) and failed contact. So the fingers never got the handle.
+
+Better approach: use pull_linear with a measured handle pose from propose_grasps. That's the round-3 plan. But it never ran. We could re-propose a corrected version. The question says "Improve one simulated robot policy, revision 4" and gives previous change and diff. We should evaluate whether the previous hypothesis holds. The static rejection was only `import math`. The measured failures: open_drawer approach residual. The pull_linear path is plausible but unproven; risk of wasting budget.
+
+Alternatively: simpler and safer: after open_drawer fails, use move_delta with the measured residual (clamped) to reposition, then call open_drawer again — but call 2 previously returned instantly without motion; maybe because open_drawer short-circuits when... hmm. If we move_delta first, that changes hand pose; maybe open_drawer will genuinely attempt again? Not sure — the instant return suggests some internal guard (e.g., "no new detection event" or the cabinet fit is missing at the new viewpoint?). Hard to know.
+
+Alternatively use open_drawer with different arguments: approach_m larger (e.g., 0.12) so the pre-contact point is farther out and reachable, then pull_steps more. In T2/T4 the target (approach waypoint) is at x=0.081, actual 0.041 — short in +x. A larger approach_m would place the pre-grasp farther from the cabinet, i.e., smaller x (assuming +x is into the cabinet). That would be more reachable! If the arm can't reach the deep approach point, approaching from a farther pre-point might let it converge, then subsequent contact/pull phases move in smaller increments? Actually open_drawer's approach phase presumably moves to a pre-contact point at (handle + normal*approach_m), then "drawer_contact" moves to the handle. If approach_m is larger, the first waypoint is farther from the cabinet (less +x), easier to reach; then the contact phase moves the final 75mm... but that contact phase would be the same problematic deep pose. Hmm, but in T2/T4 it never reached the approach waypoint, so it never got to contact. If the approach waypoint is reachable, contact phase would aim at the handle from close range — a small motion the servo may still miss by 40 mm? But at close range the shortfall may differ.
+
+Actually the residual is systematic ~40 mm in +x at approach. The commanded target x=0.081; actual x=0.041. If we increase approach_m by, say, 0.05 m, the approach target x becomes ~0.031 (farther from cabinet), which the arm can reach (it reached x=0.041 with 40 mm error... maybe it can reach x=0.031 exactly). Then the contact phase would target the handle at x ~0.106? No wait, contact target is the handle at x≈0.106 (approach target 0.081 + 0.075*normal? unclear). Hmm.
+
+Alternatively, use move_to with an explicit waypoint that is reachable, then call open_drawer — but open_drawer recomputes its own waypoints from perception.
+
+Let's think about the geometry. Cabinet at left; drawer front normal likely +x (outward from cabinet toward robot) or maybe -x. Camera at right. The handle bar at ~x=0.156? Approach target 0.0812 is presumably the pre-contact point = handle - normal*approach_m. If normal is +x (outward, toward robot at +x), the handle would be at 0.0812+0.075=0.156. Actual hand at 0.0412: 115 mm short of the handle. So the hand is far from the handle and above it. That matches the wrist photo where the hand is not at the bar.
+
+Actually in T1 the approach arrived at step 31. What was the T1 target? Not given. T1 succeeded natively at step 78.
+
+The issue may be that the arm's start pose in T2/T4 has the hand on the wrong side or too far, and the planner's approach motion gets truncated by the servo step cap: "High-level actions charge every movement, including continuing at a reached-nearby waypoint after the servo's step cap." The phases drawer_approach at step 40 and drawer_approach_continue at 80 are the servo continuing but still not arriving (47→39 mm). By the second continue it's 41 mm. So the arm is stuck ~40 mm from the commanded point, possibly at a joint limit or colliding with something (the cabinet? the table?).
+
+In T2-agentview the robot arm is up high with the hand near the top-front of the cabinet. The bottleneck: the pre-grasp target at z=1.0236 but actual 1.0443 — the hand is above the target. If the arm is against a limit (too high), commanding lower fails? The gripper body may be resting on the top of the drawer/cabinet? Look at T2 agentview: the hand is at the cabinet's front top edge, seemingly resting on top of the cabinet? The cabinet is left, drawers facing right. The hand is to the right of the cabinet at the level of the top. Hmm, the hand is at mid-height of the cabinet in the image. The cabinet top is at ~y=95 px, hand at ~y=170. The middle drawer is the second of three.
+
+Maybe the issue: the cabinet is rotated differently in T2/T4 vs T1/T3? The cabinet front normal direction. In T1 the drawer is on the right face; the robot approaches from the right. Drawn drawer extends to the right. In T2/T4 the cabinet's front face is facing right too.
+
+Alternatively, in T2/T4 the drawer front might be the wrong (top/bottom) drawer. The handle candidate a1 in T2 has bbox [171,142,186,169] — that's the middle-height handle. There are three handle candidates stacked vertically in image: a3 at y 122-149 (top), a1 at 142-169, a2 at 160-186. Hmm those overlap; maybe they're three handles at different depths (three drawers of the cabinet) seen at an angle: top drawer, middle drawer, bottom drawer.
+
+Important: open_drawer "Identifies a middle bar and cabinet normal from depth." The knowledge: open_drawer picks the middle bar. In T2/T4 maybe it picked the bottom drawer's bar instead of the middle, causing contact with the wrong drawer front? But failure is a positional residual, not a wrong drawer.
+
+Hmm. Let's think about what actually differs between T1 and T2/T4: the initial arm pose (four starts). The sample says "same four starts across revisions". T1 and T3 succeed; T2 and T4 fail. T3 succeeded after 10 macros / 194 steps — likely open_drawer failed first (or partially), then... wait T3 macros used 10 and last tool step 194, drawer_contact_continue error 25.2 mm but close reached True and pulls reached 1. So T3 involved multiple open_drawer phases with contact continue (a retry within the skill). So open_drawer internally retries: "drawer_contact_continue" with 25.2 mm error, and eventually succeeded. T2/T4 show "drawer_clear_failed_contact_continue" — the clear/retract path failed.
+
+So the internal retry path exists. In T2/T4 the approach failed twice (40, 80) then "clear_failed_contact" at 120 — meaning it tried to clear but couldn't confirm contact, and continued at 160, still residual.
+
+Maybe the real problem: the hand is colliding with the drawer front or the cabinet's side, so the arm can't reach. The clear command (retract) should free it, but "clear_failed_contact" means the clear motion couldn't confirm it cleared? Then returned false.
+
+What about calling open_drawer with different arguments: approach_m larger (more clearance) could avoid the collision. E.g., approach_m=0.12. That's a cheap, plausible fix that preserves the successful T1 behavior? But we must first call open_drawer with default for T1 success. If we change defaults, T1 might fail. So: call open_drawer() first (default) — T1/T3 succeed; if it fails, call open_drawer(approach_m=0.12, pull_steps=3) — a different pre-approach distance to get around the block. That is a new argument (new action), not a pure no-op. But calls 2 and 3 with {} returned instantly without motion — would a different approach_m also return instantly? The instant return suggests a guard unrelated to args. "unconfirmed; The skill returned without confirming its requested outcome" with macros 4→4, steps 160→160. Perhaps because there is no new detection event since the last call and the hand hasn't moved — the skill's perception requires a fresh observation from a new pose? Or maybe because macros_remaining? No, 11 remaining.
+
+Maybe open_drawer requires the hand to be empty and at a "home"-ish pose, and after the failed attempt the hand is in a state it refuses to plan from (e.g., hand_state uncertain). If so, a move_delta away (a new action) could reset.
+
+Given the uncertainty, the round-3 pull_linear plan is a genuinely different action using measured geometry. It was statically rejected only due to import. We can fix that and refine.
+
+But is pull_linear a good idea? handle_xyz is a desired hand contact pose; pull_dir_xy points outward. propose_grasps(kind='handle') on the middle handle should give a grasp at the bar. pull_linear approaches, closes, pulls. Cost: probably 4 macros / maybe more steps. Budget after open_drawer: 11 macros, 290 steps. pull_linear with steps=2 maybe approach(1)+close(1)+pull(2)=4 macros=~160 steps → step 320, macros 8, remaining 7 macros, 130 steps (~3 macros). Then fallback open_drawer(approach_m=0.05, pull_steps=3) costs 3 macros = 120 steps → step 440, macros 11. Fits.
+
+But risk: in T2/T4 the hand is 100+ mm from the handle; pull_linear will approach and maybe succeed. Good chance.
+
+However, one concern: after a failed open_drawer the skill returns false and the hand may be in a weird pose/orientation (below the drawer? above?). pull_linear with a handle contact pose will approach from an approach direction; it may collide with the cabinet. The pulled direction is outward_xy.
+
+Alternative simpler: use move_delta with the servo gap (clamped) to get closer, then open_drawer again. But the gap direction is exactly where the arm couldn't reach, so moving there is likely to fail too.
+
+Wait, reconsider: is the arm stuck against a collision, or is the servo simply limited? Residuals: T2 approach target [0.0812,-0.0647,1.0236] actual [0.0412,-0.0795,1.0443]. In T4 target [0.0796,-0.0747,1.0233], actual [0.0461,-0.0877,1.0432]. Note these targets differ between T2 and T4 (different cabinet pose/handle). The actual differs too. Both ~40 mm short in +x. This looks like a kinematic limit along +x near the cabinet: the arm is at full extension? Robot base is at the back/right; the cabinet is at the left. Hmm, +x is toward the cabinet? The cabinet is at left in the image, robot base at back center. Actually the image is 2D; +x in world likely toward the camera-right.
+
+In T2 agentview the robot arm reaches leftward to the cabinet. The hand is at the cabinet's right face. Extension toward the cabinet might be near a limit? Not full extension visibly (arm bent).
+
+Alternatively, the commanded orientation is top_down with a rotation error 0.12 rad (~7°) — the servo gives up after cap. 40 mm and 0.12 rad residual suggests a collision: e.g., the fingers touching the drawer front. If the fingers touch the front, the hand can't descend lower (z 1.044 vs 1.024 target). And x short. Then the correct action: open the gripper more? It's already 79mm open. Or approach from a different direction: e.g., a side grasp (front yaw) rather than top-down.
+
+pull_linear computes its own approach: "raw horizontal pull; handle_xyz is a desired hand contact pose and pull_dir_xy points outward." It "will approach, close and pull on its own." It uses rot_aa from propose_grasps if provided; otherwise default. It may approach horizontally, avoiding the top-down collision. That's a good reason to prefer it.
+
+But also the previous candidate's design has open_drawer first, then find handle and pull_linear, and a servo-gap feedforward second attempt. That fits budget. The main flaw: import math. Also "math is provided" — we can just use math.hypot etc. Also ensure helper function names don't start with double underscore (fine).
+
+Let me also double check static constraints: "No imports, external IO..." — remove import. "Put helper def statements only at module top level, outside run. No nested def, no while, no set literals, no list.extend, no str.format." Our code uses sort with lambda key — allowed ("simple pure sorting keys"). Uses `for c in cands` — allowed. Uses `c.get('middle_handle') is True` — fine. Uses list comprehensions? None. Uses `math.hypot` — provided. Uses `float(...)` — allowed. Uses `int(...)` — allowed. Uses `clamp` helper — fine.
+
+One more improvement: rather than only detecting via `detect_3d('drawer handle')`, we could also use detect_3d with camera='wrist'? The wrist camera at step 160 sees the bars well (T2 wrist image shows the bars). That could give a better handle pose. But detect_3d('drawer handle') from the agentview with depth should give center_xyz; front_normal_xy is only on fitted fixed-view handle/cabinet detections. The middle_handle flag helps. Fine.
+
+Also should we avoid calling open_drawer first in the failing trials (wasting 4 macros / 160 steps)? We can't know in advance. T1 succeeds natively at step 78 — we must keep that. Actually T1's success happens mid-call: "environment_ended_before_tool_return" — so the first open_drawer is the winning call. Keep it.
+
+Could we improve by checking robot_state before the first open_drawer? Initial arm pose differs between starts; perhaps we could detect "hand is already near the cabinet front" etc. Not reliable. Keep.
+
+Now, the crucial budget: T2 total 450 steps, 15 macros. Our path: open_drawer (4 macros, 160 steps) → detect (free) → propose_grasps (free) → pull_linear steps=2 (? macros) → maybe move_delta + pull_linear again → fallback open_drawer. With macros_remaining checks we can guard.
+
+We should compute guard: `left = macros_remaining`; require >=5 before pull_linear? pull_linear steps=2 likely costs 1 (approach) + 1 (close) + 2 (pull segments) = 4 macros. Plus maybe a withdraw = 1. Let's budget 5. After 4 used, left = 11. Good.
+
+Second attempt: after pull_linear fails, left maybe 6-7. move_delta 1 + pull_linear 4 = 5. Then remaining 1-2 → call open_drawer? open_drawer costs 4 macros; not enough. Better to skip the final open_drawer if macros are low, or keep it as a guarded fallback with `if left >= 4`. Actually calling open_drawer at the end with remaining 1-2 will return instantly anyway. Keep it but guard.
+
+Alternatively, swap: skip the second pull_linear, and instead: after first pull_linear fails, use servo_gap feedforward from the pull_linear receipt and retry pull_linear once; then fallback. Same as candidate.
+
+Another consideration: if the first pull_linear partially succeeds (grabs the bar but pull fails), `pull_linear` returns False, and the hand is holding/at the bar — retrying with a shifted pose could be wrong. But pull_linear returns True on success presumably. Note "A native success may end a skill before it returns" — if the pull opens the drawer, the environment may end mid-call; fine.
+
+Potential issue: after a failed pull_linear, the gripper may be closed on nothing or on the bar. A raw second pull_linear with +gap offset is okay.
+
+Also, should we open the gripper before pull_linear? pull_linear "will approach, close and pull on its own" — it presumably opens first. In T2 the jaw is open 79 mm. Fine.
+
+Let me also consider a cheaper, different corrective idea: after open_drawer fails, call `move_delta` to a retracted pose (back off in -outward) and call open_drawer(approach_m=0.10, pull_steps=3). This uses the same perception pipeline which is known to work in T1/T3 and got close in T2/T4. But the instant-return guard worries me. The round-3 candidate's pull_linear at least is a different tool.
+
+Hmm, which has better odds? Let's reason about why open_drawer stalls. In T3, open_drawer succeeded at 194 steps with 10 macros used, contact error 25.2 mm. So open_drawer internally performs retries/continues; in T3 it eventually got drawer_pull. In T2/T4 it hit the clear path and failed at 160 steps. Hmm, why does open_drawer stop at step 160 in T2? "macros 0→4" — 4 macros: approach, approach_continue, clear_failed_contact, clear_failed_contact_continue. Then it returned false at step 160. Perhaps the skill has a macro limit of 4 for this phase, or it gave up because "clear failed contact" doubled.
+
+If we call open_drawer again with the same args, it returns instantly without even trying (macros 4→4) — so there's a guard: maybe the skill checks whether the measured residual is unchanged and refuses? Or maybe it's the "empty argument object uses documented defaults" and... hmm, "The skill returned without confirming its requested outcome" with zero macros suggests it couldn't identify a bar at the current camera view since the hand is now blocking the fixed camera? That's plausible! The agentview is occluded by the arm/hand — the hand is right in front of the cabinet, blocking the fixed camera view of the cabinet (T2 agentview: the gripper is near the cabinet front, partially occluding). open_drawer needs detect from the fixed camera; with the middle handle occluded or the fit missing, it returns instantly without motion.
+
+In that case, backing off with move_delta (away from the cabinet) would un-occlude the view and allow open_drawer to re-plan! That's a cheap fix: move_delta away, then open_drawer.
+
+But would a retracted re-call succeed where the first failed? The first attempt's failure was a residual at approach — the arm couldn't reach the target from that start. Retracting won't change reachability, and it will reproduce the same 40 mm shortfall. Unless the arm approached along a path that ended in a constrained configuration; re-approaching from a farther pre-point (larger approach_m) gives a different trajectory: move out, then approach from further back with greater speed/better joint config. Could help with top-down servo: the arm needs to be above/behind.
+
+Honestly, the handle-pull alternative is a substantively different action targeting the failure mode (can't reach the deep approach point because the arm is too close/high). Hmm, but pull_linear has approach_dist=.075 default from the contact pose — also a deep pose? The contact pose is the handle itself (deeper than the pre-contact point), so pull_linear approaches to the handle with its own approach_dist pre-point at 75 mm out — same as open_drawer's pre-point! If the shortfall is kinematic, pull_linear will have the same 40 mm shortfall at its pre-pose... but the pre-pose for pull_linear is 75 mm out along the approach direction, while open_drawer's approach_m default is also 0.075. Same.
+
+Unless the direction differs: pull_linear approaches along the approach direction from the grasp (horizontal), while open_drawer approaches top-down with a final descent. The residual shows z is 20 mm too high — suggesting the arm couldn't descend. A horizontal approach might avoid that.
+
+But the residual also shows x short 40 mm. If approached horizontally along x toward the handle, the same x shortfall could recur.
+
+What limits the reach? Let's look at T2 agentview: the arm comes from the upper right, the hand is at the cabinet front near the top. There's a wine bottle just behind/right of the hand. Also an aluminum pan below. The hand seems to be *above* the target and against... nothing obvious.
+
+Maybe the actual issue: the commanded target z=1.0236 is below the top of the middle drawer? The cabinet height: in agentview the cabinet top at ~y=95px. Hmm can't convert.
+
+Alternative robust approach: use the wrist camera to detect the handle at close range and pull with pull_linear, ignoring open_drawer's failing pipeline. But detection at the wrist requires the wrist view to see the bar; the wrist image T2 shows the bars nicely.
+
+Let me think about what gives the best chance of a win across the four cases with a single policy:
+
+Policy: open_drawer() → if ok return True (T1, T3 win preserved). Else: detect_3d('drawer handle'), find a handle centered near the "middle" (use middle_handle flag, else highest score), propose_grasps(id, kind='handle'), then pull_linear(grasp_xyz + small offset toward outward, outward, steps=2). If that fails, retry with a clamp on the servo gap; else fall back.
+
+One risk: propose_grasps(kind='handle') "can return grasp_xyz, rot_aa and outward_xy" only for "the measured middle handle" with a unique cabinet fit. After a failed open_drawer, the cabinet fit may be missing (occlusion) → returns [] → skip. Hmm. In T2 the hand occludes part of the cabinet in the agentview; detect may still fit the cabinet.
+
+If propose_grasps returns nothing, we have no new action, and we return False. To hedge, fallback: move_delta back along the outward normal (or +z / away from the cabinet) to unblock, then open_drawer(approach_m=0.05, pull_steps=3). Using move_delta with an observation-derived direction: we can use the handle's front_normal_xy from detect_3d. Good.
+
+Alternatively, a cheaper first recovery: use the measured servo residual to compute the world direction the arm *couldn't* go, and instead choose a slightly different contact point (e.g., the top handle or the left/right handle?) — no, the task is the middle drawer.
+
+Consider also: maybe the issue is that open_drawer chose the top or bottom bar (not the middle). "opens the middle drawer" is the task. In T1, open_drawer pulled and the drawer opened — but which one? T1 agentview shows a drawer sticking out mid-height. Good.
+
+In T2/T4, maybe open_drawer picked a different bar because candidate scores ranked a1 (middle) highest... in T2 a1 bbox y142-169 vs T4 a1 y159-185. Which is middle? The middle drawer of three. Hard to say.
+
+Given the constraints, I'll go with the refined round-3 candidate (fixed static issues) plus a fallback that includes a retract and a second open_drawer with different approach_m. Let's be careful about the macro budget: after open_drawer(4), left=11. Options:
+1. pull_linear (≈4-5 macros) → left ~6-7.
+2. move_delta retract (1) → left 5-6, then open_drawer(approach_m=0.10, pull_steps=3) (≈4 macros) → left 1-2.
+Total ~14-15 macros. Steps: 160 + 4*40 + 40 + 4*40 = 560 > 450! Step cap is the binding constraint (450). So total macros effectively 11 (450/40). Hmm, T1 used 5 macros in 78 steps → ~15.6 steps/macro? Different skills have different step costs. pull_linear with steps=2 may cost ~40 steps.
+
+We must respect 450 steps. open_drawer took 160. Remaining 290 steps ~ 7 macros at 40 steps. So we can afford: pull_linear (4 macros, 160 steps) then 3 macros left (120 steps): move_delta (1) + one more short skill... open_drawer would take 160 > 120. So only one recovery attempt really fits, plus maybe a small move.
+
+Better plan: skip the second pull_linear feedforward? Or make the single pull_linear the main recovery, and use the remaining ~3 macros for a retract + open_drawer only if steps allow. We can check robot_state()['step'] against task_meta or a threshold. task_meta has standard_steps (450?) and extended_steps. "standard_steps and extended_steps" public. In these trials the horizon is 450 (extended?) Standard maybe 160? T1 ended at 78 with native success; T2 idled to 450. Let's use st['step'] and macros_remaining.
+
+Simplest robust: after failed open_drawer, if macros_remaining >= 8 and step <= 170: pull_linear. Then if it fails and macros_remaining >= 5: feedforward pull_linear again. Else return False. If no grasp: move_delta retract + open_drawer if budget allows.
+
+Let me estimate pull_linear's macro/step cost. Unknown but likely 1 approach move + 1 close + steps pulls + 1 open/withdraw = 5 macros ≈ 200 steps. Then left=6, step ~360. Then feedforward retry would cost 5 more → 560. Too much. So only one pull_linear attempt.
+
+Hmm. That's a real constraint: after the initial 4-macro open_drawer, only ~7 macros left. So plan: one recovery attempt via pull_linear with steps=3 (deeper pull in one call) — pull_dist=0.18 default.
+
+Alternatively, skip the initial open_drawer? No — that's the only proven winning action.
+
+What about making the recovery attempt the *second* open_drawer with better args (cheaper: 4 macros)? E.g., open_drawer(approach_m=0.12, pull_steps=3). It reuses the proven pipeline. But it returned instantly after the failure... because of occlusion? If we first move_delta away by ~5 cm in -x (outward), that costs 1 macro, unblocking the view, then open_drawer(approach_m=0.10) costs 4 → total 5 macros, 200 steps → step 360, macros 9. That fits and preserves the proven pipeline. The larger approach_m gives the arm a nearer pre-point so it can arrive, then the contact phase moves in to the handle.
+
+But wait: with approach_m=0.10 vs 0.075, the pre-point is only 25 mm farther out. The residual was 40 mm. Try approach_m=0.13 (55 mm farther). The skill then does a taller descent to contact. Risk: the contact phase from farther out may overshoot/miss. But the skill has internal continue logic (T3 succeeded via contact_continue).
+
+Which to choose for the "one general replacement"? I think the pull_linear handle-based recovery is more likely to be *substantively* different, and it uses the wrist-visible geometry. But it's unproven and complex; if propose_grasps returns [] we get nothing.
+
+Compromise: after open_drawer fails, do BOTH but ordered cheaply:
+1. detect handle, propose_grasps; if pose found and macros_remaining >= 8: pull_linear(steps=2). If success return True.
+2. else (or if it failed and budget >= 6): move_delta retract by 4-6 cm along outward normal; then open_drawer(approach_m=0.11, pull_steps=3).
+
+Budget: 4 + 4(pull_linear) = 8, left 7; then move_delta 1 → left 6, open_drawer 4 → left 2. Steps ~160+160+40+160=520 > 450. Hmm, exceeds step cap but macro cap 15. If step cap 450 governs, the later call gets truncated mid-call. Not fatal — an in-progress call at the horizon may still succeed? Native success during extended horizon counts ("A trial may idle to the extended horizon after code returned"). Actually success is awarded by the simulator when the drawer opens; if our last call is still running at 450, the episode ends; if the drawer opened, success. Risky.
+
+Remove the second pull_linear feedforward (that's the biggest waste). Steps: 160 + 160 + 40 + 160 = 520. Slightly over. Reduce pull_linear steps to 2 (default) — cost may be approach 1 + close 1 + 2 = 4 macros ~160 steps. Hmm.
+
+Alternatively order: skip pull_linear entirely; do move_delta retract + open_drawer with new args: 160 + 40 + 160 = 360 steps, 9 macros. Fits comfortably with margin. That's cheaper and uses the proven pipeline.
+
+I need to pick one hypothesis. Let's weigh:
+
+Evidence: T2/T4 approach residual persists over two continues (40→80, 47→39 mm) — the arm is genuinely unable to reach the commanded pre-contact pose from that start. A retract + re-approach with a larger approach_m changes the commanded pre-contact pose (farther out), which should be reachable. Then contact phase begins from a nearer point. This directly addresses "unsupported assumption": that the approach point is reachable.
+
+pull_linear's pre-approach is 75 mm out along the approach dir — the same reachable? Actually pull_linear approaches to handle_xyz - approach_dir*0.075, i.e., a pre-point 75 mm out from the handle along the horizontal approach direction. If the approach direction is +x (horizontal), the pre-point is at x = handle_x - 0.075 = 0.081 (same as open_drawer's pose!). So pull_linear would command nearly the same unreachable point. Unless approached from a different direction (e.g., from the side or with different y). So pull_linear may hit the same shortfall! That's a strong argument to prefer the open_drawer re-call with a larger approach_m (farther-out pre-point, definitely reachable since the arm is currently at 0.041 and can hold there).
+
+Wait, can the arm even reach 0.081-0.05=0.031? Currently actual x=0.041 with 40 mm residual to 0.081. So the arm reaches 0.041 and can't go further +x. So a pre-point at x=0.031 (farther out, i.e., smaller x) is reachable (it's behind where the hand is). Good. Then the contact phase commands the handle at x≈0.156 — from 0.031, that's 125 mm of motion, and the arm will hit the same wall at 0.041?? Then contact fails with residual.
+
+Hmm, wait: what stops the arm at x=0.041? If it's a kinematic limit (arm fully extended?), it can't go further +x no matter what. The robot base is at image center-right; cabinet at left. If +x is toward the cabinet, extension toward the cabinet... The arm looks not fully extended.
+
+Maybe what stops it: collision with the table edge or the drawer? The hand at z=1.044, 20 mm above the pre-point. If the fingers were colliding with the drawer front (which is vertical at some x), the arm would stop in x. The drawer front of the middle drawer: the handle sticks out. The pre-point is 75 mm in front of the handle, so the fingers are 75 mm from the bar but the drawer front plane is ~40 mm behind the bar (bar diameter ~10mm + standoff ~30mm?). 75 mm in front of the bar is ~35-45 mm in front of the drawer front — not touching. So collision with the front is unlikely... unless the drawer is already partially open!
+
+Hmm! In T2/T4, maybe the middle drawer is already slightly open/pulled, so the drawer front is closer than the fitted geometry assumes? The wrist images show the drawer fronts all closed-ish (a dark cabinet, three vertical bars). Actually the T2 wrist image shows the bars; the middle bar seems set slightly back? Hard to tell.
+
+Alternatively, the arm is blocked by the wine bottle? The bottle sits near the hand in the agentview (to the right of the hand). The hand is left of the bottle. Not blocking.
+
+OK, another idea: maybe the robot's arm is at a joint limit for the top_down orientation given the wrist camera mount. The rotation error 0.12 rad (~7°) at the approach suggests the wrist cannot achieve the commanded orientation, and position error follows.
+
+If orientation is the blocker, choosing a different orientation (keep or front yaw) could help. pull_linear with rot_aa from propose_grasps gives a geometry-derived rotation, which may be achievable. That's a point in favor of pull_linear (it can pass rot_aa). Likewise, move_to with orientation='keep' then open_drawer? open_drawer generates its own orientation.
+
+Given the analysis, no option is clearly superior. The previous round's candidate (pull_linear with measured grasp) was never actually tried, so we can't invalidate it from data. Revising it (fix imports, tighten budget) is reasonable. The instructions ask to "Diagnose the first unsupported assumption or physical failure". The first unsupported assumption: that open_drawer's approach point is reachable from this start / that repeating it helps. Physical failure: servo shortfall ~40 mm with jaw open 79 mm; recovery repeats were no-ops because no new observation or action.
+
+I'll write a policy that: (1) calls open_drawer() once (preserve T1/T3); (2) if false, take a *new observation* — detect_3d('drawer handle'), prefer the middle_handle row; (3) back off with move_delta along the outward normal to un-occlude and to give the arm room (this also addresses the instant no-op guard: after the move, state changed); (4) call open_drawer(approach_m=0.13, pull_steps=3) with a larger pre-approach.
+
+Hmm, but that doesn't use pull_linear. Which does the grader expect? There's no correct answer key; success is what matters.
+
+Let me reconsider once more the geometry: T2 target [0.0812,-0.0647,1.0236], actual [0.0412,-0.0795,1.0443]. T4 target [0.0796,-0.0747,1.0233], actual [0.0461,-0.0877,1.0432]. Both short by ~[+0.036,+0.013,-0.020]. Interesting: the shortfall is consistent across two different cabinet poses and both are "the same arm start"? No — T2 and T4 are different starts, yet similar shortfalls. That suggests a systematic limit of the *skill's* commanded pose (maybe the pose is below a "safe" z for the wrist camera, or the skill's servo clamps the descent).
+
+"High-level actions charge every movement, including continuing at a reached-nearby waypoint after the servo's step cap." So the servo has a step cap per macro; residual means it issued a motion and the position didn't converge.
+
+Consistent shortfall ~40 mm at the approach point in both failing trials, while T1's approach "arrived" at step 31. In T1, the approach phase arrived — so its approach point was closer/different. T1's target unknown.
+
+Actually maybe the difference: in T1/T3, the cabinet's middle handle fit is closer to the base; in T2/T4, farther. The arm may be near max reach: base to pre-point distance. If at max reach, the servo falls short by ~40 mm consistently. Then *no* skill can reach the handle; the drawer can't be opened from that start... but the task says all four starts are solvable presumably. Hmm, but T2/T4 fail in standard and extended. With the fixed program? The fixed program is the current one (3 repeated open_drawer). Maybe with a smarter approach (e.g., move closer first, or use keep orientation to exploit different IK) it could work.
+
+If the arm is at reach limit for that pose, moving the base is impossible; but the orientation matters: top_down with the wrist camera. A different orientation could extend reach. pull_linear's rot_aa from propose_grasps could be a horizontal grasp, which changes reach.
+
+Given max-reach hypothesis, position shortfall in +x of 40 mm at z 1.04... if at reach limit, the shortfall direction would be radial from the base. Base at back-right? The image shows the arm base at the top center-right, the cabinet at left. Reach direction toward the cabinet = -x? But the shortfall is +x (target x 0.081 vs actual 0.041). So the target is at larger x than the hand. If the base is at larger x than the cabinet... the cabinet is at x ~0-0.15, base at x ~0.3? Then reaching toward the cabinet is -x. Target 0.081 > actual 0.041 means the target is *back toward the base* of the actual hand position?? That is, the hand overshot past the target (went too far -x) and can't come back? Error 47mm with target x bigger. If the hand overshot toward the cabinet, the fingers may be jammed into the drawer front — consistent with collision! The hand went too far inward (x too small = too close to the cabinet) and can't pull back? But move_delta should pull back easily (away from collision).
+
+Hmm: if the hand is pressed into the cabinet face, the servo would be pushing 40 mm into it and failing to converge (contact force). And z is 20 mm high — the hand is above/against the upper part. That fits the wrist image: the fingers may be jammed against the drawer front above the middle bar. And the "clear_failed_contact" phase tried to retract but "failed contact" — meaning it couldn't confirm clearing.
+
+If the hand is jammed, a retract move_delta (-outward, +z) would free it, then re-approach with a smaller approach_m... wait, if overshooting is the problem (hand going too deep), a *larger* approach_m keeps the pre-point farther out — yes! That's consistent: the skill's approach point is too deep (or the arm overshoots), causing a jam; the clearance phase fails. A larger approach_m gives clearance.
+
+But the servo residual says the hand is 40 mm *short* of the commanded approach point (actual x 0.041 vs target 0.081, if +x is outward from the cabinet). Which is "short" or "past" depends on the normal direction. front_normal_xy outward — if outward is +x toward the robot, the pre-point at 0.081 is in front of the handle, and the hand at 0.041 is 40 mm *behind* the pre-point, i.e., 40 mm closer to the cabinet — jamming into the drawer front! Yes! That is consistent: the arm pushed 40 mm past the pre-point into the cabinet, blocked by contact, and the servo reports a residual because it thinks it overshot... no, the residual = target - actual, target 0.081 - actual 0.041 = +0.040, so the hand is at a smaller x than commanded. If outward = +x, the hand is *inward* of the target — i.e., 40 mm too deep toward the cabinet. Jammed against the drawer front! And z actual 1.044 > target 1.024: the hand is 20 mm higher — the fingers slid up the drawer face or the wrist is blocked higher.
+
+Hmm, but why would the servo overshoot the pre-point by 40 mm? Because the commanded pre-point is inside the cabinet? Or because the arm's motion planning went past? Or because the servo commanded the *contact* point (deeper) and got blocked?
+
+Alternatively, if outward = -x (normal pointing away from the cabinet toward the robot at -x). The handle at x ~0.006, pre-point at 0.081 (outward = +x means away from cabinet = larger x). The robot approaches from +x side (right). Actual 0.041 is between pre-point and handle, 40 mm too far in? With jaw open 79 mm and the bar at 0.006, the fingers would be 35 mm from the bar. Not yet touching the bar but maybe touching the drawer front (which is at x ~0.0?). Drawer front at x 0.0, fingers at 0.041 with finger tips extending to maybe 0.01? Plausible jam against the drawer front.
+
+OK, given the ambiguity, providing extra clearance (larger approach_m) plus a retract is a coherent fix: "the hand ends up jammed on the drawer face because the commanded pre-contact point is inside the front plane; back off and re-approach with more clearance."
+
+But then the contact/pull phases will still command the deep pose... The contact phase targets the bar; if the hand is jammed at 40 mm from the bar, the close will grab air. Hmm, that was the failure.
+
+Alternatively provide a *smarter* approach: back off and use pull_linear with the proposed handle grasp (maybe the grasp_xyz is the bar, and pull_linear handles the contact closing itself).
+
+I keep going back and forth. Let me decide based on the "prediction" requirement: we need a falsifiable prediction of observable differences. Either choice gives one.
+
+Decision: I'll implement a recovery that (a) backs off to a clear pose using the measured outward normal + upward offset, then (b) uses the measured handle grasp with pull_linear (which does its own approach/close/pull from the desired contact pose), and (c) fails over to a fresh open_drawer with larger approach_m only if budget allows and no grasp was found. Rationale: after a failed open_drawer, the hand is jammed/occluded; a different tool with its own approach from a measured grasp gives the best chance of actual contact, and the back-off gives room and unblocks the fixed camera.
+
+Budget check: open_drawer 4 macros/160 steps. move_delta back-off 1 macro/40 steps → 200. pull_linear steps=2: approach 1 + close 1 + pull 2 + open/withdraw 1 = 5 macros/200 steps → step 400, macros 10. Remaining 5 macros / 50 steps. No further calls. Hmm, tight on steps: if pull_linear takes 5 macros at 40 steps each = 200 → 400. Fine.
+
+If proposals missing: move_delta (40) then open_drawer(approach_m=0.13, pull_steps=3) → 200+160 = 360, 9 macros. OK.
+
+That's a decent plan. But the back-off direction: use the outward normal from the handle candidate (front_normal_xy). Back off 6 cm outward and 2 cm up: move_delta((-0.06*nx, -0.06*ny, 0.02))? With +z up. Actually backing off upward may put the hand above the drawer top — fine. Clamp to 0.08 m.
+
+But hold on: if the hand is jammed *into* the drawer front, backing off along outward is exactly right. And move_delta is one macro; the servo may fail if jammed? It should retract fine.
+
+Concern: move_delta with keep rotation; drpy optional. Fine.
+
+Also, should the retract happen before or after reading robot_state? Read state first for budget.
+
+Now about the handle detection after the failed open_drawer: the fixed camera view is partially occluded by the arm (T2 agentview shows the hand near the cabinet but the cabinet is still visible on the left). detect_3d('drawer handle') should still return candidates. The middle_handle flag will pick the middle. Good.
+
+If detect_3d returns nothing, fall back: move_delta back along... we need a direction. Without a candidate we don't have a normal. Use robot_state eef and... we could use the servo gap from last_status: gap = target - actual; moving by -gap moves toward... hmm, if the hand is 40 mm too deep (past the target), moving by +gap moves outward toward the target — that's a retract! Interesting: move_delta(gap) would move the hand to the commanded approach point, which is where the arm wanted to be. If the arm couldn't get there due to a jam, moving out by +gap is exactly a retract. But if the residual is a reach limit (can't reach), it might not move. As a fallback, moving by +gap (clamped) is a reasonable generic retract toward the last commanded pose.
+
+Hmm, but wait: if the gap direction is "the arm cannot move there", then moving there is impossible. If instead the hand is jammed past the target... the servo would report the actual position; moving back toward target would be a gentler retract. Ugh.
+
+Simplest and safe: if no candidate, do a blind retract of 6 cm along the second entry of the last_status residuals? We have no normal. I could use the last_status residuals' "subphase drawer_clear_failed_contact" measured/target. Not directional.
+
+Alternatively if no candidate: return the result of open_drawer(approach_m=0.12, pull_steps=3) directly (a new argument set, still a new action). Might return instantly, but nothing else available. Fine.
+
+Let me finalize the code carefully within the static restrictions.
+
+Module-level helpers:
+- `_clamp`? Names must not start with double underscore; single underscore is fine? "helper names must not start with a double underscore" — single underscore okay. I'll use plain names.
+
+- `find_middle_handle(skills)`: detect_3d('drawer handle'). Prefer middle_handle is True, else highest score. Also verify the candidate has center_xyz.
+
+Note: candidates from detect_3d have center_xyz. Good.
+
+- `outward_of(cand)`: front_normal_xy normalized.
+- `grasp_pose(skills, cand)`: propose_grasps(cand['id'], kind='handle'), else propose_grasps(center, kind='handle').
+
+Careful: `skills.propose_grasps(hid, kind='handle')` — obj_or_xyz accepts an ID or a unique 3D center. Passing the id first; if empty, pass the tuple center.
+
+- `servo_gap(skills)`: from last_status motion_residuals last entry.
+
+Now run():
+
+```
+def run(api, skills, task_meta):
+    ok = skills.open_drawer()
+    if ok:
+        return True
+    st = skills.robot_state()
+    left = int(st.get('macros_remaining') or 0)
+    step = int(st.get('step') or 0)
+    cand = find_middle_handle(skills)
+    out = None
+    if cand is not None:
+        out = outward_of(cand)
+    pose = None
+    if cand is not None:
+        pose = grasp_pose(skills, cand)
+    # back off to clear the contact and unblock the fixed camera
+    if out is not None and left >= 6 and step <= 200:
+        skills.move_delta((-0.06 * out[0], -0.06 * out[1], 0.02))
+        left = left - 1
+        if pose is not None and left >= 5:
+            if skills.pull_linear(pose[0], pose[1], steps=2):
+                return True
+            gap = servo_gap(skills)
+            st = skills.robot_state()
+            left = int(st.get('macros_remaining') or 0)
+            if gap is not None and left >= 5:
+                dx = clampv(gap[0], 0.03)
+                dy = clampv(gap[1], 0.03)
+                dz = clampv(gap[2], 0.02)
+                skills.move_delta((dx, dy, dz))
+                xyz2 = [pose[0][0] + dx, pose[0][1] + dy, pose[0][2] + dz]
+                if skills.pull_linear(xyz2, pose[1], steps=2):
+                    return True
+        st = skills.robot_state()
+        left = int(st.get('macros_remaining') or 0)
+        if left >= 5:
+            ok = skills.open_drawer(approach_m=0.11, pull_steps=3)
+            return bool(ok)
+    # no handle geometry: try a fresh approach with more clearance
+    ok = skills.open_drawer(approach_m=0.11, pull_steps=3)
+    return bool(ok)
+```
+
+Hmm wait: the feedforward `move_delta(gap)` moves by +gap which is target - actual. If the hand needs to go there, moving there is exactly what the servo failed to do. Then pull_linear at xyz2 = pose + gap would be *deeper* than the original grasp pose — no! If the servo came up short by 40mm, commanding the same target again works only if we shift the target by the residual in the direction that compensates: the servo stops short by gap = target - actual. To actually reach the desired pose, command desired + gap. So xyz2 = pose + gap is the feedforward compensation. That's what the previous candidate did. But now I retract first by 6 cm outward, so the hand restarts from farther out; the same shortfall would put it 40 mm short again. The feedforward shifts the target deeper by the residual. OK, consistent.
+
+But budget: 4 + 1 (retract) + 5 (pull) = 10 macros, ~400 steps. Then left = 5 but step 400 → only 50 steps left; a second pull_linear would exceed 450. My guard `left >= 5` doesn't check the step. Add step guard: `st.get('step') <= 260`.
+
+Let me get the actual step budget: task_meta contains standard_steps and extended_steps. The episode runs to extended_steps presumably (450). Check `tm = task_meta or {}` and `horizon = int(tm.get('extended_steps') or 450)`. Then guard `step <= horizon - 160`. Let's use conservative: allow a second attempt only if step + 160 <= horizon.
+
+Actually with my retract first (200 steps), pull_linear (~200) → 400, no room. So drop the second pull_linear entirely, and instead reserve the remaining macros/steps for a final open_drawer? Also no room (400+160=560).
+
+So realistically: after the initial open_drawer (160 steps, 4 macros), we have 290 steps ≈ 7 macros. Choose ONE recovery: retract (1) + pull_linear (5) = 6 macros, 240 steps → total 400, left 1. Or retract (1) + open_drawer(0.11) (4) = 5 macros, 200 steps → 360, left 2-3.
+
+If pull_linear takes only 4 macros (160 steps), retract+pull = 5 macros, 200 → 360, left 4-5, and then we could afford a final open_drawer (~160 steps → 520?). No, 360+160=520 > 450.
+
+Alternatively skip the retract: pull_linear directly (4-5 macros, 160-200 steps) → 320-360, left 6-7, step 320-360, then open_drawer fallback (160) → 480-520. Still over. So at most ~1.8 calls total after open_drawer. Given ~290 steps, we can do: pull_linear (≈160-200) then a short move_delta/open? No.
+
+So final structure: open_drawer() → retract (1 macro, cheap, only if it clearly helps) → pull_linear → (guarded) open_drawer fallback if step allows.
+
+Is the retract worth 1 macro/40 steps? It may be essential to unjam and to unblock the camera. But it also reduces the chance of the final fallback. Hmm — actually the retract is exactly the kind of "new action" that might make the skill's second call genuinely attempt (the instant no-op may be due to no motion since the last call).
+
+Alternative: make the recovery be: move_delta(retract) + open_drawer(approach_m=0.11, pull_steps=3). Cost 5 macros, 200 steps, fits with margin. Uses the proven pipeline, new observation/action between calls. Simpler, more likely to work if the failure is a jam/occlusion.
+
+Versus: retract + pull_linear — new tool, unproven.
+
+Sample size: open_drawer worked 2/4 (T1, T3). In T3 it even succeeded after errors through its internal continue logic. So open_drawer has a good internal retry; it failed in T2/T4 due to the clear path. Giving it a fresh start from a retracted pose with more clearance (approach_m) is a targeted fix.
+
+I'll go with retract + open_drawer(approach_m=0.12, pull_steps=3), and include pull_linear only if propose_grasps gives a pose AND early budget (step small). Hmm, the step is 160 after the first call in all failures, so both fit the gate. I need to pick one branch, not both.
+
+Decision: retract + open_drawer with more clearance, plus a final pull_linear? No.
+
+Hmm, let me think about which prediction is more defensible and which the "first unsupported assumption" framing suggests. Previous round hypothesized the physical approach miss and proposed pull_linear. Nothing ran. Round 4: we could either re-run that (fixed) or change tack.
+
+Honestly, an important observation: T2/T4 open_drawer's *first* phase, drawer_approach, already had 47/41 mm residual and only improved slightly via continue, then "drawer_clear_failed_contact" — the skill itself already tried to clear and re-approach; it went to step 160 and gave up. The skill's internal recovery (clear + continue) is designed for this. It failed. So repeating the same skill—even with a retract—likely reproduces the same jam. And with more approach clearance, the approach phase succeeds, then the contact phase (which does the deep move) will jam again 40 mm in... but the skill's contact phase has its own continue logic (T3: drawer_contact_continue 25.2 mm error then success). So a clean approach might let the contact phase's retry work.
+
+Alternatively, the residual may be a reach/kinematic limit: the commanded approach point is beyond reach → the contact would also be beyond reach → pull impossible. The T1 success shows the handle is reachable from some start. T2/T4 have different starts. Maybe the difference is the *arm* start pose, and the skill always commands the same world pose... no, targets differ per trial.
+
+Given "same four starts across revisions", the starts are fixed. The T2/T4 arm starts likely farther/lower, making the deep reach infeasible with this orientation. pull_linear with the measured grasp rot_aa (possibly horizontal) could change the IK solution enough to reach — that's a real mechanism. Actually, the reach-to-pose problem: with top_down orientation, reaching a point near the cabinet front at z=1.02 might be blocked by the cabinet top or the wrist hitting the shelf above? A horizontal (front) grasp keeps the wrist farther out and lower, potentially reachable. This is a coherent mechanism for the consistent 40 mm + 0.10 rad residual: the wrist orientation can't be achieved → position residual follows.
+
+That supports pull_linear with the geometry-derived rot_aa. And move_to with a front yaw... pull_linear accepts rot_aa; per the manual, pull_linear(handle_xyz, pull_dir_xy, approach_dist, pull_dist, steps, rot_aa) — I can pass rot_aa from the grasp. The previous candidate ignored rot_aa! Let me pass g['rot_aa'] to pull_linear so the orientation is the geometry-derived one. But careful: if the proposed rot_aa is for the grasp, using it in pull_linear is exactly intended.
+
+Budget with one pull_linear call (no feedforward retry, no final open_drawer): 4 + 5 = 9 macros, ~360 steps. If it fails we return False. Or add a cheap final retract? Not useful.
+
+Let me try to have both mechanisms within budget: retract is not needed if pull_linear does its own approach from 75 mm out (it will move the hand). So: open_drawer() → detect → propose grasp (free) → pull_linear with rot_aa and steps=3 (deeper pull in one go, pull_dist=0.2). Cost ≈ 1+1+3+1 = 6 macros, 240 steps → total 400. Left 5 macros but only 50 steps. Risky if it takes longer. Use steps=2, pull_dist=0.19.
+
+Also add a fallback open_drawer with new args only if `step <= horizon-170` and left >= 5 — after pull_linear that's likely false, so it won't run. Keep it for the case where pull_linear returns instantly.
+
+I'll include: if pose is None (no grasp), fall back to move_delta based on servo gap? No: fall back to open_drawer(approach_m=0.12, pull_steps=3) directly.
+
+Let me write the final code with careful guards.
+
+Constants: horizon = int(task_meta.get('extended_steps') or 450). Actually task_meta may be a dict; use .get guarded by isinstance.
+
+Code:
+
+```python
+import math  # NO - remove
+```
+
+Use `math` directly (provided).
+
+```python
+def clampv(v, lim):
+    if v > lim:
+        return lim
+    if v < -lim:
+        return -lim
+    return v
+
+
+def handle_candidates(skills):
+    cams = ['agentview', 'wrist']
+    for cam in cams:
+        cands = skills.detect_3d('drawer handle', camera=cam)
+        if cands:
+            return cands
+    return []
+```
+
+Hmm, wrist camera detect requires empty hand? Not specified. detect_3d(camera='wrist') is passive. But wrist view may be pointed at the cabinet? After the failed approach, the wrist camera faces the cabinet (per T2 wrist image). Might give a good center. But wrist detection positions are calibrated world coords — fine. However, using the wrist candidate for front_normal_xy is likely absent. Use fixed view first.
+
+Actually keep simpler: fixed view only, since fixed view is cached static geometry with middle_handle and front_normal_xy.
+
+```python
+def pick_middle(cands):
+    marked = []
+    rest = []
+    for c in cands:
+        if c.get('middle_handle') is True:
+            marked.append(c)
+        else:
+            rest.append(c)
+    pool = marked
+    if len(pool) == 0:
+        pool = rest
+    if len(pool) == 0:
+        return None
+    pool.sort(key=lambda c: -float(c.get('score') or 0.0))
+    return pool[0]
+```
+
+Wait: pool = marked then pool.sort would sort marked in place — fine, local.
+
+```python
+def norm2(cand):
+    n = cand.get('front_normal_xy')
+    if n is None:
+        return None
+    nx = float(n[0])
+    ny = float(n[1])
+    d = math.hypot(nx, ny)
+    if d < 0.0001:
+        return None
+    return [nx / d, ny / d]
+```
+
+```python
+def grasp_options(skills, cand):
+    hid = cand.get('id')
+    opts = []
+    if hid is not None:
+        opts = skills.propose_grasps(hid, kind='handle')
+    if not opts:
+        c = cand.get('center_xyz')
+        if c is not None:
+            opts = skills.propose_grasps(list(c), kind='handle')
+    if not opts:
+        return None
+    g = opts[0]
+    xyz = g.get('grasp_xyz')
+    if xyz is None:
+        return None
+    out = g.get('outward_xy')
+    if out is None:
+        out = norm2(cand)
+    if out is None:
+        return None
+    rot = g.get('rot_aa')
+    return [list(xyz), list(out), rot]
+```
+
+grasp_xyz might be a tuple; list(xyz) fine.
+
+```python
+def last_gap(skills):
+    st = skills.last_status()
+    if st is None:
+        return None
+    res = st.get('motion_residuals')
+    ...
+```
+
+Need target/measured keys: manual says "Each residual gives subphase, measured and target position (world metres)". The phase logs show keys target_world_m/actual_world_m. Accept several key names as the previous candidate did. Fine.
+
+Main:
+
+```python
+def run(api, skills, task_meta):
+    ok = skills.open_drawer()
+    if ok:
+        return True
+    st = skills.robot_state()
+    left = int(st.get('macros_remaining') or 0)
+    step = int(st.get('step') or 0)
+    horizon = 450
+    if isinstance(task_meta, dict):
+        h = task_meta.get('extended_steps')
+        if h is not None:
+            horizon = int(h)
+    cand = pick_middle(skills.detect_3d('drawer handle'))
+    ...
+```
+
+Wait "skills.detect_3d('drawer handle')" default camera agentview. Good.
+
+If cand is None: do a retract? We have no normal. Use open_drawer with larger clearance:
+
+```python
+    if cand is None:
+        return bool(skills.open_drawer(approach_m=0.12, pull_steps=3))
+```
+
+If cand found:
+
+```python
+    out = norm2(cand)
+    pose = grasp_options(skills, cand)
+    if pose is not None and left >= 6 and step + 240 <= horizon:
+        rot = pose[2]
+        got = False
+        if rot is not None:
+            got = skills.pull_linear(pose[0], pose[1], pull_dist=0.19, steps=2, rot_aa=rot)
+        else:
+            got = skills.pull_linear(pose[0], pose[1], pull_dist=0.19, steps=2)
+        if got:
+            return True
+    # fallback with clearance
+    st = skills.robot_state()
+    left = int(st.get('macros_remaining') or 0)
+    step = int(st.get('step') or 0)
+    if left >= 5 and step + 160 <= horizon:
+        if out is not None:
+            skills.move_delta((-0.05 * out[0], -0.05 * out[1], 0.03))
+        return bool(skills.open_drawer(approach_m=0.12, pull_steps=3))
+    return False
+```
+
+Hmm, condition `step + 240 <= horizon`: after open_drawer step=160, 400 <= 450 ok. Then pull_linear takes ~200 → step 360. Then fallback check: step 360, left ~5, 360+160=520 > 450 → skip. Fine.
+
+But if pull_linear takes less (say 120 steps), fallback runs: move_delta then open_drawer — that's 40+160; 280+40+160=480 >450, but pull_linear already failed.
+
+Alternatively allow the fallback if `step + 200 <= horizon`.
+
+Hmm, `step + 240 <= horizon` requires at least 240 steps for pull_linear. With 290 available it passes. Good.
+
+One more thought: should we retract before pull_linear? pull_linear "will approach" from approach_dist=0.075 out; the hand is currently near the cabinet, possibly jammed. The approach may itself be a straight-line move from the current pose; if jammed, it may fail. Include a small retract before pull_linear if out is not None: move_delta(-0.04*out, +0.02 z). That costs 1 macro/40 steps: 160+40+200=400. Still fits if pull_linear is ~200: 400 ≤ 450. Risky but probably fine. I'll include it only if budget allows: `if out is not None and left >= 7 and step + 280 <= horizon`. With step 160, horizon 450: 440 <= 450 → true, left 11 ≥ 7. Then pull_linear. OK.
+
+Hmm that's very tight (440). Let me drop the pre-retract and rely on pull_linear's own approach, keeping the fallback's retract. Actually the fallback's retract only helps open_drawer.
+
+Alternative ordering that hedges better: after open_drawer fails, immediately do a small retract (1 macro) to unjam & unblock (which also might make a re-call to open_drawer work), then choose based on remaining: if pose available and budget, pull_linear.
+
+Eh. I'll keep it simpler: pre-retract only inside the fallback path.
+
+Wait, one more consideration on pull_linear's expected step cost. If pull_linear costs 4 macros = 160 steps, total = 320, leaving 130 → fallback open_drawer (160) wouldn't fit; use condition step + 170 <= horizon for the fallback.
+
+Fine.
+
+Let me also double check `skills.pull_linear` signature: pull_linear(handle_xyz, pull_dir_xy, approach_dist=.075, pull_dist=.18, steps=2, rot_aa=None). Pull dir points outward. Good; pass pose[1].
+
+Potential static issue: keyword args to skills are fine (the previous candidate used them).
+
+Potential static issue: `pool.sort(key=lambda c: -float(c.get('score') or 0.0))` — lambda allowed? "simple pure sorting keys are supported". Previous candidate used it and only the import was flagged. OK.
+
+Now, should the pull direction be the outward direction? For a drawer handle, pulling outward opens the drawer. Yes.
+
+One risk: pose[1] from propose_grasps 'outward_xy' — good.
+
+Another risk: pull_linear expects the hand contact pose; grasp_xyz may include an approach offset. I'll trust it.
+
+Write the JSON with diagnosis, hypothesis, prediction, source.
+
+Also verify no disallowed constructs: no imports, no while, no nested def, no set literals, no str.format, no extend. `isinstance(task_meta, dict)` — isinstance allowed. `int(...)` allowed.
+
+Let me carefully write the final code.
+
+def run(api, skills, task_meta):
+    ok = skills.open_drawer()
+    if ok:
+        return True
+    st = skills.robot_state()
+    left = int(st.get('macros_remaining') or 0)
+    step = int(st.get('step') or 0)
+    horizon = 450
+    if isinstance(task_meta, dict):
+        h = task_meta.get('extended_steps')
+        if h is not None:
+            horizon = int(h)
+    cands = skills.detect_3d('drawer handle')
+    cand = None
+    if cands:
+        cand = pick_middle(cands)
+    if cand is None:
+        return bool(skills.open_drawer(approach_m=0.12, pull_steps=3))
+    out = norm2(cand)
+    pose = grasp_options(skills, cand)
+    pulled = False
+    if pose is not None and left >= 6 and step + 240 <= horizon:
+        if pose[2] is not None:
+            pulled = skills.pull_linear(pose[0], pose[1], pull_dist=0.19, steps=2, rot_aa=pose[2])
+        else:
+            pulled = skills.pull_linear(pose[0], pose[1], pull_dist=0.19, steps=2)
+        if pulled:
+            return True
+    st = skills.robot_state()
+    left = int(st.get('macros_remaining') or 0)
+    step = int(st.get('step') or 0)
+    if left >= 5 and step + 170 <= horizon:
+        if out is not None:
+            skills.move_delta((-0.05 * out[0], -0.05 * out[1], 0.03))
+            st = skills.robot_state()
+            left = int(st.get('macros_remaining') or 0)
+            step = int(st.get('step') or 0)
+            if left >= 5 and step + 170 <= horizon:
+                return bool(skills.open_drawer(approach_m=0.12, pull_steps=3))
+            return False
+        return bool(skills.open_drawer(approach_m=0.12, pull_steps=3))
+    return False
+
+Good.
+
+Prediction: On T2/T4 after the failed default call, we will observe a non-zero macro increase after the residual (move_delta/pull_linear receipts), a pull_linear subphase sequence with approach/close/pull, and the middle drawer front will translate (jaw opening changes, drawer visible moving) instead of two instant 'unconfirmed' open_drawer returns at the same step; if the geometry is off, the new residual direction will differ from the previous ~+0.040 x / +0.014 y / -0.020 z.
+
+Diagnosis should mention the first unsupported assumption: that the same open_drawer call, unchanged, will attempt again, and that its approach pose is reachable.
+
+Let me write the JSON. Must be a single JSON object with those keys. Source is a full module string.
+
+Also mention in hypothesis why rot_aa passed (kinematic/orientation limit) and why new contact pose.
+
+Double check the previously flagging: "static validation: Only named functions at module level; math is provided" — that suggests both that imports were disallowed and that helper defs are fine. We removed import.
+
+Let me produce final.

@@ -1,0 +1,24 @@
+--- a/task_spatial.py
++++ b/task_spatial.py
+@@ -16,9 +16,18 @@
+         plate = skills.locate('plate')
+     if bowl is None or plate is None:
+         return False
+-    if not skills.pick(bowl, 'rim'):
+-        if not skills.recover_grasp(bowl):
++    choice = None
++    for option in skills.grasp_options(bowl, 'rim'):
++        choice = option['choice']
++        break
++    lifted = False
++    if choice is None:
++        lifted = skills.pick(bowl, 'rim', lift_m=0.05)
++    else:
++        lifted = skills.pick(bowl, 'rim', lift_m=0.05, choice=choice)
++    if not lifted:
++        if not skills.recover_payload(bowl):
+             return False
+-        if not skills.pick(bowl, 'rim'):
++        if not skills.pick(bowl, 'rim', lift_m=0.05):
+             return False
+     return skills.place(bowl, plate)

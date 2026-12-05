@@ -1,0 +1,58 @@
+--- parent.py
++++ candidate.py
+@@ -1,7 +1,49 @@
++def pick_handle_id(skills):
++    dets = skills.detect_3d('middle drawer handle')
++    mid = None
++    first = None
++    if dets:
++        for d in dets:
++            if first is None:
++                first = d.get('id')
++            if d.get('middle_handle'):
++                mid = d.get('id')
++                break
++    if mid is not None:
++        return mid
++    return first
++
++
+ def run(api, skills, task_meta):
+-    ok = skills.open_drawer()
+-    if not ok:
+-        ok = skills.open_drawer()
+-    if not ok:
+-        ok = skills.open_drawer()
+-    return ok
++    ok = skills.open_drawer(choice='center', pull_steps=1)
++    if ok:
++        return True
++    hid = pick_handle_id(skills)
++    alt = None
++    if hid is not None:
++        props = skills.propose_grasps(hid, kind='handle')
++        for p in props:
++            c = p.get('choice')
++            if c == 'bar_25' or c == 'bar_75':
++                alt = c
++                break
++    if alt is not None:
++        ok = skills.open_drawer(choice=alt, pull_steps=1)
++        if ok:
++            return True
++    st = skills.robot_state()
++    if st.get('macros_remaining', 0) < 6:
++        return False
++    hid2 = pick_handle_id(skills)
++    if hid2 is None:
++        return False
++    props2 = skills.propose_grasps(hid2, kind='handle')
++    if not props2:
++        return False
++    for p in props2:
++        g = p.get('grasp_xyz')
++        out = p.get('outward_xy')
++        if g is not None and out is not None:
++            res = skills.pull_linear(g, out, approach_dist=0.075, pull_dist=0.15, steps=1, rot_aa=p.get('rot_aa'))
++            return bool(res.get('ok'))
++    return False
