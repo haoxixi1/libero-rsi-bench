@@ -4,6 +4,8 @@ runs/sealed_reads.log
 runs/*/keyframes/
 runs/*/episodes.partial.jsonl
 runs/visual_showcase_*/gifs/
+methods/*/runs/*/keyframes/
+methods/*/runs/*/episodes.partial.jsonl
 
 # Python & caches & local virtualenvs
 __pycache__/
