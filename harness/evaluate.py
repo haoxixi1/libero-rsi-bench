@@ -203,6 +203,7 @@ def run_evaluation(
     save_videos: bool = False,
     save_keyframes: bool = False,
     resume: bool = False,
+    dev_episode_id: str | None = None,
 ) -> dict[str, Any]:
     """Evaluate any remote HTTP or in-process BasePolicy on a locked split."""
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -217,6 +218,12 @@ def run_evaluation(
     if task_filter:
         allowed = set(task_filter)
         episodes_spec = [ep for ep in episodes_spec if ep["task_key"] in allowed]
+    if dev_episode_id is not None:
+        if canonical_split != "dev":
+            raise ValueError("--dev-episode-id requires the dev split")
+        episodes_spec = [ep for ep in episodes_spec if ep["episode_id"] == dev_episode_id]
+        if len(episodes_spec) != 1:
+            raise ValueError(f"Unknown dev episode for selected tasks: {dev_episode_id}")
     if limit is not None and limit > 0:
         episodes_spec = episodes_spec[:limit]
 
@@ -381,6 +388,7 @@ def main() -> None:
     parser.add_argument("--demo-count", type=int, default=0)
     parser.add_argument("--gpu-hours", type=float, default=0.0)
     parser.add_argument("--tasks", nargs="+", default=None, help="Optional subset of task_keys for smoke checks")
+    parser.add_argument("--dev-episode-id", help="Evaluate one episode by ID from the locked dev split")
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--save-videos", action="store_true", help="Save per-episode dual-view MP4 rollouts under out/videos/")
     parser.add_argument("--save-keyframes", action="store_true", help="Save start/mid/end PNG keyframes under out/keyframes/")
@@ -403,6 +411,7 @@ def main() -> None:
         demo_count=args.demo_count,
         gpu_hours=args.gpu_hours,
         task_filter=args.tasks,
+        dev_episode_id=args.dev_episode_id,
         limit=args.limit,
         save_videos=args.save_videos,
         save_keyframes=args.save_keyframes,

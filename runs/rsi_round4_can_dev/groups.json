@@ -1,0 +1,26 @@
+{
+  "policy_id": "cap_rsi_round4_can",
+  "task": "object_t0",
+  "split": "dev",
+  "reused": {
+    "episodes": 2,
+    "standard_successes": 2,
+    "extended_successes": 2,
+    "env_steps": 330,
+    "llm_calls": 0
+  },
+  "new": {
+    "episodes": 23,
+    "standard_successes": 23,
+    "extended_successes": 23,
+    "env_steps": 3390,
+    "llm_calls": 0
+  },
+  "all": {
+    "episodes": 25,
+    "standard_successes": 25,
+    "extended_successes": 25,
+    "env_steps": 3720,
+    "llm_calls": 0
+  }
+}
