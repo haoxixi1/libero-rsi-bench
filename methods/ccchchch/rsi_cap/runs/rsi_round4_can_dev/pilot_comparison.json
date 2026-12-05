@@ -1,0 +1,64 @@
+[
+  {
+    "episode_id": "dev_025",
+    "control": {
+      "episode_id": "dev_025",
+      "task_key": "object_t0",
+      "split": "dev",
+      "ood_axis": null,
+      "success_1_0x": false,
+      "success_1_5x": false,
+      "sustained_success_step": null,
+      "steps_taken": 450,
+      "macro_turns": 9,
+      "failure_cluster": "approach_miss",
+      "llm_calls": 0,
+      "tokens": 0
+    },
+    "candidate": {
+      "episode_id": "dev_025",
+      "task_key": "object_t0",
+      "split": "dev",
+      "ood_axis": null,
+      "success_1_0x": true,
+      "success_1_5x": true,
+      "sustained_success_step": 167,
+      "steps_taken": 167,
+      "macro_turns": 7,
+      "failure_cluster": "success",
+      "llm_calls": 0,
+      "tokens": 0
+    }
+  },
+  {
+    "episode_id": "dev_026",
+    "control": {
+      "episode_id": "dev_026",
+      "task_key": "object_t0",
+      "split": "dev",
+      "ood_axis": null,
+      "success_1_0x": false,
+      "success_1_5x": false,
+      "sustained_success_step": null,
+      "steps_taken": 450,
+      "macro_turns": 9,
+      "failure_cluster": "approach_miss",
+      "llm_calls": 0,
+      "tokens": 0
+    },
+    "candidate": {
+      "episode_id": "dev_026",
+      "task_key": "object_t0",
+      "split": "dev",
+      "ood_axis": null,
+      "success_1_0x": true,
+      "success_1_5x": true,
+      "sustained_success_step": 163,
+      "steps_taken": 163,
+      "macro_turns": 7,
+      "failure_cluster": "success",
+      "llm_calls": 0,
+      "tokens": 0
+    }
+  }
+]

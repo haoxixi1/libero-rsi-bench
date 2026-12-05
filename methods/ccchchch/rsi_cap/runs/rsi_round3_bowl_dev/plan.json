@@ -1,0 +1,40 @@
+{
+  "policy_id": "astra_cap_rsi_round3_bowl",
+  "frozen": {
+    "cap_policy.py": "633ad393296d3d5c7925c0b53ca8293fca66a55abe6e1250c795d4f8d9d6e4a8",
+    "detector_worker.py": "c7e313db7785788027696aff66ef8d5fda9c8ce2f75c9116f4f7d22312e3cd1d",
+    "revision.md": "6a6a299f259125a91b04ddabc9271811fbc08390a380b33c168332c9475f2e72"
+  },
+  "split_lock_sha256": "bbee8049a9ce970f02fbc986f741a64e7fdf468b0d855e0c62742fd8872becd4",
+  "reused": [
+    "dev_000",
+    "dev_001",
+    "dev_002",
+    "dev_003"
+  ],
+  "new": [
+    "dev_004",
+    "dev_005",
+    "dev_006",
+    "dev_007",
+    "dev_008",
+    "dev_009",
+    "dev_010",
+    "dev_011",
+    "dev_012",
+    "dev_013",
+    "dev_014",
+    "dev_015",
+    "dev_016",
+    "dev_017",
+    "dev_018",
+    "dev_019",
+    "dev_020",
+    "dev_021",
+    "dev_022",
+    "dev_023",
+    "dev_024"
+  ],
+  "pilot_results_sha256": "b805ec946277e0d68ff168451b156db7f03ce5032f9cb97e7dd9246dd1a2a495",
+  "cap_reference_commit": "086bbaae1261d960e1f65ca967dd39c1ae1d4d23"
+}
