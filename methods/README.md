@@ -14,13 +14,11 @@ methods/
             └── <方法名>_ood/
 ```
 
-> 注：初版双目 ACT 模仿学习基线已合入根目录 `baselines/` 与 `runs/il_act_*`，保持原位不动以免破坏已有脚本引用；后续所有人（包括同一人做多个方法）统一放到 `methods/<你的名字>/<方法名>/`。
-
 ---
 
 ## 提交步骤（直接推到 `main`）
 
-因为每个人只改自己的 `methods/<你的名字>/` 目录，直接推 `main` 即可，不用建分支和提 PR：
+每个人只改自己的 `methods/<你的名字>/` 目录
 
 ```bash
 git pull --rebase origin main
