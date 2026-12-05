@@ -18,18 +18,18 @@ methods/
 
 ---
 
-## 提交步骤（新建自己的分支提 PR）
+## 提交步骤（直接推到 `main`）
+
+因为每个人只改自己的 `methods/<你的名字>/` 目录，直接推 `main` 即可，不用建分支和提 PR：
 
 ```bash
-git pull origin main
-git checkout -b feat/<你的名字>-<方法名>      # 例如 feat/zhangsan-rl-ppo
-
-# 把你的代码、说明和 runs/ 放进 methods/<你的名字>/<方法名>/ 后：
+git pull --rebase origin main
 git add methods/<你的名字>/
 git commit -m "Add <方法名> by <你的名字>"
-git push -u origin feat/<你的名字>-<方法名>
+git push origin main
 ```
-推上去后，在 GitHub 网页点 **Compare & pull request** 提 PR 合入 `main` 即可。
+
+*(如果 `push` 时提示别人刚推了新提交，再跑一次 `git pull --rebase origin main && git push origin main` 即可。)*
 
 ---
 
