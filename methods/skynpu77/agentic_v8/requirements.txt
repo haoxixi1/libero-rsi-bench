@@ -1,0 +1,2 @@
+-r ../../../requirements-harness.txt
+Pillow>=9.1

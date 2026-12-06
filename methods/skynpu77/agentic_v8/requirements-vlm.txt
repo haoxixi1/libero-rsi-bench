@@ -1,0 +1,4 @@
+torch>=2.5
+transformers==4.57.3
+accelerate>=1.0
+Pillow>=9.1

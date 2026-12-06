@@ -1,0 +1,61 @@
+{
+  "policy_id": "qwen3vl4b_grounded_skills_v8",
+  "family": "agentic",
+  "control_mode": "macro_target_eef",
+  "split": "sealed_id",
+  "env_backend": "libero",
+  "perception_mode": "rgbd_projection",
+  "noise_sigma_mm": 10.0,
+  "sealed_sha256": "792b1a0dee9acd25d33a27d4ac9d10a53b8b7faa50dd3772cb1d5be591bdec9a",
+  "num_episodes": 100,
+  "success_1_0x_count": 89,
+  "success_1_5x_count": 90,
+  "sr_1_0x": 0.89,
+  "sr_1_5x": 0.9,
+  "mean_steps": 215.02,
+  "mean_macro_turns": 3.98,
+  "per_task": {
+    "spatial_t0": {
+      "n": 25,
+      "sr_1_0x": 21,
+      "sr_1_5x": 22,
+      "sr_1_0x_rate": 0.84,
+      "sr_1_5x_rate": 0.88
+    },
+    "object_t0": {
+      "n": 25,
+      "sr_1_0x": 25,
+      "sr_1_5x": 25,
+      "sr_1_0x_rate": 1.0,
+      "sr_1_5x_rate": 1.0
+    },
+    "goal_t0": {
+      "n": 25,
+      "sr_1_0x": 25,
+      "sr_1_5x": 25,
+      "sr_1_0x_rate": 1.0,
+      "sr_1_5x_rate": 1.0
+    },
+    "long_t0": {
+      "n": 25,
+      "sr_1_0x": 18,
+      "sr_1_5x": 18,
+      "sr_1_0x_rate": 0.72,
+      "sr_1_5x_rate": 0.72
+    }
+  },
+  "per_ood_axis": {},
+  "cost_ledger": {
+    "demo_count": 0,
+    "online_episodes": 100,
+    "online_env_steps": 21502,
+    "gpu_hours": 0.0,
+    "llm_unique_calls": 398,
+    "llm_total_calls": 398,
+    "prompt_tokens": 171634,
+    "completion_tokens": 12289,
+    "reasoning_tokens": 0,
+    "eval_wall_sec": 1978.145,
+    "total_tokens": 183923
+  }
+}
