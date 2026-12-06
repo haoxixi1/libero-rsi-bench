@@ -1,0 +1,8 @@
+# 训练 / 策略服务环境依赖（与评测环境 libero-bench 分开安装）
+# 说明：本方法通过 HTTP 解耦，训练环境不需要 mujoco / robosuite / libero
+torch>=2.0
+torchvision>=0.15
+numpy<2.0
+pyarrow>=14
+pandas>=2.0
+Pillow>=9.5

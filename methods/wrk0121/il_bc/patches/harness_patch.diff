@@ -1,0 +1,11 @@
+--- harness/env_adapter.py.bak_1124_1458	2026-11-24 14:58:17.928841703 +0800
++++ harness/env_adapter.py	2026-11-24 14:58:17.960843312 +0800
+@@ -885,7 +885,7 @@
+             for item in tc.get(suite_name, [])
+             if item.get("category") in target_cats
+             and str(item.get("name", "")).startswith(clean_base_name)
+-            and int(item.get("difficulty_level", 0)) in (2, 3, 4)
++            and int(item.get("difficulty_level") or 0) in (2, 3, 4)
+         ]
+         if not candidates:
+             candidates = [

@@ -1,0 +1,90 @@
+{
+  "policy_id": "group_il_bc",
+  "family": "il",
+  "control_mode": "osc_delta_eef",
+  "split": "sealed_ood",
+  "env_backend": "libero",
+  "perception_mode": "rgbd_projection",
+  "noise_sigma_mm": 10.0,
+  "sealed_sha256": "792b1a0dee9acd25d33a27d4ac9d10a53b8b7faa50dd3772cb1d5be591bdec9a",
+  "num_episodes": 112,
+  "success_1_0x_count": 69,
+  "success_1_5x_count": 71,
+  "sr_1_0x": 0.6160714285714286,
+  "sr_1_5x": 0.6339285714285714,
+  "mean_steps": 303.29464285714283,
+  "mean_macro_turns": 0.0,
+  "per_task": {
+    "spatial_t0": {
+      "n": 28,
+      "sr_1_0x": 24,
+      "sr_1_5x": 25,
+      "sr_1_0x_rate": 0.8571428571428571,
+      "sr_1_5x_rate": 0.8928571428571429
+    },
+    "object_t0": {
+      "n": 28,
+      "sr_1_0x": 18,
+      "sr_1_5x": 19,
+      "sr_1_0x_rate": 0.6428571428571429,
+      "sr_1_5x_rate": 0.6785714285714286
+    },
+    "goal_t0": {
+      "n": 28,
+      "sr_1_0x": 16,
+      "sr_1_5x": 16,
+      "sr_1_0x_rate": 0.5714285714285714,
+      "sr_1_5x_rate": 0.5714285714285714
+    },
+    "long_t0": {
+      "n": 28,
+      "sr_1_0x": 11,
+      "sr_1_5x": 11,
+      "sr_1_0x_rate": 0.39285714285714285,
+      "sr_1_5x_rate": 0.39285714285714285
+    }
+  },
+  "per_ood_axis": {
+    "objects_layout": {
+      "n": 28,
+      "sr_1_0x": 16,
+      "sr_1_5x": 17,
+      "sr_1_0x_rate": 0.5714285714285714,
+      "sr_1_5x_rate": 0.6071428571428571
+    },
+    "robot_init_state": {
+      "n": 28,
+      "sr_1_0x": 16,
+      "sr_1_5x": 16,
+      "sr_1_0x_rate": 0.5714285714285714,
+      "sr_1_5x_rate": 0.5714285714285714
+    },
+    "language_instruction": {
+      "n": 28,
+      "sr_1_0x": 28,
+      "sr_1_5x": 28,
+      "sr_1_0x_rate": 1.0,
+      "sr_1_5x_rate": 1.0
+    },
+    "camera_visual": {
+      "n": 28,
+      "sr_1_0x": 9,
+      "sr_1_5x": 10,
+      "sr_1_0x_rate": 0.32142857142857145,
+      "sr_1_5x_rate": 0.35714285714285715
+    }
+  },
+  "cost_ledger": {
+    "demo_count": 200,
+    "online_episodes": 112,
+    "online_env_steps": 33969,
+    "gpu_hours": 2.0,
+    "llm_unique_calls": 0,
+    "llm_total_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "eval_wall_sec": 1782.318,
+    "total_tokens": 0
+  }
+}
